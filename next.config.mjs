@@ -4,6 +4,9 @@ const nextConfig = {
     trailingSlash: true,
     poweredByHeader: false,
     compress: true,
+    experimental: {
+        serverComponentsExternalPackages: ["argon2"],
+    },
     images: {
         formats: ["image/avif", "image/webp"],
         minimumCacheTTL: 31536000,
