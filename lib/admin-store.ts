@@ -2,7 +2,6 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import argon2 from 'argon2';
 
 // ─── SECURITY CONFIGURATION ───────────────────────────────────────────────────
 // Credentials and secrets are strictly retrieved from server environment variables.
@@ -659,6 +658,7 @@ async function callUpstash(command: string[]): Promise<any> {
  * Hash an admin password using Argon2id with OWASP-recommended parameters.
  */
 export async function hashAdminPassword(password: string): Promise<string> {
+  const argon2 = await import('argon2');
   return argon2.hash(password, {
     type: argon2.argon2id,
     memoryCost: 65536, // 64 MiB
@@ -685,6 +685,7 @@ export async function verifyAdminPassword(password: string): Promise<boolean> {
   // 1. Argon2id Hash verification
   if (envHash && envHash.startsWith('$argon2id$')) {
     try {
+      const argon2 = await import('argon2');
       return await argon2.verify(envHash, password);
     } catch (err) {
       console.error('[SECURITY ERROR] Argon2id verification failure:', err);

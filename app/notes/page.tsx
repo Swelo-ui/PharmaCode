@@ -6,13 +6,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { absUrl, SITE } from "@/lib/site";
 import { Download, FileText, Star, BookOpen, CheckCircle2, Smartphone } from "lucide-react";
-import { getStoredPdfsAsync } from "@/lib/admin-store";
+import { getStoredPdfsAsync, type AdminPdf } from "@/lib/admin-store";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-    title: "B.Pharm Notes PDF Free Download — All 8 Semesters NEP 2020 | PharmaCode",
+    title: "B.Pharm Notes PDF Free Download — All 8 Semesters NEP 2020",
     description:
         "Free B.Pharm notes PDF download — all 8 semesters as per PCI NEP 2020 syllabus. Unit-wise notes for 50+ subjects including Pharmacology, Medicinal Chemistry, Python, AI. No login required.",
     keywords: [
@@ -51,7 +51,12 @@ export default async function NotesPage() {
         { name: "Notes", href: "/notes/" },
     ];
 
-    const adminPdfs = await getStoredPdfsAsync();
+    let adminPdfs: AdminPdf[] = [];
+    try {
+        adminPdfs = await getStoredPdfsAsync();
+    } catch {
+        adminPdfs = [];
+    }
 
     // ItemList schema — theory subjects
     const allNotes = SEMESTERS.flatMap((sem) =>
