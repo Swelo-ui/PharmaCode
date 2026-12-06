@@ -148,7 +148,7 @@ export default function TermsPage() {
                                 For any inquiries regarding these Terms of Service or academic licensing, please contact us directly:<br />
                                 <strong>Developer:</strong> PharmaCode Team<br />
                                 <strong>Email:</strong> <a href="mailto:pharmacode.connect@gmail.com" className="text-[#2563EB] hover:underline font-semibold">pharmacode.connect@gmail.com</a><br />
-                                <strong>Website:</strong> <a href="https://pharmacode.vercel.app" className="text-[#2563EB] hover:underline">https://pharmacode.vercel.app</a><br />
+                                <strong>Website:</strong> <a href="https://pharmacode.in" className="text-[#2563EB] hover:underline">https://pharmacode.in</a><br />
                                 <strong>Package ID:</strong> <code>com.pharmacode.bpharm</code>
                             </p>
                             <CopyEmailBox email="pharmacode.connect@gmail.com" label="OFFICIAL CONTACT EMAIL" />

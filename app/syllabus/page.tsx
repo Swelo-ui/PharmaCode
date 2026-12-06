@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SEMESTERS, TOTAL_CREDITS, TOTAL_SUBJECTS } from "@/lib/syllabus";
 import { SemCard } from "@/components/SemCard";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { absUrl } from "@/lib/site";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const metadata: Metadata = {
     title: "B.Pharm Complete Syllabus NEP 2020 — All 8 Semesters | PCI Approved",
@@ -103,14 +105,69 @@ export default function SyllabusPage() {
                 ))}
             </div>
 
+            {/* Play Store Sem 1 Free Notes Banner */}
+            <div className="mb-9">
+                <PlayStoreBanner variant="sem1" />
+            </div>
+
             {/* Semester grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-12">
                 {SEMESTERS.map((s, i) => (
                     <div key={s.num} className={`fade-up fade-up-${Math.min(i + 1, 8)}`}>
                         <SemCard sem={s} />
                     </div>
                 ))}
             </div>
+
+            {/* Complete Subject Index (1-click crawl depth to all 88 subjects) */}
+            <section className="rounded-[20px] border border-[#E8EDFF] bg-white p-5 sm:p-7 shadow-sm">
+                <h2 className="font-display text-[20px] sm:text-[24px] font-black text-primary mb-1.5">
+                    Complete B.Pharm Subject Directory (All {TOTAL_SUBJECTS} Subjects)
+                </h2>
+                <p className="font-[DM_Sans] text-[13px] text-[#6B7FA3] mb-6">
+                    Direct links to every theory, practical, elective, internship, and research syllabus page across Semesters 1 to 8.
+                </p>
+
+                <div className="space-y-6">
+                    {SEMESTERS.map((sem) => (
+                        <div key={sem.num} className="border-t border-[#F0F4FF] pt-5 first:border-t-0 first:pt-0">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <Link
+                                    href={`/syllabus/semester-${sem.num}/`}
+                                    className="font-display text-[16px] font-extrabold text-primary hover:text-secondary transition-colors"
+                                >
+                                    Semester {sem.num} — {sem.label}
+                                </Link>
+                                <span
+                                    className="rounded-full px-2.5 py-0.5 font-[DM_Sans] text-[11px] font-bold"
+                                    style={{ background: sem.bg, color: sem.color }}
+                                >
+                                    {sem.subjects.length} Subjects · {sem.credits} Credits
+                                </span>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {sem.subjects.map((sub) => (
+                                    <Link
+                                        key={sub.code}
+                                        href={`/syllabus/semester-${sem.num}/${sub.slug}/`}
+                                        className="flex items-center gap-2.5 rounded-[10px] border border-[#E8EDFF] bg-[#FAFBFF] px-3 py-2.5 hover:bg-[#EEF2FF] hover:border-[#C7D7FE] transition-colors"
+                                    >
+                                        <span
+                                            className="shrink-0 font-mono text-[10px] font-bold px-2 py-0.5 rounded-[5px]"
+                                            style={{ background: sem.bg, color: sem.color }}
+                                        >
+                                            {sub.code}
+                                        </span>
+                                        <span className="font-[DM_Sans] text-[12.5px] font-semibold text-[#1A2B6B] leading-snug line-clamp-1">
+                                            {sub.name}
+                                        </span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
         </div>
     );
 }

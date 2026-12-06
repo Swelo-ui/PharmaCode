@@ -11,7 +11,7 @@ import { SEMESTERS } from "@/lib/syllabus";
 
 const BASE_URL = SITE.url;
 
-const buildDate = new Date();
+const buildDate = new Date("2026-12-06");
 
 // ─── 1. STATIC / CORE PAGES ──────────────────────────────────
 const staticRoutes: MetadataRoute.Sitemap = [

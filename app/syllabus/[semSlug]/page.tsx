@@ -5,6 +5,8 @@ import { getSemesterBySlug, getAllSemesters, type Subject } from "@/lib/syllabus
 import SubjectRow from "@/components/SubjectRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { semesterCourseSchema } from "@/lib/schema";
 import { absUrl } from "@/lib/site";
 import {
     ChevronLeft,
@@ -83,6 +85,7 @@ export default function SemesterPage({
     return (
         <>
             <JsonLd data={schema} />
+            <JsonLd data={semesterCourseSchema(sem)} />
             <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
                 <Breadcrumb items={[
                     { name: "Home", href: "/" },
@@ -137,11 +140,16 @@ export default function SemesterPage({
                 </div>
 
                 {/* Tip banner */}
-                <div className="flex items-start gap-2.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-[10px] px-3 sm:px-4 py-2.5 mb-6">
+                <div className="flex items-start gap-2.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-[10px] px-3 sm:px-4 py-2.5 mb-5">
                     <Lightbulb size={15} className="shrink-0 mt-[1px] text-[#92400E]" />
                     <p className="font-[DM_Sans] text-[12px] sm:text-[13px] text-[#92400E] leading-[1.5]">
                         Click any subject to expand all units with detailed topic content from the official PCI NEP 2020 syllabus
                     </p>
+                </div>
+
+                {/* Play Store App Banner */}
+                <div className="mb-6">
+                    <PlayStoreBanner variant="compact" semesterNum={sem.num} />
                 </div>
 
                 {/* ── Theory Subjects ──────────────────────────── */}
@@ -226,7 +234,7 @@ export default function SemesterPage({
                 <div className="flex justify-between gap-3 mt-8 pt-6 border-t border-[#E8EDFF]">
                     {prevSem ? (
                         <Link
-                            href={`/syllabus/semester-${prevSem.num}`}
+                            href={`/syllabus/semester-${prevSem.num}/`}
                             className="flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90"
                             style={{
                                 border: `1.5px solid ${prevSem.color}`,
@@ -242,7 +250,7 @@ export default function SemesterPage({
                     )}
                     {nextSem ? (
                         <Link
-                            href={`/syllabus/semester-${nextSem.num}`}
+                            href={`/syllabus/semester-${nextSem.num}/`}
                             className="flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90"
                             style={{
                                 border: `1.5px solid ${nextSem.color}`,

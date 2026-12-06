@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 <p className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#4B5563] leading-relaxed mb-6">
-                    PharmaCode (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) provides educational pharmaceutical reference materials, PCI B.Pharm curriculum guides, free downloadable unit notes, and the PharmaHelper AI study tutor. This Privacy Policy details our privacy practices for both the <strong>PharmaCode Website</strong> (https://pharmacode.vercel.app) and the <strong>PharmaCode Android Mobile Application</strong> (Package ID: <code>com.pharmacode.bpharm</code>).
+                    PharmaCode (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) provides educational pharmaceutical reference materials, PCI B.Pharm curriculum guides, free downloadable unit notes, and the PharmaHelper AI study tutor. This Privacy Policy details our privacy practices for both the <strong>PharmaCode Website</strong> (https://pharmacode.in) and the <strong>PharmaCode Android Mobile Application</strong> (Package ID: <code>com.pharmacode.bpharm</code>).
                 </p>
 
                 <div className="space-y-6 border-t border-[#F0F4FF] pt-6">
@@ -186,7 +186,7 @@ export default function PrivacyPolicyPage() {
                                 For any questions regarding this Privacy Policy or Google Play compliance, reach out directly:<br />
                                 <strong>Developer:</strong> PharmaCode Team<br />
                                 <strong>Email:</strong> <a href="mailto:pharmacode.connect@gmail.com" className="text-[#2563EB] hover:underline font-semibold">pharmacode.connect@gmail.com</a><br />
-                                <strong>Website:</strong> <a href="https://pharmacode.vercel.app" className="text-[#2563EB] hover:underline">https://pharmacode.vercel.app</a><br />
+                                <strong>Website:</strong> <a href="https://pharmacode.in" className="text-[#2563EB] hover:underline">https://pharmacode.in</a><br />
                                 <strong>Package ID:</strong> <code>com.pharmacode.bpharm</code>
                             </p>
                             <CopyEmailBox email="pharmacode.connect@gmail.com" label="OFFICIAL DEVELOPER EMAIL" />

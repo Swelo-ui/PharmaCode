@@ -9,7 +9,8 @@ import {
 } from "@/lib/syllabus";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
-import { absUrl } from "@/lib/site";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { absUrl, SITE } from "@/lib/site";
 import { faqSchema } from "@/lib/schema";
 import {
     Download,
@@ -21,6 +22,7 @@ import {
     ClipboardList,
     BookOpen,
     Target,
+    Smartphone,
 } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -85,15 +87,15 @@ function UnitCard({
     semColor,
     semBg,
     subjectCode,
+    semNum,
 }: {
     unit: SubjectUnit;
     index: number;
     semColor: string;
     semBg: string;
     subjectCode: string;
+    semNum: number;
 }) {
-    const downloadUrl = `/api/pdfs/download/?subjectCode=${encodeURIComponent(subjectCode)}&unit=${encodeURIComponent(unit.title)}`;
-
     return (
         <div className="bg-white rounded-[14px] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200 border border-[#F0F4FF]">
             {/* Unit header — number circle + title + hours pill */}
@@ -163,21 +165,23 @@ function UnitCard({
                 </div>
             )}
 
-            {/* Per-unit download button */}
+            {/* Per-unit download button — direct Play Store App link */}
             <div className="px-4 sm:px-5 py-3">
                 <a
-                    href={downloadUrl}
+                    href={SITE.playStoreUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-2 sm:py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] transition-all duration-150 hover:opacity-90 active:scale-[0.98]"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] text-[12px] sm:text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90 active:scale-[0.98]"
                     style={{
                         background: semBg,
                         color: semColor,
                         border: `1.5px solid ${semColor}33`,
                     }}
                 >
-                    <Download size={13} />
-                    Download Unit {index + 1} Notes PDF
+                    <Smartphone size={14} />
+                    {semNum === 1
+                        ? `Get ${subjectCode} Unit ${index + 1} Free PDF on Play Store App`
+                        : `Get ${subjectCode} Unit ${index + 1} Notes on Play Store App`}
                 </a>
             </div>
         </div>
@@ -247,16 +251,22 @@ export default function SubjectPage({
         {
             q: `What are the units in ${subject.code} ${subject.name}?`,
             a: subject.units.length > 0
-                ? `${subject.code} ${subject.name} has ${subject.units.length} units: ${subject.units.map((u,i)=>`Unit ${i+1}: ${u.title}`).join(", ")}.`
-                : `${subject.code} ${subject.name} is a ${subject.credits}-credit subject in B.Pharm Semester ${sem.num} as per PCI NEP 2020 curriculum.`,
+                ? `${subject.code} ${subject.name} has ${subject.units.length} modules: ${subject.units.map((u,i)=>`Unit ${i+1}: ${u.title}${u.hours ? ` (${u.hours})` : ""}`).join(", ")}.`
+                : `${subject.code} ${subject.name} is a ${subject.credits}-credit ${tm.label.toLowerCase()} subject in B.Pharm Semester ${sem.num} as per PCI NEP 2020 curriculum.`,
         },
         {
-            q: `How many credits is ${subject.code} in B.Pharm NEP 2020?`,
-            a: `${subject.code} (${subject.name}) carries ${subject.credits} credits in B.Pharm Semester ${sem.num} as per PCI NEP 2020 syllabus.`,
+            q: `How many credits and teaching hours are assigned to ${subject.code}?`,
+            a: `${subject.code} (${subject.name}) carries ${subject.credits} credits${totalHours > 0 ? ` and ${totalHours} total instructional hours` : ""} in B.Pharm Semester ${sem.num} (${sem.label}) under the PCI NEP 2020 curriculum.`,
+        },
+        {
+            q: `Which textbooks are recommended for ${subject.code} ${subject.name}?`,
+            a: subject.references && subject.references.length > 0
+                ? `Recommended references for ${subject.code} include ${subject.references.slice(0, 2).join("; ")}.`
+                : `Students should refer to official PCI NEP 2020 standard textbooks and university reference lists for ${subject.code}.`,
         },
         {
             q: `Where can I download ${subject.code} notes PDF for free?`,
-            a: `You can download free ${subject.code} ${subject.name} notes PDF from PharmaCode. All unit-wise notes are available without login or registration.`,
+            a: `You can access free ${subject.code} ${subject.name} unit-wise syllabus and notes via PharmaCode and the official PharmaCode Android app on Google Play — no login required.`,
         },
     ]);
 
@@ -329,22 +339,34 @@ export default function SubjectPage({
                 </div>
 
                 {/* ── CTA Buttons — full width, outside card ───── */}
-                <div className="flex flex-col gap-2.5 mt-3 mb-6">
+                <div className="flex flex-col sm:flex-row gap-2.5 mt-3 mb-6">
                     <a
-                        href="#units"
-                        className="w-full flex items-center justify-center gap-2 py-3.5 rounded-[14px] text-white text-[14px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
+                        href={SITE.playStoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-white text-[14px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
                         style={{ background: sem.color }}
                     >
-                        <Download size={16} />
-                        Explore &amp; Download {subject.code} Unit Notes
+                        <Smartphone size={16} />
+                        {sem.num === 1
+                            ? `Get ${subject.code} Free PDFs on Play Store App`
+                            : `Download ${subject.code} Notes on Play Store App`}
+                    </a>
+                    <a
+                        href="#units"
+                        className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-[DM_Sans] bg-white transition-all duration-150 hover:shadow-sm"
+                        style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
+                    >
+                        <Download size={15} />
+                        View Units
                     </a>
                     <Link
                         href={`/syllabus/semester-${sem.num}/`}
-                        className="w-full flex items-center justify-center gap-2 py-3 rounded-[14px] text-[14px] font-semibold font-[DM_Sans] bg-white transition-all duration-150 hover:shadow-sm"
+                        className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-[DM_Sans] bg-white transition-all duration-150 hover:shadow-sm"
                         style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                     >
                         <ArrowLeft size={15} />
-                        All Sem {sem.num} Subjects
+                        All Sem {sem.num}
                     </Link>
                 </div>
 
@@ -402,6 +424,7 @@ export default function SubjectPage({
                                     semColor={sem.color}
                                     semBg={sem.bg}
                                     subjectCode={subject.code}
+                                    semNum={sem.num}
                                 />
                             ))}
                         </div>
@@ -424,17 +447,13 @@ export default function SubjectPage({
                     </div>
                 )}
 
-                {/* ── Bottom CTA ───────────────────────────────── */}
-                <div
-                    className="mt-8 rounded-[16px] px-4 py-5 sm:px-6 sm:py-6 text-center"
-                    style={{ background: sem.bg, border: `1.5px solid ${sem.color}33` }}
-                >
-                    <p className="font-[Nunito] font-bold text-[14px] sm:text-[15px] text-[#1A2B6B] mb-1">
-                        Get complete notes for {subject.code}
-                    </p>
-                    <p className="font-[DM_Sans] text-[12px] text-[#6B7FA3]">
-                        Click any unit above to download its PDF notes — free, no login required
-                    </p>
+                {/* ── Bottom Play Store CTA ────────────────────── */}
+                <div className="mt-8">
+                    <PlayStoreBanner
+                        variant="compact"
+                        subjectCode={subject.code}
+                        semesterNum={sem.num}
+                    />
                 </div>
 
                 {/* ── Recommended Textbooks & References ──────── */}
@@ -456,29 +475,30 @@ export default function SubjectPage({
                     </div>
                 )}
 
-                {/* ── What's coming next ───────────────────────── */}
+                {/* ── Subject Snapshot & Exam Study Guide ───────── */}
                 <div className="mt-6 rounded-[16px] px-4 py-4 sm:px-5 sm:py-5 bg-white border border-[#E8EDFF] shadow-sm">
                     <div className="flex items-center gap-2 mb-3">
                         <BookOpen size={17} className="shrink-0" style={{ color: sem.color }} />
-                        <h3 className="font-[Nunito] font-extrabold text-[15px] sm:text-[16px] text-[#1A2B6B]">
-                            What&apos;s coming next on this page
-                        </h3>
+                        <h2 className="font-[Nunito] font-extrabold text-[15px] sm:text-[16px] text-[#1A2B6B]">
+                            {subject.code} Curriculum Snapshot &amp; Exam Guide
+                        </h2>
                     </div>
-                    <ul className="flex flex-col gap-2.5">
-                        {[
-                            "Previous year question papers (PYQ)",
-                            "Topic-wise short notes and revision summaries",
-                            "MCQs and self-assessment quizzes",
-                            "Suggested external resources and video tutorials",
-                        ].map((item) => (
-                            <li key={item} className="flex gap-2.5 items-start">
-                                <span className="shrink-0 mt-[8px] w-[5px] h-[5px] rounded-full bg-[#9CA3AF]" style={{ minWidth: 5 }} />
-                                <span className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#6B7FA3] leading-[1.6]">
-                                    {item}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
+                    <p className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.65] mb-3">
+                        <strong>{subject.code} — {subject.name}</strong> is a{" "}
+                        <strong>{subject.credits}-credit {tm.label.toLowerCase()}</strong> course in{" "}
+                        <strong>B.Pharm Semester {sem.num}</strong> ({sem.label}) under the PCI NEP 2020 framework
+                        {totalHours > 0 ? `, spanning ${totalHours} total hours across ${subject.units.length} structured modules` : ""}.
+                    </p>
+                    {subject.units.length > 0 && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            {subject.units.map((u, idx) => (
+                                <div key={u.num} className="rounded-[10px] bg-[#F8FAFF] border border-[#E8EDFF] px-3 py-2 text-[12px] text-[#334155]">
+                                    <span className="font-bold text-[#1A2B6B]">Module {idx + 1}:</span> {u.title}
+                                    {u.hours ? <span className="text-[#6B7FA3]"> ({u.hours})</span> : null}
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
                 {/* ── Other subjects in this semester ──────────── */}
@@ -491,19 +511,13 @@ export default function SubjectPage({
                         {sem.subjects
                             .filter((s) => s.slug !== subject.slug)
                             .map((s, idx, arr) => {
-                                const isTheory = s.type === "T";
-                                const typeColors: Record<string, { bg: string; color: string }> = {
-                                    T: { bg: "#EEF2FF", color: "#3730A3" },
-                                    P: { bg: "#F0FDF4", color: "#14532D" },
-                                    I: { bg: "#FFF7ED", color: "#92400E" },
-                                    RP: { bg: "#FAF5FF", color: "#581C87" },
-                                };
-                                const tc = typeColors[s.type] ?? typeColors.T;
+                                const hasPage = s.units.length > 0 || s.type === "T";
+                                const tc = TYPE_META[s.type] ?? TYPE_META.T;
                                 const isLast = idx === arr.length - 1;
                                 return (
                                     <Link
                                         key={s.slug}
-                                        href={isTheory ? `/syllabus/semester-${sem.num}/${s.slug}` : `/syllabus/semester-${sem.num}`}
+                                        href={hasPage ? `/syllabus/semester-${sem.num}/${s.slug}/` : `/syllabus/semester-${sem.num}/`}
                                         className={`flex items-center gap-3 px-4 py-3.5 hover:bg-[#F8FAFF] active:bg-[#F0F4FF] transition-colors duration-100${!isLast ? " border-b border-[#F0F4FF]" : ""}`}
                                     >
                                         <span
@@ -533,7 +547,7 @@ export default function SubjectPage({
                         <div className="flex justify-between gap-3 mt-6 pt-6 border-t border-[#E8EDFF]">
                             {prevSub ? (
                                 <Link
-                                    href={`/syllabus/semester-${sem.num}/${prevSub.slug}`}
+                                    href={`/syllabus/semester-${sem.num}/${prevSub.slug}/`}
                                     className="flex-1 sm:flex-none flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-white transition-all hover:shadow-sm"
                                     style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                                 >
@@ -545,7 +559,7 @@ export default function SubjectPage({
                             )}
                             {nextSub ? (
                                 <Link
-                                    href={`/syllabus/semester-${sem.num}/${nextSub.slug}`}
+                                    href={`/syllabus/semester-${sem.num}/${nextSub.slug}/`}
                                     className="flex-1 sm:flex-none flex items-center justify-end gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-white transition-all hover:shadow-sm"
                                     style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                                 >
@@ -554,7 +568,7 @@ export default function SubjectPage({
                                 </Link>
                             ) : isLastTheory ? (
                                 <Link
-                                    href={`/syllabus/semester-${sem.num}`}
+                                    href={`/syllabus/semester-${sem.num}/`}
                                     className="flex-1 sm:flex-none flex items-center justify-end gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-white transition-all hover:shadow-sm"
                                     style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                                 >
@@ -567,6 +581,28 @@ export default function SubjectPage({
                         </div>
                     );
                 })()}
+
+                {/* ── Quick Jump Across All 8 Semesters ────────── */}
+                <div className="mt-8 rounded-[14px] border border-[#E8EDFF] bg-white p-4">
+                    <p className="font-[Nunito] text-[12px] font-extrabold uppercase tracking-wider text-[#6B7FA3] mb-2.5">
+                        Browse All B.Pharm Semesters (PCI NEP 2020)
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                        {getAllSemesters().map((s) => (
+                            <Link
+                                key={s.num}
+                                href={`/syllabus/semester-${s.num}/`}
+                                className={`rounded-[8px] px-3 py-1.5 font-[DM_Sans] text-[12px] font-bold transition-colors ${
+                                    s.num === sem.num
+                                        ? "bg-[#1A2B6B] text-white"
+                                        : "bg-[#F0F4FF] text-[#1A2B6B] hover:bg-[#DDE6FF]"
+                                }`}
+                            >
+                                Sem {s.num}
+                            </Link>
+                        ))}
+                    </div>
+                </div>
             </div>
         </>
     );

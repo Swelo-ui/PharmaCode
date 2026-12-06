@@ -62,11 +62,6 @@ export function websiteSchema() {
             name: "PharmaCode",
             logo: absUrl("/logo.png"),
         },
-        potentialAction: {
-            "@type": "SearchAction",
-            target: `${SITE.url}/search?q={search_term_string}`,
-            "query-input": "required name=search_term_string",
-        },
     };
 }
 

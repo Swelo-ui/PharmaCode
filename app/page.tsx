@@ -7,11 +7,12 @@ import { SemCard } from "@/components/SemCard";
 import { SITE, absUrl } from "@/lib/site";
 import {
     Monitor, BookOpen, Download, Search, Building2, Target,
-    BookMarked, FileDown, HelpCircle,
+    BookMarked, FileDown, Smartphone,
 } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema } from "@/lib/schema";
 import { HomepageFaqs } from "@/components/HomepageFaqs";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const metadata: Metadata = {
     title: "B.Pharm Notes & NEP 2020 Syllabus Free Download | PharmaCode",
@@ -113,7 +114,7 @@ export default function HomePage() {
                 className="relative overflow-hidden text-center"
                 style={{
                     background: "linear-gradient(160deg, #0F1D5C 0%, #1A2B6B 40%, #2E4BAD 70%, #4C6EF5 100%)",
-                    padding: "clamp(56px, 10vw, 88px) clamp(20px, 5vw, 40px) clamp(48px, 8vw, 72px)",
+                    padding: "clamp(34px, 5.5vw, 56px) clamp(20px, 5vw, 40px) clamp(38px, 6vw, 58px)",
                 }}
             >
                 {/* Ambient glow blobs */}
@@ -136,37 +137,37 @@ export default function HomePage() {
                     </div>
 
                     {/* Logo */}
-                    <div className="fade-up fade-up-1 mb-5 flex justify-center">
+                    <div className="fade-up fade-up-1 mb-4 flex justify-center">
                         <div className="relative">
                             <div
-                                className="absolute inset-0 rounded-[28px] blur-xl pointer-events-none"
+                                className="absolute inset-0 rounded-[24px] blur-xl pointer-events-none"
                                 style={{ background: "rgba(147,197,253,0.3)" }}
                                 aria-hidden
                             />
                             <Image
                                 src="/logo.png"
                                 alt="PharmaCode — B.Pharm NEP 2020"
-                                width={96}
-                                height={96}
-                                className="relative rounded-[24px] object-contain shadow-2xl sm:w-[110px] sm:h-[110px]"
+                                width={84}
+                                height={84}
+                                className="relative rounded-[20px] object-contain shadow-2xl sm:w-[92px] sm:h-[92px]"
                                 priority
                             />
                         </div>
                     </div>
 
                     {/* H1 */}
-                    <h1 className="fade-up fade-up-2 mb-3.5 font-display text-[28px] sm:text-[42px] md:text-[52px] font-black leading-[1.1] text-white">
+                    <h1 className="fade-up fade-up-2 mb-3 font-display text-[28px] sm:text-[40px] md:text-[48px] font-black leading-[1.1] text-white">
                         B.Pharm Syllabus
                         <br />
                         <span className="text-[#93C5FD]">NEP 2020</span>
                     </h1>
 
-                    <p className="fade-up fade-up-3 mb-2.5 font-[DM_Sans] text-[14px] sm:text-[17px] text-[#C7D2FE]">
+                    <p className="fade-up fade-up-3 mb-2 font-[DM_Sans] text-[14px] sm:text-[16px] text-[#C7D2FE]">
                         Complete unit-wise syllabus · Free notes · Python &amp; AI integrated
                     </p>
 
                     {/* Code · Cure · Care */}
-                    <div className="fade-up fade-up-3 mb-6 sm:mb-9 mt-2.5 flex flex-wrap justify-center gap-2 sm:gap-3">
+                    <div className="fade-up fade-up-3 mb-5 sm:mb-7 mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
                         {(["Code", "Cure", "Care"] as const).map((w, i) => (
                             <span
                                 key={w}
@@ -179,25 +180,34 @@ export default function HomePage() {
                     </div>
 
                     {/* CTA Buttons */}
-                    <div className="fade-up fade-up-4 flex flex-col xs:flex-row justify-center gap-3 mb-10 sm:mb-12 px-4 xs:px-0">
+                    <div className="fade-up fade-up-4 flex flex-col xs:flex-row flex-wrap justify-center gap-3 mb-8 sm:mb-9 px-2 xs:px-0">
                         <Link
                             href="/syllabus/"
-                            className="btn-press ripple-container flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-[14px] bg-white text-primary text-[14px] sm:text-[15px] font-bold font-[DM_Sans] shadow-lg transition-all duration-200 active:scale-95"
+                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-[14px] bg-white text-primary text-[14px] sm:text-[15px] font-bold font-[DM_Sans] shadow-lg transition-all duration-200 hover:bg-[#EEF2FF] active:scale-95"
                         >
                             <BookMarked size={17} strokeWidth={2.5} />
                             Explore Syllabus
                         </Link>
                         <Link
                             href="/notes/"
-                            className="btn-press ripple-container flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-[DM_Sans] border border-white/30 backdrop-blur-sm transition-all duration-200 active:scale-95"
+                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-[DM_Sans] border border-white/30 backdrop-blur-sm transition-all duration-200 hover:bg-white/20 active:scale-95"
                         >
                             <FileDown size={17} strokeWidth={2} />
                             Free Notes
                         </Link>
+                        <a
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#10B981] text-white text-[14px] sm:text-[15px] font-bold font-[DM_Sans] shadow-lg transition-all duration-200 hover:bg-[#059669] active:scale-95"
+                        >
+                            <Smartphone size={17} strokeWidth={2.3} />
+                            Sem 1 Free Notes App
+                        </a>
                     </div>
 
                     {/* Stats */}
-                    <div className="fade-up fade-up-5 mt-8 flex justify-center flex-wrap gap-5 sm:gap-9">
+                    <div className="fade-up fade-up-5 mt-4 flex justify-center flex-wrap gap-5 sm:gap-9">
                         {STATS.map(([n, l], i) => (
                             <div key={l} className={`text-center scale-in`} style={{ animationDelay: `${0.5 + i * 0.07}s` }}>
                                 <div className="font-display text-[24px] sm:text-[30px] font-black text-white">
@@ -210,8 +220,13 @@ export default function HomePage() {
                 </div>
             </section>
 
+            {/* ── PLAY STORE SEM 1 FREE NOTES BANNER ──────────── */}
+            <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-8 pt-10 sm:pt-12">
+                <PlayStoreBanner variant="sem1" />
+            </div>
+
             {/* ── SEMESTER GRID ────────────────────────────────── */}
-            <section className="mx-auto w-full max-w-[1080px] px-5 sm:px-8 py-12 sm:py-14">
+            <section className="mx-auto w-full max-w-[1080px] px-5 sm:px-8 py-10 sm:py-12">
                 <div className="mb-8 sm:mb-10 text-center fade-up">
                     <h2 className="mb-2 font-display text-[26px] sm:text-[34px] font-black text-primary">
                         All 8 Semesters

@@ -1,7 +1,7 @@
 export type SubjectType = "T" | "P" | "I" | "RP";
 
 export interface SubjectUnit {
-    num: "I" | "II" | "III" | "IV" | "V";
+    num: string;
     title: string;
     topics: string[];
     hours: string;

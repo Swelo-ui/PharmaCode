@@ -166,7 +166,7 @@ export default function AdminPage() {
     vipPassPrice: 199,
     vipPassOriginalPrice: 999,
     discountPercentage: 80,
-    globalDownloadUrl: 'https://pharmacode.vercel.app/notes/',
+    globalDownloadUrl: 'https://pharmacode.in/notes/',
     downloadMode: 'direct',
     adInterstitialUrl: '',
     syllabusSubjectLinks: {},

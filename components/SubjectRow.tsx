@@ -2,8 +2,9 @@
 // components/SubjectRow.tsx
 import { useState } from "react";
 import Link from "next/link";
-import { Download, ExternalLink, Star, ChevronDown } from "lucide-react";
+import { ExternalLink, Star, ChevronDown, Smartphone } from "lucide-react";
 import type { Subject } from "@/lib/syllabus";
+import { SITE } from "@/lib/site";
 
 interface Props {
     subject: Subject;
@@ -132,17 +133,20 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
 
                     {/* Action buttons */}
                     <div className="px-3 sm:px-4 pt-3 flex flex-col sm:flex-row gap-2">
-                        <button
-                            className="w-full sm:flex-1 py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
+                        <a
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full sm:flex-1 min-h-[44px] py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
                             style={{ background: semColor }}
                         >
-                            <Download size={14} />
-                            Download Notes PDF
-                        </button>
-                        {subject.type === "T" && (
+                            <Smartphone size={14} />
+                            {semNum === 1 ? "Get Sem 1 Free Notes on Play Store" : "Download Free Notes on Play Store App"}
+                        </a>
+                        {hasUnits && (
                             <Link
                                 href={`/syllabus/semester-${semNum}/${subject.slug}/`}
-                                className="w-full sm:w-auto flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-transparent transition-all duration-150 hover:opacity-80"
+                                className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-transparent transition-all duration-150 hover:opacity-80"
                                 style={{ border: `1.5px solid ${semColor}`, color: semColor }}
                             >
                                 <ExternalLink size={13} />

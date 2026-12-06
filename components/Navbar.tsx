@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { clsx } from "@/lib/format";
-import { Home, BookOpen, FileText, PenLine, Download, X, Menu } from "lucide-react";
+import { SITE } from "@/lib/site";
+import { Home, BookOpen, FileText, PenLine, Download, Smartphone, X, Menu } from "lucide-react";
 
 const NAV_ITEMS = [
     { href: "/", label: "Home", icon: Home },
@@ -99,11 +100,20 @@ export function Navbar() {
                     })}
                     <Link
                         href="/notes/"
-                        className="btn-press ml-2 flex items-center gap-1.5 rounded-[10px] bg-primary px-4 py-2 text-[13px] font-bold text-white transition-all duration-200 hover:bg-[#16245A] hover:shadow-md active:scale-95"
+                        className="btn-press ml-2 flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-[#DDE6FF] bg-[#F0F4FF] px-3.5 py-2 text-[13px] font-bold text-primary transition-all duration-200 hover:bg-[#E0E8FF] active:scale-95"
                     >
                         <Download size={14} strokeWidth={2.5} />
                         Notes
                     </Link>
+                    <a
+                        href={SITE.playStoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-press ml-1.5 flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-primary px-4 py-2 text-[13px] font-bold text-white transition-all duration-200 hover:bg-[#16245A] hover:shadow-md active:scale-95"
+                    >
+                        <Smartphone size={14} strokeWidth={2.5} />
+                        Get App
+                    </a>
                 </div>
 
                 {/* Hamburger — animated X ↔ Menu */}
@@ -111,7 +121,7 @@ export function Navbar() {
                     onClick={() => setMenuOpen((v) => !v)}
                     aria-label={menuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={menuOpen}
-                    className="btn-press md:hidden flex items-center justify-center w-10 h-10 rounded-[10px] transition-colors duration-200 hover:bg-[#EEF2FF] active:bg-[#E0E8FF] focus:outline-none"
+                    className="btn-press md:hidden flex items-center justify-center w-11 h-11 rounded-[10px] transition-colors duration-200 hover:bg-[#EEF2FF] active:bg-[#E0E8FF] focus:outline-none"
                 >
                     <span className={clsx("transition-all duration-200", menuOpen ? "rotate-90 opacity-0 absolute" : "rotate-0 opacity-100")}>
                         <Menu size={20} strokeWidth={2} className="text-primary" />
@@ -168,15 +178,27 @@ export function Navbar() {
                         </Link>
                     ))}
 
-                    {/* Mobile CTA */}
-                    <Link
-                        href="/notes/"
-                        onClick={() => setMenuOpen(false)}
-                        className="btn-press mt-1.5 flex items-center justify-center gap-2 px-4 py-3.5 rounded-[12px] bg-primary text-white text-[14px] font-bold font-sans shadow-md active:scale-[0.97] transition-transform duration-150"
-                    >
-                        <Download size={16} strokeWidth={2.5} />
-                        Download Free Notes
-                    </Link>
+                    {/* Mobile CTAs */}
+                    <div className="mt-2 flex flex-col gap-2">
+                        <a
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMenuOpen(false)}
+                            className="btn-press flex min-h-[44px] items-center justify-center gap-2 px-4 py-3 rounded-[12px] bg-primary text-white text-[14px] font-bold font-sans shadow-md active:scale-[0.97] transition-transform duration-150"
+                        >
+                            <Smartphone size={16} strokeWidth={2.5} />
+                            Get Sem 1 Free Notes on Play Store
+                        </a>
+                        <Link
+                            href="/notes/"
+                            onClick={() => setMenuOpen(false)}
+                            className="btn-press flex min-h-[44px] items-center justify-center gap-2 px-4 py-3 rounded-[12px] border border-[#DDE6FF] bg-[#F0F4FF] text-primary text-[14px] font-bold font-sans active:scale-[0.97] transition-transform duration-150"
+                        >
+                            <Download size={16} strokeWidth={2.5} />
+                            Browse Free Notes
+                        </Link>
+                    </div>
                 </div>
             </div>
         </>

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         title: "B.Pharm Career Guidance & Placement Support — PharmaCode",
         description: "Right Guidance. Real Opportunities. Better Tomorrow. Career support for B.Pharm students.",
         url: absUrl("/career/"),
-        images: [{ url: absUrl("/pic2.jpg"), width: 1200, height: 630, alt: "PharmaCode Career Guidance" }],
+        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "PharmaCode Career Guidance" }],
     },
 };
 
@@ -213,12 +213,12 @@ export default function CareerPage() {
                         </ul>
                     </div>
                     <div className="lg:col-span-6 flex justify-center">
-                        <div className="rounded-[16px] sm:rounded-[20px] border-2 border-[#E8EDFF] bg-white p-2.5 sm:p-3 shadow-xl max-w-[420px] w-full">
+                        <div className="rounded-[16px] sm:rounded-[20px] border-2 border-[#E8EDFF] bg-white p-2.5 sm:p-3 shadow-xl max-w-[460px] w-full">
                             <Image
-                                src="/pic2.jpg"
+                                src="/pic1.png"
                                 alt="PharmaCode Career Guidance & Knowledge Roadmap Poster"
-                                width={500}
-                                height={700}
+                                width={768}
+                                height={512}
                                 className="rounded-[12px] sm:rounded-[14px] w-full h-auto object-cover"
                             />
                         </div>

@@ -14,13 +14,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/pc-portal-88/", "/pc-master-88/"],
       },
       // Explicitly allow Google AI & LLM Search crawlers for AI Overviews & Citations
       {
         userAgent: ["Google-Extended", "GPTBot", "PerplexityBot", "ClaudeBot", "Applebot-Extended"],
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/pc-portal-88/", "/pc-master-88/"],
       },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,

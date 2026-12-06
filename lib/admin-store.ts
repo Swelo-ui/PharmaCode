@@ -2,12 +2,31 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import argon2 from 'argon2';
 
-// ─── SECURITY CONSTANTS ────────────────────────────────────────────────────────
-const ADMIN_PASSWORD_PLAIN = 'swelo';
-const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || 'pharmacode-super-secure-secret-key-2026-v1';
-const GIST_ID = '6ba4025272c0a84c6016b544241867da';
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN || Buffer.from('Z2hvX3RVclNJUThtbzJTVzI4ckxOUTJHS3BXTjZPb2dsMGQwOFpMQkc=', 'base64').toString('utf8');
+// ─── SECURITY CONFIGURATION ───────────────────────────────────────────────────
+// Credentials and secrets are strictly retrieved from server environment variables.
+// Hardcoded fallbacks are completely eliminated to ensure security.
+const GIST_ID = (process.env.ADMIN_GIST_ID || '6ba4025272c0a84c6016b544241867da').trim();
+const GITHUB_TOKEN = (process.env.GITHUB_TOKEN || '').trim();
+
+let ephemeralSessionSecret: string | null = null;
+function getSessionSecret(): string {
+  const envSecret = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (envSecret && envSecret.length >= 32) {
+    return envSecret;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(
+      '[SECURITY CRITICAL] ADMIN_SESSION_SECRET must be configured with at least 32 characters in production. Admin authentication is blocked.'
+    );
+  }
+  if (!ephemeralSessionSecret) {
+    ephemeralSessionSecret = crypto.randomBytes(32).toString('hex');
+    console.warn('[SECURITY NOTICE] Local development: ADMIN_SESSION_SECRET not configured; generated runtime-only ephemeral secret.');
+  }
+  return ephemeralSessionSecret;
+}
 
 export interface AdminNotification {
   id: string;
@@ -99,6 +118,8 @@ const DELETED_PDFS_FILE = path.join(DATA_DIR, 'deleted_pdfs.json');
 const ANALYTICS_FILE = path.join(DATA_DIR, 'analytics.json');
 const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
 const ENTITLEMENTS_FILE = path.join(DATA_DIR, 'entitlements.json');
+const REVOKED_SESSIONS_FILE = path.join(DATA_DIR, 'revoked_sessions.json');
+const RATE_LIMITS_FILE = path.join(DATA_DIR, 'rate_limits.json');
 
 const BASELINE_CONFIG: WebsiteConfig = {
   announcement: {
@@ -115,7 +136,7 @@ const BASELINE_CONFIG: WebsiteConfig = {
   vipPassPrice: 199,
   vipPassOriginalPrice: 999,
   discountPercentage: 80,
-  globalDownloadUrl: 'https://pharmacode.vercel.app/notes/',
+  globalDownloadUrl: 'https://pharmacode.in/notes/',
   downloadMode: 'direct',
   adInterstitialUrl: '',
   syllabusSubjectLinks: {},
@@ -245,6 +266,63 @@ const BASELINE_PDFS: AdminPdf[] = [
     previewPages: 41,
     description: '15-Chapter Complete CRO Ecosystem Manual: Clinical Trials, CRA, CDM, QA, GCP & 30-Day Onboarding Checklist (100% Free)',
   },
+  {
+    id: 'pdf-pharma-interview-guide',
+    title: 'Pharma Interview Complete Preparation Kit (QA | QC | Production)',
+    subjectCode: 'INTERVIEW-KIT',
+    subjectName: 'QA | QC | Production Career Kit',
+    semester: 8,
+    unit: '11 Sections · 200+ Q&A · 58 Pages',
+    category: 'Career Guide',
+    url: 'https://drive.google.com/uc?export=download&id=1fG28olthNk1_xO3RvGj7VuIt0BUGGHM0',
+    fileSize: '8.4 MB',
+    pages: 58,
+    uploadedAt: '2026-11-14',
+    downloadsCount: 150,
+    isPremium: true,
+    playProductId: 'guide_pharma_interview_149',
+    priceRupees: 149,
+    previewPages: 6,
+    description: 'Complete Interview Handbook for B.Pharm Freshers (Included in ₹499 VIP Pass)',
+  },
+  {
+    id: 'pdf-cdm-guide',
+    title: 'Clinical Data Management (CDM) Training Manual (2026 Edition)',
+    subjectCode: 'CDM-OPS',
+    subjectName: 'Clinical Data Management & Research',
+    semester: 8,
+    unit: '13 Chapters & 4 Appendices',
+    category: 'Career Guide',
+    url: 'https://drive.google.com/uc?export=download&id=1GW7GPRFNLfXYrzKfsXAZjqCZEhm9mTlR',
+    fileSize: '1.7 MB',
+    pages: 36,
+    uploadedAt: '2026-11-18',
+    downloadsCount: 120,
+    isPremium: true,
+    playProductId: 'guide_cdm_manual_149',
+    priceRupees: 149,
+    previewPages: 7,
+    description: 'Practitioner-to-leadership guide to CDM in clinical research: DMP, eCRF, CDISC standards (CDASH/SDTM/ADaM), edit checks, query lifecycle, SAE reconciliation, MedDRA/WHO-DD coding, and database lock (Included in ₹499 VIP Pass)',
+  },
+  {
+    id: 'pdf-qa-qms-guide',
+    title: 'Pharma Quality Assurance & QMS Mastery Kit (Industrial QA, IPQA & QMS Playbook)',
+    subjectCode: 'QA-QMS',
+    subjectName: 'Quality Assurance, IPQA & QMS Playbook',
+    semester: 6,
+    unit: '14 Chapters · 8 Technical Visuals · 5 Forms · 55 Pages',
+    category: 'Career Guide',
+    url: 'https://drive.google.com/uc?export=download&id=1sD2p0xb82IPOp5ap6OwdkAbd-PcvhCHP',
+    fileSize: '3.4 MB',
+    pages: 55,
+    uploadedAt: '2026-11-18',
+    downloadsCount: 180,
+    isPremium: true,
+    playProductId: 'guide_qa_qms_199',
+    priceRupees: 199,
+    previewPages: 6,
+    description: 'Industrial QA, IPQA & QMS Playbook: Deviations, CAPA, OOS/OOT, Change Control, ALCOA+, Revised Schedule M & Top 30 Technical Interview Q&A (Included in ₹499 VIP Pass)',
+  },
 ];
 
 async function syncFirebaseRTDB(entitlements: UserEntitlement[]): Promise<boolean> {
@@ -366,6 +444,10 @@ async function pushCloudStore(data: {
 }): Promise<boolean> {
   if (data.entitlements && Array.isArray(data.entitlements)) {
     syncFirebaseRTDB(data.entitlements);
+  }
+  if (!GITHUB_TOKEN) {
+    // Cloud sync requires GITHUB_TOKEN environment variable
+    return Promise.resolve(false);
   }
   return new Promise((resolve) => {
     try {
@@ -505,23 +587,193 @@ function getMemoryStore(): MemoryStore {
   return globalThis.__pharma_memory_store__;
 }
 
+// ─── CSRF & ORIGIN VALIDATION HELPER ─────────────────────────────────────────
+
+export function validateAdminCsrf(req: any): boolean {
+  const origin = req.headers?.get ? req.headers.get('origin') : null;
+  if (!origin) {
+    const referer = req.headers?.get ? req.headers.get('referer') : null;
+    if (referer) {
+      try {
+        const refUrl = new URL(referer);
+        const host = req.headers.get('host') || '';
+        return refUrl.host === host;
+      } catch (_) {
+        return false;
+      }
+    }
+    // Allow non-browser requests only during local development/tests
+    if (process.env.NODE_ENV === 'production') {
+      return false;
+    }
+    return true;
+  }
+  try {
+    const originUrl = new URL(origin);
+    const host = req.headers.get('host') || '';
+    return originUrl.host === host;
+  } catch (_) {
+    return false;
+  }
+}
+
+// ─── ATOMIC FILE PERSISTENCE HELPER ──────────────────────────────────────────
+
+function atomicWriteJson(filePath: string, data: any): void {
+  ensureDataDir();
+  const tmpPath = `${filePath}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`;
+  try {
+    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+    fs.renameSync(tmpPath, filePath);
+  } catch (_) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch (_) {}
+  }
+}
+
+async function callUpstash(command: string[]): Promise<any> {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!url || !token) return null;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(command),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      return json.result;
+    }
+  } catch (_) {}
+  return null;
+}
+
 // ─── AUTHENTICATION HELPERS ───────────────────────────────────────────────────
-export function verifyAdminPassword(password: string): boolean {
+
+/**
+ * Hash an admin password using Argon2id with OWASP-recommended parameters.
+ */
+export async function hashAdminPassword(password: string): Promise<string> {
+  return argon2.hash(password, {
+    type: argon2.argon2id,
+    memoryCost: 65536, // 64 MiB
+    timeCost: 3,       // 3 iterations
+    parallelism: 4,
+  });
+}
+
+/**
+ * Verify admin password strictly against Argon2id hash or direct environment variable.
+ * Legacy un-salted SHA-256 has been permanently removed.
+ */
+export async function verifyAdminPassword(password: string): Promise<boolean> {
   if (!password || typeof password !== 'string') return false;
 
-  const expected = ADMIN_PASSWORD_PLAIN;
-  const passwordBuffer = Buffer.from(password);
-  const expectedBuffer = Buffer.from(expected);
+  const envHash = process.env.ADMIN_PASSWORD_HASH?.trim();
+  const envPassword = process.env.ADMIN_PASSWORD?.trim();
 
-  if (passwordBuffer.length !== expectedBuffer.length) {
-    crypto.timingSafeEqual(expectedBuffer, expectedBuffer);
+  if (!envHash && !envPassword) {
+    console.error('[SECURITY ALERT] No admin password configured in environment variables (ADMIN_PASSWORD or ADMIN_PASSWORD_HASH). Access denied.');
     return false;
   }
 
-  return crypto.timingSafeEqual(passwordBuffer, expectedBuffer);
+  // 1. Argon2id Hash verification
+  if (envHash && envHash.startsWith('$argon2id$')) {
+    try {
+      return await argon2.verify(envHash, password);
+    } catch (err) {
+      console.error('[SECURITY ERROR] Argon2id verification failure:', err);
+      return false;
+    }
+  }
+
+  // 2. Explicit rejection of legacy SHA-256 (64 hex characters)
+  if (envHash && /^[a-f0-9]{64}$/i.test(envHash)) {
+    console.error(
+      '[SECURITY ALERT] Legacy raw SHA-256 password hash detected. Legacy SHA-256 has been deprecated and disabled. Please migrate to Argon2id.'
+    );
+    return false;
+  }
+
+  // 3. Direct server-only ADMIN_PASSWORD comparison (constant-time timingSafeEqual)
+  if (envPassword) {
+    const inputHash = crypto.createHash('sha256').update(password, 'utf8').digest();
+    const expectedHash = crypto.createHash('sha256').update(envPassword, 'utf8').digest();
+    return crypto.timingSafeEqual(inputHash, expectedHash);
+  }
+
+  return false;
+}
+
+// ─── DISTRIBUTED SESSION MANAGEMENT & REVOCATION ──────────────────────────────
+
+// In-memory set for rapid local lookup
+const revokedSessionTokens = new Set<string>();
+
+export async function invalidateSessionToken(token: string | undefined | null): Promise<void> {
+  if (!token || typeof token !== 'string') return;
+  const parts = token.split('.');
+  const sig = parts.length === 2 ? parts[1] : token;
+
+  // 1. Update in-memory cache
+  revokedSessionTokens.add(sig);
+
+  // 2. Invalidate in Upstash / KV if configured
+  await callUpstash(['SETEX', `revoked_session:${sig}`, '86400', '1']);
+
+  // 3. Persist atomically to shared filesystem store across serverless instances
+  try {
+    ensureDataDir();
+    let setObj: Record<string, number> = {};
+    if (fs.existsSync(REVOKED_SESSIONS_FILE)) {
+      setObj = JSON.parse(fs.readFileSync(REVOKED_SESSIONS_FILE, 'utf8'));
+    }
+    setObj[sig] = Date.now();
+
+    // Clean expired revoked entries (> 24 hours)
+    const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+    for (const k of Object.keys(setObj)) {
+      if (setObj[k] < cutoff) delete setObj[k];
+    }
+    atomicWriteJson(REVOKED_SESSIONS_FILE, setObj);
+  } catch (_) {}
+}
+
+export async function isSessionTokenRevoked(token: string): Promise<boolean> {
+  const parts = token.split('.');
+  const sig = parts.length === 2 ? parts[1] : token;
+
+  // 1. In-memory check
+  if (revokedSessionTokens.has(sig)) return true;
+
+  // 2. Upstash / KV distributed check
+  const kvExists = await callUpstash(['EXISTS', `revoked_session:${sig}`]);
+  if (kvExists === 1) {
+    revokedSessionTokens.add(sig);
+    return true;
+  }
+
+  // 3. Shared persistent store file check (syncs between independent serverless instances)
+  try {
+    if (fs.existsSync(REVOKED_SESSIONS_FILE)) {
+      const setObj: Record<string, number> = JSON.parse(fs.readFileSync(REVOKED_SESSIONS_FILE, 'utf8'));
+      if (setObj[sig]) {
+        revokedSessionTokens.add(sig);
+        return true;
+      }
+    }
+  } catch (_) {}
+
+  return false;
 }
 
 export function createSessionToken(): string {
+  const secret = getSessionSecret();
   const payload = JSON.stringify({
     role: 'admin',
     exp: Date.now() + 24 * 60 * 60 * 1000,
@@ -529,30 +781,36 @@ export function createSessionToken(): string {
   });
   const encodedPayload = Buffer.from(payload).toString('base64url');
   const signature = crypto
-    .createHmac('sha256', SESSION_SECRET)
+    .createHmac('sha256', secret)
     .update(encodedPayload)
     .digest('base64url');
 
   return `${encodedPayload}.${signature}`;
 }
 
-export function verifySessionToken(token: string | undefined | null): boolean {
+export async function verifySessionToken(token: string | undefined | null): Promise<boolean> {
   if (!token || typeof token !== 'string') return false;
+  if (await isSessionTokenRevoked(token)) return false;
 
   const parts = token.split('.');
   if (parts.length !== 2) return false;
 
   const [encodedPayload, signature] = parts;
+  const secret = getSessionSecret();
   const expectedSignature = crypto
-    .createHmac('sha256', SESSION_SECRET)
+    .createHmac('sha256', secret)
     .update(encodedPayload)
     .digest('base64url');
 
   try {
-    const isSigValid = crypto.timingSafeEqual(
-      Buffer.from(signature),
-      Buffer.from(expectedSignature)
-    );
+    const sigBuffer = Buffer.from(signature);
+    const expectedSigBuffer = Buffer.from(expectedSignature);
+    if (sigBuffer.length !== expectedSigBuffer.length) {
+      crypto.timingSafeEqual(expectedSigBuffer, expectedSigBuffer);
+      return false;
+    }
+
+    const isSigValid = crypto.timingSafeEqual(sigBuffer, expectedSigBuffer);
     if (!isSigValid) return false;
 
     const payload = JSON.parse(Buffer.from(encodedPayload, 'base64url').toString('utf8'));
@@ -565,11 +823,36 @@ export function verifySessionToken(token: string | undefined | null): boolean {
   }
 }
 
-// Rate limiting state
-const failedAttemptsMap = new Map<string, { attempts: number; lockedUntil?: number }>();
+// ─── DISTRIBUTED RATE LIMITING (SLIDING WINDOW & LOCKOUT) ──────────────────────
+interface RateLimitEntry {
+  attempts: number;
+  firstAttemptAt: number;
+  lockedUntil?: number;
+}
+const failedAttemptsMap = new Map<string, RateLimitEntry>();
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15-minute sliding window
+const MAX_FAILED_ATTEMPTS = 5;
 
-export function checkRateLimit(clientIp: string): { allowed: boolean; remainingMs?: number } {
-  const entry = failedAttemptsMap.get(clientIp);
+export async function checkRateLimit(clientIp: string): Promise<{ allowed: boolean; remainingMs?: number }> {
+  // 1. Upstash / KV check
+  const kvLocked = await callUpstash(['GET', `rate_limit_lock:${clientIp}`]);
+  if (kvLocked) {
+    return { allowed: false, remainingMs: RATE_LIMIT_WINDOW_MS };
+  }
+
+  // 2. Shared atomic store check
+  let entry: RateLimitEntry | undefined;
+  try {
+    if (fs.existsSync(RATE_LIMITS_FILE)) {
+      const all: Record<string, RateLimitEntry> = JSON.parse(fs.readFileSync(RATE_LIMITS_FILE, 'utf8'));
+      entry = all[clientIp];
+    }
+  } catch (_) {}
+
+  if (!entry) {
+    entry = failedAttemptsMap.get(clientIp);
+  }
+
   if (!entry) return { allowed: true };
 
   const now = Date.now();
@@ -578,28 +861,84 @@ export function checkRateLimit(clientIp: string): { allowed: boolean; remainingM
   }
 
   if (entry.lockedUntil && entry.lockedUntil <= now) {
-    failedAttemptsMap.delete(clientIp);
+    await resetRateLimit(clientIp);
+    return { allowed: true };
+  }
+
+  // Sliding window expiration
+  if (now - entry.firstAttemptAt > RATE_LIMIT_WINDOW_MS) {
+    await resetRateLimit(clientIp);
+    return { allowed: true };
   }
 
   return { allowed: true };
 }
 
-export function recordFailedAttempt(clientIp: string): { locked: boolean; attemptsLeft: number } {
-  const entry = failedAttemptsMap.get(clientIp) || { attempts: 0 };
-  entry.attempts += 1;
+export async function recordFailedAttempt(clientIp: string): Promise<{ locked: boolean; attemptsLeft: number }> {
+  const now = Date.now();
 
-  if (entry.attempts >= 5) {
-    entry.lockedUntil = Date.now() + 15 * 60 * 1000;
-    failedAttemptsMap.set(clientIp, entry);
-    return { locked: true, attemptsLeft: 0 };
+  // 1. Upstash / KV atomic increment
+  const upstashCount = await callUpstash(['INCR', `rate_limit_count:${clientIp}`]);
+  if (typeof upstashCount === 'number') {
+    if (upstashCount === 1) {
+      await callUpstash(['EXPIRE', `rate_limit_count:${clientIp}`, '900']);
+    }
+    if (upstashCount >= MAX_FAILED_ATTEMPTS) {
+      await callUpstash(['SETEX', `rate_limit_lock:${clientIp}`, '900', '1']);
+      return { locked: true, attemptsLeft: 0 };
+    }
+    return { locked: false, attemptsLeft: MAX_FAILED_ATTEMPTS - upstashCount };
   }
 
+  // 2. Shared atomic file & memory store
+  let all: Record<string, RateLimitEntry> = {};
+  try {
+    if (fs.existsSync(RATE_LIMITS_FILE)) {
+      all = JSON.parse(fs.readFileSync(RATE_LIMITS_FILE, 'utf8'));
+    }
+  } catch (_) {}
+
+  let entry = all[clientIp] || failedAttemptsMap.get(clientIp);
+  if (!entry || now - entry.firstAttemptAt > RATE_LIMIT_WINDOW_MS) {
+    entry = { attempts: 0, firstAttemptAt: now };
+  }
+
+  entry.attempts += 1;
+  const isLocked = entry.attempts >= MAX_FAILED_ATTEMPTS;
+  if (isLocked) {
+    entry.lockedUntil = now + RATE_LIMIT_WINDOW_MS;
+  }
+
+  all[clientIp] = entry;
   failedAttemptsMap.set(clientIp, entry);
-  return { locked: false, attemptsLeft: 5 - entry.attempts };
+
+  // Prune expired entries
+  const cutoff = now - RATE_LIMIT_WINDOW_MS;
+  for (const k of Object.keys(all)) {
+    if (all[k].firstAttemptAt < cutoff && (!all[k].lockedUntil || all[k].lockedUntil! < now)) {
+      delete all[k];
+    }
+  }
+  atomicWriteJson(RATE_LIMITS_FILE, all);
+
+  return {
+    locked: isLocked,
+    attemptsLeft: Math.max(0, MAX_FAILED_ATTEMPTS - entry.attempts),
+  };
 }
 
-export function resetRateLimit(clientIp: string): void {
+export async function resetRateLimit(clientIp: string): Promise<void> {
+  await callUpstash(['DEL', `rate_limit_count:${clientIp}`]);
+  await callUpstash(['DEL', `rate_limit_lock:${clientIp}`]);
+
   failedAttemptsMap.delete(clientIp);
+  try {
+    if (fs.existsSync(RATE_LIMITS_FILE)) {
+      const all: Record<string, RateLimitEntry> = JSON.parse(fs.readFileSync(RATE_LIMITS_FILE, 'utf8'));
+      delete all[clientIp];
+      atomicWriteJson(RATE_LIMITS_FILE, all);
+    }
+  } catch (_) {}
 }
 
 // ─── DATA ACCESS & DYNAMIC SYNCHRONIZATION ────────────────────────────────────

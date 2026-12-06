@@ -43,6 +43,22 @@ const POSTS: {
     isNew?: boolean;
 }[] = [
     {
+        tag: "🔥 QA & QMS Mastery Kit",
+        title: "Pharma Quality Assurance & QMS Mastery Kit — Industrial QA, IPQA & QMS Playbook (₹199)",
+        date: "Nov 2026",
+        color: "#EA580C",
+        bg: "linear-gradient(135deg, #FFF7ED, #FFEDD5, #FEF3C7)",
+        isNew: true,
+    },
+    {
+        tag: "CDM Training Manual",
+        title: "Clinical Data Management (CDM) — Training Manual: From Protocol to DB Lock (₹149)",
+        date: "Nov 2026",
+        color: "#0D9488",
+        bg: "linear-gradient(135deg, #F0FDFA, #CCFBF1, #E0F2FE)",
+        isNew: true,
+    },
+    {
         tag: "RA Complete Guide",
         title: "Regulatory Affairs (RA) — Complete Guide: From Dossier to Drug Approval (₹89)",
         date: "Sep 2026",
@@ -191,7 +207,13 @@ export default function BlogPage() {
                                             className="inline-flex items-center gap-1.5 rounded-lg border-[1.5px] bg-transparent px-3.5 py-1.5 text-[11px] sm:text-[12px] font-bold transition-all duration-150 hover:bg-[#F8FAFF]"
                                             style={{ borderColor: p.color, color: p.color }}
                                         >
-                                            {p.href ? "View" : "Read"} <ArrowRight size={12} strokeWidth={2.5} />
+                                            {p.href ? (
+                                                <>
+                                                    View <ArrowRight size={12} strokeWidth={2.5} />
+                                                </>
+                                            ) : (
+                                                "Coming Soon"
+                                            )}
                                         </span>
                                     </div>
                                 </div>

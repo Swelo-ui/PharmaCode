@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { breadcrumbSchema } from "@/lib/schema";
 import { absUrl } from "@/lib/site";
 import {
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
         title: "About PharmaCode — Code · Cure · Care",
         description: "Your Career. Our Guidance. Real Opportunities. Empowering B.Pharm Students & Graduates.",
         url: absUrl("/about/"),
-        images: [{ url: absUrl("/pic3.jpg"), width: 1200, height: 630, alt: "PharmaCode Career Guidance & Notes" }],
+        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "PharmaCode Career Guidance & Notes" }],
     },
 };
 
@@ -341,60 +342,9 @@ export default function AboutPage() {
                 </div>
             </div>
 
-            {/* ── OFFICIAL CAREER POSTERS SHOWCASE (PERFECT MATCHED PAIR PIC3 & PIC4) ── */}
+            {/* ── PLAY STORE & RESOURCE HUB CTA ── */}
             <div className="mb-10 sm:mb-14">
-                <div className="text-center mb-6 sm:mb-8">
-                    <h2 className="font-display text-[22px] sm:text-[30px] font-black text-[#1A2B6B]">
-                        PharmaCode Official Career &amp; Success Posters
-                    </h2>
-                    <p className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#6B7FA3]">
-                        Empowering B.Pharm students and graduates for a brighter tomorrow
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-                    {/* Left Poster (pic3.jpg) */}
-                    <div className="rounded-[20px] border-2 border-[#E0E8FF] bg-white p-3.5 sm:p-5 shadow-xl flex flex-col justify-between hover:scale-[1.01] transition-transform duration-300">
-                        <div>
-                            <Image
-                                src="/pic3.jpg"
-                                alt="PharmaCode Student Success & Guidance Poster"
-                                width={700}
-                                height={990}
-                                className="rounded-[14px] sm:rounded-[16px] w-full h-auto object-cover"
-                            />
-                        </div>
-                        <div className="mt-3.5 text-center">
-                            <p className="font-display font-black text-[15px] sm:text-[16px] text-[#1A2B6B]">
-                                Student Guidance &amp; Success Roadmap
-                            </p>
-                            <p className="font-[DM_Sans] text-[12px] text-[#6B7FA3] mt-0.5">
-                                Your Career. Our Guidance. Real Opportunities.
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Right Poster (pic4.jpg) */}
-                    <div className="rounded-[20px] border-2 border-[#E0E8FF] bg-white p-3.5 sm:p-5 shadow-xl flex flex-col justify-between hover:scale-[1.01] transition-transform duration-300">
-                        <div>
-                            <Image
-                                src="/pic4.jpg"
-                                alt="PharmaCode Career Partner & Community Poster"
-                                width={700}
-                                height={990}
-                                className="rounded-[14px] sm:rounded-[16px] w-full h-auto object-cover"
-                            />
-                        </div>
-                        <div className="mt-3.5 text-center">
-                            <p className="font-display font-black text-[15px] sm:text-[16px] text-[#1A2B6B]">
-                                Community &amp; Smart Resource Hub
-                            </p>
-                            <p className="font-[DM_Sans] text-[12px] text-[#6B7FA3] mt-0.5">
-                                Right Guidance. Real Opportunities. Stronger Tomorrow.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <PlayStoreBanner variant="sem1" />
             </div>
         </div>
     );

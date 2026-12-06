@@ -425,7 +425,7 @@ export default function PVKitBlogPage() {
                     </div>
                     <div className="rounded-[16px] overflow-hidden border border-[#E8EDFF] shadow-card mx-auto max-w-[720px]">
                         <Image
-                            src="/blog/pv-kit/pharmacode-about.jpeg"
+                            src="/blog/pv-kit/pharmacode-services.jpeg"
                             alt="PharmaCode — Career guidance, preparation guides, knowledge bank, job updates, interview resources and study materials for pharmacy students"
                             width={720}
                             height={900}

@@ -46,6 +46,24 @@ const nextConfig = {
                 ],
             },
             {
+                source: "/pc-portal-88/:path*",
+                headers: [
+                    {
+                        key: "X-Robots-Tag",
+                        value: "noindex, nofollow",
+                    },
+                ],
+            },
+            {
+                source: "/pc-master-88/:path*",
+                headers: [
+                    {
+                        key: "X-Robots-Tag",
+                        value: "noindex, nofollow",
+                    },
+                ],
+            },
+            {
                 source: "/blog/pv-kit/:path*",
                 headers: [
                     {

@@ -133,8 +133,7 @@ const SEM1: Subject[] = [
                 "Metric system of weights and measures; calculations based on alligation, proof spirit, isotonic solutions, dilute solutions (percentage and ratio) and geometric dilution; scientific notation of units and measures.",
                 "POSOLOGY: Definition and dose calculation based on age, body weight and body surface area.",
                 "INTRODUCTION TO DOSAGE FORMS: Routes of administration and classification of dosage forms.",
-                "Introduction to Active Pharmaceutical Ingredients and Excipients:",
-                "Definition, ideal characteristics and importance.",
+                "Introduction to Active Pharmaceutical Ingredients and Excipients: Definition, ideal characteristics and importance.",
             ]
         },
         {
@@ -232,36 +231,36 @@ const SEM1: Subject[] = [
                 "Cellular and tissue level of organization.",
                 "Definition and scope of anatomy, physiology and pathophysiology.",
                 "Levels of structural organization and body systems, basic life processes, homeostasis, basic anatomical terminologies.",
-                "Structure and functions of cell, transport across cell membrane, cell division, cell junctions. General principles of cell communication, forms of intracellular signallinga) Contact-dependent, b) Paracrine, c) Synaptic, d) Endocrine Classification of tissues, structure, location and functions of epithelial, muscular and nervous and connective tissues.",
-                "Basic principles of cell injury and adaptation Components and types of feedback systems, causes of cellular injury, pathogenesis (cell membrane damage, mitochondrial damage, ribosome damage and nuclear damage), morphology of cell injury – adaptive changes (atrophy, hypertrophy, hyperplasia, metaplasia, dysplasia), cell swelling, intra cellular accumulation and cell death.",
+                "Structure and functions of cell, transport across cell membrane, cell division, cell junctions. General principles of cell communication, forms of intracellular signalling: a) Contact-dependent, b) Paracrine, c) Synaptic, d) Endocrine. Classification of tissues, structure, location and functions of epithelial, muscular, nervous and connective tissues.",
+                "Basic principles of cell injury and adaptation: Components and types of feedback systems, causes of cellular injury, pathogenesis (cell membrane damage, mitochondrial damage, ribosome damage and nuclear damage), morphology of cell injury – adaptive changes (atrophy, hypertrophy, hyperplasia, metaplasia, dysplasia), cell swelling, intracellular accumulation and cell death.",
                 "Definitions of commonly used relevant medical terminologies.",
             ]
         },
         {
-            num: "II", hours: "12 Hours", title: "Integumentary System and Wound Healing", topics: [
+            num: "II", hours: "12 Hours", title: "Integumentary, Skeletal and Muscular Systems", topics: [
                 "Structure and functions of skin. Skin disorders: Psoriasis and dermatitis and pathophysiology of Leprosy. Basic principles of wound healing.",
-                "Skeletal system and joints Divisions of skeletal system, types of bones, salient features and functions of bones of axial and appendicular skeletal system.",
+                "Skeletal system and joints: Divisions of skeletal system, types of bones, salient features and functions of bones of axial and appendicular skeletal system.",
                 "Organization of skeletal muscle, physiology of muscle contraction, neuromuscular junction. Structural and functional classification of joints.",
-                "Diseases of bones and joints Pathophysiology of rheumatoid arthritis, osteoporosis and gout.",
+                "Diseases of bones and joints: Pathophysiology of rheumatoid arthritis, osteoporosis and gout.",
             ]
         },
         {
-            num: "III", hours: "12 Hours", title: "Body Fluids, Blood and Lymphatic System", topics: [
+            num: "III", hours: "12 Hours", title: "Body Fluids, Blood, Lymphatic System and Inflammation", topics: [
                 "Body fluids, composition and functions of blood, hemopoiesis, formation of haemoglobin, mechanisms of coagulation, blood grouping, Rh factors and transfusion.",
                 "Lymphatic organs and tissues, lymphatic vessels, lymph formation, circulation and functions of lymphatic system.",
-                "Basic mechanism of inflammation and repair Introduction, classification and pathophysiology of inflammation, mediators of inflammation.",
-                "Haematological diseases Pathophysiology of iron deficiency, megaloblastic anaemia (Vit B12 and folic acid), sickle cell anaemia, Thalassemia, hereditary acquired anaemia and haemophilia.",
+                "Basic mechanism of inflammation and repair: Introduction, classification and pathophysiology of inflammation, mediators of inflammation.",
+                "Haematological diseases: Pathophysiology of iron deficiency, megaloblastic anaemia (Vit B12 and folic acid), sickle cell anaemia, Thalassemia, hereditary acquired anaemia and haemophilia.",
             ]
         },
         {
-            num: "IV", hours: "12 Hours", title: "Peripheral Nervous System", topics: [
-                "CLASSIFICATION OF PERIPHERAL NERVOUS SYSTEM: structure and functions of sympathetic and parasympathetic nervous system. Origin and functions of spinal and cranial nerves.",
-                "Special senses Structure and functions of eye, ear, nose and tongue. Pathophysiology of special sense disorders- glaucoma, cataract, myopia, otitis externa, otitis media, vertigo and anosmia.",
+            num: "IV", hours: "12 Hours", title: "Peripheral Nervous System and Special Senses", topics: [
+                "CLASSIFICATION OF PERIPHERAL NERVOUS SYSTEM: Structure and functions of sympathetic and parasympathetic nervous system. Origin and functions of spinal and cranial nerves.",
+                "Special senses: Structure and functions of eye, ear, nose and tongue. Pathophysiology of special sense disorders – glaucoma, cataract, myopia, otitis externa, otitis media, vertigo and anosmia.",
             ]
         },
         {
             num: "V", hours: "12 Hours", title: "Cardiovascular System", topics: [
-                "Anatomy of heart, blood circulation, blood vessels, structure and functions of artery, vein and capillaries, elements of conduction system of heart and heartbeat, its regulation by autonomic nervous system, cardiac output, cardiac cycle, of blood pressure, pulse, electrocardiogram.",
+                "Anatomy of heart, blood circulation, blood vessels, structure and functions of artery, vein and capillaries, elements of conduction system of heart and heartbeat, its regulation by autonomic nervous system, cardiac output, cardiac cycle, regulation of blood pressure, pulse, electrocardiogram.",
                 "Pathophysiology of hypertension, cardiac arrhythmias, congestive heart failure, ischemic heart disease (angina, myocardial infarction, atherosclerosis and coronary artery disease).",
             ]
         },
@@ -296,14 +295,14 @@ const SEM1: Subject[] = [
             ]
         },
         {
-            num: "III", hours: "8 Hours", title: "Quality Control of Drugs of Natural Origin (who Guidelines)", topics: [
+            num: "III", hours: "8 Hours", title: "Quality Control of Drugs of Natural Origin (WHO Guidelines)", topics: [
                 "Adulteration of drugs of natural origin. Evaluation of drugs using organoleptic, microscopic (qualitative and quantitative), physical, chemical and biological methods. Physicochemical parameters: extractive values, moisture content, foreign organic matter, ash values, bitterness value, foaming index, haemolytic potential, swelling index, viscosity, optical rotation, refractive index, acid value and saponification value. DNA barcoding.",
             ]
         },
         {
-            num: "IV", hours: "12 Hours", title: "Introduction to Metabolites of Plant Origin", topics: [
+            num: "IV", hours: "12 Hours", title: "Metabolites of Plant Origin and Traditional Systems", topics: [
                 "Definition and general properties of plant metabolites. Primary and secondary metabolites such as carbohydrates, proteins, lipids, alkaloids, glycosides, flavonoids, tannins, terpenoids, volatile oils and resins.",
-                "Traditional Systems of Medicine Basic principles of treatment of diseases in different systems of medicine including AYUSH and TCM. Types of dosage forms in AYUSH medicines. Role of pharmacognosy in allopathy and traditional systems of medicine such as AYUSH and TCM.",
+                "Traditional Systems of Medicine: Basic principles of treatment of diseases in different systems of medicine including AYUSH and TCM. Types of dosage forms in AYUSH medicines. Role of pharmacognosy in allopathy and traditional systems of medicine such as AYUSH and TCM.",
             ]
         },
         {
@@ -328,43 +327,44 @@ const SEM1: Subject[] = [
     ]),
     s("BP106T", "Pharmaceutical Inorganic and Analytical Chemistry", 3, "T", [
         {
-            num: "I", hours: "7 Hours", title: "Introduction to Pharmaceutical Analysis", topics: [
-                "Different techniques of analysis, Methods of expressing strength of solutions, Primary and secondary standards with examples.",
-                "Errors Sources of errors, types of errors, methods of minimizing errors, accuracy, precision and significant figures.",
-                "Impurities Definition, types, contents and regulatory importance. Sources and types of impurities in Pharmaceuticals, limit tests for chloride, sulphate, iron, arsenic, lead, heavy metals, and modified limit test for chloride and sulphate.",
+            num: "I", hours: "7 Hours", title: "Pharmaceutical Analysis, Errors and Impurities", topics: [
+                "Different techniques of analysis, Methods of expressing strength of solutions, Primary and secondary standards with examples (preparation and standardization of oxalic acid, NaOH, HCl, H2SO4, Na2S2O3, KMnO4 and ceric ammonium sulphate).",
+                "Errors: Sources of errors, types of errors, methods of minimizing errors, accuracy, precision and significant figures.",
+                "Impurities: Definition, types, contents and regulatory importance. History of pharmacopoeia, sources and types of impurities in Pharmaceuticals, limit tests for chloride, sulphate, iron, arsenic, lead, heavy metals, and modified limit test for chloride and sulphate.",
             ]
         },
         {
-            num: "II", hours: "8 Hours", title: "Acid-base Chemistry and Buffer Systems in Pharmacy", topics: [
-                "Definition of acids, bases, buffers, pH Scale and its significance, Buffer equation, calculation of pH for Buffer solution. Isotonicity and its application in IV Fluids and Ophthalmic Solutions.",
-                "Major extra and intracellular electrolytes Functions of major physiological ions, Electrolytes used in the replacement therapy: Sodium chloride*, Potassium chloride, Calcium chloride and Oral Rehydration Salt (ORS), Physiological acid base balance.",
-                "Acid base titrations Theories of acid base indicators, classification of acid base titrations.",
-                "Preparation and standardization of titrants viz. hydrochloric acid and sodium hydroxide. Theory involved in titrations of strong, weak, and very weak acids and bases, neutralization curves. Assay of Ammonium hydroxide.",
-                "Non-aqueous titrations Types of solvents used, acidimetric and alkalimetric titration using nonaqueous solvents. Preparation and standardization of acidic and basic titrants. Estimation of weakly acidic and basic substances using nonaqueous titrants, estimation of Sodium benzoate.",
+            num: "II", hours: "8 Hours", title: "Acid-base Chemistry, Buffers and Electrolytes", topics: [
+                "Definition of acids, bases, buffers, pH Scale and its significance, Buffer equation (Henderson–Hasselbalch), buffer capacity, calculation of pH for Buffer solution, preparation and stability of buffers.",
+                "Isotonicity and its application in IV Fluids and Ophthalmic Solutions (cryoscopic, NaCl equivalent, White–Vincent and Sprowls methods).",
+                "Major extra and intracellular electrolytes: Functions of major physiological ions, Electrolytes used in replacement therapy – Sodium chloride*, Potassium chloride, Calcium chloride, Magnesium salts and Oral Rehydration Salt (ORS), Physiological acid-base balance.",
             ]
         },
         {
-            num: "III", hours: "14 Hours", title: "Precipitation Titrations and Gravimetry", topics: [
-                "Principle and steps involved in gravimetric analysis, Mohr’s method, Volhard’s, Modified Volhard’s, Fajans method. Estimation of barium sulphate by gravimetry.",
-                "Complexometric titrations Classification, metal ion indicators, masking and demasking reagents, preparation and standardization of disodium EDTA. Estimation of Magnesium sulphate and Calcium gluconate*.",
+            num: "III", hours: "14 Hours", title: "Titrimetric Analysis", topics: [
+                "Acid-base titrations: Theories of acid base indicators, classification of acid base titrations, preparation and standardization of titrants (hydrochloric acid and sodium hydroxide), theory involved in titrations of strong, weak, and very weak acids and bases, neutralization curves, assay of Ammonium hydroxide.",
+                "Non-aqueous titrations: Types of solvents used, acidimetric and alkalimetric titration using non-aqueous solvents, preparation and standardization of acidic and basic titrants (perchloric acid, sodium methoxide), estimation of weakly acidic and basic substances, estimation of Sodium benzoate.",
+                "Precipitation titrations and Gravimetry: Principle and steps involved in gravimetric analysis, Mohr’s method, Volhard’s, Modified Volhard’s, Fajans method. Estimation of barium sulphate by gravimetry.",
+                "Complexometric titrations: Classification, metal ion indicators, masking and demasking reagents, preparation and standardization of disodium EDTA. Estimation of Magnesium sulphate and Calcium gluconate*.",
+                "Redox titrations: Concepts of oxidation and reduction, Types of redox titrations viz, Permanganometry, Cerimetry, Iodimetry, Iodometry and titrations with potassium iodate.",
             ]
         },
         {
-            num: "IV", hours: "10 Hours", title: "Redox Titrations", topics: [
-                "Concepts of oxidation and reduction, Types of redox titrations viz, Permanganometry, Cerimetry, Iodimetry, Iodometry and titrations with potassium iodate.",
-                "GASTROINTESTINAL AGENTS ACIDIFIERS: Sodium acid phosphate and Dilute Hydrochloric acid.",
-                "ANTACIDS: Ideal properties of antacids, combinations of antacids, Sodium bicarbonate*, Aluminium hydroxide gel*.",
-                "AGENTS PROMOTE BOWEL MOVEMENTS: Magnesium hydroxide, Sodium orthophosphate, Sodium Potassium tartrate and magnesium trisilicate.",
+            num: "IV", hours: "10 Hours", title: "Gastrointestinal Agents and Radiopharmaceuticals", topics: [
+                "GASTROINTESTINAL AGENTS – ACIDIFIERS: Ammonium chloride, Sodium acid phosphate and Dilute Hydrochloric acid.",
+                "ANTACIDS: Ideal properties of antacids, combinations of antacids, Sodium bicarbonate*, Aluminium hydroxide gel*, Magnesium hydroxide, Magnesium trisilicate, Calcium carbonate.",
+                "CATHARTICS & ADSORBENTS: Agents promoting bowel movements (Magnesium sulphate, Sodium orthophosphate, Sodium potassium tartrate) and adsorbents/protectives (Kaolin, Bentonite).",
                 "ANTIMICROBIALS: Mechanism, classification, Potassium permanganate, Boric acid, Hydrogen peroxide*, Chlorinated lime*, Iodine and its preparations.",
+                "RADIOPHARMACEUTICALS: Basics of radioactivity, alpha, beta and gamma radiations, half-life, measurement, applications of radioisotopes of Sodium Iodide I-131, Technetium-99m, Cobalt-60, Phosphorus-32 including safe handling, storage, and disposal adhering to regulatory safety guidelines.",
             ]
         },
         {
-            num: "V", hours: "06 Hours", title: "Radiopharmaceuticals", topics: [
-                "Basics of radioactivity, applications of radioisotopes of Sodium Iodide I-131, Technetium-99m, Cobalt-60, Phosphorus-32 including safe handling, storage, and disposal of radiopharmaceuticals, adhering to regulatory guidelines for safety.",
-                "MISCELLANEOUS COMPOUNDS EXPECTORANTS: Potassium iodide, Ammonium chloride*.",
+            num: "V", hours: "06 Hours", title: "Miscellaneous Compounds", topics: [
+                "EXPECTORANTS: Potassium iodide, Ammonium chloride*.",
                 "EMETICS: Copper sulphate*, Sodium potassium tartrate.",
                 "HAEMATINICS: Ferrous sulphate*, Ferrous gluconate.",
-                "POISON AND ANTIDOTE: Definition, classification of antidotes, Sodium thiosulphate.",
+                "POISON AND ANTIDOTE: Definition, classification of antidotes, Sodium thiosulphate*, Activated charcoal, Sodium nitrite.",
+                "ASTRINGENTS: Zinc sulphate, Potash alum.",
             ]
         },
     ], false,
@@ -597,24 +597,23 @@ const SEM2: Subject[] = [
     s("BP202T", "Biochemistry", 3, "T", [
         {
             num: "I", hours: "10 Hours", title: "Enzymology", topics: [
-                "Introduction, properties, nomenclature, and IUB classification of enzymes and coenzymes. Enzyme kinetics (Michaelis plot, LineweaverBurk plot). Enzyme inhibitors with examples, of enzymes: enzyme induction and repression, allosteric enzyme regulation.",
+                "Introduction, properties, nomenclature, and IUB classification of enzymes and coenzymes. Enzyme kinetics (Michaelis plot, Lineweaver–Burk plot). Enzyme inhibitors with examples. Regulation of enzymes: enzyme induction and repression, allosteric enzyme regulation.",
                 "Therapeutic and diagnostic application of enzymes and isoenzymes.",
                 "Factors affecting enzyme activity. Digestion, absorption function of dietary Macro and Micronutrients, including Vitamins and Minerals, Biochemical functions of vitamins and associated diseases.",
                 "CLINICAL CHEMISTRY: Liver function tests (routinely performed tests based on liver function). Renal function tests (routinely performed tests based on kidney function, ELISA test).",
             ]
         },
         {
-            num: "II", hours: "10 Hours", title: "Carbohydrate Metabolism", topics: [
+            num: "II", hours: "10 Hours", title: "Biomolecules, Bioenergetics, Carbohydrate Metabolism & Biological Oxidation", topics: [
                 "INTRODUCTION ABOUT BIOMOLECULES: Introduction of carbohydrate, lipids, nucleic acids, amino acids and proteins.",
                 "BIOENERGETICS: Concept of free energy; relationship between free energy, enthalpy, and entropy; redox potential; energy-rich compounds (ATP, GTP, etc.) and their biological significance.",
-                "Carbohydrate Metabolism and their role in diabetis mellitus: Overview and significance of major pathways: Glycolysis, Citric Acid Cycle (TCA), Gluconeogenesis, Hexose Monophosphate (HMP) shunt, and Glycogen metabolism; regulation of blood glucose levels; metabolic adaptations during fed state, fasting, and prolonged starvation; metabolic derangements in diabetes mellitus and related disorders.",
+                "Carbohydrate Metabolism and their role in diabetes mellitus: Overview and significance of major pathways: Glycolysis, Citric Acid Cycle (TCA), Gluconeogenesis, Hexose Monophosphate (HMP) shunt, and Glycogen metabolism; regulation of blood glucose levels; metabolic adaptations during fed state, fasting, and prolonged starvation; metabolic derangements in diabetes mellitus and related disorders.",
                 "BIOLOGICAL OXIDATION: Electron Transport Chain (ETC), oxidative phosphorylation, and mechanisms of ATP synthesis; regulation and clinical implications of mitochondrial dysfunction and oxidative stress.",
             ]
         },
         {
             num: "III", hours: "7 Hours", title: "Lipid Metabolism", topics: [
-                "Classification, functions, and properties of lipids and lipoproteins.",
-                "(HDL, LDL, VLDL, chylomicrons).",
+                "Classification, functions, and properties of lipids and lipoproteins (HDL, LDL, VLDL, chylomicrons).",
                 "β-oxidation and de-novo synthesis of fatty acids: Ketone bodies: synthesis, utilization, and clinical significance.",
                 "Biological significance of cholesterol, lipid profile, and its clinical significance.",
                 "DISORDERS ASSOCIATED WITH LIPID METABOLISM: Hyperlipidaemias and hypercholesterolemia, lipid storage diseases, atherosclerosis, fatty liver disease, and obesity.",
@@ -623,12 +622,9 @@ const SEM2: Subject[] = [
         {
             num: "IV", hours: "10 Hours", title: "Amino Acids and Protein Metabolism", topics: [
                 "CLASSIFICATION AND BIOLOGICAL FUNCTIONS: Classification and physiological roles of amino acids. Structure and functions of proteins and plasma proteins.",
-                "GENERAL METABOLISM OF AMINO ACIDS: Transamination, oxidative and non-oxidative deamination, decarboxylation. Urea cycle – nitrogen disposal and detoxification. Fate of carbon skeletons of amino acids.",
-                "(glucogenic vs ketogenic).",
-                "Catabolism of Specific Amino Acids and Related Disorders:",
-                "Catabolism of phenylalanine and tyrosine and their metabolic disorders (Phenylketonuria, Albinism, Alkaptonuria, Tyrosinemia) and Inborn errors of branched chain and aromatic amino acids.",
-                "Biochemical significance of neurotransmitters and hormones derived from amino acids:",
-                "5-HT (serotonin), melatonin, dopamine, noradrenaline, adrenaline.",
+                "GENERAL METABOLISM OF AMINO ACIDS: Transamination, oxidative and non-oxidative deamination, decarboxylation. Urea cycle – nitrogen disposal and detoxification. Fate of carbon skeletons of amino acids (glucogenic vs ketogenic).",
+                "Catabolism of Specific Amino Acids and Related Disorders: Catabolism of phenylalanine and tyrosine and their metabolic disorders (Phenylketonuria, Albinism, Alkaptonuria, Tyrosinemia) and Inborn errors of branched chain and aromatic amino acids.",
+                "Biochemical significance of neurotransmitters and hormones derived from amino acids: 5-HT (serotonin), melatonin, dopamine, noradrenaline, adrenaline.",
                 "Catabolism of heme and related disorders (jaundice).",
             ]
         },
@@ -636,7 +632,7 @@ const SEM2: Subject[] = [
             num: "V", hours: "8 Hours", title: "Nucleic Acid Metabolism and Genetic Information Transfer", topics: [
                 "Nucleotide Metabolism and their related disorders: Biosynthesis of purine and pyrimidine nucleotides. Catabolism of purine nucleotides (uric acid formation). Clinical significance of Hyperuricemia and Gout.",
                 "GENOME STRUCTURE AND CENTRAL DOGMA: Organization of the mammalian genome. Introduction to DNA replication, Transcription, and Translation.",
-                "Genetic Code and of Protein Synthesis: Properties of the genetic code: Inhibitors of transcription and translation (antibiotics, toxins).",
+                "Genetic Code and Regulation of Protein Synthesis: Properties of the genetic code: Inhibitors of transcription and translation (antibiotics, toxins).",
                 "DNA REPAIR AND RELATED DISORDERS: DNA damage types, Repair mechanisms. Overview of clinical disorders associated with faulty DNA repair.",
             ]
         },
@@ -670,14 +666,13 @@ const SEM2: Subject[] = [
                 "Anatomy of GI tract with special reference to anatomy and functions of stomach (acid production in the stomach and its regulation through parasympathetic nervous system; role of pepsin in protein digestion).",
                 "Anatomy and functions of small intestine and large intestine. Anatomy and functions of salivary glands, pancreas and liver. Movements of GIT, digestion and absorption of nutrients.",
                 "Pathophysiology of inflammatory bowel diseases, peptic ulcer, jaundice, hepatitis, typhoid and alcoholic and non alcoholic fatty liver disease.",
-                "Respiratory System.",
             ]
         },
         {
-            num: "III", hours: "12 Hours", title: "Anatomy of Respiratory System with Special Reference to Anatomy of Lungs", topics: [
-                "Mechanism of respiration and regulation of respiration. Lung volumes and capacities, transport of respiratory gases, artificial respiration and resuscitation methods.",
+            num: "III", hours: "12 Hours", title: "Respiratory System & Urinary System", topics: [
+                "RESPIRATORY SYSTEM: Anatomy of respiratory system with special reference to anatomy of lungs. Mechanism of respiration and regulation of respiration. Lung volumes and capacities, transport of respiratory gases, artificial respiration and resuscitation methods.",
                 "Pathophysiology of asthma, chronic obstructive pulmonary diseases and tuberculosis.",
-                "Urinary System Anatomy of urinary tract with special reference to anatomy of kidney and nephrons. Functions of kidney and urinary tract. Physiology of urine formation, micturition reflex and role of kidneys in acid–base balance.",
+                "URINARY SYSTEM: Anatomy of urinary tract with special reference to anatomy of kidney and nephrons. Functions of kidney and urinary tract. Physiology of urine formation, micturition reflex and role of kidneys in acid–base balance.",
                 "Role of Renin Angitensin Aldosterone System in kidney.",
                 "Pathophysiology of acute and chronic renal failure and urinary tract infections.",
             ]
@@ -713,55 +708,47 @@ const SEM2: Subject[] = [
     ]),
     s("BP204T", "Pharmaceutical Organic Chemistry", 4, "T", [
         {
-            num: "I", hours: "12 Hours", title: "Aliphatic Saturated Hydrocarbons Alkanes", topics: [
+            num: "I", hours: "12 Hours", title: "Aliphatic Saturated Hydrocarbons – Alkanes & Cycloalkanes", topics: [
                 "METHODS OF PREPARATION: Wurtz reaction, Kolbe’s reaction, Clemmensen reduction, Wolff–Kishner reduction, Chemical reactions of alkanes.",
                 "Mechanism of free radical substitution (halogenation).",
                 "PHARMACEUTICAL APPLICATIONS OF ALKANES: Liquid paraffin, soft paraffin, hard paraffin.",
-                "Cycloalkanes.",
-                "Baeyer’s strain theory and its limitations.",
-                "COULSON: Moffitt modification.",
-                "SACHSE: Mohr theory.",
+                "Cycloalkanes: Baeyer’s strain theory and its limitations.",
+                "Coulson–Moffitt modification.",
+                "Sachse–Mohr theory.",
             ]
         },
         {
-            num: "II", hours: "12 Hours", title: "Aliphatic Unsaturated Hydrocarbons – Alkenes", topics: [
-                "METHODS OF PREPARATION: Dehydration of alcohols.",
-            ]
-        },
-        {
-            num: "III", hours: "12 Hours", title: "Alkyl Halides (SN1, SN2, E1, E2 & Elimination Reactions)", topics: [
-                "Dehydrohalogenation of alkyl halides.",
-                "Dehalogenation of vicinal dihalides.",
-                "Wittig reaction.",
+            num: "II", hours: "12 Hours", title: "Aliphatic Unsaturated Hydrocarbons – Alkenes & Conjugated Dienes", topics: [
+                "METHODS OF PREPARATION OF ALKENES: Dehydration of alcohols, dehydrohalogenation of alkyl halides, dehalogenation of vicinal dihalides, Wittig reaction.",
                 "Chemical reactions of alkenes.",
                 "Mechanism of electrophilic addition reactions.",
                 "Markovnikov’s and anti-Markovnikov’s rule.",
                 "Ozonolysis.",
-                "Conjugated Dienes.",
-                "Stability of conjugated dienes.",
-                "MECHANISM OF DIELS: Alder reaction Electrophilic and free radical addition reactions.",
+                "CONJUGATED DIENES: Stability of conjugated dienes.",
+                "Mechanism of Diels–Alder reaction; electrophilic and free radical addition reactions.",
                 "1,2- and 1,4-addition reactions.",
-                "Alkyl Halides.",
-                "NUCLEOPHILIC SUBSTITUTION REACTIONS: SN1 and SN2.",
-                "Mechanism, kinetics, substrate structure, solvent effect, stereochemistry.",
-                "ELIMINATION REACTIONS: E1 and E2.",
-                "Mechanism, kinetics, substrate structure, solvent effect, stereochemistry.",
+            ]
+        },
+        {
+            num: "III", hours: "12 Hours", title: "Alkyl Halides (SN1, SN2, E1, E2 & Elimination Reactions)", topics: [
+                "NUCLEOPHILIC SUBSTITUTION REACTIONS: SN1 and SN2 — mechanism, kinetics, substrate structure, solvent effect, stereochemistry.",
+                "ELIMINATION REACTIONS: E1 and E2 — mechanism, kinetics, substrate structure, solvent effect, stereochemistry.",
                 "Zaitsev’s (Saytzeff’s) rule with examples.",
                 "Comparison of substitution vs elimination reactions.",
             ]
         },
         {
             num: "IV", hours: "12 Hours", title: "Benzene and Its Derivatives (Electrophilic Aromatic Substitution)", topics: [
-                ": Benzene and Its Derivatives – • IUPAC nomenclature of mono- and di-substituted benzene derivatives, Structure of benzene, Molecular orbital picture and resonance, Aromaticity and Hückel’s rule.",
+                "IUPAC nomenclature of mono- and di-substituted benzene derivatives, Structure of benzene, Molecular orbital picture and resonance, Aromaticity and Hückel’s rule.",
                 "ELECTROPHILIC AROMATIC SUBSTITUTION REACTIONS: Nitration, Halogenation.",
-                "FRIEDEL: Crafts alkylation and its limitations.",
-                "FRIEDEL: Crafts acylation.",
+                "Friedel–Crafts alkylation and its limitations.",
+                "Friedel–Crafts acylation.",
                 "Sulphonation and desulphonation.",
                 "Effect of substituents on reactivity and orientation.",
             ]
         },
         {
-            num: "V", hours: "12 Hours", title: "Carbonyl Compounds Aldehydes and Ketones", topics: [
+            num: "V", hours: "12 Hours", title: "Carbonyl Compounds – Aldehydes and Ketones", topics: [
                 "Preparation and properties of carbonyl compounds.",
                 "Nucleophilic addition reactions.",
                 "Aldol condensation and crossed aldol condensation.",
@@ -795,33 +782,32 @@ const SEM2: Subject[] = [
         {
             num: "II", hours: "12 Hours", title: "Primary Metabolites General Classification and Identification Tests", topics: [
                 "Pharmacognostic study (biological source, distribution, identifying characters, chemical constituents, specific tests, therapeutic uses, and commercial applications):",
-                "CARBOHYDRATES: Acacia, • Agar, Tragacanth, Honey.",
+                "CARBOHYDRATES: Acacia, Agar, Tragacanth, Honey.",
                 "PROTEINS AND ENZYMES: Gelatin, Casein.",
                 "PROTEOLYTIC ENZYMES: Papain, Bromelain, Serratiopeptidase, Urokinase, Streptokinase, Pepsin.",
                 "Lipids (Waxes, Fats, Fixed Oils): Castor oil, Olive oil, Cocoa butter, Wool fat, Beeswax.",
             ]
         },
         {
-            num: "III", hours: "12 Hours", title: "Secondary Metabolites General Classification and Identification Tests", topics: [
+            num: "III", hours: "12 Hours", title: "Secondary Metabolites — General Classification & Identification Tests", topics: [
                 "Pharmacognostic study (biological source, distribution, cultivation of underlined drugs, identifying characters, chemical constituents, specific tests, therapeutic uses, and commercial applications):",
                 "ALKALOIDS: Vinca, Rauwolfia, Opium.",
                 "VOLATILE OILS: Lemongrass, Clove, Cinnamon, Fennel.",
                 "TANNINS: Myrobalans, Catechu, Pomegranate.",
                 "RESINS: Guggul, Asafoetida.",
                 "GLYCOSIDES: Senna, Liquorice, Digitalis.",
-                "PHENYLPROPANOIDS AND FLAVONOIDS: Green Tea, Ginkgo, Flax seed Iridoids, Other Terpenoids and Naphthoquinones: Gentian.",
-                "Artemisia.",
+                "PHENYLPROPANOIDS AND FLAVONOIDS: Green Tea, Ginkgo, Flax seed; Iridoids, Other Terpenoids and Naphthoquinones: Gentian, Artemisia.",
             ]
         },
         {
-            num: "IV", hours: "12 Hours", title: "Extraction Methods for Medicinal Plants Conventional Methods of Extraction", topics: [
-                "Infusion, Decoction, Digestion, Maceration, Percolation, Reflux, Distillation, Soxhlet extraction, Successive solvent extraction.",
+            num: "IV", hours: "12 Hours", title: "Extraction Methods for Medicinal Plants", topics: [
+                "CONVENTIONAL METHODS OF EXTRACTION: Infusion, Decoction, Digestion, Maceration, Percolation, Reflux, Distillation, Soxhlet extraction, Successive solvent extraction.",
                 "MODERN METHODS OF EXTRACTION: Supercritical fluid extraction, Microwave-assisted extraction, Ultrasonic-assisted extraction, Enzyme-assisted extraction, Pressurized liquid extraction.",
             ]
         },
         {
-            num: "V", hours: "14 Hours", title: "Overview of Isolation, Identification and Characterization", topics: [
-                "TECHNIQUESSEPARATION AND ISOLATION TECHNIQUES: Planar chromatography, Column chromatography, Preparative TLC, Flash chromatography.",
+            num: "V", hours: "14 Hours", title: "Overview of Isolation, Identification and Characterization Techniques", topics: [
+                "SEPARATION AND ISOLATION TECHNIQUES: Planar chromatography, Column chromatography, Preparative TLC, Flash chromatography.",
                 "IDENTIFICATION TECHNIQUES: Phytochemical tests, Chromatographic techniques, Spectroscopic techniques Fingerprinting of medicinal plants using TLC/HPTLC.",
                 "Types and significance of markers (phytochemical reference standards).",
                 "Screening and analysis of major metabolites: Alkaloids, Glycosides, Saponins, Tannins, Resins, Flavonoids, Phenolics, Steroids.",
@@ -963,8 +949,9 @@ const SEM2: Subject[] = [
     s("BP209P", "Pharmaceutical Organic Chemistry (Practical)", 1, "P", [
         {
             num: "I", hours: "45 Hours", title: "Laboratory Practicals & Experiments (45 Hours)", topics: [
+                "1. Systematic qualitative analysis of minimum of five water-insoluble or water-immiscible unknown organic compounds from different chemical classes: a. Preliminary tests (color, odour, solubility, aromaticity, saturation/unsaturation); b. Element detection (N, S, halogens) by Lassaigne’s test; c. Functional group tests (phenols, amides, amines, carboxylic acids, aldehydes, ketones, alcohols, esters, aromatic/halogenated hydrocarbons, nitro compounds); d. Preparation of derivatives and confirmation by melting point / boiling point.",
                 "2. Building Molecular Models: Students will use ball-and-stick models to create structures of molecules and understand their shapes and bonding.",
-                "3. Crystallization Method Students will learn how to purify three organic compounds using the crystallization technique.",
+                "3. Crystallization Method: Students will learn how to purify three organic compounds using the crystallization technique.",
             ]
         },
     ], false,
@@ -1139,8 +1126,7 @@ const SEM3: Subject[] = [
     s("BP301T", "Introduction to Machine Learning in Pharmaceutical Sciences", 2, "T", [
         {
             num: "I", hours: "6 Hours", title: "Foundations of Machine Learning", topics: [
-                "Definition and scope of Artificial Intelligence, Machine.",
-                "Learning, and Data Science.",
+                "Definition and scope of Artificial Intelligence, Machine Learning, and Data Science.",
                 "TYPES OF MACHINE LEARNING: supervised, unsupervised, and reinforcement learning.",
                 "Features and labels, training data and testing data.",
                 "Concept of model building and prediction.",
@@ -1377,26 +1363,23 @@ const SEM3: Subject[] = [
     ]),
     s("BP305T", "Heterocyclic Compounds and Stereochemistry", 3, "T", [
         {
-            num: "I", hours: "15 Hours", title: "Chemistry of Carboxylic Acids, Phenols, Amines and Polynuclear", topics: [
-                "Aromatic hydrocarbons.",
+            num: "I", hours: "15 Hours", title: "Chemistry of Carboxylic Acids, Phenols, Amines and Polynuclear Aromatic Hydrocarbons", topics: [
                 "Aliphatic and aromatic carboxylic acids.",
                 "Methods to prepare carboxylic acids (Oxidation of alcohols, carbonation of Grignard reagent, Kolbe-Schmidt reaction).",
                 "Study of acidity of carboxylic acids and effect of substituents on acidity.",
-                "Study of chemical reactions of carboxylic acids [Mechanism of nucleophilic acyl substitution, Decarboxylation and Hell-VolhardZelinsky reaction]. Pharmaceutical applications of aromatic carboxylic acids (Benzoic acid, Salicylic acid, Acetyl Salicylic acid).",
+                "Study of chemical reactions of carboxylic acids [Mechanism of nucleophilic acyl substitution, Decarboxylation and Hell–Volhard–Zelinsky reaction]. Pharmaceutical applications of aromatic carboxylic acids (Benzoic acid, Salicylic acid, Acetyl Salicylic acid).",
                 "Aliphatic and aromatic amines.",
                 "Methods to prepare amines (Reduction of nitro compound, reduction of nitriles and Hofmann degradation of amides).",
                 "Study of basicity of amines and effect of substituents on basicity.",
-                "Study of mechanism a n d synthetic applications of diazonium salts including Sandmeyer’s and azo-dye coupling reaction.",
+                "Study of mechanism and synthetic applications of diazonium salts including Sandmeyer’s and azo-dye coupling reaction.",
                 "Alcohols and Phenols.",
-                "Classification of alcohols, methods to prepare alcohols.",
-                "(oxymercuration - demercuration, reduction of carbonyl compounds).",
+                "Classification of alcohols, methods to prepare alcohols (oxymercuration - demercuration, reduction of carbonyl compounds).",
                 "Acidity of alcohols and Phenols including effect of substituent on acidity.",
                 "Definition of phenols, method to prepare phenols by cumene process.",
                 "Comparison of the acidity of phenol vs alcohol.",
-                "Study of mechanism of chemical reactions of phenols (ReimerTiemann reaction, halogenation and nitration of phenols).",
+                "Study of mechanism of chemical reactions of phenols (Reimer–Tiemann reaction, halogenation and nitration of phenols).",
                 "Pharmaceutical applications of alcohols and phenols (Glycerine, Thymol, Paracetamol).",
-                "Chemistry of polynuclear hydrocarbons Definition, and classification of polynuclear aromatic hydrocarbons, Study of synthesis (Haworth synthesis) and mechanism of electrophilic aromatic substitution reactions of naphthalene, phenanthrene and anthracene and medicinal uses of drugs containing Naphthalene (Propranolol, Naphazoline) and Phenanthrene.",
-                "(Morphine, Codeine).",
+                "Chemistry of polynuclear hydrocarbons: Definition and classification of polynuclear aromatic hydrocarbons; Study of synthesis (Haworth synthesis) and mechanism of electrophilic aromatic substitution reactions of naphthalene, phenanthrene and anthracene; Medicinal uses of drugs containing Naphthalene (Propranolol, Naphazoline) and Phenanthrene (Morphine, Codeine).",
             ]
         },
         {
@@ -1416,11 +1399,10 @@ const SEM3: Subject[] = [
         },
         {
             num: "IV", hours: "10 Hours", title: "Chemistry of Five Membered Heterocycles", topics: [
-                "IUPAC nomenclature and classification of heterocyclic compounds as per the Hansch- Widman system.",
+                "IUPAC nomenclature and classification of heterocyclic compounds as per the Hansch-Widman system.",
                 "Relative aromaticity and reactivity of pyrrole, furan and thiophene.",
-                "Study of synthesis of pyrrole (Paal – Knorr synthesis), furan (FeistBénary reaction), thiophene (Hinsberg synthesis) and Mechanism of Electrophilic substitution reactions of pyrrole, furan and thiophene.",
-                "Medicinal uses of drugs containing pyrrole (Ethosuximide, procyclidine), furan (Furosemide, Nitrofurazone) and thiophene.",
-                "(Cephaloridine, Clopidogrel).",
+                "Study of synthesis of pyrrole (Paal–Knorr synthesis), furan (Feist–Bénary reaction), thiophene (Hinsberg synthesis) and Mechanism of Electrophilic substitution reactions of pyrrole, furan and thiophene.",
+                "Medicinal uses of drugs containing pyrrole (Ethosuximide, procyclidine), furan (Furosemide, Nitrofurazone) and thiophene (Cephaloridine, Clopidogrel).",
             ]
         },
         {
@@ -1428,8 +1410,7 @@ const SEM3: Subject[] = [
                 "Study of nomenclature of fused heterocyclic compounds, synthesis for pyrazole (Knorr synthesis), imidazole (Debus-Radziszewski reaction), pyridine (The Hantzsch synthesis), quinoline (The Skraup synthesis) and Electrophilic aromatic substitution reactions of pyrazole and imidazole.",
                 "Chemical structures of Indole, pyrimidine, benzimidazole, purine, azepine, pyrazole, oxazole, Phenothiazine, benzotriazole, quinoxaline.",
                 "Basicity of imidazole, pyridine and quinolone.",
-                "Medicinal uses of any two drugs containing pyrazole (Sildenafil, Celecoxib), imidazole (Metronidazole, Pilocarpine), pyridine (Isoniazid, Chlorpheniramine), quinoline (Chloroquine, Ciprofloxacin), indole (Indomethacin, Reserpine), benzimidazole (Albendazole, Mebendazole) pyrimidine (Fluorouracil, Sulphadiazine), purine (Mercaptopurine, Thioguanine), azepine.",
-                "(Diazepam, Loxapine) heterocycles.",
+                "Medicinal uses of any two drugs containing pyrazole (Sildenafil, Celecoxib), imidazole (Metronidazole, Pilocarpine), pyridine (Isoniazid, Chlorpheniramine), quinoline (Chloroquine, Ciprofloxacin), indole (Indomethacin, Reserpine), benzimidazole (Albendazole, Mebendazole), pyrimidine (Fluorouracil, Sulphadiazine), purine (Mercaptopurine, Thioguanine), azepine (Diazepam, Loxapine) heterocycles.",
             ]
         },
     ], false,
@@ -1451,20 +1432,18 @@ const SEM3: Subject[] = [
     ]),
     s("BP306T", "Pharmaceutical Dosage Forms I", 3, "T", [
         {
-            num: "I", hours: "07 Hours", title: "No", topics: [
-                "FUNDAMENTALS OF DOSAGE FORM DEVELOPMENT",
+            num: "I", hours: "07 Hours", title: "Fundamentals of Dosage Form Development", topics: [
                 "PRE-FORMULATION STUDIES: concept, need, and parameters including solubility, pKa, physical nature (amorphous and crystalline), polymorphism, particle size and shape, and powder flow parameters.",
-                "DRUG: excipient compatibility studies.",
+                "Drug–excipient compatibility studies.",
                 "Packaging selection for various dosage forms.",
                 "Drug product and container-closure interaction.",
-                "Introduction to stability guidelines of new drug substances and products.",
-                "(ICH Q1).",
+                "Introduction to stability guidelines of new drug substances and products (ICH Q1).",
             ]
         },
         {
             num: "II", hours: "12 Hours", title: "Compressed Solids", topics: [
-                "Tablets Excipients (roles and examples); tooling (types and specifications); manufacturing methods and equipment; tablet defects and remedies; inprocess quality control (IPQC); finished-product tests; packaging.",
-                "Tablet Coating Types of coating (sugar, film, compression, enteric); need, advantages, and limitations; polymers, process specifications, and equipment; coating defects; quality control of coated tablets.",
+                "TABLETS: Excipients (roles and examples); tooling (types and specifications); manufacturing methods and equipment; tablet defects and remedies; in-process quality control (IPQC); finished-product tests; packaging.",
+                "TABLET COATING: Types of coating (sugar, film, compression, enteric); need, advantages, and limitations; polymers, process specifications, and equipment; coating defects; quality control of coated tablets.",
             ]
         },
         {
@@ -1651,8 +1630,9 @@ const SEM3: Subject[] = [
     s("BP310P", "Heterocyclic Compounds and Stereochemistry (Practical)", 2, "P", [
         {
             num: "I", hours: "60 Hours", title: "Laboratory Practicals & Experiments (60 Hours)", topics: [
+                "1. Prepare, purify and characterize melting point, recrystallization following organic compounds (Minimum of 04 aromatic and any two heterocyclic compounds with different chemical reactions): a. Benzanilide / phenyl benzoate / acetanilide from aniline / phenol by acetylation/acylation reaction; b. 2,4,6-Tribromo aniline from aniline / para-bromo acetanilide from acetanilide by halogenation (bromination) reaction; c. 5-Nitro salicylic acid from salicylic acid / meta-dinitro benzene from nitrobenzene by nitration reaction; d. Benzoic acid / salicylic acid from alkyl benzoate / alkyl salicylate by hydrolysis reaction; e. 1-Phenyl-azo-2-naphthol from aniline by diazotization and coupling reactions; f. Synthesis of 2,4,6-trinitrophenol by nitration reaction; g. Synthesis of 3,5-dimethyl pyrazole from acetylacetone; h. Synthesis of benzimidazole from ortho-phenylene diamine; i. Preparation of benzophenone oxime.",
                 "2. Qualitative analysis of binary mixture of organic compounds (any two) (Acid + Neutral and Base + Neutral).",
-                "3. To draw and visualize 3D structures, calculate molecular properties and to draw Chemical reactions using software tools",
+                "3. To draw and visualize 3D structures, calculate molecular properties and to draw Chemical reactions using software tools.",
             ]
         },
     ], false,
@@ -2000,19 +1980,16 @@ const SEM4: Subject[] = [
             ]
         },
         {
-            num: "III", hours: "6 Hours", title: "Preventive Healthcare, Health Promotion, and Communicable", topics: [
-                "Diseases.",
+            num: "III", hours: "6 Hours", title: "Preventive Healthcare, Health Promotion, and Communicable Diseases", topics: [
                 "LEVELS OF PREVENTION: Primordial, primary, secondary, and tertiary prevention with examples.",
-                "Role of Pharmacists in Disease Prevention and Health Promotion:",
-                "Immunization services, screening programs, lifestyle counselling.",
+                "Role of Pharmacists in Disease Prevention and Health Promotion: Immunization services, screening programs, lifestyle counselling.",
                 "HEALTH EDUCATION: Definition, principles, methods, and importance; development of effective health education materials.",
                 "Mother and Child Health (MCH): Antenatal care, postnatal care, breastfeeding, immunization schedules.",
                 "COMMUNICABLE DISEASES: Modes of transmission, prevention, and control of tuberculosis, HIV/AIDS, malaria, dengue, typhoid, influenza; pharmacist’s role.",
             ]
         },
         {
-            num: "IV", hours: "6 Hours", title: "Non-communicable Diseases, Nutrition, Mental Health, and National", topics: [
-                "Programs.",
+            num: "IV", hours: "6 Hours", title: "Non-Communicable Diseases, Nutrition, Mental Health, and National Programs", topics: [
                 "Non-Communicable Diseases (NCDs): Diabetes, hypertension, cardiovascular diseases, chronic respiratory diseases, cancer; prevention and management.",
                 "NUTRITION AND HEALTH: Balanced diet, macro- and micronutrients, malnutrition, nutritional deficiency disorders, food safety, and adulteration.",
                 "MENTAL HEALTH: Common mental disorders, stigma, promotion of mental well-being; pharmacist’s role.",
@@ -2020,8 +1997,7 @@ const SEM4: Subject[] = [
             ]
         },
         {
-            num: "V", hours: "6 Hours", title: "Environmental Health, Disaster Response and Global Health", topics: [
-                "Pharmacoeconomics, Rational Use of Medicines, Professional Roles, and Future Trends.",
+            num: "V", hours: "6 Hours", title: "Pharmacoeconomics, Rational Use of Medicines, Professional Roles, and Future Trends", topics: [
                 "PHARMACOECONOMICS: Introduction, significance; Cost-Benefit Analysis (CBA), Cost-Effectiveness Analysis (CEA), Cost-Utility Analysis (CUA).",
                 "Rational Use of Medicines (RUM): Definition, importance, problems of irrational drug use; pharmacist’s role.",
                 "MEDICATION ADHERENCE: Factors affecting adherence, consequences of non-adherence, improvement strategies.",
@@ -2417,10 +2393,9 @@ const SEM5: Subject[] = [
     ]),
     s("BP502T", "Industrial Pharmacognosy", 3, "T", [
         {
-            num: "I", hours: "8 Hours", title: "Industrial Extraction and Scale-Up Processing", topics: [
-                "General Introduction to Herbal Industries, institutions and trade status of herbals.",
+            num: "I", hours: "8 Hours", title: "General Introduction to Herbal Industries, Institutions and Trade Status of Herbals", topics: [
                 "Role of medicinal and aromatic plants trade in national economy of a country and introduction of Current trade status and potential of some commercially important medicinal plants/natural products like Ashwagandha, Turmeric, Ginseng, Amla and essential oils.",
-                "A brief account of bioeconomy, biodiversity hot spots and plantbased industries and institutions involved in research work on medicinal and aromatic plants in India.",
+                "A brief account of bioeconomy, biodiversity hot spots and plant-based industries and institutions involved in research work on medicinal and aromatic plants in India.",
                 "Emerging therapeutic categories of Herbal Medicinal Products available in market, their composition with rationale for Aphrodisiac, Antistress, anti-diabetics, antihyperlipidemic, immunomodulator, hepatoprotective and kidney disorders.",
                 "EMERGING HERBAL COSMECEUTICALS: Anti-Aging, Depigmenting, antiacne, sunscreen, detoxifying, anti-irritant, nutricosmetics.",
             ]
@@ -2429,14 +2404,14 @@ const SEM5: Subject[] = [
             num: "II", hours: "10 Hours", title: "Commercial Production and Standardization of Botanicals", topics: [
                 "Significance of AYUSH/ WHO-GMP, GLP and USFDA compliant facility in production of quality herbal products.",
                 "Commercial production of standardized herbal extracts with clinical relevance: Coleus, Amla, Turmeric, Ashwagandha and Senna.",
-                "Commercial production and standardization of volatile oils:",
-                "Eucalyptus oils, Lavender oil and Peppermint oil, Rosemary oil Preparation and standardization of Ayush formulations viz Aristas and Asawas, Ghutika/Habb, Churna/ Shafoof Arq, Sharbat, Tincture and Bhasma.",
+                "Commercial production and standardization of volatile oils: Eucalyptus oils, Lavender oil, Peppermint oil, Rosemary oil.",
+                "Preparation and standardization of AYUSH formulations viz. Arishtas and Asavas, Ghutika/Habb, Churna/Safoof, Arq, Sharbat, Tincture and Bhasma.",
             ]
         },
         {
             num: "III", hours: "12 Hours", title: "Modern Methods of Analysis of Plants and Plant-based Products", topics: [
                 "Basic principles and applications in analysis of botanicals:",
-                "SPECTROSCOPIC METHODS: UV-Visible spectroscopy, IR Spectroscopy, NMR spectroscopy and Mass spectroscopy, Atomic Absorption Scpectroscopy Chromatographic methods: HPTLC, HPLC, UPLC, GC.",
+                "SPECTROSCOPIC METHODS: UV-Visible spectroscopy, IR Spectroscopy, NMR spectroscopy and Mass spectroscopy, Atomic Absorption Spectroscopy; Chromatographic methods: HPTLC, HPLC, UPLC, GC.",
             ]
         },
         {
@@ -2475,8 +2450,7 @@ const SEM5: Subject[] = [
             num: "I", hours: "06 Hours", title: "Introduction to Innovation and Entrepreneurship", topics: [
                 "Defining Innovation and Entrepreneurship.",
                 "What is Innovation?",
-                "TYPES OF INNOVATION: Product, Process, Business.",
-                "Model, Social.",
+                "TYPES OF INNOVATION: Product, Process, Business Model, Social.",
                 "What is Entrepreneurship?",
                 "Characteristics of an Entrepreneur.",
                 "Invention vs Innovation.",
@@ -2513,11 +2487,10 @@ const SEM5: Subject[] = [
             ]
         },
         {
-            num: "III", hours: "06 Hours", title: "Building a Minimum Viable Product", topics: [
-                "(MVP) and Validation.",
+            num: "III", hours: "06 Hours", title: "Building a Minimum Viable Product (MVP) and Validation", topics: [
                 "Lean Startup Methodology.",
                 "Introduction to Lean Startup principles.",
-                "BUILD: Measure–Learn feedback loop.",
+                "Build–Measure–Learn feedback loop.",
                 "CONCEPT OF MVP: Importance, Scope and objectives.",
                 "Designing and Developing an MVP.",
                 "Different types of MVPs.",
@@ -2601,25 +2574,24 @@ const SEM5: Subject[] = [
         {
             num: "III", hours: "06 Hours", title: "Biphasic Liquids - Emulsions", topics: [
                 "Formulation & manufacturing: Additives; classification of emulsifying agents; IPQC & Quality Control; instabilities and packaging.",
-                "ADVANCES: Nano-emulsions, micro-emulsions, SMEDDS/SNEDDS.",
-                "(overview, applications).",
+                "ADVANCES: Nano-emulsions, micro-emulsions, SMEDDS/SNEDDS (overview, applications).",
             ]
         },
         {
-            num: "IV", hours: "06 Hours", title: "Pressurized Dosage Forms (aerosols/mdis)", topics: [
-                "Concepts; propellant classification/selection; valves & containers; formulation, manufacturing, and Quality Control (leak, spray pattern, delivered dose, particle- size/aerodynamic performance).",
+            num: "IV", hours: "06 Hours", title: "Pressurized Dosage Forms (Aerosols/MDIs)", topics: [
+                "Concepts; propellant classification/selection; valves & containers; formulation, manufacturing, and Quality Control (leak, spray pattern, delivered dose, particle-size/aerodynamic performance).",
                 "DRY POWDER INHALERS: valves & containers; formulation, manufacturing, and Quality Control.",
             ]
         },
         {
             num: "V", hours: "06 Hours", title: "Semisolid Dosage Form", topics: [
-                "THEORY OF SEMISOLID DOSAGE FORMS: Definition & Purpose, Drug Permeation Pathways through skin ,Factors affecting Permeation, Permeation enhancers: Physical and Chemical.",
+                "THEORY OF SEMISOLID DOSAGE FORMS: Definition & Purpose, Drug Permeation Pathways through skin, Factors affecting Permeation, Permeation enhancers: Physical and Chemical.",
                 "Types of semisolid dosage form.",
-                "OINTMENTS: Base Selection, Formulation , Manufacturing and Evaluation.",
+                "OINTMENTS: Base Selection, Formulation, Manufacturing and Evaluation.",
                 "CREAMS: Formulation, Manufacturing and Evaluation.",
                 "GELS/JELLIES: Formulation, Manufacturing and Evaluation.",
                 "PASTES: Formulation, Manufacturing and Evaluation.",
-                "SUPPOSITORIES AND PESSARIES: Formulation, Manufacturing and Evaluation Advances: Xerogels, emulgels (overview, applications).",
+                "SUPPOSITORIES AND PESSARIES: Formulation, Manufacturing and Evaluation; Advances: Xerogels, emulgels (overview, applications).",
             ]
         },
     ], false,
@@ -2694,7 +2666,7 @@ const SEM5: Subject[] = [
     [
         "1. Godfrey, A. B. and Juran, J. M. Juran’s Quality Handbook. McGraw-Hill Education.",
         "Organisation of Pharmaceutical Producers of India. Quality Assurance Guide. OPPI.",
-        "Weinberg, S. Good Laboratory Practice s. Marcel Dekker.",
+        "Weinberg, S. Good Laboratory Practice Regulations. Marcel Dekker.",
         "World Health Organization. Quality Assurance of Pharmaceuticals: A Compendium of",
     ]),
     s("BP506T", "Systemic Pharmacology II", 3, "T", [
@@ -2954,33 +2926,33 @@ const SEM6: Subject[] = [
     ]),
     s("BP602T", "Biopharmaceutics and Pharmacokinetics", 3, "T", [
         {
-            num: "I", hours: "10 Hours", title: "Introduction to Biopharmaceutics and Pharmacokinetics", topics: [
+            num: "I", hours: "10 Hours", title: "Introduction to Biopharmaceutics, Absorption, Distribution & Elimination", topics: [
                 "Introduction to various Pharmacokinetic parameters (using Plasma drug Concentration vs Time curve) and Pharmacodynamic parameters and drug delivery index.",
-                "Absorption; Mechanisms of drug absorption through GIT, Physicochemical, Biological and Dosage form related factors influencing drug absorption though GIT, methods of Assessment of GIT absorption, Distribution Tissue permeability of drugs, binding of drugs, apparent volume of drug distribution, plasma and tissue protein binding of drugs, factors affecting protein-drug binding. Kinetics of protein binding, Clinical significance of protein binding of drugs.",
-                "Elimination (Metabolism and Elimination): Drug metabolism and basic understanding of metabolic pathways renal excretion of drugs, factors affecting renal excretion of drugs, renal clearance, non renal routes of drug excretion of drugs.",
+                "Absorption: Mechanisms of drug absorption through GIT, Physicochemical, Biological and Dosage form related factors influencing drug absorption though GIT, methods of Assessment of GIT absorption; Distribution: Tissue permeability of drugs, binding of drugs, apparent volume of drug distribution, plasma and tissue protein binding of drugs, factors affecting protein-drug binding, Kinetics of protein binding, Clinical significance of protein binding of drugs.",
+                "Elimination (Metabolism and Elimination): Drug metabolism and basic understanding of metabolic pathways, renal excretion of drugs, factors affecting renal excretion of drugs, renal clearance, non-renal routes of drug excretion.",
             ]
         },
         {
-            num: "II", hours: "10 Hours", title: "Drug Distribution, Binding and Elimination", topics: [
-                "BIOAVAILABILITY AND BIOEQUIVALENCE: Definition and Objectives of bioavailability, absolute and relative bioavailability, Introduction to BCS and biopharmaceutical drug disposition classification system, methods of measurement of bioavailability (Plasma data, Urinary excretion data), Protocol for assessment of bioavailability and bioequivalence studies. invitro drug dissolution methods (test apparatus I-VII), biorelevant dissolution mediums, in-vitro in-vivo correlations: Concept and Applications, Biowaivers, Methods of enhancement of bioavailability.",
+            num: "II", hours: "10 Hours", title: "Bioavailability and Bioequivalence", topics: [
+                "BIOAVAILABILITY AND BIOEQUIVALENCE: Definition and Objectives of bioavailability, absolute and relative bioavailability, Introduction to BCS and biopharmaceutical drug disposition classification system, methods of measurement of bioavailability (Plasma data, Urinary excretion data), Protocol for assessment of bioavailability and bioequivalence studies, in-vitro drug dissolution methods (test apparatus I-VII), biorelevant dissolution mediums, in-vitro in-vivo correlations: Concept and Applications, Biowaivers, Methods of enhancement of bioavailability.",
             ]
         },
         {
-            num: "III", hours: "10 Hours", title: "Pharmacokinetics — One-Compartment and Multicompartment Models", topics: [
-                "PHARMACOKINETIC MODELS: Compartment Models: Definition, Basis of classification, Properties of compartment, Advantages and disadvantages of compartment modelling. Kinetic considerations of One compartment open model. (a). Intravenous Injection (Bolus/rapid) (b). Intravenous infusion and (c) Extra-vascular administration. (with emphasis on Curve Fitting, Wagner –Nelson, Loo Riegelman) Introduction to non - compartment model: Principles, estimation of PK parameters (AUC, AUMC, MRT, MAT statistical moment theory).",
+            num: "III", hours: "10 Hours", title: "Pharmacokinetic Models — One-Compartment & Non-Compartmental Models", topics: [
+                "PHARMACOKINETIC MODELS: Compartment Models: Definition, Basis of classification, Properties of compartment, Advantages and disadvantages of compartment modelling. Kinetic considerations of One compartment open model: (a) Intravenous Injection (Bolus/rapid), (b) Intravenous infusion and (c) Extra-vascular administration (with emphasis on Curve Fitting, Wagner–Nelson, Loo-Riegelman). Introduction to non-compartment model: Principles, estimation of PK parameters (AUC, AUMC, MRT, MAT statistical moment theory).",
             ]
         },
         {
-            num: "IV", hours: "9 Hours", title: "Non-Linear Pharmacokinetics", topics: [
-                "MULTICOMPARTMENT MODELS: Multiple dosage regimen: dosing interval, drug accumulation, loading dose, maintenance dose, PK Parameters Kinetic consideration of two compartment open model (a) Intravenous Injection (Bolus/rapid) and (b) Extra vascular administrations (oral administration).",
+            num: "IV", hours: "9 Hours", title: "Multicompartment Models & Multiple Dosage Regimens", topics: [
+                "MULTICOMPARTMENT MODELS: Multiple dosage regimen: dosing interval, drug accumulation, loading dose, maintenance dose, PK Parameters; Kinetic consideration of two compartment open model: (a) Intravenous Injection (Bolus/rapid) and (b) Extra-vascular administrations (oral administration).",
                 "Kinetics of multiple dosing, steady state drug levels, calculation of loading and maintenance doses and their clinical significance. Multiple dosage regimen.",
                 "Introduction to pharmacokinetic consideration of Modified release drug products.",
             ]
         },
         {
-            num: "V", hours: "6 Hours", title: "Bioavailability, Bioequivalence and Clinical Pharmacokinetics", topics: [
-                "NONLINEAR PHARMACOKINETICS: Introduction, Reasons for Non-linearity, Michaelis-menton method of estimating parameters, Explanation with example of drugs.",
-                "APPLICATION OF PK SOFTWARE: Introduction of various in -silico methods for calculating various PK parameters.",
+            num: "V", hours: "6 Hours", title: "Non-Linear Pharmacokinetics & Application of PK Software", topics: [
+                "NONLINEAR PHARMACOKINETICS: Introduction, Reasons for Non-linearity, Michaelis-Menten method of estimating parameters, Explanation with example of drugs.",
+                "APPLICATION OF PK SOFTWARE: Introduction of various in-silico methods for calculating various PK parameters.",
             ]
         },
     ], false,
@@ -3084,10 +3056,9 @@ const SEM6: Subject[] = [
         },
         {
             num: "IV", hours: "6 Hours", title: "AI in Process Monitoring & Production Systems", topics: [
-                "Overview of introduces multivariate analysis in pharmaceutical analytical techniques with focus on the different models and their applications.",
+                "Overview of multivariate analysis in pharmaceutical process monitoring and production systems with focus on the different models and their applications.",
                 "Digital data acquisition in pharmaceutical production.",
-                "Critical Quality Attributes (CQAs) and Critical Process.",
-                "Parameters (CPPs).",
+                "Critical Quality Attributes (CQAs) and Critical Process Parameters (CPPs).",
                 "Correlation analysis for identifying process variability.",
                 "Logistic regression models for batch pass/fail prediction.",
                 "Feature importance in process monitoring, predictive maintenance concepts.",
@@ -3157,7 +3128,7 @@ const SEM6: Subject[] = [
             ]
         },
         {
-            num: "V", hours: "10 Hours", title: "Chromatographic Techniques and Method Validation (ICH Q2)", topics: [
+            num: "V", hours: "10 Hours", title: "Modern Chromatographic Techniques (GC, HPLC, HPTLC)", topics: [
                 "GAS CHROMATOGRAPHY: Introduction, theory, instrumentation, derivatization, temperature programming, advantages, disadvantages and applications.",
                 "HIGH PERFORMANCE LIQUID CHROMATOGRAPHY: Introduction, theory, instrumentation, advantages and applications.",
                 "HPTLC: Principle, instrumentation and applications.",
@@ -3181,42 +3152,42 @@ const SEM6: Subject[] = [
     ]),
     s("BP606T", "Pharmaceutical Jurisprudence", 3, "T", [
         {
-            num: "I", hours: "10 Hours", title: "Drugs and Cosmetics Act, 1940 and Its Rules 1945", topics: [
+            num: "I", hours: "10 Hours", title: "Drugs and Cosmetics Act, 1940 & Rules 1945 (Import & Manufacture)", topics: [
                 "Objectives, Definitions, Legal definitions of schedules to the Act and Rules, CDSCO guidelines for Import & export of Pharmaceuticals Manufacture of drugs – Prohibition of manufacture and sale of certain drugs, Conditions for grant of license and conditions of license for manufacture of drugs, Manufacture of drugs for test, examination and analysis, manufacture of new drug, loan license and repacking license.",
             ]
         },
         {
-            num: "II", hours: "10 Hours", title: "Drugs and Cosmetics Act, 1940 and Its Rules 1945", topics: [
+            num: "II", hours: "10 Hours", title: "Drugs and Cosmetics Act, 1940 & Rules 1945 (Schedules, Sale, Labeling & Administration)", topics: [
                 "Detailed study of Schedule G, H, H1, M, N, P, T, U, V, X, Y, Sch F, Part XII B.",
-                "SALE OF DRUGS: Wholesale, Retail sale and Restricted license.",
-                "Offences and penalties.",
-                "Labeling & packing of drugs- General labeling requirements and specimen labels for drugs and cosmetics, List of permitted colors. Offences and penalties.",
-                "Administration of the Act and Rules – Drugs Technical Advisory Board, Central drugs Laboratory, Drugs Consultative Committee, Government drug analysts, Licensing authorities, controlling authorities, Drugs Inspectors.",
+                "SALE OF DRUGS: Wholesale, Retail sale and Restricted license. Offences and penalties.",
+                "Labeling & packing of drugs: General labeling requirements and specimen labels for drugs and cosmetics, List of permitted colors. Offences and penalties.",
+                "Administration of the Act and Rules – Drugs Technical Advisory Board, Central Drugs Laboratory, Drugs Consultative Committee, Government drug analysts, Licensing authorities, Controlling authorities, Drug Inspectors.",
             ]
         },
         {
-            num: "III", hours: "8 Hours", title: "Schedules to D&C Act, Good Manufacturing Practices (Schedule M)", topics: [
-                "PHARMACY ACT: 1948: Objectives, Definitions, Pharmacy Council of India; its constitution and functions, Education s including ER20, State and Joint state pharmacy councils; constitution and functions, Registration of Pharmacists, Offences and Penalties.",
-                "MEDICINAL AND TOILET PREPARATION ACT: 1955: Objectives, Definitions, Licensing, Manufacture In bond and Outside bond, Export of alcoholic preparations, Offences and Penalties.",
-                "Narcotic Drugs and Psychotropic substances Act-1985 and Rules: Objectives, Definitions, Authorities and Officers, Constitution and Functions of narcotic &Psychotropic Consultative Committee, National Fund for Controlling the Drug Abuse, Prohibition, Control and , opium poppy cultivation and production of poppy straw, manufacture, sale and export of opium, Offences and Penalties.",
+            num: "III", hours: "8 Hours", title: "Pharmacy Act 1948, Medicinal & Toilet Preparation Act 1955 & NDPS Act 1985", topics: [
+                "PHARMACY ACT 1948: Objectives, Definitions, Pharmacy Council of India; its constitution and functions, Education Regulations including ER20, State and Joint State Pharmacy Councils; constitution and functions, Registration of Pharmacists, Offences and Penalties.",
+                "MEDICINAL AND TOILET PREPARATION ACT 1955: Objectives, Definitions, Licensing, Manufacture In bond and Outside bond, Export of alcoholic preparations, Offences and Penalties.",
+                "Narcotic Drugs and Psychotropic Substances Act 1985 and Rules: Objectives, Definitions, Authorities and Officers, Constitution and Functions of Narcotic & Psychotropic Consultative Committee, National Fund for Controlling Drug Abuse, Prohibition, Control and Regulation, opium poppy cultivation and production of poppy straw, manufacture, sale and export of opium, Offences and Penalties.",
             ]
         },
         {
-            num: "IV", hours: "8 Hours", title: "Narcotic Drugs and Psychotropic Substances (NDPS) Act 1985 & Medical Termination of Pregnancy Act", topics: [
+            num: "IV", hours: "8 Hours", title: "Drugs & Magic Remedies Act, Prevention of Cruelty to Animals Act 1960 & DPCO 2013", topics: [
                 "Study of Salient Features of Drugs and Magic Remedies Act and its rules: Objectives, Definitions, Prohibition of certain advertisements, Classes of Exempted advertisements, Offences and Penalties.",
-                "Prevention of Cruelty to animals Act-1960: Objectives, Definitions, Institutional Animal Ethics Committee, CCSEA guidelines for Breeding and Stocking of Animals, Performance of Experiments, Transfer and acquisition of animals for experiment, Records, Power to suspend or revoke registration, Offences and Penalties.",
-                "NATIONAL PHARMACEUTICAL PRICING AUTHORITY: Drugs Price Control Order (DPCO)- 2013. Objectives, Definitions, Sale prices of bulk drugs, Retail price of formulations, Retail price and ceiling price of scheduled formulations, National List of Essential Medicines (NLEM).",
+                "Prevention of Cruelty to Animals Act 1960: Objectives, Definitions, Institutional Animal Ethics Committee, CCSEA guidelines for Breeding and Stocking of Animals, Performance of Experiments, Transfer and acquisition of animals for experiment, Records, Power to suspend or revoke registration, Offences and Penalties.",
+                "NATIONAL PHARMACEUTICAL PRICING AUTHORITY: Drugs Price Control Order (DPCO) 2013 — Objectives, Definitions, Sale prices of bulk drugs, Retail price of formulations, Retail price and ceiling price of scheduled formulations, National List of Essential Medicines (NLEM).",
             ]
         },
         {
-            num: "V", hours: "9 Hours", title: "DPCO, Patent Act, Prevention of Cruelty to Animals Act & CDSCO Regulatory System", topics: [
-                "PHARMACEUTICAL LEGISLATIONS: A brief review, Introduction, Study of drugs enquiry committee, Health survey and development committee, Hathi committee and Mudaliar committee.",
-                "CODE OF PHARMACEUTICAL ETHICS: Definition, Pharmacist in relation to his job, trade, medical profession and his profession, • Medical Termination of Pregnancy Act.",
+            num: "V", hours: "9 Hours", title: "Pharmaceutical Legislations, Code of Ethics, MTP Act, RTI Act & Modern Regulatory Rules", topics: [
+                "PHARMACEUTICAL LEGISLATIONS: A brief review, Introduction, Study of Drugs Enquiry Committee, Health Survey and Development Committee, Hathi Committee and Mudaliar Committee.",
+                "CODE OF PHARMACEUTICAL ETHICS: Definition, Pharmacist in relation to his job, trade, medical profession and his profession.",
+                "Medical Termination of Pregnancy Act.",
                 "Brief Introduction to Right to Information Act.",
-                "Introduction New Drugs and Clinical Trials Rules, 2019 and amendments.",
-                "Cosmetic rules 2020.",
+                "Introduction to New Drugs and Clinical Trials Rules, 2019 and amendments.",
+                "Cosmetic Rules 2020.",
                 "Regulatory guidelines on similar biologics.",
-                "Overview of Medical Device s, Guidelines on Probiotics, Food Safety and Standards (Health Supplements, Nutraceuticals, Food for Special Dietary Use, Food for Special Medical Purpose, Functional Food and Novel Food) s, 2016.",
+                "Overview of Medical Device Regulations, Guidelines on Probiotics, Food Safety and Standards (Health Supplements, Nutraceuticals, Food for Special Dietary Use, Food for Special Medical Purpose, Functional Food and Novel Food) Regulations, 2016.",
             ]
         },
     ], false,
@@ -3279,7 +3250,7 @@ const SEM6: Subject[] = [
                 "Adverse Transfusion Reactions (ATRs): Types and clinical manifestations",
                 "Use of TRRF (Transfusion Reaction Reporting Form) and Haemo- Vigil software",
                 "Responsibilities of blood banks, transfusion officers, and healthcare providers",
-                "Case examples along with Causality assessment of Hemolytic reactions, TRALI, TACO, allergic responses. Global s, Risk Assessment & Root Cause Analysis",
+                "Case examples along with Causality assessment of Hemolytic reactions, TRALI, TACO, allergic responses. Global Regulations, Risk Assessment & Root Cause Analysis",
                 "International frameworks: US FDA (MAUDE), EU MDR, SHOT (UK), French Hemovigilance",
                 "Comparison of Indian and global materiovigilance/hemovigilance practices",
                 "Signal detection and evaluation of adverse events",
@@ -3722,35 +3693,36 @@ const SEM7: Subject[] = [
     ]),
     s("BP702T", "Cosmetics and Cosmeceuticals", 2, "T", [
         {
-            num: "I", hours: "6 Hours", title: "Biological Foundations and Cosmetic Formulation Science", topics: [
-                "Cosmetics and cosmeceuticals, Classification of Cosmetics (Cosmetics and Cosmeceuticals for Skin Care, Hair Care, Oral Care, foot care, body cavities, Decorative Cosmetics, Cleansing cosmetics, Perfumes and Fragrances.) Types of various dosage forms for Cosmetics, Common excipients for cosmetic.",
+            num: "I", hours: "6 Hours", title: "Introduction to Cosmetics, Cosmeceuticals & Formulation Excipients", topics: [
+                "Cosmetics and cosmeceuticals: Classification of Cosmetics (Cosmetics and Cosmeceuticals for Skin Care, Hair Care, Oral Care, Foot Care, Body Cavities, Decorative Cosmetics, Cleansing Cosmetics, Perfumes and Fragrances).",
+                "Types of various dosage forms for Cosmetics; Common excipients for cosmetics.",
             ]
         },
         {
-            num: "II", hours: "6 Hours", title: "Skin Care, Hair Care and Oral Care Cosmetics", topics: [
-                "Common skin problems (Dry Skin, Oily skin, Pimples and acne, Pigmentation, Prickly heat and Sun burn) and general composition, method for preparation, packing and evaluation of the skin Cosmetics and cosmeceuticals. Herbal cosmetics for skin.",
-                "Types of soaps, syndet bars, general composition, method for preparation, packing and evaluation of soaps.",
+            num: "II", hours: "6 Hours", title: "Skin Care Cosmetics, Soaps, Syndet Bars & Perfumes", topics: [
+                "Common skin problems (Dry skin, Oily skin, Pimples and acne, Pigmentation, Prickly heat and Sun burn) and general composition, method for preparation, packing and evaluation of skin cosmetics and cosmeceuticals. Herbal cosmetics for skin.",
+                "Types of soaps, syndet bars: general composition, method for preparation, packing and evaluation of soaps.",
                 "Introduction to Perfumes and toiletries.",
             ]
         },
         {
             num: "III", hours: "6 Hours", title: "Common Hair Problems, Hair Cosmetics and Cosmeceuticals", topics: [
-                "Types of shampoos, general composition, method for preparation, packing and evaluation of shampoos.",
-                "Introduction to hair oils, hair serums, conditioners, hair colors, Depilatory and shaving products. Herbal hair care products.",
+                "Types of shampoos: general composition, method for preparation, packing and evaluation of shampoos.",
+                "Introduction to hair oils, hair serums, conditioners, hair colors, depilatory and shaving products. Herbal hair care products.",
             ]
         },
         {
-            num: "IV", hours: "6 Hours", title: "Safety Evaluation and Toxicity Testing of Cosmetics", topics: [
-                "Various problems of oral cavity, Oral Cosmetics, and cosmeceuticals: general composition, method for preparation, packing and evaluation of mouth wash and toothpaste. Herbal oral care cosmetics.",
+            num: "IV", hours: "6 Hours", title: "Oral Care, Nail, Eye, Lip & Specialized Cosmetics", topics: [
+                "Various problems of oral cavity; Oral Cosmetics and cosmeceuticals: general composition, method for preparation, packing and evaluation of mouthwash and toothpaste. Herbal oral care cosmetics.",
                 "Types of Cosmetics for nails, eyes, body odor, lip care and cleansing.",
                 "Intimate hygiene products for males and females.",
             ]
         },
         {
-            num: "V", hours: "6 Hours", title: "Role of Regulatory Authorities for Cosmetics and Cosmeceuticals", topics: [
-                "(CDSCO and FDA). Cosmetics regulations 2020 and role of BIS.",
-                "Role of certifying bodies like ECCERT and COSMOS in herbal cosmetics. Labeling requirement of cosmetics and Packaging of cosmetics.",
-                "Testing as per BIS specification and analytical methods (including sensory test, sensitivity test).",
+            num: "V", hours: "6 Hours", title: "Role of Regulatory Authorities (CDSCO, FDA, BIS) & Testing", topics: [
+                "Role of Regulatory authorities for Cosmetics and cosmeceuticals (CDSCO and US FDA). Cosmetics Regulations 2020 and role of BIS.",
+                "Role of certifying bodies like ECOCERT and COSMOS in herbal cosmetics. Labeling requirements and Packaging of cosmetics.",
+                "Testing as per BIS specifications and analytical methods (including sensory test, sensitivity test).",
             ]
         },
     ], false,
@@ -3809,7 +3781,7 @@ const SEM7: Subject[] = [
                 "Classification models for risk scoring.",
                 "Real-world data analytics.",
                 "Limitations of AI in clinical environments.",
-                "Accountability and interpretabilit.",
+                "Accountability and interpretability.",
             ]
         },
         {
@@ -3847,42 +3819,34 @@ const SEM7: Subject[] = [
     ]),
     s("BP704T", "Modern Analytical Techniques", 3, "T", [
         {
-            num: "I", hours: "10 Hours", title: "Thermal Analysis Techniques (DSC, TGA, DTA)", topics: [
-                "NUCLEAR MAGNETIC RESONANCE SPECTROSCOPY",
-                "Principles of ¹H-NMR and ¹³C-NMR, various solvents used, chemical shift, factors affecting chemical shift, coupling constant, spin–spin coupling, relaxation, instrumentation of FT-NMR and its applications.",
-                "MASS SPECTROMETRY",
-                "Principles, fragmentation and its rules, ionization techniques Electron impact, chemical ionization, MALDI, FAB, API, analyzers – Time of flight and quadrupole, ion trap, detectors and applications.",
+            num: "I", hours: "10 Hours", title: "NMR Spectroscopy and Mass Spectrometry", topics: [
+                "NUCLEAR MAGNETIC RESONANCE SPECTROSCOPY: Principles of ¹H-NMR and ¹³C-NMR, various solvents used, chemical shift, factors affecting chemical shift, coupling constant, spin–spin coupling, relaxation, instrumentation of FT-NMR and its applications.",
+                "MASS SPECTROMETRY: Principles, fragmentation and its rules, ionization techniques – Electron impact, chemical ionization, MALDI, FAB, API, analyzers – Time of flight and quadrupole, ion trap, detectors and applications.",
             ]
         },
         {
-            num: "II", hours: "08 Hours", title: "X-Ray Diffraction (XRD) and Electron Microscopy (SEM, TEM)", topics: [
-                "X-RAY DIFFRACTION METHODS",
-                "Origin of X-Rays, basic aspects of crystals, X-Ray crystallography, rotating crystal technique, single crystal diffraction, powder diffraction, structural elucidation and applications.",
-                "THERMAL ANALYSIS",
-                "Introduction, instrumentation, factors affecting measurements, applications of TGA, DSC (types) and DTA.",
+            num: "II", hours: "08 Hours", title: "X-Ray Diffraction (XRD) and Thermal Analysis (TGA, DSC, DTA)", topics: [
+                "X-RAY DIFFRACTION METHODS: Origin of X-Rays, basic aspects of crystals, X-Ray crystallography, rotating crystal technique, single crystal diffraction, powder diffraction, structural elucidation and applications.",
+                "THERMAL ANALYSIS: Introduction, instrumentation, factors affecting measurements, applications of TGA, DSC (types) and DTA.",
             ]
         },
         {
-            num: "III", hours: "10 Hours", title: "Hyphenated Mass Spectrometry (LC-MS/MS, GC-MS/MS)", topics: [
+            num: "III", hours: "10 Hours", title: "UPLC, Hyphenated MS Techniques & Supercritical/Flash Chromatography", topics: [
                 "UPLC AND NANO LC: Principle, advantages over LC and applications.",
-                "Principle and applications of hyphenated techniques: GC-MS, LCMS/MS, ICP-MS.",
+                "Principle and applications of hyphenated techniques: GC-MS, LC-MS/MS, ICP-MS.",
                 "SUPERCRITICAL CHROMATOGRAPHY AND FLASH CHROMATOGRAPHY: principles and applications.",
             ]
         },
         {
-            num: "IV", hours: "12 Hours", title: "Supercritical Fluid Chromatography and Advanced Electrophoresis", topics: [
-                "GREEN ANALYTICAL CHEMISTRY",
-                "Types of green solvents, various computational tools used to assess the greenness and its applications in sample preparation and analytical method development.",
-                "BIO-ANALYTICAL METHODS",
-                "Introduction to bioanalytical method development, extraction of drugs and metabolites from biological fluids – SPE, LLE, PPE, BCS classification, PK-PD interaction, microsomal assays, MTT assay, BA & BE study protocol, biosimilars.",
-                "RADIO IMMUNE ASSAYS AND ELISA",
-                "Importance, various components, principle, different methods, limitations and applications of radio immunoassay and ELISA.",
+            num: "IV", hours: "12 Hours", title: "Green Analytical Chemistry, Bioanalytical Methods & Immunoassays (RIA/ELISA)", topics: [
+                "GREEN ANALYTICAL CHEMISTRY: Types of green solvents, various computational tools used to assess the greenness and its applications in sample preparation and analytical method development.",
+                "BIO-ANALYTICAL METHODS: Introduction to bioanalytical method development, extraction of drugs and metabolites from biological fluids – SPE, LLE, PPE, BCS classification, PK-PD interaction, microsomal assays, MTT assay, BA & BE study protocol, biosimilars.",
+                "RADIO IMMUNE ASSAYS AND ELISA: Importance, various components, principle, different methods, limitations and applications of radio immunoassay and ELISA.",
             ]
         },
         {
-            num: "V", hours: "5 Hours", title: "Bioanalytical Method Development and Validation", topics: [
-                "MICROSCOPY-BASED ANALYTICAL TECHNIQUES",
-                "Principle, instrumentation, and applications of optical microscopy, scanning electron microscopy and transmission electron microscopy.",
+            num: "V", hours: "5 Hours", title: "Microscopy-Based Analytical Techniques (Optical, SEM, TEM)", topics: [
+                "MICROSCOPY-BASED ANALYTICAL TECHNIQUES: Principle, instrumentation, and applications of optical microscopy, scanning electron microscopy and transmission electron microscopy.",
             ]
         },
     ], false,
@@ -3924,13 +3888,13 @@ const SEM7: Subject[] = [
             ]
         },
         {
-            num: "III", hours: "8 Hours", title: "Adverse Drug Reactions (adrs)", topics: [
+            num: "III", hours: "8 Hours", title: "Adverse Drug Reactions (ADRs)", topics: [
                 "Classification and types of ADRs.",
                 "Mechanisms and risk factors for ADRs.",
                 "Methods of ADR monitoring, detection, and reporting.",
                 "Assessment of causality, severity, predictability, and preventability of ADRs.",
                 "Management of ADRs.",
-                "Online reporting mechanisms and databases (WHO-ART, VigiBase, Vigiflow, Oracle Argus, OpenVigil software)., MEDRA.",
+                "Online reporting mechanisms and databases (WHO-ART, VigiBase, Vigiflow, Oracle Argus, OpenVigil software), MedDRA.",
             ]
         },
         {
@@ -3942,8 +3906,7 @@ const SEM7: Subject[] = [
             ]
         },
         {
-            num: "V", hours: "10 Hours", title: "Risk Communication, Evaluation, Management, and ICH", topics: [
-                "Guidelines.",
+            num: "V", hours: "10 Hours", title: "Risk Communication, Evaluation, Management, and ICH Guidelines", topics: [
                 "Risk evaluation and management strategies in pharmacovigilance and immunovigilance.",
                 "Communication in drug safety crisis management.",
                 "Communication with regulatory agencies, business partners, and healthcare facilities.",
@@ -4034,9 +3997,8 @@ const SEM7: Subject[] = [
             ]
         },
         {
-            num: "V", hours: "9 Hours", title: "Prescribing Guidelines, Essential Drug Concept and Rational Drug", topics: [
-                "Therapy.",
-                "Prescribing Guidelines Pediatrics, geriatrics, pregnant and lactating women.",
+            num: "V", hours: "9 Hours", title: "Prescribing Guidelines, Essential Drug Concept and Rational Drug Therapy", topics: [
+                "Prescribing Guidelines: Pediatrics, geriatrics, pregnant and lactating women.",
                 "ISMP guidelines for high risk medicines.",
                 "Essential Drug Concept.",
                 "WHO definition.",
@@ -4070,8 +4032,8 @@ const SEM7: Subject[] = [
         {
             num: "I", hours: "6 Hours", title: "Fundamentals of Regulatory Affairs", topics: [
                 "Introduction to Drug Regulatory Affairs, Overview of regulatory authorities in India and major international markets (US FDA, EMA, PMDA), Role and responsibilities of Regulatory Affairs Professionals, Organizational structure of regulatory bodies.",
-                "BASIC REGULATORY TERMINOLOGIES: Guidance, Guidelines, s, Laws, Acts.",
-                "REGULATORY REFERENCE RESOURCES: Orange Book, Purple Book, Federal Register, Code of Federal s (CFR).",
+                "BASIC REGULATORY TERMINOLOGIES: Guidance, Guidelines, Regulations, Laws, Acts.",
+                "REGULATORY REFERENCE RESOURCES: Orange Book, Purple Book, Federal Register, Code of Federal Regulations (CFR).",
             ]
         },
         {
@@ -4116,7 +4078,7 @@ const SEM7: Subject[] = [
         "Pisano, D. J. and Mantus, D. S. Textbook of FDA Regulatory Affairs. Informa Healthcare.",
         "Weinberg, S. Guidebook for Drug Regulatory Submissions. Wiley.",
     ]),
-    s("BP708T AEC", "AEC Elective — Current Good Manufacturing Practices / Pharmaceutical Automation / Cellular Biology / Medical Devices / Food Waste Products / Biosimilars", 1, "T", [
+    s("BP708T AEC", "AEC Elective — Current Good Manufacturing Practices / Pharmaceutical Automation / Cellular Biology / Medical Devices / Food Waste Products / Biosimilars / Precision Medicine", 1, "T", [
         {
             num: "I", hours: "15 Hours", title: "Option 1: BP708T AEC1 — Current Good Manufacturing Practices (cGMP) (15 Hours)", topics: [
                 "Standard Operating Procedures (SOP), Systems for Training & Development in Pharmaceuticals",
@@ -4178,12 +4140,10 @@ const SEM7: Subject[] = [
                 "Medical device design and development process",
                 "Definition and Classification of Medical Devices (India; US; EU) Medical Device Design, Biomaterials and Biocompatibility:",
                 "Medical Device Design principles and methodologies, safety analysis",
-                "Properties and selection of materials &amp",
-                "biomaterials for devices",
+                "Properties and selection of materials & biomaterials for devices",
                 "Tissue engineering and regenerative medicine",
                 "Biocompatibility Testing and Standards (ISO 10993) Manufacturing and Quality Systems: (based on ISO 13485 Fifth Sch of IMDR 2017)",
-                "Good Manufacturing Practices (GMP) &amp",
-                "Infrastructure requirements",
+                "Good Manufacturing Practices (GMP) & Infrastructure requirements",
                 "Quality assurance and quality control in Medical Devices",
                 "Supply chain management (warehousing distribution)",
                 "Risk Management (ISO 14971) Regulatory Affairs, Regulatory strategies for global market access",
@@ -4235,6 +4195,15 @@ const SEM7: Subject[] = [
                 "Case studies: COVID-19 mRNA vaccines (Pfizer), Indian trastuzumab biosimilars.",
             ]
         },
+        {
+            num: "VII", hours: "15 Hours", title: "Option 7: BP708T AEC7 — Precision Medicine (15 Hours)", topics: [
+                "Introduction to Precision Medicine and Its Relevance to Pharmacy: Definition and scope of precision medicine; Evolution from one-size-fits-all to personalized approaches; Key components (genomics, epigenetics, environmental factors, lifestyle); Role of pharmacists and interdisciplinary nature (clinicians, bioinformaticians, pharmacologists).",
+                "Pharmacogenomics in Drug Response and Safety: Basic human genetics relevant to pharmacy; Genotype-phenotype relationships; Genetic polymorphisms: CYP450 enzymes (CYP2D6, CYP2C9, etc.); FDA drug labelling and pharmacogenomic biomarkers; Tools/databases (AlphaGenome, PharmGKB, CPIC, SNPedia).",
+                "Biomarkers, Targeted Therapy, and Companion Diagnostics: Predictive, prognostic and diagnostic biomarkers; Role in targeted therapy; Companion diagnostics regulatory approval and clinical application; Case study: Trastuzumab and HER2 testing in breast cancer; Lab-on-chip and biosensor technologies; Targeted nano-delivery in oncology, Antibody-drug conjugates (ADCs), Smart delivery systems.",
+                "Technology, AI, and Big Data in Precision Medicine: Role of AI, machine learning, and data analytics; Electronic Health Records (EHRs), clinical decision support systems; Integration of genomic data with patient profiles; Examples of AI-driven drug discovery; Data security and interoperability.",
+                "Regulatory, Ethical, and Clinical Implementation: Regulatory guidelines (US FDA, EMA, CDSCO) for genomic-based therapies; Clinical trial design for precision drugs; Cost-effectiveness and access; Ethical issues (genetic testing, informed consent, data ownership); Future of pharmacy practice in the precision medicine era.",
+            ]
+        },
     ], false,
     [
         "Explain the structure, purpose, and implementation of Standard Operating Procedures (SOPs) in pharmaceutical operations.",
@@ -4247,7 +4216,7 @@ const SEM7: Subject[] = [
     [
         "1. Good Manufacturing Practices for Pharmaceuticals – Joseph D. Nally, CRC Press",
         "Quality Assurance of Pharmaceuticals: A Compendium of Guidelines and Related Materials (Vol. 1 & 2) – World Health Organization (WHO), WHO Press",
-        "Guidance for Industry: Quality Systems Approach to Pharmaceutical CGMP s – U.S. FDA, CDER/CDRH Guidance Document",
+        "Guidance for Industry: Quality Systems Approach to Pharmaceutical CGMP Regulations – U.S. FDA, CDER/CDRH Guidance Document",
         "Pharmaceutical Production and Packaging Technologies – Michael J. Groves, CRC Press",
         "Pharmaceutical Quality by Design: A Practical Approach – Walkiria S. Schlindwein & Mark Gibson, Wiley",
         "Government of India, Ministry of Health and Family Welfare (2023) Drugs and Cosmetics Rules, 1945: Amendment introducing revised Schedule M – Good Manufacturing Practices. Gazette of India, Notification G.S.R. 922(E), 28 December.",
@@ -4366,7 +4335,7 @@ const SEM8: Subject[] = [
             ]
         },
         {
-            num: "III", hours: "6 Hours", title: "AI in in Pharmacy Automation & Supply Chain", topics: [
+            num: "III", hours: "6 Hours", title: "AI in Pharmacy Automation & Supply Chain", topics: [
                 "Overview of AI in automated dispensing systems.",
                 "Inventory prediction models.",
                 "Case studies on regression-based demand forecasting, different forecasting methods.",
@@ -4377,7 +4346,7 @@ const SEM8: Subject[] = [
             ]
         },
         {
-            num: "IV", hours: "6 Hours", title: "AI in in Public Health & Real-world Data Analytics", topics: [
+            num: "IV", hours: "6 Hours", title: "AI in Public Health & Real-world Data Analytics", topics: [
                 "Overview of real-world data sources (EHR, claims, surveillance systems).",
                 "Conceptual knowledge of AI in outbreak prediction, Population-level risk modeling.",
                 "Regression models in epidemiology.",
@@ -4587,7 +4556,7 @@ const SEM8: Subject[] = [
             num: "III", hours: "6 Hours", title: "Transdermal NDDS", topics: [
                 "INTRODUCTION TO TRANSDERMAL DRUG DELIVERY: Need, advantages disadvantages, basic structure and components. Formulation aspects including permeation enhancers.",
                 "LONG-ACTING SYSTEMS: in-situ gels, microspheres, implants, ocular inserts.",
-                "TRANSDERMAL AND MICRONEEDLE TECHNOLOGIES: iontophoresis, sonophoresis, micro needles Aseptic manufacturing, scale-up challenges, and process analytical tools (PAT).",
+                "TRANSDERMAL AND MICRONEEDLE TECHNOLOGIES: iontophoresis, sonophoresis, microneedles; aseptic manufacturing, scale-up challenges, and process analytical tools (PAT).",
             ]
         },
         {
@@ -4598,7 +4567,7 @@ const SEM8: Subject[] = [
                 "REGULATORY PATHWAYS: 505(b)(2), complex generics, ICH Q8–Q10, EMA pathways.",
                 "CASE STUDIES: Liposomal Amphotericin B for Fungal Infections, mRNA-Lipid Nanoparticle Vaccines (e.g., COVID-19 Vaccines), Depot Antipsychotic Injections (e.g., Risperidone Microspheres), Transdermal Patch for Hormone Replacement Therapy, Ocular Inserts for Glaucoma Management, Oral Colon-Targeted Delivery for Inflammatory Bowel Disease, Inhalable Insulin for Diabetes Mellitus, Dendrimers for Targeted Cancer Therapy, Chronotherapeutic Drug Delivery in Hypertension., Nanosystems and precision medicine.",
                 "Liposomes, niosomes, transferosomes, polymeric nanoparticles, solid-lipid nanoparticles, dendrimers.",
-                "PRECISION MEDICINE: definition and scope, evolution from” onesize-fits-all” to personalized approaches.",
+                "PRECISION MEDICINE: definition and scope, evolution from \"one-size-fits-all\" to personalized approaches.",
             ]
         },
         {
@@ -4717,7 +4686,7 @@ const SEM8: Subject[] = [
         },
         {
             num: "V", hours: "30 Hours", title: "Option 5: BP806T AEC5 — Futuristic Pharma through AR/VR: Pharma 4.0 (30 Hours)", topics: [
-                "Hours Introduction to AR/VR and Tools",
+                "Introduction to AR/VR and Tools",
                 "Understanding AR and VR: Concepts, Tools, and Devices",
                 "Hands-on demo of Google Cardboard, Oculus, or similar headsets",
                 "Difference between AR, VR, and Mixed Reality (MR)",

@@ -4,13 +4,12 @@ import { SEMESTERS } from "@/lib/syllabus";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
-import { Download, FileText, Star, BookOpen, CheckCircle2 } from "lucide-react";
+import { absUrl, SITE } from "@/lib/site";
+import { Download, FileText, Star, BookOpen, CheckCircle2, Smartphone } from "lucide-react";
 import { getStoredPdfsAsync } from "@/lib/admin-store";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
-export const fetchCache = 'force-no-store';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
     title: "B.Pharm Notes PDF Free Download — All 8 Semesters NEP 2020 | PharmaCode",
@@ -78,6 +77,11 @@ export default async function NotesPage() {
             <p className="fade-up fade-up-1 mb-7 font-[DM_Sans] text-[13px] sm:text-[14px] text-[#6B7FA3]">
                 PCI NEP 2020 · All 8 Semesters · Verified PDF Kits · No login required
             </p>
+
+            {/* Primary Sem 1 Play Store Banner */}
+            <div className="mb-9">
+                <PlayStoreBanner variant="sem1" />
+            </div>
 
             {/* Direct Admin Verified PDFs Section */}
             {adminPdfs && adminPdfs.length > 0 && (
@@ -161,7 +165,6 @@ export default async function NotesPage() {
                 {SEMESTERS.flatMap((sem, si) =>
                     sem.subjects
                         .filter((s) => s.type === "T" && s.units.length > 0)
-                        .slice(0, 2)
                         .map((s, ci) => (
                             <article
                                 key={sem.num + s.code}
@@ -209,14 +212,25 @@ export default async function NotesPage() {
                                             100% Free
                                         </span>
                                     </div>
-                                    <Link
-                                        href={`/syllabus/semester-${sem.num}/${s.slug}/`}
-                                        className="flex w-full items-center justify-center gap-2 rounded-[10px] py-2.5 text-[12px] font-bold text-white transition-all duration-150 hover:opacity-90 hover:shadow-sm active:scale-[0.98]"
-                                        style={{ background: sem.color }}
-                                    >
-                                        <Download size={13} strokeWidth={2.5} />
-                                        Download Notes &amp; Units
-                                    </Link>
+                                    <div className="flex flex-col gap-2">
+                                        <a
+                                            href={SITE.playStoreUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] py-2.5 px-3 text-[12px] font-bold text-white transition-all duration-150 hover:opacity-90 hover:shadow-sm active:scale-[0.98]"
+                                            style={{ background: sem.color }}
+                                        >
+                                            <Smartphone size={14} strokeWidth={2.5} />
+                                            {sem.num === 1 ? "Get Sem 1 Notes on App" : "Download Notes on App"}
+                                        </a>
+                                        <Link
+                                            href={`/syllabus/semester-${sem.num}/${s.slug}/`}
+                                            className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[10px] border bg-white py-2 text-[12px] font-semibold transition-all duration-150 hover:bg-[#F8FAFF]"
+                                            style={{ borderColor: `${sem.color}44`, color: sem.color }}
+                                        >
+                                            View Unit Syllabus
+                                        </Link>
+                                    </div>
                                 </div>
                             </article>
                         )),
