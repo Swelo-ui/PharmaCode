@@ -40,13 +40,13 @@ export default function PrivacyPolicyPage() {
                         <h1 className="font-display text-[22px] sm:text-[30px] font-black text-[#1A2B6B] leading-tight">
                             Privacy Policy &amp; Google Play Data Safety
                         </h1>
-                        <p className="font-[DM_Sans] text-[11.5px] sm:text-[12px] text-[#9CA3AF]">
+                        <p className="font-sans text-[11.5px] sm:text-[12px] text-[#9CA3AF]">
                             Effective Date: September 2026 | Application: PharmaCode (com.pharmacode.bpharm) | 2026 Play Store Policy Compliant
                         </p>
                     </div>
                 </div>
 
-                <p className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#4B5563] leading-relaxed mb-6">
+                <p className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-relaxed mb-6">
                     PharmaCode (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) provides educational pharmaceutical reference materials, PCI B.Pharm curriculum guides, free downloadable unit notes, and the PharmaHelper AI study tutor. This Privacy Policy details our privacy practices for both the <strong>PharmaCode Website</strong> (https://pharmacode.in) and the <strong>PharmaCode Android Mobile Application</strong> (Package ID: <code>com.pharmacode.bpharm</code>).
                 </p>
 
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 1. Zero Mandatory Accounts &amp; Anonymous Access
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
                                 We believe in open, accessible pharmacy education. You do not need to register, provide your real name, phone number, physical address, or payment details to browse the PCI syllabus, read unit notes, or download study PDFs. Core educational features are completely accessible anonymously.
                             </p>
                         </div>
@@ -75,11 +75,11 @@ export default function PrivacyPolicyPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 2. Android App Permissions &amp; Data Safety Justifications
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
                                 In strict accordance with Google Play&apos;s Principle of Least Privilege, PharmaCode uses only minimal permissions strictly required to serve students:
                             </p>
                             <div className="overflow-x-auto rounded-[12px] border border-[#E0E8FF] mb-2">
-                                <table className="w-full text-left font-[DM_Sans] text-[12px] text-[#4B5563]">
+                                <table className="w-full text-left font-sans text-[12px] text-[#4B5563]">
                                     <thead className="bg-[#F8FAFC] text-[#1E293B] font-bold border-b border-[#E0E8FF]">
                                         <tr>
                                             <th className="p-2.5 sm:p-3">Permission</th>
@@ -128,10 +128,10 @@ export default function PrivacyPolicyPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 3. PharmaHelper AI Tutor &amp; Prompt Data Handling
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-2">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-2">
                                 Chat queries sent to PharmaHelper are transmitted via TLS 1.3 encryption directly to enterprise inference providers (Groq, Google Gemini, NVIDIA NIM) solely to synthesize academic explanations.
                             </p>
-                            <ul className="list-disc pl-5 font-[DM_Sans] text-[12px] sm:text-[12.5px] text-[#6B7FA3] space-y-1">
+                            <ul className="list-disc pl-5 font-sans text-[12px] sm:text-[12.5px] text-[#6B7FA3] space-y-1">
                                 <li><strong>No Model Training:</strong> Your academic chat prompts are never used to train or fine-tune public foundation AI models.</li>
                                 <li><strong>Local Sandbox Storage:</strong> All chat histories are stored strictly on your device inside the app sandbox.</li>
                                 <li><strong>Instant Wipe:</strong> You can wipe your entire conversation log at any time using the &quot;Clear Chat&quot; feature in the app.</li>
@@ -148,10 +148,10 @@ export default function PrivacyPolicyPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 4. Google Play Data Retention &amp; Deletion Policy
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
                                 In strict compliance with Google Play&apos;s 2026 User Data Deletion mandate:
                             </p>
-                            <div className="rounded-[12px] bg-[#FEF2F2] border border-[#FECACA] p-3.5 text-[12px] sm:text-[12.5px] text-[#991B1B] font-[DM_Sans] space-y-2">
+                            <div className="rounded-[12px] bg-[#FEF2F2] border border-[#FECACA] p-3.5 text-[12px] sm:text-[12.5px] text-[#991B1B] font-sans space-y-2">
                                 <p><strong>On-Device Local Deletion:</strong> Clear chat messages directly via the trash icon in PharmaHelper, or wipe all app preferences and cached files through Android: <em>Settings &gt; Apps &gt; PharmaCode &gt; Storage &amp; Cache &gt; Clear Storage</em>.</p>
                                 <p><strong>Cloud Account &amp; Server Data Deletion:</strong> If you created an optional synced account, you can request full permanent deletion inside the app Profile screen or by emailing <a href="mailto:pharmacode.connect@gmail.com" className="underline font-bold">pharmacode.connect@gmail.com</a> with the subject <em>&quot;Data Deletion Request&quot;</em>. All account records and correspondence are permanently purged within 30 days.</p>
                             </div>
@@ -167,7 +167,7 @@ export default function PrivacyPolicyPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 5. Children&apos;s Privacy &amp; Families Policy
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
                                 PharmaCode is designed for collegiate students enrolled in B.Pharm, D.Pharm, M.Pharm, and GPAT aspirants (ages 17+). We do not knowingly target or collect personal information from children under 13 years of age.
                             </p>
                         </div>
@@ -182,7 +182,7 @@ export default function PrivacyPolicyPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 6. Developer Contact &amp; Grievance Officer
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
                                 For any questions regarding this Privacy Policy or Google Play compliance, reach out directly:<br />
                                 <strong>Developer:</strong> PharmaCode Team<br />
                                 <strong>Email:</strong> <a href="mailto:pharmacode.connect@gmail.com" className="text-[#2563EB] hover:underline font-semibold">pharmacode.connect@gmail.com</a><br />

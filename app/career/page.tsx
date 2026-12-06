@@ -62,19 +62,19 @@ export default function CareerPage() {
                     <br />
                     <span className="text-[#FCA5A5]">Better Tomorrow.</span>
                 </h1>
-                <p className="font-[DM_Sans] text-[13.5px] sm:text-[16px] text-[#C7D2FE] max-w-[640px] leading-relaxed mb-6">
+                <p className="font-sans text-[13.5px] sm:text-[16px] text-[#C7D2FE] max-w-[640px] leading-relaxed mb-6">
                     PharmaCode is your career partner, guiding you with preparation, knowledge &amp; real industry opportunities in Pharmacovigilance, Regulatory Affairs, QA/QC, and Clinical Research.
                 </p>
                 <div className="flex flex-col xs:flex-row flex-wrap gap-2.5 sm:gap-3">
                     <Link
                         href="/blog/pharmacovigilance-interview-preparation-kit/"
-                        className="w-full xs:w-auto px-5 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-[DM_Sans] font-bold text-[13px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-md transition-all flex items-center justify-center gap-2"
+                        className="w-full xs:w-auto px-5 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-sans font-bold text-[13px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-md transition-all flex items-center justify-center gap-2"
                     >
                         PV Interview Kit (44 Pages) <ArrowRight size={15} />
                     </Link>
                     <Link
                         href="/notes/"
-                        className="w-full xs:w-auto px-5 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-[DM_Sans] font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center"
+                        className="w-full xs:w-auto px-5 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-sans font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center"
                     >
                         Free Study Notes
                     </Link>
@@ -87,7 +87,7 @@ export default function CareerPage() {
                     <h2 className="font-display text-[22px] sm:text-[30px] font-black text-[#1A2B6B]">
                         Key Pharma Industry Career Paths
                     </h2>
-                    <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3]">
+                    <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3]">
                         Explore core sectors open to B.Pharm graduates under the PCI NEP 2020 framework
                     </p>
                 </div>
@@ -173,7 +173,7 @@ export default function CareerPage() {
                                         {domain.tag}
                                     </span>
                                 </div>
-                                <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#4B5563] leading-relaxed mb-3">
+                                <p className="font-sans text-[12.5px] sm:text-[13px] text-[#4B5563] leading-relaxed mb-3">
                                     {domain.desc}
                                 </p>
                             </div>
@@ -192,7 +192,7 @@ export default function CareerPage() {
             <div className="rounded-[20px] sm:rounded-[24px] bg-[#F8FAFF] border border-[#E0E8FF] p-5 sm:p-10 mb-8 sm:mb-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                     <div className="lg:col-span-6 space-y-3.5 sm:space-y-4">
-                        <span className="px-3 py-1 rounded-full bg-[#1A2B6B] text-white font-[DM_Sans] text-[10px] sm:text-[11px] font-bold inline-block">
+                        <span className="px-3 py-1 rounded-full bg-[#1A2B6B] text-white font-sans text-[10px] sm:text-[11px] font-bold inline-block">
                             Join PharmaCode Community
                         </span>
                         <h2 className="font-display text-[20px] xs:text-[24px] sm:text-[32px] font-black text-[#1A2B6B] leading-tight">
@@ -205,7 +205,7 @@ export default function CareerPage() {
                                 "Interview Q&A with Real Case Studies",
                                 "Free PCI NEP 2020 Study Notes PDF",
                             ].map((item) => (
-                                <li key={item} className="flex items-center gap-2 text-[12.5px] sm:text-[14px] text-[#4B5563] font-[DM_Sans]">
+                                <li key={item} className="flex items-center gap-2 text-[12.5px] sm:text-[14px] text-[#4B5563] font-sans">
                                     <CheckCircle2 size={16} className="text-[#10B981] shrink-0" />
                                     <span className="leading-snug">{item}</span>
                                 </li>

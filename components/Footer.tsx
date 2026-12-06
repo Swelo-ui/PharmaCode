@@ -44,11 +44,12 @@ export function Footer() {
                             alt="PharmaCode logo"
                             width={36}
                             height={36}
+                            sizes="36px"
                             className="object-contain"
                         />
                     </div>
                     <div>
-                        <span className="font-[Nunito] text-[22px] font-black leading-none tracking-tight">
+                        <span className="font-display text-[22px] font-black leading-none tracking-tight">
                             <span className="text-white">Pharma</span>
                             <span className="text-[#93C5FD]">Code</span>
                         </span>
@@ -56,7 +57,7 @@ export function Footer() {
                             {(["Code", "Cure", "Care"] as const).map((w, i) => (
                                 <span
                                     key={w}
-                                    className="font-[DM_Sans] text-[12px] font-extrabold"
+                                    className="font-sans text-[12px] font-extrabold"
                                     style={{ color: ["#93C5FD", "#6EE7B7", "#FCA5A5"][i] }}
                                 >
                                     • {w}
@@ -67,7 +68,7 @@ export function Footer() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                    <p className="font-[DM_Sans] text-[13px] text-[#B4C4E8] leading-[1.6] max-w-[520px]">
+                    <p className="font-sans text-[13px] text-[#B4C4E8] leading-[1.6] max-w-[520px]">
                         India&apos;s first B.Pharm NEP 2020 syllabus platform — unit-wise notes,
                         AI subjects, and free Sem 1 PDF resources for pharmacy students.
                     </p>
@@ -75,7 +76,7 @@ export function Footer() {
                         href={SITE.playStoreUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 font-[DM_Sans] text-[13px] font-bold text-[#0F1D5C] shadow-md transition-all hover:bg-[#EEF2FF] active:scale-95"
+                        className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#0F1D5C] shadow-md transition-all hover:bg-[#EEF2FF] active:scale-95"
                     >
                         <Smartphone size={15} strokeWidth={2.5} />
                         Download App on Google Play
@@ -88,7 +89,7 @@ export function Footer() {
 
                     {/* Semesters */}
                     <div>
-                        <p className="font-[Nunito] text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
+                        <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
                             Semesters
                         </p>
                         <div className="flex flex-col gap-2">
@@ -96,7 +97,7 @@ export function Footer() {
                                 <Link
                                     key={s.num}
                                     href={`/syllabus/semester-${s.num}/`}
-                                    className="font-[DM_Sans] text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
+                                    className="font-sans text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
                                 >
                                     Semester {s.num}
                                 </Link>
@@ -106,7 +107,7 @@ export function Footer() {
 
                     {/* Resources */}
                     <div>
-                        <p className="font-[Nunito] text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
+                        <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
                             Resources
                         </p>
                         <div className="flex flex-col gap-2">
@@ -114,7 +115,7 @@ export function Footer() {
                                 <Link
                                     key={r.href}
                                     href={r.href}
-                                    className="font-[DM_Sans] text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
+                                    className="font-sans text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
                                 >
                                     {r.label}
                                 </Link>
@@ -125,7 +126,7 @@ export function Footer() {
                     {/* Key Subjects & Guides — spans 2 cols on mobile so text doesn't crush */}
                     <div className="col-span-2 sm:col-span-1 md:col-span-2 space-y-6">
                         <div>
-                            <p className="font-[Nunito] text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
+                            <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
                                 Key Subjects
                             </p>
                             <div className="flex flex-col gap-2">
@@ -133,7 +134,7 @@ export function Footer() {
                                     <Link
                                         key={k.label}
                                         href={k.href}
-                                        className="font-[DM_Sans] text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
+                                        className="font-sans text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
                                     >
                                         {k.label}
                                     </Link>
@@ -142,7 +143,7 @@ export function Footer() {
                         </div>
 
                         <div>
-                            <p className="font-[Nunito] text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-2.5">
+                            <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-2.5">
                                 Career Guides
                             </p>
                             <div className="flex flex-wrap gap-x-4 gap-y-1.5">
@@ -150,7 +151,7 @@ export function Footer() {
                                     <Link
                                         key={g.href}
                                         href={g.href}
-                                        className="font-[DM_Sans] text-[12.5px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
+                                        className="font-sans text-[12.5px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
                                     >
                                         {g.label}
                                     </Link>
@@ -166,10 +167,10 @@ export function Footer() {
 
                 {/* ── Bottom bar ───────────────────────────────── */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-                    <p className="font-[DM_Sans] text-[11px] text-[#A5B4DC]">
+                    <p className="font-sans text-[11px] text-[#A5B4DC]">
                         © 2026 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
                     </p>
-                    <p className="font-[DM_Sans] text-[11px] text-[#A5B4DC]">
+                    <p className="font-sans text-[11px] text-[#A5B4DC]">
                         Verified by PharmaCode Academic Team · For Pharmacy Students in India
                     </p>
                 </div>

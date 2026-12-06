@@ -87,7 +87,7 @@ export default function AboutPage() {
                             <span className="text-[#FCA5A5]">Real Opportunities.</span>
                         </h1>
 
-                        <p className="font-[DM_Sans] text-[13.5px] sm:text-[16px] text-[#C7D2FE] leading-relaxed max-w-[580px]">
+                        <p className="font-sans text-[13.5px] sm:text-[16px] text-[#C7D2FE] leading-relaxed max-w-[580px]">
                             Guiding B.Pharm graduates and students into pharma industry roles — QA, RA, Pharmacovigilance, and Clinical Research.
                         </p>
 
@@ -100,13 +100,13 @@ export default function AboutPage() {
                         <div className="pt-2 flex flex-col xs:flex-row flex-wrap gap-2.5 sm:gap-3">
                             <Link
                                 href="/career/"
-                                className="w-full xs:w-auto px-5 sm:px-6 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-[DM_Sans] font-bold text-[13px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-lg transition-all flex items-center justify-center gap-2"
+                                className="w-full xs:w-auto px-5 sm:px-6 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-sans font-bold text-[13px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-lg transition-all flex items-center justify-center gap-2"
                             >
                                 Explore Career Guidance <ArrowRight size={16} />
                             </Link>
                             <Link
                                 href="/notes/"
-                                className="w-full xs:w-auto px-5 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-[DM_Sans] font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center"
+                                className="w-full xs:w-auto px-5 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-sans font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center"
                             >
                                 Free Study Notes
                             </Link>
@@ -151,7 +151,7 @@ export default function AboutPage() {
                         <span className="font-display font-black text-[14px] sm:text-[16px] text-[#1A2B6B] leading-tight">
                             {stat.label}
                         </span>
-                        <span className="font-[DM_Sans] text-[11px] sm:text-[12px] text-[#6B7FA3] mt-0.5">
+                        <span className="font-sans text-[11px] sm:text-[12px] text-[#6B7FA3] mt-0.5">
                             {stat.sub}
                         </span>
                     </div>
@@ -176,7 +176,7 @@ export default function AboutPage() {
                         >
                             <item.icon size={18} />
                         </div>
-                        <span className="font-[DM_Sans] font-bold text-[11px] sm:text-[13px] text-[#1A2B6B] leading-tight">
+                        <span className="font-sans font-bold text-[11px] sm:text-[13px] text-[#1A2B6B] leading-tight">
                             {item.label}
                         </span>
                     </div>
@@ -186,17 +186,17 @@ export default function AboutPage() {
             {/* ── CORE MISSION & SLOGAN CARD ── */}
             <div className="rounded-[18px] sm:rounded-[20px] border-2 border-[#DDE8FF] bg-gradient-to-r from-[#F8FAFF] via-white to-[#EEF2FF] p-5 sm:p-8 mb-8 sm:mb-12 shadow-2xs">
                 <div className="max-w-[800px] mx-auto text-center space-y-3 sm:space-y-4">
-                    <span className="inline-block px-3 py-1 rounded-full bg-[#1A2B6B] text-white font-[DM_Sans] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#1A2B6B] text-white font-sans text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
                         Our Core Philosophy
                     </span>
                     <h2 className="font-display text-[20px] xs:text-[22px] sm:text-[30px] font-black text-[#1A2B6B] leading-tight">
                         &ldquo;We Don&apos;t Just Coach, We Care.&rdquo;
                     </h2>
-                    <p className="font-[DM_Sans] text-[13.5px] xs:text-[15px] sm:text-[17px] text-[#4B5563] font-medium leading-relaxed max-w-[720px] mx-auto">
+                    <p className="font-sans text-[13.5px] xs:text-[15px] sm:text-[17px] text-[#4B5563] font-medium leading-relaxed max-w-[720px] mx-auto">
                         &ldquo;Let&apos;s <span className="font-extrabold text-[#2563EB]">Code</span> a Better Career. Let&apos;s <span className="font-extrabold text-[#059669]">Cure</span> with Knowledge. Let&apos;s <span className="font-extrabold text-[#E11D48]">Care</span> for Better Tomorrow.&rdquo;
                     </p>
                     <div className="pt-1">
-                        <div className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-[#EEF2FF] text-[#3730A3] font-[DM_Sans] font-bold text-[12px] sm:text-[14px] border border-[#C7D2FE] max-w-full text-center">
+                        <div className="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-[#EEF2FF] text-[#3730A3] font-sans font-bold text-[12px] sm:text-[14px] border border-[#C7D2FE] max-w-full text-center">
                             <span>🎯 Our Mission: Empower Every Pharma Student To Build A Meaningful &amp; Successful Career.</span>
                         </div>
                     </div>
@@ -209,7 +209,7 @@ export default function AboutPage() {
                     <h2 className="font-display text-[22px] sm:text-[32px] font-black text-[#1A2B6B]">
                         Services &amp; Career Guidance We Offer
                     </h2>
-                    <p className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#6B7FA3]">
+                    <p className="font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
                         Comprehensive support for B.Pharm students from Semester 1 through industry placement
                     </p>
                 </div>
@@ -274,7 +274,7 @@ export default function AboutPage() {
                                     {s.title}
                                 </h3>
                             </div>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#4B5563] leading-relaxed">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#4B5563] leading-relaxed">
                                 {s.desc}
                             </p>
                         </div>
@@ -285,7 +285,7 @@ export default function AboutPage() {
             {/* ── SMART PREPARATION KNOWLEDGE HUB ── */}
             <div className="rounded-[20px] sm:rounded-[24px] bg-[#F8FAFF] border border-[#E0E8FF] p-5 sm:p-10 mb-10 sm:mb-14">
                 <div className="max-w-[700px] mb-6 sm:mb-8">
-                    <span className="text-[11px] sm:text-[12px] font-bold text-[#4C6EF5] uppercase tracking-wider font-[DM_Sans] block mb-1">
+                    <span className="text-[11px] sm:text-[12px] font-bold text-[#4C6EF5] uppercase tracking-wider font-sans block mb-1">
                         Smart Preparation. Strong Knowledge. Successful Interview.
                     </span>
                     <h2 className="font-display text-[20px] sm:text-[30px] font-black text-[#1A2B6B]">
@@ -335,7 +335,7 @@ export default function AboutPage() {
                                     {item.title}
                                 </h3>
                             </div>
-                            <p className="font-[DM_Sans] text-[12px] sm:text-[12.5px] text-[#4B5563] leading-relaxed">
+                            <p className="font-sans text-[12px] sm:text-[12.5px] text-[#4B5563] leading-relaxed">
                                 {item.desc}
                             </p>
                         </div>

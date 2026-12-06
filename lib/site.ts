@@ -7,7 +7,7 @@ export const SITE = {
         : "https://pharmacode.in",
     tagline: "Code • Cure • Care",
     description:
-        "Free B.Pharm & B.Pharmacy notes PDF and complete PCI syllabus for all 8 semesters (1st to 8th sem). Unit-wise study material & AI tutor — no login.",
+        "Free B.Pharm & B.Pharmacy unit-wise notes PDF for all 8 semesters (1st to 8th sem PCI syllabus). Subject-wise study material, practicals & GPAT prep.",
     twitter: "@pharmacode",
     ogImage: "/og-image.png",
     locale: "en_IN",

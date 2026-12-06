@@ -30,7 +30,7 @@ export function HomepageFaqs({ faqs }: HomepageFaqsProps) {
                 <h2 className="mb-2 font-display text-[26px] sm:text-[34px] font-black text-primary tracking-tight">
                     Frequently Asked Questions
                 </h2>
-                <p className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#6B7FA3]">
+                <p className="font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
                     Everything you need to know about B.Pharm NEP 2020 and PharmaCode resources
                 </p>
             </div>
@@ -81,7 +81,7 @@ export function HomepageFaqs({ faqs }: HomepageFaqsProps) {
                                 }}
                             >
                                 <div className="px-5 pb-5 pt-1">
-                                    <p className="font-[DM_Sans] text-[13px] sm:text-[14px] leading-[1.65] text-[#6B7FA3]">
+                                    <p className="font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#6B7FA3]">
                                         {faq.a}
                                     </p>
                                 </div>

@@ -50,7 +50,7 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                             {subject.code}
                         </span>
                         <span
-                            className="font-[DM_Sans] font-semibold text-[13px] sm:text-[14px] text-[#1A2B6B] leading-[1.4] min-w-0 group-hover:text-[#4C6EF5] transition-colors"
+                            className="font-sans font-semibold text-[13px] sm:text-[14px] text-[#1A2B6B] leading-[1.4] min-w-0 group-hover:text-[#4C6EF5] transition-colors"
                             style={{ wordBreak: "break-word" }}
                         >
                             {subject.name}
@@ -61,12 +61,12 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                 {/* Right: Badges, direct link icon, and accordion trigger */}
                 <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 pr-3 sm:pr-4">
                     {subject.highlight && (
-                        <span className="hidden xs:inline-flex items-center gap-0.5 font-[DM_Sans] text-[9px] sm:text-[10px] font-bold px-2 py-[3px] rounded-[5px] bg-[#FEF3C7] text-[#92400E] whitespace-nowrap leading-none">
+                        <span className="hidden xs:inline-flex items-center gap-0.5 font-sans text-[9px] sm:text-[10px] font-bold px-2 py-[3px] rounded-[5px] bg-[#FEF3C7] text-[#92400E] whitespace-nowrap leading-none">
                             <Star size={9} fill="currentColor" className="shrink-0" />
                             KEY
                         </span>
                     )}
-                    <span className="font-[DM_Sans] text-[11px] font-bold px-2 py-[3px] rounded-[7px] bg-[#F0F4FF] text-[#4C6EF5] whitespace-nowrap">
+                    <span className="font-sans text-[11px] font-bold px-2 py-[3px] rounded-[7px] bg-[#F0F4FF] text-[#4C6EF5] whitespace-nowrap">
                         {subject.credits}cr
                     </span>
 
@@ -113,16 +113,16 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                                 {/* Unit header — title + hours only */}
                                 <div className="flex items-center gap-2.5">
                                     <span
-                                        className="shrink-0 font-[DM_Sans] text-[9px] sm:text-[10px] font-black px-[7px] py-[3px] rounded-[5px] text-white"
+                                        className="shrink-0 font-sans text-[9px] sm:text-[10px] font-black px-[7px] py-[3px] rounded-[5px] text-white"
                                         style={{ background: semColor }}
                                     >
                                         {subject.type === "T" ? `U${i + 1}` : "•"}
                                     </span>
-                                    <span className="font-[DM_Sans] font-semibold text-[12px] sm:text-[13px] text-[#1A2B6B] leading-[1.45] flex-1">
+                                    <span className="font-sans font-semibold text-[12px] sm:text-[13px] text-[#1A2B6B] leading-[1.45] flex-1">
                                         {unit.title}
                                     </span>
                                     {unit.hours && (
-                                        <span className="shrink-0 font-[DM_Sans] text-[10px] text-[#9CA3AF] whitespace-nowrap">
+                                        <span className="shrink-0 font-sans text-[10px] text-[#9CA3AF] whitespace-nowrap">
                                             {unit.hours}
                                         </span>
                                     )}
@@ -137,7 +137,7 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                             href={SITE.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full sm:flex-1 min-h-[44px] py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
+                            className="w-full sm:flex-1 min-h-[44px] py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
                             style={{ background: semColor }}
                         >
                             <Smartphone size={14} />
@@ -146,7 +146,7 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                         {hasUnits && (
                             <Link
                                 href={`/syllabus/semester-${semNum}/${subject.slug}/`}
-                                className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-transparent transition-all duration-150 hover:opacity-80"
+                                className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-sans bg-transparent transition-all duration-150 hover:opacity-80"
                                 style={{ border: `1.5px solid ${semColor}`, color: semColor }}
                             >
                                 <ExternalLink size={13} />

@@ -48,13 +48,13 @@ const config: Config = {
                 },
             },
             fontFamily: {
-                display: ["Nunito", "ui-sans-serif", "system-ui", "sans-serif"],
-                sans: ["DM Sans", "ui-sans-serif", "system-ui", "sans-serif"],
-                mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+                display: ["var(--font-nunito)", "ui-sans-serif", "system-ui", "sans-serif"],
+                sans: ["var(--font-dm-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+                mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
 
                 // Add new display aliases if any files explicitly reference them
-                nunito: ["Nunito", "sans-serif"],
-                "dm-sans": ["DM Sans", "sans-serif"],
+                nunito: ["var(--font-nunito)", "sans-serif"],
+                "dm-sans": ["var(--font-dm-sans)", "sans-serif"],
             },
             boxShadow: {
                 card: "0 8px 24px rgba(76, 110, 245, 0.13)",

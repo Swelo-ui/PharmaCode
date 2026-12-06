@@ -69,6 +69,7 @@ export function Navbar() {
                         alt="PharmaCode logo"
                         width={50}
                         height={50}
+                        sizes="50px"
                         className="rounded-[12px] object-contain"
                         style={{ width: "50px", height: "50px" }}
                         priority

@@ -5,21 +5,23 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
-import { Download, FileText, Star, BookOpen, CheckCircle2, Smartphone } from "lucide-react";
+import { Download, FileText, Star, BookOpen, CheckCircle2 } from "lucide-react";
 import { getStoredPdfsAsync, type AdminPdf } from "@/lib/admin-store";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
     title: "B.Pharm Notes PDF Free — All 8 Semesters",
     description:
-        "Download free B.Pharm & B.Pharmacy unit-wise PDF notes for 1st to 8th sem (PCI syllabus). Pharmacology, Med Chem, HAP & Python notes without login.",
+        "Free B.Pharm & B.Pharmacy unit-wise notes PDF for 1st to 8th sem (PCI syllabus). Pharmacology, Med Chem, HAP, Analysis & Python study material.",
     keywords: [
         "B.Pharm notes PDF free download",
         "B Pharmacy notes PDF",
         "B.Pharm notes free download all semester",
-        "B.Pharm handwritten notes PDF",
+        "B.Pharm unit wise notes PDF download",
+        "B.Pharm subject wise notes",
+        "HAP Pharmaceutics Pharmacology notes PDF",
         "B.Pharm study material PDF",
         "PCI syllabus B.Pharm notes",
         "B.Pharm 1st sem notes PDF",
@@ -36,13 +38,12 @@ export const metadata: Metadata = {
         "B.Pharm Python programming notes",
         "biochemistry B.Pharm notes",
         "free pharmacy study material India",
-        "B.Pharm notes without login",
         "PCI NEP 2020 notes PDF",
     ],
     alternates: { canonical: absUrl("/notes/") },
     ...buildSocialMetadata({
         title: "B.Pharm Notes PDF Free — All 8 Semesters | PharmaCode",
-        description: "Download free B.Pharm & B.Pharmacy unit-wise PDF notes for all 8 semesters as per PCI syllabus — Sem 1 PDFs offline on Play Store with no login.",
+        description: "Download free B.Pharm & B.Pharmacy unit-wise PDF notes for all 8 semesters (1st to 8th sem PCI syllabus) with subject-wise study material & AI tutor.",
         path: "/notes/",
         imageAlt: "PharmaCode Free B.Pharm Notes PDF",
     }),
@@ -82,8 +83,8 @@ export default async function NotesPage() {
                 <Download size={28} strokeWidth={2.5} className="text-secondary shrink-0" />
                 B.Pharm Notes PDF — Free Download
             </h1>
-            <p className="fade-up fade-up-1 mb-7 font-[DM_Sans] text-[13px] sm:text-[14px] text-[#6B7FA3]">
-                Latest PCI Syllabus (NEP 2020) · All 8 Semesters · Verified PDF Kits · No login required
+            <p className="fade-up fade-up-1 mb-7 font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
+                Latest PCI Syllabus · 1st to 8th Semester · Unit-Wise PDF Notes &amp; Study Material
             </p>
 
             {/* Primary Sem 1 Play Store Banner */}
@@ -211,14 +212,8 @@ export default async function NotesPage() {
                                 </div>
                                 <div className="space-y-2.5">
                                     <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-[#9CA3AF]">
-                                        <span className="flex items-center gap-1">
-                                            <FileText size={11} strokeWidth={2} />
-                                            PDF · {s.units.length} Units
-                                        </span>
-                                        <span className="whitespace-nowrap flex items-center gap-1">
-                                            <Download size={11} strokeWidth={2} />
-                                            100% Free
-                                        </span>
+                                        <span>PDF · {s.units.length} Units</span>
+                                        <span className="whitespace-nowrap">100% Free</span>
                                     </div>
                                     <div className="flex flex-col gap-2">
                                         <a
@@ -228,7 +223,6 @@ export default async function NotesPage() {
                                             className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] py-2.5 px-3 text-[12px] font-bold text-white transition-all duration-150 hover:opacity-90 hover:shadow-sm active:scale-[0.98]"
                                             style={{ background: sem.color }}
                                         >
-                                            <Smartphone size={14} strokeWidth={2.5} />
                                             {sem.num === 1 ? "Get Sem 1 Notes on App" : "Download Notes on App"}
                                         </a>
                                         <Link

@@ -34,7 +34,7 @@ export function CopyEmailBox({
     return (
         <div className="rounded-[16px] bg-white border border-[#E0E8FF] p-4 sm:p-5 mb-4 shadow-sm text-center flex flex-col items-center justify-center gap-2.5">
             {label && (
-                <span className="font-[DM_Sans] text-[10px] sm:text-[11px] font-extrabold text-[#9CA3AF] uppercase tracking-wider">
+                <span className="font-sans text-[10px] sm:text-[11px] font-extrabold text-[#9CA3AF] uppercase tracking-wider">
                     {label}
                 </span>
             )}

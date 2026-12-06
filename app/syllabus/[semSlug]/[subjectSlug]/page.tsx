@@ -138,17 +138,17 @@ function UnitCard({
             {/* Unit header — number circle + title + hours pill */}
             <div className="px-4 sm:px-5 py-3 sm:py-3.5 flex items-center gap-3">
                 <div
-                    className="shrink-0 w-[30px] h-[30px] sm:w-[32px] sm:h-[32px] rounded-full flex items-center justify-center text-white font-[DM_Sans] font-black text-[11px] sm:text-[12px]"
+                    className="shrink-0 w-[30px] h-[30px] sm:w-[32px] sm:h-[32px] rounded-full flex items-center justify-center text-white font-sans font-black text-[11px] sm:text-[12px]"
                     style={{ background: semColor }}
                 >
                     {index + 1}
                 </div>
-                <span className="flex-1 font-[Nunito] font-bold text-[13px] sm:text-[15px] text-[#1A2B6B] leading-snug">
+                <span className="flex-1 font-display font-bold text-[13px] sm:text-[15px] text-[#1A2B6B] leading-snug">
                     {unit.title}
                 </span>
                 {unit.hours && (
                     <span
-                        className="shrink-0 font-[DM_Sans] text-[10px] sm:text-[11px] font-semibold px-2.5 py-[3px] rounded-full whitespace-nowrap"
+                        className="shrink-0 font-sans text-[10px] sm:text-[11px] font-semibold px-2.5 py-[3px] rounded-full whitespace-nowrap"
                         style={{ background: semBg, color: semColor }}
                     >
                         {unit.hours}
@@ -185,7 +185,7 @@ function UnitCard({
                                         style={{ background: isUpper ? semColor : "#64748B", minWidth: 5 }}
                                     />
                                     <span
-                                        className="font-[DM_Sans] text-[12px] sm:text-[13px] text-[#475569] leading-[1.65]"
+                                        className="font-sans text-[12px] sm:text-[13px] text-[#475569] leading-[1.65]"
                                         style={{ wordBreak: "break-word" }}
                                     >
                                         {prefix && (
@@ -208,7 +208,7 @@ function UnitCard({
                     href={SITE.playStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] text-[12px] sm:text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90 active:scale-[0.98]"
+                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] text-[12px] sm:text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90 active:scale-[0.98]"
                     style={{
                         background: semBg,
                         color: semColor,
@@ -303,7 +303,7 @@ export default function SubjectPage({
         },
         {
             q: `Where can I download ${subject.code} notes PDF for free?`,
-            a: `You can access free ${subject.code} ${subject.name} unit-wise syllabus and notes via PharmaCode and the official PharmaCode Android app on Google Play — no login required.`,
+            a: `You can access free ${subject.code} ${subject.name} unit-wise notes PDF, topic summaries, and complete PCI syllabus directly on PharmaCode and the official Android app on Google Play.`,
         },
     ]);
 
@@ -337,23 +337,23 @@ export default function SubjectPage({
                             {subject.code}
                         </span>
                         <span
-                            className="font-[DM_Sans] text-[10px] font-bold px-2 py-[3px] rounded-[6px]"
+                            className="font-sans text-[10px] font-bold px-2 py-[3px] rounded-[6px]"
                             style={{ background: sem.color, color: "#fff" }}
                         >
                             Semester {sem.num}
                         </span>
-                        <span className="font-[DM_Sans] text-[10px] font-semibold px-2 py-[3px] rounded-[6px] bg-white text-[#4B5563]"
+                        <span className="font-sans text-[10px] font-semibold px-2 py-[3px] rounded-[6px] bg-white text-[#4B5563]"
                             style={{ border: `1px solid ${sem.color}33` }}>
                             {subject.credits} credits
                         </span>
                         <span
-                            className="font-[DM_Sans] text-[10px] font-semibold px-2 py-[3px] rounded-[6px] bg-white text-[#4B5563]"
+                            className="font-sans text-[10px] font-semibold px-2 py-[3px] rounded-[6px] bg-white text-[#4B5563]"
                             style={{ border: `1px solid ${sem.color}33` }}
                         >
                             {tm.label}
                         </span>
                         {subject.highlight && (
-                            <span className="inline-flex items-center gap-1 font-[DM_Sans] text-[10px] font-bold px-2 py-[3px] rounded-[6px] bg-[#FEF3C7] text-[#92400E]">
+                            <span className="inline-flex items-center gap-1 font-sans text-[10px] font-bold px-2 py-[3px] rounded-[6px] bg-[#FEF3C7] text-[#92400E]">
                                 <Star size={9} fill="currentColor" className="shrink-0" />
                                 KEY SUBJECT
                             </span>
@@ -362,14 +362,14 @@ export default function SubjectPage({
 
                     {/* Subject title */}
                     <h1
-                        className="font-[Nunito] font-black text-[22px] sm:text-[26px] text-[#1A2B6B] leading-[1.2] mb-2"
+                        className="font-display font-black text-[22px] sm:text-[26px] text-[#1A2B6B] leading-[1.2] mb-2"
                         style={{ wordBreak: "break-word" }}
                     >
                         {subject.name}
                     </h1>
 
                     {/* Description line */}
-                    <p className="font-[DM_Sans] text-[13px] text-[#6B7FA3] leading-[1.6]">
+                    <p className="font-sans text-[13px] text-[#6B7FA3] leading-[1.6]">
                         Complete unit-wise syllabus for {subject.code} as per the PCI B.Pharm NEP 2020 curriculum
                         {` (Semester ${sem.num} — ${sem.label})`}.
                     </p>
@@ -381,7 +381,7 @@ export default function SubjectPage({
                         href={SITE.playStoreUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-white text-[14px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
+                        className="flex-1 min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-white text-[14px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
                         style={{ background: sem.color }}
                     >
                         <Smartphone size={16} />
@@ -391,7 +391,7 @@ export default function SubjectPage({
                     </a>
                     <a
                         href="#units"
-                        className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-[DM_Sans] bg-white transition-all duration-150 hover:shadow-sm"
+                        className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-sans bg-white transition-all duration-150 hover:shadow-sm"
                         style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                     >
                         <Download size={15} />
@@ -399,7 +399,7 @@ export default function SubjectPage({
                     </a>
                     <Link
                         href={`/syllabus/semester-${sem.num}/`}
-                        className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-[DM_Sans] bg-white transition-all duration-150 hover:shadow-sm"
+                        className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-sans bg-white transition-all duration-150 hover:shadow-sm"
                         style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                     >
                         <ArrowLeft size={15} />
@@ -410,7 +410,7 @@ export default function SubjectPage({
                 {/* ── SEO: Canonical URL display ───────────────── */}
                 <div className="flex items-center gap-2 mb-6 px-3 py-2 bg-[#F8FAFF] rounded-[8px] border border-[#E8EDFF]">
                     <Link2 size={13} className="text-[#9CA3AF] shrink-0" />
-                    <span className="font-[DM_Sans] text-[11px] text-[#9CA3AF]">URL:</span>
+                    <span className="font-sans text-[11px] text-[#9CA3AF]">URL:</span>
                     <code className="font-mono text-[10px] sm:text-[11px] text-[#4C6EF5] break-all">
                         {canonical}
                     </code>
@@ -421,7 +421,7 @@ export default function SubjectPage({
                     <div className="mb-6 rounded-[16px] p-5 bg-white border border-[#E8EDFF] shadow-sm">
                         <div className="flex items-center gap-2 mb-3">
                             <Target size={18} className="shrink-0" style={{ color: sem.color }} />
-                            <h2 className="font-[Nunito] font-extrabold text-[16px] sm:text-[18px] text-[#1A2B6B]">
+                            <h2 className="font-display font-extrabold text-[16px] sm:text-[18px] text-[#1A2B6B]">
                                 Course Objectives
                             </h2>
                         </div>
@@ -429,7 +429,7 @@ export default function SubjectPage({
                             {subject.objectives.map((obj, i) => (
                                 <li key={i} className="flex gap-2.5 items-start">
                                     <span className="shrink-0 mt-[7px] w-[6px] h-[6px] rounded-full" style={{ background: sem.color }} />
-                                    <span className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#374151] leading-[1.6]">
+                                    <span className="font-sans text-[13px] sm:text-[14px] text-[#374151] leading-[1.6]">
                                         {obj}
                                     </span>
                                 </li>
@@ -442,11 +442,11 @@ export default function SubjectPage({
                 {subject.units.length > 0 ? (
                     <section id="units">
                         <div className="flex items-center gap-3 mb-5">
-                            <h2 className="font-[Nunito] font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B]">
+                            <h2 className="font-display font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B]">
                                 Unit-wise Syllabus
                             </h2>
                             <span
-                                className="font-[DM_Sans] text-[11px] font-bold px-2.5 py-[3px] rounded-[6px] text-white"
+                                className="font-sans text-[11px] font-bold px-2.5 py-[3px] rounded-[6px] text-white"
                                 style={{ background: sem.color }}
                             >
                                 {subject.units.length} Units
@@ -475,10 +475,10 @@ export default function SubjectPage({
                         <div className="flex justify-center mb-3">
                             <ClipboardList size={36} className="text-[#9CA3AF]" />
                         </div>
-                        <p className="font-[Nunito] font-bold text-[15px] text-[#1A2B6B] mb-1">
+                        <p className="font-display font-bold text-[15px] text-[#1A2B6B] mb-1">
                             Detailed Syllabus Coming Soon
                         </p>
-                        <p className="font-[DM_Sans] text-[13px] text-[#6B7FA3]">
+                        <p className="font-sans text-[13px] text-[#6B7FA3]">
                             Check back shortly or download the notes PDF for full content.
                         </p>
                     </div>
@@ -498,13 +498,13 @@ export default function SubjectPage({
                     <div className="mt-8 rounded-[16px] p-5 sm:p-6 bg-white border border-[#E8EDFF] shadow-sm">
                         <div className="flex items-center gap-2 mb-4">
                             <BookOpen size={18} className="shrink-0" style={{ color: sem.color }} />
-                            <h2 className="font-[Nunito] font-extrabold text-[16px] sm:text-[18px] text-[#1A2B6B]">
+                            <h2 className="font-display font-extrabold text-[16px] sm:text-[18px] text-[#1A2B6B]">
                                 Recommended Textbooks &amp; References
                             </h2>
                         </div>
                         <ol className="flex flex-col gap-3 list-decimal list-inside">
                             {subject.references.map((ref, i) => (
-                                <li key={i} className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.6] break-words [overflow-wrap:anywhere]">
+                                <li key={i} className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.6] break-words [overflow-wrap:anywhere]">
                                     <span className="text-[#1F2937] font-medium">{ref}</span>
                                 </li>
                             ))}
@@ -516,11 +516,11 @@ export default function SubjectPage({
                 <div className="mt-6 rounded-[16px] px-4 py-4 sm:px-5 sm:py-5 bg-white border border-[#E8EDFF] shadow-sm">
                     <div className="flex items-center gap-2 mb-3">
                         <BookOpen size={17} className="shrink-0" style={{ color: sem.color }} />
-                        <h2 className="font-[Nunito] font-extrabold text-[15px] sm:text-[16px] text-[#1A2B6B]">
+                        <h2 className="font-display font-extrabold text-[15px] sm:text-[16px] text-[#1A2B6B]">
                             {subject.code} Curriculum Snapshot &amp; Exam Guide
                         </h2>
                     </div>
-                    <p className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.65] mb-3">
+                    <p className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.65] mb-3">
                         <strong>{subject.code} — {subject.name}</strong> is a{" "}
                         <strong>{subject.credits}-credit {tm.label.toLowerCase()}</strong> course in{" "}
                         <strong>B.Pharm Semester {sem.num}</strong> ({sem.label}) under the PCI NEP 2020 framework
@@ -540,7 +540,7 @@ export default function SubjectPage({
 
                 {/* ── Other subjects in this semester ──────────── */}
                 <div className="mt-8 mb-2">
-                    <h3 className="font-[Nunito] font-extrabold text-[17px] sm:text-[19px] text-[#1A2B6B] mb-3">
+                    <h3 className="font-display font-extrabold text-[17px] sm:text-[19px] text-[#1A2B6B] mb-3">
                         Other subjects in Semester {sem.num}
                     </h3>
                     {/* Grouped card — no gap between rows, divider lines only */}
@@ -564,7 +564,7 @@ export default function SubjectPage({
                                             {s.code}
                                         </span>
                                         {/* Mobile: truncate after ~28 chars; Desktop: full */}
-                                        <span className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#1A2B6B] leading-snug flex-1 min-w-0 truncate sm:whitespace-normal sm:overflow-visible">
+                                        <span className="font-sans text-[13px] sm:text-[14px] text-[#1A2B6B] leading-snug flex-1 min-w-0 truncate sm:whitespace-normal sm:overflow-visible">
                                             {s.name}
                                         </span>
                                     </Link>
@@ -585,7 +585,7 @@ export default function SubjectPage({
                             {prevSub ? (
                                 <Link
                                     href={`/syllabus/semester-${sem.num}/${prevSub.slug}/`}
-                                    className="flex-1 sm:flex-none flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-white transition-all hover:shadow-sm"
+                                    className="flex-1 sm:flex-none flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-sans bg-white transition-all hover:shadow-sm"
                                     style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                                 >
                                     <ChevronLeft size={15} />
@@ -597,7 +597,7 @@ export default function SubjectPage({
                             {nextSub ? (
                                 <Link
                                     href={`/syllabus/semester-${sem.num}/${nextSub.slug}/`}
-                                    className="flex-1 sm:flex-none flex items-center justify-end gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-white transition-all hover:shadow-sm"
+                                    className="flex-1 sm:flex-none flex items-center justify-end gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-sans bg-white transition-all hover:shadow-sm"
                                     style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                                 >
                                     <span className="truncate max-w-[120px] sm:max-w-[180px]">{nextSub.code}</span>
@@ -606,7 +606,7 @@ export default function SubjectPage({
                             ) : isLastTheory ? (
                                 <Link
                                     href={`/syllabus/semester-${sem.num}/`}
-                                    className="flex-1 sm:flex-none flex items-center justify-end gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-[DM_Sans] bg-white transition-all hover:shadow-sm"
+                                    className="flex-1 sm:flex-none flex items-center justify-end gap-2 px-3 sm:px-4 py-2.5 rounded-[10px] text-[12px] sm:text-[13px] font-semibold font-sans bg-white transition-all hover:shadow-sm"
                                     style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                                 >
                                     <span>All Sem {sem.num} Subjects</span>
@@ -621,7 +621,7 @@ export default function SubjectPage({
 
                 {/* ── Quick Jump Across All 8 Semesters ────────── */}
                 <div className="mt-8 rounded-[14px] border border-[#E8EDFF] bg-white p-4">
-                    <p className="font-[Nunito] text-[12px] font-extrabold uppercase tracking-wider text-[#6B7FA3] mb-2.5">
+                    <p className="font-display text-[12px] font-extrabold uppercase tracking-wider text-[#6B7FA3] mb-2.5">
                         Browse All B.Pharm Semesters (PCI NEP 2020)
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -629,7 +629,7 @@ export default function SubjectPage({
                             <Link
                                 key={s.num}
                                 href={`/syllabus/semester-${s.num}/`}
-                                className={`rounded-[8px] px-3 py-1.5 font-[DM_Sans] text-[12px] font-bold transition-colors ${
+                                className={`rounded-[8px] px-3 py-1.5 font-sans text-[12px] font-bold transition-colors ${
                                     s.num === sem.num
                                         ? "bg-[#1A2B6B] text-white"
                                         : "bg-[#F0F4FF] text-[#1A2B6B] hover:bg-[#DDE6FF]"

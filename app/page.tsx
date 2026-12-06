@@ -17,7 +17,7 @@ import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 export const metadata: Metadata = {
     title: "Free B.Pharm Notes PDF & PCI Syllabus | PharmaCode",
     description:
-        "Free B.Pharm & B.Pharmacy notes PDF for all 8 semesters (1st to 8th sem). Latest PCI syllabus, unit-wise study material & AI tutor — no login.",
+        "Download free B.Pharm & B.Pharmacy unit-wise notes PDF for 1st to 8th sem (PCI syllabus). Pharmacology, Pharmaceutics, HAP, Med Chem & GPAT prep.",
     alternates: { canonical: absUrl("/") },
     keywords: [
         "B.Pharm notes free download",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const FEATURES: [React.ElementType, string, string][] = [
     [Monitor, "Python & AI Built-In", "Dedicated pages for BP101T, BP301T, BP604T, BP703T, BP801T — the new-age subjects"],
     [BookOpen, "Unit-wise Breakdown", "Every subject split into 5 units with topic lists — perfect for exam and class prep"],
-    [Download, "100% Free Notes", "PDF notes for all 8 semesters — no login, no paywall, always free"],
+    [Download, "100% Free PDF Notes", "Unit-wise study material for all 8 semesters — Pharmacology, Med Chem, HAP & Python"],
     [Search, "SEO Optimized", "Every subject has its own Google-indexed URL — find anything instantly"],
     [Building2, "Internship Guides", "Dedicated pages for Semester 4 & 6 mandatory internships with report templates"],
     [Target, "GPAT Ready", "High-weightage topics marked — aligned with GPAT 2027 preparation strategy"],
@@ -63,7 +63,7 @@ const TICKER_ITEMS = [
     { tag: "NEP 2020", text: "B.Pharm syllabus now integrates Python, ML and AI from Semester 1 onwards", color: "#93C5FD" },
     { tag: "Study Tip", text: "Master unit headings first — over 60% of GPAT questions are framed from unit titles", color: "#6EE7B7" },
     { tag: "New Subject", text: "BP604T AI Applications in Pharmaceutical Sciences — Semester 6 key subject with QSAR and drug discovery", color: "#FCA5A5" },
-    { tag: "Free Notes", text: "Unit-wise PDF notes for all 8 semesters available on PharmaCode — no login, no paywall", color: "#FDE68A" },
+    { tag: "Free Notes", text: "Unit-wise B.Pharm PDF notes for all 8 semesters — Pharmacology, HAP, Med Chem & Python", color: "#FDE68A" },
     { tag: "Syllabus Change", text: "PCI NEP 2020 replaces old B.Pharm curriculum — new subjects include Biostatistics, ML, AI Ethics and Startups", color: "#C4B5FD" },
     { tag: "Study Tip", text: "Pharmacovigilance BP705T carries high weightage in exit exams and pharma job interviews", color: "#6EE7B7" },
     { tag: "New Subject", text: "BP101T Python Programming — mandatory for all B.Pharm students, covers Pandas, Matplotlib and NumPy", color: "#FCA5A5" },
@@ -131,7 +131,7 @@ export default function HomePage() {
                     {/* Live badge */}
                     <div className="fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-[5px] backdrop-blur-sm">
                         <span className="pulse-dot inline-block h-[7px] w-[7px] rounded-full bg-[#4ADE80]" />
-                        <span className="font-[DM_Sans] text-[11px] sm:text-[12px] font-medium text-[#C7D2FE]">
+                        <span className="font-sans text-[11px] sm:text-[12px] font-medium text-[#C7D2FE]">
                             Latest PCI B.Pharm Syllabus · NEP 2020 (2026 Batch)
                         </span>
                     </div>
@@ -150,6 +150,7 @@ export default function HomePage() {
                                     alt="PharmaCode — Free B.Pharm Notes & PCI Syllabus"
                                     width={92}
                                     height={92}
+                                    sizes="96px"
                                     className="rounded-[16px] object-contain w-[78px] h-[78px] sm:w-[96px] sm:h-[96px]"
                                     priority
                                 />
@@ -164,7 +165,7 @@ export default function HomePage() {
                         <span className="text-[#93C5FD]">&amp; PCI Syllabus</span>
                     </h1>
 
-                    <p className="fade-up fade-up-3 mb-2 font-[DM_Sans] text-[14px] sm:text-[16px] text-[#C7D2FE]">
+                    <p className="fade-up fade-up-3 mb-2 font-sans text-[14px] sm:text-[16px] text-[#C7D2FE]">
                         All 8 semesters unit-wise PDF notes · New 2026 curriculum (Python &amp; AI) · 100% Free
                     </p>
 
@@ -185,14 +186,14 @@ export default function HomePage() {
                     <div className="fade-up fade-up-4 flex flex-col xs:flex-row flex-wrap justify-center gap-3 mb-8 sm:mb-9 px-2 xs:px-0">
                         <Link
                             href="/syllabus/"
-                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-[14px] bg-white text-primary text-[14px] sm:text-[15px] font-bold font-[DM_Sans] shadow-lg transition-all duration-200 hover:bg-[#EEF2FF] active:scale-95"
+                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-[14px] bg-white text-primary text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#EEF2FF] active:scale-95"
                         >
                             <BookMarked size={17} strokeWidth={2.5} />
                             Explore Syllabus
                         </Link>
                         <Link
                             href="/notes/"
-                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-[DM_Sans] border border-white/30 backdrop-blur-sm transition-all duration-200 hover:bg-white/20 active:scale-95"
+                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-sans border border-white/30 backdrop-blur-sm transition-all duration-200 hover:bg-white/20 active:scale-95"
                         >
                             <FileDown size={17} strokeWidth={2} />
                             Free Notes
@@ -201,7 +202,7 @@ export default function HomePage() {
                             href={SITE.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#10B981] text-white text-[14px] sm:text-[15px] font-bold font-[DM_Sans] shadow-lg transition-all duration-200 hover:bg-[#059669] active:scale-95"
+                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#10B981] text-white text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#059669] active:scale-95"
                         >
                             <Smartphone size={17} strokeWidth={2.3} />
                             Sem 1 Free Notes App
@@ -215,7 +216,7 @@ export default function HomePage() {
                                 <div className="font-display text-[24px] sm:text-[30px] font-black text-white">
                                     {n}
                                 </div>
-                                <div className="font-[DM_Sans] text-[11px] sm:text-[12px] text-[#93C5FD]">{l}</div>
+                                <div className="font-sans text-[11px] sm:text-[12px] text-[#93C5FD]">{l}</div>
                             </div>
                         ))}
                     </div>
@@ -233,7 +234,7 @@ export default function HomePage() {
                     <h2 className="mb-2 font-display text-[26px] sm:text-[34px] font-black text-primary">
                         All 8 Semesters
                     </h2>
-                    <p className="font-[DM_Sans] text-[14px] sm:text-[15px] text-[#6B7FA3]">
+                    <p className="font-sans text-[14px] sm:text-[15px] text-[#6B7FA3]">
                         Tap any semester to see full subjects, units and download notes
                     </p>
                 </div>
@@ -252,7 +253,7 @@ export default function HomePage() {
                             <h3 className="font-display text-[20px] sm:text-[24px] font-black text-primary">
                                 Featured B.Pharm Subjects &amp; Free Notes
                             </h3>
-                            <p className="font-[DM_Sans] text-[13px] text-[#6B7FA3]">
+                            <p className="font-sans text-[13px] text-[#6B7FA3]">
                                 Explore unit-wise PCI NEP 2020 syllabus pages for key theory subjects
                             </p>
                         </div>
@@ -287,10 +288,10 @@ export default function HomePage() {
                                     {s.code}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <div className="font-[DM_Sans] text-[13px] font-bold text-primary group-hover:text-[#4C6EF5] truncate">
+                                    <div className="font-sans text-[13px] font-bold text-primary group-hover:text-[#4C6EF5] truncate">
                                         {s.name}
                                     </div>
-                                    <div className="font-[DM_Sans] text-[11px] text-[#9CA3AF]">
+                                    <div className="font-sans text-[11px] text-[#9CA3AF]">
                                         Semester {s.sem} · Free PDF Notes
                                     </div>
                                 </div>
@@ -318,7 +319,7 @@ export default function HomePage() {
                                 <div className="mb-1.5 font-display text-[14px] sm:text-[15px] font-extrabold text-primary">
                                     {t}
                                 </div>
-                                <div className="font-[DM_Sans] text-[12px] sm:text-[13px] leading-[1.6] text-[#6B7FA3]">
+                                <div className="font-sans text-[12px] sm:text-[13px] leading-[1.6] text-[#6B7FA3]">
                                     {d}
                                 </div>
                             </div>
@@ -335,7 +336,7 @@ export default function HomePage() {
                 <h2 className="fade-up mb-2 font-display text-[22px] sm:text-[28px] font-black text-white">
                     Jump to your Semester
                 </h2>
-                <p className="fade-up fade-up-1 mb-6 font-[DM_Sans] text-[13px] sm:text-[15px] text-[#C7D2FE]">
+                <p className="fade-up fade-up-1 mb-6 font-sans text-[13px] sm:text-[15px] text-[#C7D2FE]">
                     Tap any semester for units, notes and syllabus PDF
                 </p>
                 <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
@@ -374,12 +375,12 @@ export default function HomePage() {
                                         style={{ background: item.color }}
                                     />
                                     <span
-                                        className="font-[DM_Sans] text-[11px] sm:text-[12px] font-bold uppercase tracking-wider whitespace-nowrap"
+                                        className="font-sans text-[11px] sm:text-[12px] font-bold uppercase tracking-wider whitespace-nowrap"
                                         style={{ color: item.color }}
                                     >
                                         {item.tag}
                                     </span>
-                                    <span className="font-[DM_Sans] text-[12px] sm:text-[13px] text-[#C7D2FE] whitespace-nowrap">
+                                    <span className="font-sans text-[12px] sm:text-[13px] text-[#C7D2FE] whitespace-nowrap">
                                         {item.text}
                                     </span>
                                 </span>

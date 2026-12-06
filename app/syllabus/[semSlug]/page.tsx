@@ -132,12 +132,12 @@ export default function SemesterPage({
                     <div className="flex flex-wrap items-start sm:items-center justify-between gap-4">
                         <div className="min-w-0">
                             <div className="flex items-center gap-3 mb-1.5">
-                                <h1 className="font-[Nunito] font-black text-[22px] sm:text-[30px] text-[#1A2B6B] leading-tight">
+                                <h1 className="font-display font-black text-[22px] sm:text-[30px] text-[#1A2B6B] leading-tight">
                                     Semester {sem.num}
                                 </h1>
                             </div>
                             <p
-                                className="font-[DM_Sans] font-semibold text-[13px] sm:text-[14px] mb-1.5"
+                                className="font-sans font-semibold text-[13px] sm:text-[14px] mb-1.5"
                                 style={{ color: sem.color }}
                             >
                                 {sem.label}
@@ -158,12 +158,12 @@ export default function SemesterPage({
                                     style={{ border: `1px solid ${sem.color}33` }}
                                 >
                                     <div
-                                        className="font-[Nunito] font-black text-[18px] sm:text-[22px]"
+                                        className="font-display font-black text-[18px] sm:text-[22px]"
                                         style={{ color: sem.color }}
                                     >
                                         {v}
                                     </div>
-                                    <div className="font-[DM_Sans] text-[10px] sm:text-[11px] text-[#9CA3AF]">{l}</div>
+                                    <div className="font-sans text-[10px] sm:text-[11px] text-[#9CA3AF]">{l}</div>
                                 </div>
                             ))}
                         </div>
@@ -173,7 +173,7 @@ export default function SemesterPage({
                 {/* Tip banner */}
                 <div className="flex items-start gap-2.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-[10px] px-3 sm:px-4 py-2.5 mb-5">
                     <Lightbulb size={15} className="shrink-0 mt-[1px] text-[#92400E]" />
-                    <p className="font-[DM_Sans] text-[12px] sm:text-[13px] text-[#92400E] leading-[1.5]">
+                    <p className="font-sans text-[12px] sm:text-[13px] text-[#92400E] leading-[1.5]">
                         Click any subject to expand all units with detailed topic content from the official PCI NEP 2020 syllabus
                     </p>
                 </div>
@@ -186,7 +186,7 @@ export default function SemesterPage({
                 {/* ── Theory Subjects ──────────────────────────── */}
                 {theory.length > 0 && (
                     <section className="mb-6">
-                        <h2 className="font-[Nunito] font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B] mb-4">
+                        <h2 className="font-display font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B] mb-4">
                             <span className="bg-[#EEF2FF] text-[#3730A3] rounded-[8px] px-3 py-[3px] text-[12px] sm:text-[13px]">
                                 Theory Subjects
                             </span>
@@ -205,7 +205,7 @@ export default function SemesterPage({
                 {/* ── Practical & Electives ────────────────────── */}
                 {practicals.length > 0 && (
                     <section className="mb-6">
-                        <h2 className="font-[Nunito] font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B] mb-4">
+                        <h2 className="font-display font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B] mb-4">
                             <span className="bg-[#F0FDF4] text-[#14532D] rounded-[8px] px-3 py-[3px] text-[12px] sm:text-[13px]">
                                 Practical &amp; Electives
                             </span>
@@ -224,7 +224,7 @@ export default function SemesterPage({
                 {/* ── Internship ───────────────────────────────── */}
                 {internship.length > 0 && (
                     <section className="mb-6">
-                        <h2 className="font-[Nunito] font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B] mb-4">
+                        <h2 className="font-display font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B] mb-4">
                             <span className="bg-[#FFF7ED] text-[#92400E] rounded-[8px] px-3 py-[3px] text-[12px] sm:text-[13px] inline-flex items-center gap-1.5">
                                 <FlaskConical size={13} />
                                 Internship (Mandatory)
@@ -244,7 +244,7 @@ export default function SemesterPage({
                 {/* ── Research Project ─────────────────────────── */}
                 {research.length > 0 && (
                     <section className="mb-6">
-                        <h2 className="font-[Nunito] font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B] mb-4">
+                        <h2 className="font-display font-extrabold text-[18px] sm:text-[20px] text-[#1A2B6B] mb-4">
                             <span className="bg-[#FAF5FF] text-[#581C87] rounded-[8px] px-3 py-[3px] text-[12px] sm:text-[13px] inline-flex items-center gap-1.5">
                                 <Microscope size={13} />
                                 Research Project
@@ -263,25 +263,25 @@ export default function SemesterPage({
 
                 {/* ── Semester SEO Overview & FAQs ─────────────── */}
                 <section className="mt-10 rounded-[18px] border border-[#E8EDFF] bg-white p-5 sm:p-6 shadow-sm">
-                    <h2 className="font-[Nunito] font-black text-[18px] sm:text-[21px] text-[#1A2B6B] mb-2">
+                    <h2 className="font-display font-black text-[18px] sm:text-[21px] text-[#1A2B6B] mb-2">
                         B.Pharm {semSuffix} Semester ({sem.label}) — Curriculum &amp; Exam Guide
                     </h2>
-                    <p className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.7] mb-5">
+                    <p className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.7] mb-5">
                         Under the Pharmacy Council of India (PCI) NEP 2020 framework, <strong>B.Pharm Semester {sem.num}</strong> focuses on{" "}
                         <strong>{sem.label}</strong> with <strong>{sem.credits} total credits</strong> across{" "}
                         <strong>{sem.subjects.length} subjects</strong>. Tap any subject card above to view complete 5-unit topics, hours, course objectives, recommended textbooks, and direct Play Store app access for notes.
                     </p>
 
-                    <h3 className="font-[Nunito] font-extrabold text-[15px] sm:text-[17px] text-[#1A2B6B] mb-3">
+                    <h3 className="font-display font-extrabold text-[15px] sm:text-[17px] text-[#1A2B6B] mb-3">
                         Frequently Asked Questions — B.Pharm Semester {sem.num}
                     </h3>
                     <div className="space-y-3">
                         {semFaqs.map((faq, idx) => (
                             <div key={idx} className="rounded-[12px] border border-[#EEF2FF] bg-[#FAFBFF] p-4">
-                                <h4 className="font-[Nunito] text-[13px] sm:text-[14px] font-extrabold text-[#1A2B6B] mb-1">
+                                <h4 className="font-display text-[13px] sm:text-[14px] font-extrabold text-[#1A2B6B] mb-1">
                                     {faq.q}
                                 </h4>
-                                <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-[1.65]">
+                                <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-[1.65]">
                                     {faq.a}
                                 </p>
                             </div>
@@ -291,7 +291,7 @@ export default function SemesterPage({
 
                 {/* ── Quick Jump Across All 8 Semesters ────────── */}
                 <div className="mt-6 rounded-[14px] border border-[#E8EDFF] bg-white p-4">
-                    <p className="font-[Nunito] text-[12px] font-extrabold uppercase tracking-wider text-[#6B7FA3] mb-2.5">
+                    <p className="font-display text-[12px] font-extrabold uppercase tracking-wider text-[#6B7FA3] mb-2.5">
                         Jump to Any B.Pharm Semester
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -299,7 +299,7 @@ export default function SemesterPage({
                             <Link
                                 key={s.num}
                                 href={`/syllabus/semester-${s.num}/`}
-                                className={`rounded-[8px] px-3 py-1.5 font-[DM_Sans] text-[12px] font-bold transition-colors ${
+                                className={`rounded-[8px] px-3 py-1.5 font-sans text-[12px] font-bold transition-colors ${
                                     s.num === sem.num
                                         ? "bg-[#1A2B6B] text-white"
                                         : "bg-[#F0F4FF] text-[#1A2B6B] hover:bg-[#DDE6FF]"
@@ -316,7 +316,7 @@ export default function SemesterPage({
                     {prevSem ? (
                         <Link
                             href={`/syllabus/semester-${prevSem.num}/`}
-                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90"
+                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90"
                             style={{
                                 border: `1.5px solid ${prevSem.color}`,
                                 background: prevSem.bg,
@@ -332,7 +332,7 @@ export default function SemesterPage({
                     {nextSem ? (
                         <Link
                             href={`/syllabus/semester-${nextSem.num}/`}
-                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] text-[13px] font-bold font-[DM_Sans] transition-all duration-150 hover:opacity-90"
+                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90"
                             style={{
                                 border: `1.5px solid ${nextSem.color}`,
                                 background: nextSem.bg,

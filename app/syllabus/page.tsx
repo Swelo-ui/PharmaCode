@@ -70,7 +70,7 @@ export default function SyllabusPage() {
         },
         {
             q: "Where can I download B.Pharm NEP 2020 notes for free?",
-            a: "PharmaCode provides free unit-wise B.Pharm notes PDF for all 8 semesters as per PCI NEP 2020 syllabus. No login or registration required. Visit the Notes section on PharmaCode for all subject PDFs.",
+            a: "PharmaCode provides free unit-wise B.Pharm & B.Pharmacy notes PDF for all 8 semesters as per the latest PCI syllabus. Browse by semester or subject on the Notes page to access PDFs and study material.",
         },
         {
             q: "What subjects are there in B.Pharm Semester 1 NEP 2020?",
@@ -88,7 +88,7 @@ export default function SyllabusPage() {
             <h1 className="fade-up mb-2.5 font-display text-[26px] sm:text-[36px] font-black text-primary leading-tight">
                 B.Pharm Complete Syllabus — PCI 8 Semesters
             </h1>
-            <p className="fade-up fade-up-1 mb-7 max-w-[600px] font-[DM_Sans] text-[14px] sm:text-[15px] text-[#6B7FA3]">
+            <p className="fade-up fade-up-1 mb-7 max-w-[600px] font-sans text-[14px] sm:text-[15px] text-[#6B7FA3]">
                 Latest PCI curriculum (NEP 2020 · 2026 Batch) · 8 Semesters · {TOTAL_CREDITS} Total Credits ·
                 Python, ML &amp; AI integrated from Semester 1
             </p>
@@ -102,7 +102,7 @@ export default function SyllabusPage() {
                         style={{ background: bg, minWidth: "clamp(72px, 18vw, 88px)" }}
                     >
                         <div className="font-display text-[18px] sm:text-[22px] font-black" style={{ color: c }}>{n}</div>
-                        <div className="font-[DM_Sans] text-[10px] sm:text-[11px] text-[#9CA3AF]">{l}</div>
+                        <div className="font-sans text-[10px] sm:text-[11px] text-[#9CA3AF]">{l}</div>
                     </div>
                 ))}
             </div>
@@ -126,7 +126,7 @@ export default function SyllabusPage() {
                 <h2 className="font-display text-[20px] sm:text-[24px] font-black text-primary mb-1.5">
                     Complete B.Pharm Subject Directory (All {TOTAL_SUBJECTS} Subjects)
                 </h2>
-                <p className="font-[DM_Sans] text-[13px] text-[#6B7FA3] mb-6">
+                <p className="font-sans text-[13px] text-[#6B7FA3] mb-6">
                     Direct links to every theory, practical, elective, internship, and research syllabus page across Semesters 1 to 8.
                 </p>
 
@@ -141,7 +141,7 @@ export default function SyllabusPage() {
                                     Semester {sem.num} — {sem.label}
                                 </Link>
                                 <span
-                                    className="rounded-full px-2.5 py-0.5 font-[DM_Sans] text-[11px] font-bold"
+                                    className="rounded-full px-2.5 py-0.5 font-sans text-[11px] font-bold"
                                     style={{ background: sem.bg, color: sem.color }}
                                 >
                                     {sem.subjects.length} Subjects · {sem.credits} Credits
@@ -160,7 +160,7 @@ export default function SyllabusPage() {
                                         >
                                             {sub.code}
                                         </span>
-                                        <span className="font-[DM_Sans] text-[12.5px] font-semibold text-[#1A2B6B] leading-snug line-clamp-1">
+                                        <span className="font-sans text-[12.5px] font-semibold text-[#1A2B6B] leading-snug line-clamp-1">
                                             {sub.name}
                                         </span>
                                     </Link>

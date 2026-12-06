@@ -40,7 +40,7 @@ export default function TermsPage() {
                         <h1 className="font-display text-[22px] sm:text-[30px] font-black text-[#1A2B6B] leading-tight">
                             Terms of Service &amp; Academic Disclaimer
                         </h1>
-                        <p className="font-[DM_Sans] text-[11.5px] sm:text-[12px] text-[#9CA3AF]">
+                        <p className="font-sans text-[11.5px] sm:text-[12px] text-[#9CA3AF]">
                             Effective Date: September 2026 | Application: PharmaCode (com.pharmacode.bpharm) | Google Play 2026 Compliant
                         </p>
                     </div>
@@ -54,10 +54,10 @@ export default function TermsPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-black text-[#92400E] mb-1.5 uppercase tracking-wide">
                                 Critical Medical &amp; Clinical Practice Disclaimer
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#78350F] leading-relaxed mb-2">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#78350F] leading-relaxed mb-2">
                                 <strong>PharmaCode is strictly an educational learning companion for pharmacy college students and faculty.</strong>
                             </p>
-                            <ul className="list-disc pl-5 font-[DM_Sans] text-[12px] sm:text-[12.5px] text-[#78350F] space-y-1">
+                            <ul className="list-disc pl-5 font-sans text-[12px] sm:text-[12.5px] text-[#78350F] space-y-1">
                                 <li><strong>No Clinical Diagnosis or Medical Advice:</strong> All materials—including drug classifications, mechanisms of action, pharmacokinetics, adverse drug reactions, contraindications, and laboratory procedures—are published exclusively for academic preparation under the PCI B.Pharm NEP 2020 curriculum and national competitive exams (GPAT/NIPER).</li>
                                 <li><strong>Never for Patient Treatment:</strong> The application does NOT provide clinical diagnosis, medical therapy guidelines, or commercial prescription dispensing instructions. Never use educational content for clinical self-medication or real-world emergency care.</li>
                                 <li><strong>Official Reference Mandate:</strong> Licensed practitioners and healthcare professionals must always consult certified medical specialists and authorized national pharmacopoeias (Indian Pharmacopoeia, British Pharmacopoeia, United States Pharmacopeia) for patient care.</li>
@@ -76,7 +76,7 @@ export default function TermsPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 1. Educational Purpose &amp; Academic Scope
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
                                 PharmaCode delivers syllabus outlines, unit-wise notes, and reference materials aligned with the Pharmacy Council of India (PCI) Bachelor of Pharmacy curriculum under the National Education Policy (NEP 2020). Materials are provided to facilitate non-commercial study and collegiate exam revision.
                             </p>
                         </div>
@@ -91,10 +91,10 @@ export default function TermsPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 2. PharmaHelper AI Tutor — Terms &amp; Limitations
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-2">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-2">
                                 PharmaHelper utilizes neural inference models (Groq, Google Gemini, NVIDIA NIM) to help students grasp pharmaceutical concepts:
                             </p>
-                            <ul className="list-disc pl-5 font-[DM_Sans] text-[12px] sm:text-[12.5px] text-[#6B7FA3] space-y-1">
+                            <ul className="list-disc pl-5 font-sans text-[12px] sm:text-[12.5px] text-[#6B7FA3] space-y-1">
                                 <li><strong>Educational Guidance Only:</strong> AI outputs are synthesized automatically to clarify concepts, offer study summaries, and answer syllabus questions.</li>
                                 <li><strong>Student Responsibility to Cross-Verify:</strong> AI models may occasionally generate imperfect outputs or outdated chemical nomenclature. Students must cross-verify all mathematical calculations, drug dosages, and chemical structures with standard textbooks (e.g., K.D. Tripathi, Lachman &amp; Lieberman, Remington) and university guidelines.</li>
                                 <li><strong>No Commercial Training:</strong> Chat prompts are confidential and are never used to train public foundation AI models.</li>
@@ -111,10 +111,10 @@ export default function TermsPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 3. Acceptable Fair Use &amp; Intellectual Property
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-2">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-2">
                                 All curriculum structures reflect the open public framework of the Pharmacy Council of India (PCI). User notes and study guides are provided for individual, non-commercial educational study.
                             </p>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
                                 You agree not to reverse-engineer, decompile, extract private API secrets from the application bundle, or employ automated scrapers to harvest study materials.
                             </p>
                         </div>
@@ -129,7 +129,7 @@ export default function TermsPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 4. Disclaimer of Warranties &amp; Limitation of Liability
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed">
                                 PharmaCode is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis without warranties of any kind. PharmaCode, its developers, and contributors shall not be held liable for any direct, indirect, or consequential damages resulting from academic exam outcomes or clinical misinterpretation of educational study notes.
                             </p>
                         </div>
@@ -144,7 +144,7 @@ export default function TermsPage() {
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
                                 5. Developer Contact &amp; Legal Inquiries
                             </h2>
-                            <p className="font-[DM_Sans] text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
                                 For any inquiries regarding these Terms of Service or academic licensing, please contact us directly:<br />
                                 <strong>Developer:</strong> PharmaCode Team<br />
                                 <strong>Email:</strong> <a href="mailto:pharmacode.connect@gmail.com" className="text-[#2563EB] hover:underline font-semibold">pharmacode.connect@gmail.com</a><br />

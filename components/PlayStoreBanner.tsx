@@ -42,7 +42,7 @@ const BANNER_CONTENT: Record<Exclude<BannerVariant, "compact">, BannerContent> =
             { code: "BP105T", label: "Pharmacognosy" },
             { code: "BP106T", label: "Inorganic Chem" },
         ],
-        features: ["Offline PDF Reader", "No Login Required", "100% Free Sem 1 Notes"],
+        features: ["Offline PDF Reader", "1st–8th Sem PCI Syllabus", "100% Free Sem 1 Notes"],
         secondaryHref: "/syllabus/semester-1/",
         secondaryLabel: "View Sem 1 Syllabus",
         posterSrc: "/pic1.png",
@@ -136,7 +136,7 @@ export function PlayStoreBanner({
                                 ? `Get ${subjectCode} Free Notes & AI Tutor on PharmaCode App`
                                 : "For Semester 1 Free Notes — Download PharmaCode App on Play Store"}
                         </h3>
-                        <p className="font-[DM_Sans] text-[12px] sm:text-[13px] text-[#C7D2FE]">
+                        <p className="font-sans text-[12px] sm:text-[13px] text-[#C7D2FE]">
                             All 30 Semester 1 unit PDFs (BP101T–BP106T) offline + PharmaHelper AI tutor — 100% free.
                         </p>
                     </div>
@@ -144,7 +144,7 @@ export function PlayStoreBanner({
                         href={SITE.playStoreUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 font-[DM_Sans] text-[13px] font-bold text-[#0F1D5C] shadow-md transition-all hover:bg-[#EEF2FF] active:scale-95"
+                        className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#0F1D5C] shadow-md transition-all hover:bg-[#EEF2FF] active:scale-95"
                     >
                         <GooglePlayIcon className="w-4 h-4 shrink-0" />
                         Download on Google Play
@@ -184,7 +184,7 @@ export function PlayStoreBanner({
                         <span className="text-[#FCA5A5]">{content.titlePink}</span>
                     </h2>
 
-                    <p className="font-[DM_Sans] text-[13px] sm:text-[15.5px] text-[#C7D2FE] leading-relaxed max-w-[580px]">
+                    <p className="font-sans text-[13px] sm:text-[15.5px] text-[#C7D2FE] leading-relaxed max-w-[580px]">
                         {content.description}
                     </p>
 
@@ -196,7 +196,7 @@ export function PlayStoreBanner({
                                 className="inline-flex items-center gap-1 rounded-[8px] bg-white/10 border border-white/15 px-2.5 py-1 font-mono text-[10.5px] sm:text-[11px] font-semibold text-white max-w-full"
                             >
                                 <span className="text-[#93C5FD]">{pill.code}</span>
-                                <span className="font-[DM_Sans] text-[#E0E7FF]">· {pill.label}</span>
+                                <span className="font-sans text-[#E0E7FF]">· {pill.label}</span>
                             </span>
                         ))}
                     </div>
@@ -217,7 +217,7 @@ export function PlayStoreBanner({
                             href={SITE.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-[DM_Sans] font-bold text-[13px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-95 text-center"
+                            className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-sans font-bold text-[13px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-95 text-center"
                         >
                             <GooglePlayIcon className="w-5 h-5 shrink-0" />
                             <span>Download App on Google Play</span>
@@ -225,7 +225,7 @@ export function PlayStoreBanner({
                         {content.secondaryHref.startsWith("#") ? (
                             <a
                                 href={content.secondaryHref}
-                                className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-[DM_Sans] font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center gap-2 active:scale-95 text-center"
+                                className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-sans font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center gap-2 active:scale-95 text-center"
                             >
                                 <span>{content.secondaryLabel}</span>
                                 <ArrowRight size={15} className="shrink-0" />
@@ -233,7 +233,7 @@ export function PlayStoreBanner({
                         ) : (
                             <Link
                                 href={content.secondaryHref}
-                                className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-[DM_Sans] font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center gap-2 active:scale-95 text-center"
+                                className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-sans font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center gap-2 active:scale-95 text-center"
                             >
                                 <span>{content.secondaryLabel}</span>
                                 <ArrowRight size={15} className="shrink-0" />

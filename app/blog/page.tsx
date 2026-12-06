@@ -153,7 +153,7 @@ export default function BlogPage() {
                 <PenLine size={28} strokeWidth={2.5} className="text-secondary shrink-0" />
                 PharmaCode Blog
             </h1>
-            <p className="fade-up fade-up-1 mb-7 font-[DM_Sans] text-[13px] sm:text-[14px] text-[#6B7FA3]">
+            <p className="fade-up fade-up-1 mb-7 font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
                 Study guides, career tips, syllabus analysis and more
             </p>
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import {
   verifySessionToken,
   getStoredPdfsAsync,
@@ -46,6 +47,7 @@ export async function POST(req: NextRequest) {
     // Direct deletion fallback via POST
     if (body._action === 'delete' && body.id) {
       const deleted = await deletePdf(body.id);
+      revalidatePath('/notes/');
       return NextResponse.json({ success: deleted });
     }
 
@@ -90,6 +92,7 @@ export async function POST(req: NextRequest) {
       description: description ? description.trim() : undefined,
     });
 
+    revalidatePath('/notes/');
     return NextResponse.json({
       success: true,
       message: 'Study PDF added and published successfully!',
@@ -130,6 +133,7 @@ export async function DELETE(req: NextRequest) {
   }
 
   const deleted = await deletePdf(id);
+  revalidatePath('/notes/');
   return NextResponse.json({ success: deleted });
 }
 
@@ -161,6 +165,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'PDF not found.' }, { status: 404 });
     }
 
+    revalidatePath('/notes/');
     return NextResponse.json({
       success: true,
       message: 'PDF updated successfully!',
