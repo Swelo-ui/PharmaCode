@@ -10,7 +10,7 @@ import {
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
-import { absUrl, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { faqSchema } from "@/lib/schema";
 import {
     Download,
@@ -64,12 +64,12 @@ export async function generateMetadata({
             `PCI NEP 2020 ${subject.name}`,
         ],
         alternates: { canonical },
-        openGraph: {
-            title: `${subject.code} ${subject.name} Notes | PharmaCode`,
-            description: `Free PDF notes for ${subject.code} — ${subject.units.length} units, B.Pharm Sem ${sem.num}, NEP 2020.`,
-            url: canonical,
-            images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: `${subject.code} ${subject.name} Notes` }],
-        },
+        ...buildSocialMetadata({
+            title: `${subject.code} ${subject.name} Notes & Syllabus | PharmaCode`,
+            description: `Free PDF notes and ${subject.units.length}-module PCI NEP 2020 syllabus for ${subject.code} (${subject.name}), B.Pharm Semester ${sem.num} (${subject.credits} credits).`,
+            path: `/syllabus/semester-${sem.num}/${subject.slug}/`,
+            imageAlt: `${subject.code} ${subject.name} Notes`,
+        }),
     };
 }
 

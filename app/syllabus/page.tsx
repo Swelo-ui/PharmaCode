@@ -5,7 +5,7 @@ import { SemCard } from "@/components/SemCard";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const metadata: Metadata = {
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
         "GPAT syllabus B.Pharm",
     ],
     alternates: { canonical: absUrl("/syllabus/") },
-    openGraph: {
+    ...buildSocialMetadata({
         title: "B.Pharm Complete Syllabus NEP 2020 — All 8 Semesters | PharmaCode",
-        description: `All ${TOTAL_SUBJECTS}+ subjects · ${TOTAL_CREDITS} credits · Python & AI integrated · Free notes PDF`,
-        url: absUrl("/syllabus/"),
-        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "PharmaCode B.Pharm NEP 2020 Syllabus" }],
-    },
+        description: `All ${TOTAL_SUBJECTS}+ PCI NEP 2020 B.Pharm subjects across 8 semesters (${TOTAL_CREDITS} credits) with Python, Machine Learning, AI & free unit notes.`,
+        path: "/syllabus/",
+        imageAlt: "PharmaCode B.Pharm NEP 2020 Syllabus",
+    }),
 };
 
 const STATS: [string, string, string, string][] = [

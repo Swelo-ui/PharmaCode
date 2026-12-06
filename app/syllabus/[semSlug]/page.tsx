@@ -7,7 +7,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { semesterCourseSchema, faqSchema, itemListSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, buildSocialMetadata } from "@/lib/site";
 import {
     ChevronLeft,
     ChevronRight,
@@ -47,12 +47,12 @@ export async function generateMetadata({
             ...sem.subjects.filter(s=>s.type==="T").map(s=>`${s.name} notes`),
         ],
         alternates: { canonical },
-        openGraph: {
-            title: `B.Pharm Semester ${sem.num} Syllabus NEP 2020 | PharmaCode`,
-            description: `${sem.subjects.length} subjects · ${sem.credits} credits · Free notes PDF`,
-            url: canonical,
-            images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: `PharmaCode B.Pharm Semester ${sem.num} Syllabus` }],
-        },
+        ...buildSocialMetadata({
+            title: `B.Pharm Semester ${sem.num} (${semSuffix} Sem) Syllabus NEP 2020 | PharmaCode`,
+            description: `Complete B.Pharm Semester ${sem.num} (${sem.label}) syllabus as per PCI NEP 2020 — ${sem.subjects.length} subjects, ${sem.credits} credits, unit-wise topics and free notes PDF.`,
+            path: `/syllabus/semester-${sem.num}/`,
+            imageAlt: `PharmaCode B.Pharm Semester ${sem.num} Syllabus`,
+        }),
     };
 }
 

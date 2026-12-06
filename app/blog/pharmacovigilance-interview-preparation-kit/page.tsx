@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { ProtectedDemoGrid } from "@/components/ProtectedDemoGrid";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
@@ -37,12 +37,14 @@ export const metadata: Metadata = {
         "PV career preparation",
         "good pharmacovigilance practices",
     ],
-    openGraph: {
+    ...buildSocialMetadata({
         title: "Pharmacovigilance Complete Guide & Interview Preparation Kit — PharmaCode",
         description: "44-page structured PDF covering PV fundamentals to interview preparation. Built for B.Pharm/M.Pharm students & freshers.",
-        url: absUrl("/blog/pharmacovigilance-interview-preparation-kit/"),
-        images: [{ url: absUrl("/blog/pv-kit/pharmacode-services.jpeg"), width: 1200, height: 630, alt: "PharmaCode PV Guide" }],
-    },
+        path: "/blog/pharmacovigilance-interview-preparation-kit/",
+        imagePath: "/blog/pv-kit/pharmacode-services.jpeg",
+        imageAlt: "PharmaCode PV Guide",
+        type: "article",
+    }),
 };
 
 const LINKEDIN_POST_URL = "https://www.linkedin.com/posts/pharmacode-edu_pharmacovigilance-pharmajobs-pharmacareers-activity-7491846601469173760-IEc3?utm_source=share&utm_medium=member_android&rcm=ACoAAFJJusgB3neGi-tKhJzWlgrA6W4nkyJxXH4";

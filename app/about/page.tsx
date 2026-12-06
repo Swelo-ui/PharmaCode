@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { breadcrumbSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, buildSocialMetadata } from "@/lib/site";
 import {
     Sparkles, ShieldCheck, Compass, FileCheck2,
     Briefcase, GraduationCap, ArrowRight,
@@ -27,12 +27,12 @@ export const metadata: Metadata = {
         "QA QC pharmacy jobs India",
         "PCI NEP 2020 free study material",
     ],
-    openGraph: {
+    ...buildSocialMetadata({
         title: "About PharmaCode — Code · Cure · Care",
-        description: "Your Career. Our Guidance. Real Opportunities. Empowering B.Pharm Students & Graduates.",
-        url: absUrl("/about/"),
-        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "PharmaCode Career Guidance & Notes" }],
-    },
+        description: "Your Career. Our Guidance. Real Opportunities. Empowering B.Pharm students and graduates with free NEP 2020 study notes and career support.",
+        path: "/about/",
+        imageAlt: "PharmaCode Career Guidance & Notes",
+    }),
 };
 
 export default function AboutPage() {

@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { SEMESTERS, TOTAL_CREDITS, TOTAL_SUBJECTS } from "@/lib/syllabus";
 import { SemCard } from "@/components/SemCard";
-import { SITE, absUrl } from "@/lib/site";
+import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import {
     Monitor, BookOpen, Download, Search, Building2, Target,
     BookMarked, FileDown, Smartphone,
@@ -34,12 +34,12 @@ export const metadata: Metadata = {
         "pharmacy study material download",
         "GPAT preparation notes free",
     ],
-    openGraph: {
+    ...buildSocialMetadata({
         title: "PharmaCode — Free B.Pharm Notes & NEP 2020 Syllabus",
-        description: "Unit-wise B.Pharm notes with Python & AI. Free PDF for all 8 semesters — no login, no paywall.",
-        url: absUrl("/"),
-        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "PharmaCode — B.Pharm NEP 2020 Syllabus Free Notes" }],
-    },
+        description: "Unit-wise B.Pharm notes with Python & AI. Free Semester 1 PDFs on Play Store and complete 8-semester PCI NEP 2020 syllabus.",
+        path: "/",
+        imageAlt: "PharmaCode — B.Pharm NEP 2020 Syllabus Free Notes",
+    }),
 };
 
 

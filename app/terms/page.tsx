@@ -2,7 +2,7 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { CopyEmailBox } from "@/components/CopyEmailBox";
 import { FileText, AlertTriangle, BookOpen, Bot, ShieldAlert, Scale, Mail } from "lucide-react";
 
@@ -12,12 +12,12 @@ export const metadata: Metadata = {
         "Terms of Service, acceptable use policy, and critical medical and academic disclaimers for PharmaCode and the PharmaHelper AI study tutor.",
     alternates: { canonical: absUrl("/terms/") },
     keywords: ["PharmaCode terms of service", "medical disclaimer pharmacy app", "Google Play 2026 compliance", "B.Pharm study terms"],
-    openGraph: {
-        title: "Terms of Service — PharmaCode",
-        description: "PCI B.Pharm NEP 2020 educational study terms and medical disclaimer.",
-        url: absUrl("/terms/"),
-        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "Terms of Service PharmaCode" }],
-    },
+    ...buildSocialMetadata({
+        title: "Terms of Service & Academic Disclaimer — PharmaCode",
+        description: "PCI B.Pharm NEP 2020 educational study terms, acceptable use policy, and critical medical disclaimers for PharmaCode.",
+        path: "/terms/",
+        imageAlt: "Terms of Service PharmaCode",
+    }),
 };
 
 export default function TermsPage() {

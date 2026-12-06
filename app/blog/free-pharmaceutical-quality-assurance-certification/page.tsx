@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, articleSchema } from "@/lib/schema";
-import { absUrl, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { Smartphone } from "lucide-react";
 import { MiniQuizCheck, LinkedInMentorshipWidget } from "./InteractiveWidgets";
 import {
@@ -34,12 +34,14 @@ export const metadata: Metadata = {
         "QA freshers interview preparation",
         "PharmaCode free courses",
     ],
-    openGraph: {
+    ...buildSocialMetadata({
         title: "Free Pharmaceutical Quality Assurance (QA) Certification Course — Pharma Lesson",
         description: "Master Pharmaceutical QA fundamentals (GMP, ALCOA+, IPQC, CAPA, Audits), score 80%+ on the final assessment, and download your free verified certificate.",
-        url: absUrl("/blog/free-pharmaceutical-quality-assurance-certification/"),
-        images: [{ url: absUrl("/blog/free-qa-course/pharma-lesson-masterclass.png"), width: 1200, height: 630, alt: "Pharma Lesson Masterclass Pharmaceutical QA" }],
-    },
+        path: "/blog/free-pharmaceutical-quality-assurance-certification/",
+        imagePath: "/blog/free-qa-course/pharma-lesson-masterclass.png",
+        imageAlt: "Pharma Lesson Masterclass Pharmaceutical QA",
+        type: "article",
+    }),
 };
 
 const PHARMA_LESSON_QA_URL = "https://courses.pharmalesson.com/courses/introduction-to-pharmaceutical-quality-assurance/";

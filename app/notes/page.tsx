@@ -4,7 +4,7 @@ import { SEMESTERS } from "@/lib/syllabus";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
-import { absUrl, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { Download, FileText, Star, BookOpen, CheckCircle2, Smartphone } from "lucide-react";
 import { getStoredPdfsAsync, type AdminPdf } from "@/lib/admin-store";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
@@ -37,12 +37,12 @@ export const metadata: Metadata = {
         "PCI NEP 2020 notes PDF",
     ],
     alternates: { canonical: absUrl("/notes/") },
-    openGraph: {
+    ...buildSocialMetadata({
         title: "B.Pharm Notes PDF Free Download — All Semesters | PharmaCode",
-        description: "Free B.Pharm PDF notes for all 8 semesters. PCI NEP 2020 syllabus. No login required.",
-        url: absUrl("/notes/"),
-        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "PharmaCode Free B.Pharm Notes PDF" }],
-    },
+        description: "Free B.Pharm unit-wise PDF notes for all 8 semesters as per PCI NEP 2020 syllabus — Sem 1 PDFs offline on Play Store with no login required.",
+        path: "/notes/",
+        imageAlt: "PharmaCode Free B.Pharm Notes PDF",
+    }),
 };
 
 export default async function NotesPage() {

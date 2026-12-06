@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
     FAQAccordion,
@@ -45,20 +45,14 @@ export const metadata: Metadata = {
         "ICH CTD modules",
         "MAA FDA EMA comparison",
     ],
-    openGraph: {
+    ...buildSocialMetadata({
         title: "Regulatory Affairs (RA) Complete Guide — PharmaCode",
-        description:
-            "20-section structured PDF covering CDSCO, CTD, eCTD, NDA, MAA, career roadmap and interview preparation. Built for pharmacy students & freshers.",
-        url: absUrl("/blog/regulatory-affairs-complete-guide/"),
-        images: [
-            {
-                url: "https://res.cloudinary.com/dhf7udqhi/image/upload/v1788238873/48909edc-90b9-4e4f-ae81-64c3dd81a507.png",
-                width: 1200,
-                height: 630,
-                alt: "PharmaCode RA Complete Guide",
-            },
-        ],
-    },
+        description: "20-section structured PDF covering CDSCO, CTD, eCTD, NDA, MAA, career roadmap and interview preparation. Built for pharmacy students & freshers.",
+        path: "/blog/regulatory-affairs-complete-guide/",
+        imagePath: "https://res.cloudinary.com/dhf7udqhi/image/upload/v1788238873/48909edc-90b9-4e4f-ae81-64c3dd81a507.png",
+        imageAlt: "PharmaCode RA Complete Guide",
+        type: "article",
+    }),
 };
 
 /* ── 6 Demo images from Cloudinary with uniform formatting ── */

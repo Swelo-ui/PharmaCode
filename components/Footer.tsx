@@ -22,6 +22,13 @@ const KEY_SUBJECTS = [
     { href: "/syllabus/semester-8/bp801t-ethical-considerations-and-translational-applications-of-ai-in-pharmacy/", label: "BP801T · AI Ethics" },
 ];
 
+const CAREER_GUIDES = [
+    { href: "/blog/regulatory-affairs-complete-guide/", label: "RA Complete Guide" },
+    { href: "/blog/pharmacovigilance-interview-preparation-kit/", label: "PV Interview Kit" },
+    { href: "/blog/free-pharmacovigilance-courses-who-umc/", label: "Free WHO-UMC PV Courses" },
+    { href: "/blog/free-pharmaceutical-quality-assurance-certification/", label: "Free QA Certification" },
+];
+
 export function Footer() {
     return (
         <footer className="bg-[#0F1D5C] text-white">
@@ -115,21 +122,40 @@ export function Footer() {
                         </div>
                     </div>
 
-                    {/* Key Subjects — spans 2 cols on mobile so text doesn't crush */}
-                    <div className="col-span-2 sm:col-span-1 md:col-span-2">
-                        <p className="font-[Nunito] text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
-                            Key Subjects
-                        </p>
-                        <div className="flex flex-col gap-2">
-                            {KEY_SUBJECTS.map((k) => (
-                                <Link
-                                    key={k.label}
-                                    href={k.href}
-                                    className="font-[DM_Sans] text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
-                                >
-                                    {k.label}
-                                </Link>
-                            ))}
+                    {/* Key Subjects & Guides — spans 2 cols on mobile so text doesn't crush */}
+                    <div className="col-span-2 sm:col-span-1 md:col-span-2 space-y-6">
+                        <div>
+                            <p className="font-[Nunito] text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
+                                Key Subjects
+                            </p>
+                            <div className="flex flex-col gap-2">
+                                {KEY_SUBJECTS.map((k) => (
+                                    <Link
+                                        key={k.label}
+                                        href={k.href}
+                                        className="font-[DM_Sans] text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
+                                    >
+                                        {k.label}
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div>
+                            <p className="font-[Nunito] text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-2.5">
+                                Career Guides
+                            </p>
+                            <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                                {CAREER_GUIDES.map((g) => (
+                                    <Link
+                                        key={g.href}
+                                        href={g.href}
+                                        className="font-[DM_Sans] text-[12.5px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
+                                    >
+                                        {g.label}
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
                     </div>
 
@@ -141,10 +167,10 @@ export function Footer() {
                 {/* ── Bottom bar ───────────────────────────────── */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
                     <p className="font-[DM_Sans] text-[11px] text-[#A5B4DC]">
-                        © 2026 PharmaCode · PCI NEP 2020 B.Pharm Syllabus &amp; Free Notes
+                        © 2026 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
                     </p>
                     <p className="font-[DM_Sans] text-[11px] text-[#A5B4DC]">
-                        Made for pharmacy students across India
+                        Verified by PharmaCode Academic Team · For Pharmacy Students in India
                     </p>
                 </div>
 

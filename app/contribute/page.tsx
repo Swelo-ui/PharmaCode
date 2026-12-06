@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { CopyEmailBox } from "@/components/CopyEmailBox";
 import { FileUp, HeartHandshake, CheckCircle2, ArrowRight, Mail } from "lucide-react";
 
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
         "PharmaCode open source",
         "share pharmacy study material",
     ],
-    openGraph: {
-        title: "Contribute to PharmaCode",
-        description: "Help build India's largest free resource for B.Pharm NEP 2020 students.",
-        url: absUrl("/contribute/"),
-        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "Contribute to PharmaCode" }],
-    },
+    ...buildSocialMetadata({
+        title: "Contribute Study Material & Notes — PharmaCode",
+        description: "Help build India's largest free resource for B.Pharm NEP 2020 students by sharing unit notes and GPAT revision summaries.",
+        path: "/contribute/",
+        imageAlt: "Contribute to PharmaCode",
+    }),
 };
 
 export default function ContributePage() {

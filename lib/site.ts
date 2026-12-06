@@ -19,3 +19,44 @@ export function absUrl(path: string): string {
     const p = path.startsWith("/") ? path : `/${path}`;
     return `${base}${p}`;
 }
+
+export function buildSocialMetadata(params: {
+    title: string;
+    description: string;
+    path: string;
+    imagePath?: string;
+    imageAlt?: string;
+    type?: "website" | "article";
+}) {
+    const url = absUrl(params.path);
+    const imageUrl = params.imagePath?.startsWith("http")
+        ? params.imagePath
+        : absUrl(params.imagePath || SITE.ogImage);
+    const alt = params.imageAlt || params.title;
+
+    return {
+        openGraph: {
+            type: params.type || ("website" as const),
+            siteName: SITE.name,
+            locale: SITE.locale,
+            url,
+            title: params.title,
+            description: params.description,
+            images: [
+                {
+                    url: imageUrl,
+                    width: 1200,
+                    height: 630,
+                    alt,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image" as const,
+            site: SITE.twitter,
+            title: params.title,
+            description: params.description,
+            images: [imageUrl],
+        },
+    };
+}

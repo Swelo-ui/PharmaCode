@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, articleSchema } from "@/lib/schema";
-import { absUrl, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { Smartphone } from "lucide-react";
 import { ProtectedDemoGrid } from "@/components/ProtectedDemoGrid";
 import {
@@ -33,12 +33,14 @@ export const metadata: Metadata = {
         "PV certification for freshers",
         "PharmaCode free courses",
     ],
-    openGraph: {
+    ...buildSocialMetadata({
         title: "10 Free Pharmacovigilance Courses with Certificates — WHO-UMC",
         description: "Build practical drug safety & PV knowledge with 10 free online courses from WHO-UMC with certificates. Ideal for B.Pharm & M.Pharm students.",
-        url: absUrl("/blog/free-pharmacovigilance-courses-who-umc/"),
-        images: [{ url: absUrl("/blog/free-pv-courses/who-umc-free-pv-courses.jpeg"), width: 1200, height: 630, alt: "Free Pharmacovigilance Courses WHO UMC" }],
-    },
+        path: "/blog/free-pharmacovigilance-courses-who-umc/",
+        imagePath: "/blog/free-pv-courses/who-umc-free-pv-courses.jpeg",
+        imageAlt: "Free Pharmacovigilance Courses WHO UMC",
+        type: "article",
+    }),
 };
 
 const WHO_UMC_CATALOG_URL = "https://learning.who-umc.org/visitor_class_catalog/category/21580";

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { PenLine, ArrowRight, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -25,12 +25,12 @@ export const metadata: Metadata = {
         "pharmacovigilance interview preparation",
         "PV interview guide PDF",
     ],
-    openGraph: {
+    ...buildSocialMetadata({
         title: "PharmaCode Blog — Pharmacy Study Guides & Career Tips",
         description: "B.Pharm NEP 2020 syllabus comparison, GPAT preparation tips, Python & AI in pharmacy, and career advice for pharmacy students.",
-        url: absUrl("/blog/"),
-        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "PharmaCode Blog" }],
-    },
+        path: "/blog/",
+        imageAlt: "PharmaCode Blog",
+    }),
 };
 
 const POSTS: {

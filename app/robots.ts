@@ -1,12 +1,27 @@
 // ============================================================
 //  PharmaCode — app/robots.ts
 //  Native Next.js App Router robots.txt generator
-//  Route: GET /robots.txt   (replaces public/robots.txt)
-//  Delete public/robots.txt after adding this file.
+//  Route: GET /robots.txt
 // ============================================================
 
 import { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
+
+const AI_CRAWLERS = [
+  "Google-Extended",
+  "GPTBot",
+  "ChatGPT-User",
+  "OAI-SearchBot",
+  "PerplexityBot",
+  "ClaudeBot",
+  "anthropic-ai",
+  "Applebot-Extended",
+  "CCBot",
+  "Bytespider",
+  "Amazonbot",
+];
+
+const DISALLOW_PATHS = ["/api/", "/pc-portal-88/", "/pc-master-88/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -14,14 +29,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/pc-portal-88/", "/pc-master-88/"],
+        disallow: DISALLOW_PATHS,
       },
-      // Explicitly allow Google AI & LLM Search crawlers for AI Overviews & Citations
-      {
-        userAgent: ["Google-Extended", "GPTBot", "PerplexityBot", "ClaudeBot", "Applebot-Extended"],
+      ...AI_CRAWLERS.map((agent) => ({
+        userAgent: agent,
         allow: "/",
-        disallow: ["/api/", "/pc-portal-88/", "/pc-master-88/"],
-      },
+        disallow: DISALLOW_PATHS,
+      })),
     ],
     sitemap: `${SITE.url}/sitemap.xml`,
     host: SITE.url,

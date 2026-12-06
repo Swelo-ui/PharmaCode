@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, buildSocialMetadata } from "@/lib/site";
 import {
     Briefcase, CheckCircle2, ArrowRight, ShieldCheck,
     Building, Microscope, HeartPulse, Sparkles
@@ -24,12 +24,12 @@ export const metadata: Metadata = {
         "ATS resume for pharmacy students",
         "pharma interview preparation kit",
     ],
-    openGraph: {
+    ...buildSocialMetadata({
         title: "B.Pharm Career Guidance & Placement Support — PharmaCode",
-        description: "Right Guidance. Real Opportunities. Better Tomorrow. Career support for B.Pharm students.",
-        url: absUrl("/career/"),
-        images: [{ url: absUrl("/og-image.png"), width: 1200, height: 630, alt: "PharmaCode Career Guidance" }],
-    },
+        description: "Right Guidance. Real Opportunities. Better Tomorrow. Career support for B.Pharm students in PV, RA, QA/QC, and Clinical Research.",
+        path: "/career/",
+        imageAlt: "PharmaCode Career Guidance",
+    }),
 };
 
 export default function CareerPage() {
