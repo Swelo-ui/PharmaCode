@@ -114,7 +114,7 @@ export default function HomePage() {
                 className="relative overflow-hidden text-center"
                 style={{
                     background: "linear-gradient(160deg, #0F1D5C 0%, #1A2B6B 40%, #2E4BAD 70%, #4C6EF5 100%)",
-                    padding: "clamp(34px, 5.5vw, 56px) clamp(20px, 5vw, 40px) clamp(38px, 6vw, 58px)",
+                    padding: "clamp(26px, 4vw, 42px) clamp(20px, 5vw, 40px) clamp(32px, 5vw, 48px)",
                 }}
             >
                 {/* Ambient glow blobs */}
@@ -140,18 +140,20 @@ export default function HomePage() {
                     <div className="fade-up fade-up-1 mb-4 flex justify-center">
                         <div className="relative">
                             <div
-                                className="absolute inset-0 rounded-[24px] blur-xl pointer-events-none"
-                                style={{ background: "rgba(147,197,253,0.3)" }}
+                                className="absolute -inset-2 rounded-[28px] blur-xl pointer-events-none"
+                                style={{ background: "rgba(147,197,253,0.45)" }}
                                 aria-hidden
                             />
-                            <Image
-                                src="/logo.png"
-                                alt="PharmaCode — B.Pharm NEP 2020"
-                                width={84}
-                                height={84}
-                                className="relative rounded-[20px] object-contain shadow-2xl sm:w-[92px] sm:h-[92px]"
-                                priority
-                            />
+                            <div className="relative rounded-[24px] bg-white p-2 sm:p-2.5 shadow-2xl ring-4 ring-white/25">
+                                <Image
+                                    src="/logo.png"
+                                    alt="PharmaCode — B.Pharm NEP 2020"
+                                    width={92}
+                                    height={92}
+                                    className="rounded-[16px] object-contain w-[78px] h-[78px] sm:w-[96px] sm:h-[96px]"
+                                    priority
+                                />
+                            </div>
                         </div>
                     </div>
 

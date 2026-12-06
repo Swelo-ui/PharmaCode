@@ -51,7 +51,7 @@ export function Navbar() {
             {/* ── NAV BAR ──────────────────────────────────────── */}
             <nav
                 className={clsx(
-                    "sticky top-0 z-50 flex h-[62px] items-center justify-between px-5 sm:px-7 transition-all duration-300",
+                    "sticky top-0 z-50 flex h-[68px] items-center justify-between px-5 sm:px-7 transition-all duration-300",
                     scrolled
                         ? "bg-white/98 border-b border-[#E0E8FF] shadow-sm"
                         : "bg-white/95 border-b border-[#E0E8FF]",
@@ -61,19 +61,19 @@ export function Navbar() {
                 {/* Brand */}
                 <Link
                     href="/"
-                    className="btn-press flex items-center gap-1.5 shrink-0"
+                    className="btn-press flex items-center gap-2 shrink-0"
                     aria-label="PharmaCode home"
                 >
                     <Image
                         src="/nav-icon.png"
                         alt="PharmaCode logo"
-                        width={46}
-                        height={46}
-                        className="rounded-[10px] object-contain"
-                        style={{ width: "46px", height: "46px" }}
+                        width={50}
+                        height={50}
+                        className="rounded-[12px] object-contain"
+                        style={{ width: "50px", height: "50px" }}
                         priority
                     />
-                    <span className="font-display text-[19px] font-black leading-none">
+                    <span className="font-display text-[21px] sm:text-[23px] font-black leading-none tracking-tight">
                         <span className="text-primary">Pharma</span>
                         <span className="text-secondary">Code</span>
                     </span>
@@ -146,7 +146,7 @@ export function Navbar() {
             {/* Drawer panel — always rendered, slides in/out */}
             <div
                 className={clsx(
-                    "fixed top-[62px] left-0 right-0 z-40 md:hidden bg-white border-b border-[#E0E8FF] shadow-xl transition-all duration-300",
+                    "fixed top-[68px] left-0 right-0 z-40 md:hidden bg-white border-b border-[#E0E8FF] shadow-xl transition-all duration-300",
                     menuOpen
                         ? "opacity-100 translate-y-0 pointer-events-auto"
                         : "opacity-0 -translate-y-3 pointer-events-none",
