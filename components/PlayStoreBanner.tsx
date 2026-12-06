@@ -172,6 +172,8 @@ export function PlayStoreBanner({
                                 alt="PharmaCode App — Sem 1 Free B.Pharm Notes & Career Guidance on Google Play"
                                 width={600}
                                 height={400}
+                                sizes="(max-width: 1024px) 100vw, 480px"
+                                loading="lazy"
                                 className="rounded-[12px] sm:rounded-[16px] object-cover w-full h-auto"
                             />
                         </div>

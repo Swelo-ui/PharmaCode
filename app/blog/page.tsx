@@ -44,7 +44,7 @@ const POSTS: {
 }[] = [
     {
         tag: "🔥 QA & QMS Mastery Kit",
-        title: "Pharma Quality Assurance & QMS Mastery Kit — Industrial QA, IPQA & QMS Playbook (₹199)",
+        title: "Pharma Quality Assurance & QMS Mastery Kit — Industrial QA, IPQA & QMS Playbook",
         date: "Nov 2026",
         color: "#EA580C",
         bg: "linear-gradient(135deg, #FFF7ED, #FFEDD5, #FEF3C7)",
@@ -52,7 +52,7 @@ const POSTS: {
     },
     {
         tag: "CDM Training Manual",
-        title: "Clinical Data Management (CDM) — Training Manual: From Protocol to DB Lock (₹149)",
+        title: "Clinical Data Management (CDM) — Training Manual: From Protocol to DB Lock",
         date: "Nov 2026",
         color: "#0D9488",
         bg: "linear-gradient(135deg, #F0FDFA, #CCFBF1, #E0F2FE)",
@@ -60,7 +60,7 @@ const POSTS: {
     },
     {
         tag: "RA Complete Guide",
-        title: "Regulatory Affairs (RA) — Complete Guide: From Dossier to Drug Approval (₹89)",
+        title: "Regulatory Affairs (RA) — Complete Guide: From Dossier to Drug Approval",
         date: "Sep 2026",
         color: "#4C6EF5",
         bg: "linear-gradient(135deg, #EEF2FF, #E0E7FF, #DBEAFE)",

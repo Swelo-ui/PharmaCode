@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, articleSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, SITE } from "@/lib/site";
+import { Smartphone } from "lucide-react";
 import { MiniQuizCheck, LinkedInMentorshipWidget } from "./InteractiveWidgets";
 import {
     BookOpen, CheckCircle2, GraduationCap, Shield,
@@ -239,17 +240,26 @@ export default function FreeQACoursePage() {
                     </div>
 
                     {/* In-Page Navigation Buttons (Encourages User to Read Through Guide) */}
-                    <div className="fade-up fade-up-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div className="fade-up fade-up-4 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                         <a
                             href="#enrollment-guide"
-                            className="btn-press inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#2DD4BF] px-5 py-3 text-[12px] sm:text-[13px] md:text-[14px] font-black text-[#042F2E] shadow-lg hover:bg-[#5EEAD4] transition-all duration-200 text-center"
+                            className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[12px] bg-[#2DD4BF] px-5 py-3 text-[12px] sm:text-[13px] md:text-[14px] font-black text-[#042F2E] shadow-lg hover:bg-[#5EEAD4] transition-all duration-200 text-center"
                         >
                             <ArrowDown size={15} strokeWidth={2.5} />
                             Step-by-Step Enrollment Guide ↓
                         </a>
                         <a
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-3 text-[12px] sm:text-[13px] md:text-[14px] font-bold text-[#0F1D5C] shadow-lg hover:bg-[#EEF2FF] transition-all duration-200 text-center"
+                        >
+                            <Smartphone size={15} strokeWidth={2.4} />
+                            Download PharmaCode on Play Store
+                        </a>
+                        <a
                             href="#certificate-preview"
-                            className="btn-press inline-flex items-center justify-center gap-2 rounded-[12px] bg-white/10 backdrop-blur-md border border-white/25 px-5 py-3 text-[12px] sm:text-[13px] md:text-[14px] font-bold text-white hover:bg-white/20 transition-all duration-200 text-center"
+                            className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[12px] bg-white/10 backdrop-blur-md border border-white/25 px-5 py-3 text-[12px] sm:text-[13px] md:text-[14px] font-bold text-white hover:bg-white/20 transition-all duration-200 text-center"
                         >
                             <Award size={15} strokeWidth={2} />
                             View Certificate Preview &amp; Link ↓
@@ -613,8 +623,9 @@ export default function FreeQACoursePage() {
                                         alt="Official Sample Certificate of Achievement - Pharma Lesson Masterclass QA Course"
                                         width={800}
                                         height={600}
+                                        sizes="(max-width: 768px) 100vw, 720px"
+                                        loading="lazy"
                                         className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.01]"
-                                        priority
                                     />
                                 </div>
                             </div>

@@ -52,23 +52,20 @@ export const metadata: Metadata = {
     authors: [{ name: "PharmaCode Team" }],
     creator: "PharmaCode",
     publisher: "PharmaCode",
-    /* ── Favicon — feviicon 2 (cute pill character) ── */
+    /* ── Favicon — Official PharmaCode App Icon (Google SERP & PWA) ── */
     icons: {
         icon: [
-            // favicon.ico: browsers + Google SERP identity fallback
-            { url: "/favicon.ico" },
-            { url: "/favicon.png", type: "image/png", sizes: "32x32" },
-            { url: "/favicon.png", type: "image/png", sizes: "16x16" },
+            { url: "/favicon.ico", sizes: "48x48" },
+            { url: "/favicon.png", type: "image/png", sizes: "48x48" },
+            { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
             { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
             { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-            { url: "/favicon.svg", type: "image/svg+xml" },
         ],
         apple: [
             { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
         ],
         shortcut: "/favicon.ico",
         other: [
-            { rel: "mask-icon", url: "/favicon.svg" },
             { rel: "manifest", url: "/site.webmanifest" },
         ],
     },

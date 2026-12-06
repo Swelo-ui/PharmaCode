@@ -4,15 +4,15 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, SITE } from "@/lib/site";
 import { ProtectedDemoGrid } from "@/components/ProtectedDemoGrid";
-import { CountdownTimer, DynamicPriceHeader, DynamicLinkedInBox, DynamicCTAButton, CopyEmailBox, CopyUpiBox } from "./CountdownTimer";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
     BookOpen, CheckCircle2, FileText, GraduationCap, Shield,
     Star, Clock, Layers, Brain, ClipboardList, AlertTriangle,
     BarChart3, FileCheck, Stethoscope, Monitor, Users, MessageSquare,
-    Target, Lightbulb, Mail, IndianRupee, Smartphone, ArrowRight,
-    Sparkles, Award, ChevronRight, Zap, ExternalLink
+    Target, Lightbulb, Smartphone, ArrowRight,
+    Sparkles, Award, ExternalLink
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -171,8 +171,11 @@ export default function PVKitBlogPage() {
                         <Breadcrumb items={breadcrumbs} variant="light" />
                     </div>
 
-                    {/* Countdown Timer Badge */}
-                    <CountdownTimer variant="hero" />
+                    {/* App Badge */}
+                    <div className="fade-up mb-4 inline-flex items-center gap-2 rounded-full bg-[#10B981]/20 border border-[#10B981]/40 px-3.5 py-1 text-[11px] font-extrabold text-[#6EE7B7] uppercase tracking-wider">
+                        <Smartphone size={12} />
+                        Available on Official PharmaCode App · Google Play
+                    </div>
 
                     <h1 className="fade-up fade-up-1 font-display text-[24px] sm:text-[32px] md:text-[38px] font-black text-white leading-[1.2] mb-4">
                         Pharmacovigilance
@@ -202,12 +205,21 @@ export default function PVKitBlogPage() {
 
                     {/* CTA buttons */}
                     <div className="fade-up fade-up-4 flex flex-wrap gap-3 items-center">
-                        <DynamicCTAButton variant="hero" />
+                        <a
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-press inline-flex min-h-[48px] items-center gap-2.5 rounded-[12px] bg-white px-6 py-3 text-[14px] font-bold text-[#0F1D5C] shadow-xl hover:bg-[#EEF2FF] transition-all duration-200"
+                        >
+                            <Smartphone size={16} strokeWidth={2.4} />
+                            Download PharmaCode on Play Store
+                            <ArrowRight size={15} strokeWidth={2.5} />
+                        </a>
                         <a
                             href={LINKEDIN_POST_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-press inline-flex items-center gap-2 rounded-[12px] bg-white/10 backdrop-blur-sm border border-white/25 px-5 py-3 text-[13px] sm:text-[14px] font-bold text-white hover:bg-white/20 transition-all duration-200"
+                            className="btn-press inline-flex min-h-[48px] items-center gap-2 rounded-[12px] bg-white/10 backdrop-blur-sm border border-white/25 px-5 py-3 text-[13px] sm:text-[14px] font-bold text-white hover:bg-white/20 transition-all duration-200"
                         >
                             <ExternalLink size={15} strokeWidth={2} />
                             View Demo PDF on LinkedIn
@@ -344,71 +356,6 @@ export default function PVKitBlogPage() {
                     </div>
 
                     <ProtectedDemoGrid pages={DEMO_PAGES} targetHref="#get-guide" />
-
-                    {/* Burger vs Investment Psychology Box */}
-                    <div className="mt-10 rounded-[20px] bg-gradient-to-r from-[#FFF1F2] via-[#FFF7ED] to-[#FEF2F2] border border-[#FECDD3] p-6 sm:p-8 text-center max-w-[720px] mx-auto shadow-sm">
-                        <div className="w-12 h-12 rounded-full bg-[#FFE4E6] text-[#E11D48] font-display text-[22px] flex items-center justify-center mx-auto mb-3 shadow-sm">
-                            🍔
-                        </div>
-                        <h3 className="font-display text-[18px] sm:text-[22px] font-black text-[#9F1239] mb-2">
-                            Think About It This Way 👇
-                        </h3>
-                        <p className="font-sans text-[13px] sm:text-[14px] text-[#475569] leading-[1.75] mb-3">
-                            Sometimes we spend the price of a <strong className="text-[#9F1239]">burger</strong> on a single meal and forget about it the next day.
-                            Here, that same small spend unlocks a <strong className="text-primary">15-chapter structured learning resource</strong> that stays with you throughout your interview prep and early career!
-                        </p>
-                        <p className="font-display text-[13px] sm:text-[14px] font-extrabold text-primary">
-                            💡 Invest in something that stays useful long after the meal is over.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* ══════════════ WHY NOT FREE ══════════════ */}
-            <section className="mx-auto max-w-[960px] px-5 sm:px-8 py-10 sm:py-14">
-                <div className="rounded-[20px] border border-[#E8EDFF] bg-white overflow-hidden shadow-sm">
-                    <div className="p-6 sm:p-8">
-                        <div className="flex items-start gap-3 mb-4">
-                            <div className="shrink-0 w-10 h-10 rounded-[10px] bg-[#FFF7ED] flex items-center justify-center">
-                                <Zap size={20} strokeWidth={2} className="text-[#F97316]" />
-                            </div>
-                            <div>
-                                <h2 className="font-display text-[18px] sm:text-[22px] font-black text-primary leading-tight mb-1">
-                                    Why is this not just a free PDF?
-                                </h2>
-                                <p className="font-sans text-[12px] text-[#9CA3AF]">Honest answer 👇</p>
-                            </div>
-                        </div>
-
-                        <div className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.8] space-y-4">
-                            <p>
-                                Creating a genuinely structured resource takes time — <strong className="text-primary">researching, organising,
-                                simplifying, designing, reviewing</strong> and putting everything into an interview-focused sequence.
-                            </p>
-                            <p>
-                                We believe useful work deserves to have some value attached to it. Instead of distributing
-                                it randomly for free, we are keeping it at an <strong className="text-primary">affordable amount</strong> — so students
-                                can access it without spending a lot, while the effort behind creating it is also respected.
-                            </p>
-                            <div className="flex flex-wrap gap-3 pt-2">
-                                {[
-                                    "Properly researched",
-                                    "Interview-focused structure",
-                                    "Simple English",
-                                    "Not AI-generated dump",
-                                    "Reviewed & verified",
-                                ].map((t) => (
-                                    <span
-                                        key={t}
-                                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] px-3 py-1 text-[11px] font-bold text-[#15803D]"
-                                    >
-                                        <CheckCircle2 size={11} strokeWidth={2.5} />
-                                        {t}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </section>
 
@@ -429,173 +376,17 @@ export default function PVKitBlogPage() {
                             alt="PharmaCode — Career guidance, preparation guides, knowledge bank, job updates, interview resources and study materials for pharmacy students"
                             width={720}
                             height={900}
+                            sizes="(max-width: 768px) 100vw, 720px"
+                            loading="lazy"
                             className="w-full h-auto object-cover"
-                            priority
                         />
                     </div>
                 </div>
             </section>
 
-            {/* ══════════════ GET THE GUIDE — PAYMENT ══════════════ */}
-            <section id="get-guide" className="scroll-mt-[62px]">
-                <div
-                    className="relative overflow-hidden"
-                    style={{
-                        background: "linear-gradient(135deg, #0F1D5C 0%, #1A2B6B 40%, #243A8E 70%, #4C6EF5 100%)",
-                    }}
-                >
-                    {/* Decorative */}
-                    <div className="absolute top-[-60px] left-[-40px] w-[200px] h-[200px] rounded-full opacity-10" style={{ background: "radial-gradient(circle, #6EE7B7, transparent)" }} />
-                    <div className="absolute bottom-[-80px] right-[-60px] w-[260px] h-[260px] rounded-full opacity-10" style={{ background: "radial-gradient(circle, #FF8FAB, transparent)" }} />
-
-                    <div className="mx-auto max-w-[960px] px-5 sm:px-8 py-10 sm:py-14 relative z-10">
-                        <div className="text-center mb-8">
-                            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 mb-4">
-                                <IndianRupee size={14} strokeWidth={2.5} className="text-[#6EE7B7]" />
-                                <span className="text-[12px] sm:text-[13px] font-bold text-white/90">Launch Price — Limited Time Only</span>
-                            </span>
-                            <h2 className="font-display text-[24px] sm:text-[32px] font-black text-white leading-tight mb-2">
-                                Get Your PV Guide Now
-                            </h2>
-                            <p className="font-sans text-[13px] sm:text-[14px] text-white/60 max-w-[500px] mx-auto">
-                                Simple 4-step process. Pay → Send screenshot → Receive PDF on email.
-                            </p>
-                        </div>
-
-                        {/* Steps */}
-                        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                            {STEPS.map((s) => (
-                                <div
-                                    key={s.num}
-                                    className="fade-up rounded-[14px] bg-white/10 backdrop-blur-sm border border-white/15 p-4 text-center"
-                                >
-                                    <div className="w-8 h-8 rounded-full bg-[#6EE7B7] text-primary font-display text-[14px] font-black flex items-center justify-center mx-auto mb-3">
-                                        {s.num}
-                                    </div>
-                                    <h4 className="font-display text-[13px] font-extrabold text-white mb-1">{s.title}</h4>
-                                    <p className="font-sans text-[11px] text-white/60 leading-[1.5]">{s.desc}</p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Payment card */}
-                        <div className="mx-auto max-w-[480px]">
-                            <div className="rounded-[20px] bg-white shadow-2xl overflow-hidden">
-                                {/* Countdown Urgency Banner */}
-                                <CountdownTimer variant="card" />
-
-                                {/* Dynamic Price header — auto switches ₹79→₹99 on expiry */}
-                                <DynamicPriceHeader />
-
-                                {/* Dynamic LinkedIn Follower Box — auto switches on expiry */}
-                                <DynamicLinkedInBox />
-
-                                {/* QR code */}
-                                <div className="p-6 text-center">
-                                    <p className="font-display text-[14px] font-bold text-primary mb-4">
-                                        Scan & Pay Using Any UPI App
-                                    </p>
-                                    <div className="rounded-[16px] overflow-hidden border-2 border-[#E8EDFF] mx-auto max-w-[340px]">
-                                        <Image
-                                            src="/blog/pv-kit/qr-payment.jpeg"
-                                            alt="PharmaCode UPI Payment QR Code — Scan with GPay, PhonePe, Paytm, BHIM or any UPI app to pay ₹79"
-                                            width={340}
-                                            height={340}
-                                            className="w-full h-auto object-contain"
-                                            priority
-                                        />
-                                    </div>
-                                    
-                                    <CopyUpiBox />
-
-                                    {/* UPI apps */}
-                                    <div className="flex items-center justify-center gap-2 mt-4 flex-wrap">
-                                        {["GPay", "PhonePe", "Paytm", "BHIM", "Amazon Pay"].map((app) => (
-                                            <span
-                                                key={app}
-                                                className="rounded-full bg-[#F4F6FF] border border-[#E8EDFF] px-2.5 py-1 text-[10px] font-semibold text-[#6B7FA3]"
-                                            >
-                                                {app}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* Divider */}
-                                <div className="h-px bg-[#E8EDFF] mx-6" />
-
-                                {/* Email instructions */}
-                                <div className="p-4 sm:p-6 space-y-3.5">
-                                    <div className="rounded-[14px] bg-[#FFFBEB] border border-[#FDE68A] p-3.5 sm:p-4">
-                                        <div className="flex items-start gap-2.5 sm:gap-3">
-                                            <div className="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] bg-[#FEF3C7] flex items-center justify-center mt-0.5">
-                                                <Mail size={15} strokeWidth={2} className="text-[#D97706]" />
-                                            </div>
-                                            <div>
-                                                <h4 className="font-display text-[12px] sm:text-[13px] font-extrabold text-[#92400E] mb-0.5">
-                                                    After Payment
-                                                </h4>
-                                                <p className="font-sans text-[11px] sm:text-[12px] text-[#A16207] leading-[1.5]">
-                                                    Send your <strong>payment screenshot</strong> or <strong>transaction reference</strong> to
-                                                    the email below. Your complete PDF guide will be delivered within a few hours.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Responsive Email Box with Instant Copy Button */}
-                                    <CopyEmailBox />
-
-                                    {/* Mobile tip */}
-                                    <div className="flex items-center gap-2 rounded-[10px] bg-[#F0FDF4] border border-[#BBF7D0] p-2.5 sm:p-3">
-                                        <Smartphone size={14} strokeWidth={2} className="text-[#15803D] shrink-0" />
-                                        <p className="font-sans text-[10px] sm:text-[11px] text-[#15803D] leading-[1.4]">
-                                            <strong>Mobile users:</strong> Tap &apos;Copy Email&apos; above or long-press to copy the email address instantly.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {/* What you get */}
-                                <div className="bg-[#F9FAFB] px-4 sm:px-6 py-4 sm:py-5 border-t border-[#E8EDFF]">
-                                    <p className="font-display text-[11px] sm:text-[12px] font-bold text-[#6B7FA3] uppercase tracking-wider mb-2.5">
-                                        What you&apos;ll receive
-                                    </p>
-                                    <div className="space-y-2">
-                                        {[
-                                            "Complete 44-page PDF Guide",
-                                            "All 15 chapters — fundamentals to interview prep",
-                                            "HR + Technical + Scenario-based questions",
-                                            "Case studies & revision cheat sheet",
-                                            "Resume & mock interview strategy",
-                                        ].map((item) => (
-                                            <div key={item} className="flex items-start gap-2">
-                                                <ChevronRight size={12} strokeWidth={2.5} className="text-[#10B981] shrink-0 mt-0.5" />
-                                                <span className="font-sans text-[11px] sm:text-[13px] text-[#374151] leading-[1.4]">{item}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Trust badges */}
-                        <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-                            {[
-                                { icon: Shield, label: "Secure Payment" },
-                                { icon: Clock, label: "Instant Delivery" },
-                                { icon: CheckCircle2, label: "Verified Content" },
-                            ].map((b) => (
-                                <div
-                                    key={b.label}
-                                    className="flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5"
-                                >
-                                    <b.icon size={12} strokeWidth={2} className="text-[#6EE7B7]" />
-                                    <span className="text-[11px] font-semibold text-white/80">{b.label}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+            {/* ══════════════ GET THE GUIDE — PLAY STORE APP ══════════════ */}
+            <section id="get-guide" className="scroll-mt-[62px] mx-auto max-w-[1040px] px-5 sm:px-8 pt-10">
+                <PlayStoreBanner variant="sem1" />
             </section>
 
             {/* ══════════════ FAQ ══════════════ */}
@@ -621,16 +412,16 @@ export default function PVKitBlogPage() {
                             a: "It is a PDF document — 44 pages, formatted for easy reading on both mobile phones and laptops/desktops.",
                         },
                         {
-                            q: "How will I receive the guide?",
-                            a: "After you make the payment and send the screenshot to our email, we will verify the payment and send the complete PDF to your email address — usually within a few hours.",
+                            q: "How can I access the complete 44-page PV Interview Kit?",
+                            a: "Download the official PharmaCode Android App from Google Play Store to unlock all Pharmacovigilance interview guides, free Semester 1 notes, and PharmaHelper AI study assistance directly on your phone.",
                         },
                         {
-                            q: "Can I pay from outside India?",
-                            a: "Yes! For international payments, please DM us on our LinkedIn page (PharmaCode) and we will share PayPal details. International price is $2 USD.",
+                            q: "Does PharmaCode also include free B.Pharm notes?",
+                            a: "Yes! All 30 Semester 1 unit PDFs (BP101T–BP106T) and the complete 8-semester PCI NEP 2020 syllabus are available completely free inside the PharmaCode app.",
                         },
                         {
-                            q: "Is there a refund policy?",
-                            a: "Since this is a digital PDF product, we do not offer refunds after delivery. However, if you face any issues, reach out to us and we will help.",
+                            q: "Need help or have questions about PharmaCode resources?",
+                            a: "Reach out to our team at pharmacode.connect@gmail.com or connect with us via the official PharmaCode LinkedIn page.",
                         },
                     ].map((faq, i) => (
                         <div

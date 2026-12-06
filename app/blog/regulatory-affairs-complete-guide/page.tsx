@@ -4,25 +4,23 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, SITE } from "@/lib/site";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
     FAQAccordion,
     RADemoGrid,
     StickyMobileCTA,
-    CopyUpiBox,
-    CopyEmailBox,
-    BurgerVsLearningCard,
     type DemoImageItem,
 } from "./RAGuideClient";
 import {
     BookOpen, CheckCircle2, FileText, GraduationCap, Shield,
     Layers, Globe2, Briefcase, Zap, Award, TrendingUp,
-    IndianRupee, ArrowRight, Sparkles, ChevronRight,
+    ArrowRight, Sparkles, ChevronRight,
     Building2, Microscope, FlaskConical, Scale, Users, Target,
     FileCheck, ClipboardCheck, SquareStack, Cpu,
     MapPin, BarChart3, MessageSquare, BookMarked,
     AlertCircle, Lightbulb, Star, Clock, Download,
-    Check, HelpCircle, Utensils, ExternalLink, Activity, Eye, Mail, Smartphone
+    Check, HelpCircle, ExternalLink, Activity, Eye, Smartphone
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -291,12 +289,12 @@ const FAQS = [
         a: "No. This is a digital PDF guide. You receive the file digitally — it can be read on your phone, tablet, laptop or desktop.",
     },
     {
-        q: "How will I receive the PDF?",
-        a: "After payment, send your payment screenshot to pharmacode.connect@gmail.com. Your PDF will be delivered to your email within a few hours.",
+        q: "How can I access the complete RA Guide PDF?",
+        a: "Download the official PharmaCode Android App from Google Play Store to access the RA Complete Guide, career preparation kits, free Semester 1 notes, and PharmaHelper AI study assistance.",
     },
     {
-        q: "How much does it cost?",
-        a: "The guide is available at the launch offer price of ₹89. The original price is ₹199. This is a one-time purchase — no subscriptions.",
+        q: "Does PharmaCode also include free B.Pharm notes?",
+        a: "Yes! All 30 Semester 1 unit PDFs (BP101T–BP106T) and the complete 8-semester PCI NEP 2020 syllabus are available completely free inside the PharmaCode app and website.",
     },
 ];
 
@@ -355,9 +353,9 @@ export default function RAGuidePage() {
                                     <Sparkles size={12} className="text-[#93C5FD]" />
                                     PharmaCode Learning Series
                                 </span>
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EF4444]/25 border border-[#EF4444]/40 px-3.5 py-1 text-[11px] font-extrabold text-[#FCA5A5] uppercase tracking-wider shadow-sm">
-                                    <span className="w-2 h-2 rounded-full bg-[#EF4444] animate-ping" />
-                                    Launch Offer Active
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/25 border border-[#10B981]/40 px-3.5 py-1 text-[11px] font-extrabold text-[#6EE7B7] uppercase tracking-wider shadow-sm">
+                                    <Smartphone size={12} />
+                                    Available on Google Play App
                                 </span>
                             </div>
 
@@ -385,25 +383,17 @@ export default function RAGuidePage() {
                                 ))}
                             </div>
 
-                            {/* Pricing + CTA block */}
+                            {/* Play Store CTA block */}
                             <div className="fade-up fade-up-4">
-                                <div className="flex items-baseline gap-3 mb-1">
-                                    <span className="font-display text-[38px] sm:text-[46px] font-black text-[#6EE7B7] leading-none">₹89</span>
-                                    <span className="font-display text-[20px] sm:text-[22px] font-bold text-white/40 line-through leading-none">₹199</span>
-                                    <span className="rounded-md bg-[#10B981]/25 border border-[#10B981]/40 px-2 py-0.5 text-[10px] font-black text-[#A7F3D0] uppercase tracking-wider">55% Off</span>
-                                </div>
-                                <div className="flex items-center gap-1.5 text-[13px] text-white/80 mb-5 font-sans">
-                                    <Utensils size={14} className="text-[#FCD34D] shrink-0" />
-                                    <span>₹89 — Less than the price of a burger</span>
-                                </div>
-
                                 <div className="flex flex-wrap gap-3 items-center mb-3">
                                     <a
-                                        href="#get-guide"
-                                        className="btn-press inline-flex items-center gap-2 rounded-[14px] bg-white px-6 py-3.5 text-[15px] sm:text-[16px] font-black text-primary shadow-xl hover:shadow-2xl transition-all duration-200 hover:scale-[1.02] min-h-[50px]"
+                                        href={SITE.playStoreUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="btn-press inline-flex items-center gap-2.5 rounded-[14px] bg-white px-6 py-3.5 text-[14px] sm:text-[15px] font-black text-primary shadow-xl hover:bg-[#EEF2FF] transition-all duration-200 hover:scale-[1.02] min-h-[50px]"
                                     >
-                                        <Download size={18} strokeWidth={2.5} className="text-secondary" />
-                                        Get the RA Guide — ₹89
+                                        <Smartphone size={18} strokeWidth={2.5} className="text-secondary" />
+                                        Download PharmaCode on Play Store
                                         <ArrowRight size={16} strokeWidth={2.5} />
                                     </a>
                                     <a
@@ -414,8 +404,8 @@ export default function RAGuidePage() {
                                         Preview the Guide
                                     </a>
                                 </div>
-                                <p className="font-sans text-[12px] text-white/60">
-                                    Instant digital access • One-time purchase
+                                <p className="font-sans text-[12px] text-white/75">
+                                    Access RA Complete Guide + Free B.Pharm Sem 1 Notes on Android
                                 </p>
                             </div>
 
@@ -442,13 +432,10 @@ export default function RAGuidePage() {
                                         <span className="font-display text-[11px] font-black text-white">20 SECTIONS</span>
                                     </div>
                                 </div>
-                                {/* Floating price badge */}
+                                {/* Floating App badge */}
                                 <div className="absolute -bottom-4 -left-4 bg-white rounded-[14px] shadow-xl px-4 py-3 border border-[#E8EDFF]">
-                                    <p className="font-sans text-[10px] text-[#9CA3AF] mb-0.5">Offer Price</p>
-                                    <div className="flex items-baseline gap-1.5">
-                                        <span className="font-display text-[24px] font-black text-primary">₹89</span>
-                                        <span className="text-[13px] text-[#9CA3AF] line-through">₹199</span>
-                                    </div>
+                                    <p className="font-sans text-[10px] text-[#6B7FA3] mb-0.5">Official Android App</p>
+                                    <span className="font-display text-[15px] font-black text-primary">PharmaCode on Play Store</span>
                                 </div>
                                 {/* Floating 2026 Edition badge */}
                                 <div className="absolute -top-3 -right-3 bg-[#10B981] rounded-full w-14 h-14 flex flex-col items-center justify-center shadow-lg border-2 border-white">
@@ -488,9 +475,6 @@ export default function RAGuidePage() {
                             Inside the actual guide — tap any sample page above to expand full screen
                         </span>
                     </div>
-
-                    {/* Interactive Burger vs Career Investment Comparison */}
-                    <BurgerVsLearningCard />
                 </div>
             </section>
 
@@ -980,183 +964,10 @@ export default function RAGuidePage() {
             </section>
 
             {/* ══════════════════════════════════════════
-                12 & 13. PRICE / OFFER + QR PAYMENT SECTION
+                12 & 13. DOWNLOAD ON GOOGLE PLAY SECTION
             ══════════════════════════════════════════ */}
-            <section
-                id="get-guide"
-                className="scroll-mt-[62px] relative overflow-hidden py-12 sm:py-16"
-                style={{ background: "linear-gradient(135deg, #0F1D5C 0%, #1A2B6B 40%, #243A8E 70%, #4C6EF5 100%)" }}
-            >
-                {/* Decorative orbs */}
-                <div className="absolute top-[-60px] left-[-40px] w-[200px] h-[200px] rounded-full opacity-10 pointer-events-none" style={{ background: "radial-gradient(circle, #6EE7B7, transparent)" }} />
-                <div className="absolute bottom-[-80px] right-[-60px] w-[260px] h-[260px] rounded-full opacity-10 pointer-events-none" style={{ background: "radial-gradient(circle, #FF8FAB, transparent)" }} />
-
-                <div className="mx-auto max-w-[960px] px-5 sm:px-8 relative z-10">
-                    <div className="text-center mb-8">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 mb-3">
-                            <IndianRupee size={14} strokeWidth={2.5} className="text-[#6EE7B7]" />
-                            <span className="text-[12px] sm:text-[13px] font-bold text-white/95">Limited-Time Launch Offer</span>
-                        </span>
-                        <h2 className="font-display text-[26px] sm:text-[34px] font-black text-white leading-tight mb-2">
-                            Get Your RA Guide Now
-                        </h2>
-                        <p className="font-sans text-[13px] sm:text-[14px] text-white/70 max-w-[460px] mx-auto">
-                            One-time purchase • Digital PDF • Instant access
-                        </p>
-                    </div>
-
-                    {/* Main payment card + QR payment block */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[820px] mx-auto">
-
-                        {/* Price Card */}
-                        <div className="rounded-[20px] bg-white shadow-2xl overflow-hidden flex flex-col justify-between">
-                            <div>
-                                {/* Banner */}
-                                <div className="bg-[#EF4444] px-4 py-2.5 text-center">
-                                    <p className="font-display text-[11px] sm:text-[12px] font-black text-white uppercase tracking-widest flex items-center justify-center gap-1.5">
-                                        <Zap size={13} strokeWidth={2.5} />
-                                        Limited-Time Launch Offer
-                                    </p>
-                                </div>
-
-                                {/* Price display */}
-                                <div className="px-6 py-6 text-center border-b border-[#F0F4FF]">
-                                    <div className="flex items-baseline justify-center gap-3 mb-1">
-                                        <span className="font-display text-[48px] sm:text-[54px] font-black text-primary leading-none">₹89</span>
-                                        <span className="font-display text-[22px] font-bold text-[#9CA3AF] line-through leading-none">₹199</span>
-                                    </div>
-                                    <p className="font-sans text-[13px] text-[#6B7FA3] mb-4">
-                                        Just ₹89 — Less than the price of a burger
-                                    </p>
-
-                                    <a
-                                        href="#payment-qr"
-                                        className="btn-press w-full flex items-center justify-center gap-2 rounded-[12px] bg-secondary px-6 py-4 text-[15px] font-black text-white shadow-lg hover:bg-[#3B5BDB] transition-all duration-200 min-h-[52px]"
-                                    >
-                                        <Download size={18} strokeWidth={2.5} />
-                                        GET THE RA GUIDE FOR ₹89
-                                    </a>
-                                    <p className="font-sans text-[11px] text-[#9CA3AF] mt-2">
-                                        Secure checkout • Digital product
-                                    </p>
-                                </div>
-
-                                {/* What you get list */}
-                                <div className="px-6 py-5">
-                                    <p className="font-display text-[11px] font-bold text-[#6B7FA3] uppercase tracking-wider mb-3">
-                                        What you&apos;ll receive
-                                    </p>
-                                    <ul className="space-y-2">
-                                        {[
-                                            "Complete 20-section RA Guide (PDF)",
-                                            "CDSCO & India regulatory deep dive",
-                                            "CTD, eCTD, NDA, ANDA, BLA & MAA",
-                                            "Career ladder & hiring landscape",
-                                            "10 real interview questions with guidance",
-                                            "Submission flow, glossary & tricky points",
-                                        ].map((item) => (
-                                            <li key={item} className="flex items-start gap-2">
-                                                <ChevronRight size={12} strokeWidth={2.5} className="text-[#10B981] shrink-0 mt-0.5" />
-                                                <span className="font-sans text-[12px] sm:text-[13px] text-[#374151] leading-[1.4] font-medium">{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </div>
-
-                            {/* Trust badges */}
-                            <div className="bg-[#F9FAFB] px-6 py-4 border-t border-[#E8EDFF] flex flex-wrap gap-3 justify-center">
-                                {[
-                                    { icon: Shield, label: "Secure Checkout" },
-                                    { icon: Clock, label: "Email Delivery" },
-                                    { icon: CheckCircle2, label: "Verified Content" },
-                                ].map((b) => (
-                                    <div key={b.label} className="flex items-center gap-1.5">
-                                        <b.icon size={12} strokeWidth={2.5} className="text-[#10B981]" />
-                                        <span className="font-sans text-[11px] font-semibold text-[#6B7FA3]">{b.label}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* QR Payment Card */}
-                        <div id="payment-qr" className="rounded-[20px] bg-white shadow-2xl overflow-hidden scroll-mt-[70px]">
-                            <div className="bg-[#1A2B6B] px-4 py-3 text-center">
-                                <p className="font-display text-[12px] font-black text-white uppercase tracking-wider">
-                                    Prefer UPI?
-                                </p>
-                            </div>
-
-                            <div className="p-6 text-center">
-                                <p className="font-display text-[16px] font-bold text-primary mb-0.5">Scan &amp; Pay ₹89</p>
-                                <p className="font-sans text-[12px] text-[#6B7FA3] mb-4">
-                                    Use GPay, PhonePe, Paytm, BHIM or any UPI app
-                                </p>
-
-                                {/* QR Image */}
-                                <div className="rounded-[16px] overflow-hidden border-2 border-[#E8EDFF] mx-auto max-w-[280px] mb-3">
-                                    <Image
-                                        src="/blog/pv-kit/qr-payment.jpeg"
-                                        alt="PharmaCode UPI Payment QR Code — Scan to pay ₹89 for the RA Complete Guide"
-                                        width={280}
-                                        height={280}
-                                        className="w-full h-auto object-contain"
-                                        priority
-                                    />
-                                </div>
-
-                                <p className="font-sans text-[11px] text-[#9CA3AF] mb-1">
-                                    Amount to Pay: <strong className="text-primary font-bold">₹89</strong>
-                                </p>
-
-                                {/* Copy UPI ID Box */}
-                                <CopyUpiBox />
-
-                                {/* UPI App Pills */}
-                                <div className="flex items-center justify-center gap-2 mt-3 flex-wrap">
-                                    {["GPay", "PhonePe", "Paytm", "BHIM", "Amazon Pay"].map((app) => (
-                                        <span
-                                            key={app}
-                                            className="rounded-full bg-[#F4F6FF] border border-[#E8EDFF] px-2.5 py-1 text-[10px] font-semibold text-[#6B7FA3]"
-                                        >
-                                            {app}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* Email Instructions Box with Copy Button */}
-                            <div className="border-t border-[#E8EDFF] p-4 sm:p-5 space-y-3 bg-[#F8FAFC]">
-                                <div className="rounded-[14px] bg-[#FFFBEB] border border-[#FDE68A] p-3.5">
-                                    <div className="flex items-start gap-2.5">
-                                        <div className="shrink-0 w-7 h-7 rounded-[8px] bg-[#FEF3C7] flex items-center justify-center mt-0.5">
-                                            <Mail size={15} strokeWidth={2} className="text-[#D97706]" />
-                                        </div>
-                                        <div>
-                                            <h4 className="font-display text-[12px] sm:text-[13px] font-extrabold text-[#92400E] mb-0.5">
-                                                After Payment
-                                            </h4>
-                                            <p className="font-sans text-[11px] text-[#A16207] leading-[1.5]">
-                                                Send your <strong>payment screenshot</strong> to the email below. Your complete PDF guide will be delivered within a few hours.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Responsive Copy Email Box */}
-                                <CopyEmailBox />
-
-                                {/* Mobile tip */}
-                                <div className="flex items-center gap-2 rounded-[10px] bg-[#F0FDF4] border border-[#BBF7D0] p-2.5">
-                                    <Smartphone size={14} strokeWidth={2} className="text-[#15803D] shrink-0" />
-                                    <p className="font-sans text-[10px] sm:text-[11px] text-[#15803D] leading-[1.4]">
-                                        <strong>Tip:</strong> Tap &apos;Copy Email Address&apos; above to copy instantly.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <section id="get-guide" className="scroll-mt-[62px] mx-auto max-w-[1040px] px-5 sm:px-8 py-10 sm:py-14">
+                <PlayStoreBanner variant="sem1" />
             </section>
 
             {/* ══════════════════════════════════════════
@@ -1171,22 +982,19 @@ export default function RAGuidePage() {
                         Your RA preparation can start today.
                     </h2>
                     <p className="font-sans text-[14px] sm:text-[15px] text-white/80 mb-6 max-w-[520px] mx-auto">
-                        Learn the concepts. Understand the process. Prepare for the interview.
+                        Learn the concepts. Understand the process. Prepare for the interview on the PharmaCode Android App.
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-4 mb-4">
+                    <div className="flex flex-wrap items-center justify-center gap-4">
                         <a
-                            href="#get-guide"
-                            className="btn-press inline-flex items-center gap-2 rounded-[14px] bg-white px-8 py-4 text-[15px] sm:text-[16px] font-black text-primary shadow-xl hover:scale-[1.03] transition-all duration-200 min-h-[52px]"
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-press inline-flex items-center gap-2.5 rounded-[14px] bg-white px-7 py-4 text-[15px] sm:text-[16px] font-black text-primary shadow-xl hover:scale-[1.03] transition-all duration-200 min-h-[52px]"
                         >
-                            <Download size={18} strokeWidth={2.5} className="text-secondary" />
-                            Get Complete RA Guide — ₹89
+                            <Smartphone size={18} strokeWidth={2.5} className="text-secondary" />
+                            Download PharmaCode on Play Store
                             <ArrowRight size={18} strokeWidth={2.5} />
                         </a>
-                    </div>
-                    <div className="flex items-center justify-center gap-2">
-                        <span className="font-display text-[18px] font-black text-white/40 line-through">₹199</span>
-                        <span className="font-sans text-[14px] text-white/50">→</span>
-                        <span className="font-display text-[24px] font-black text-[#6EE7B7]">₹89</span>
                     </div>
                 </div>
             </section>
@@ -1323,26 +1131,27 @@ export default function RAGuidePage() {
                     </p>
 
                     <div className="rounded-[18px] bg-white/10 border border-white/20 p-5 mb-6 inline-block backdrop-blur-sm">
-                        <p className="font-display text-[16px] sm:text-[18px] font-black text-white mb-2">
+                        <p className="font-display text-[16px] sm:text-[18px] font-black text-white mb-1">
                             Regulatory Affairs (RA) — Complete Guide
                         </p>
-                        <div className="flex items-baseline justify-center gap-3">
-                            <span className="font-display text-[42px] sm:text-[52px] font-black text-[#6EE7B7] leading-none">₹89</span>
-                            <span className="font-display text-[22px] font-bold text-white/40 line-through leading-none">₹199</span>
-                        </div>
+                        <p className="font-sans text-[12px] text-[#6EE7B7] font-bold">
+                            20 Sections · Sem 1 Free Notes Included in App
+                        </p>
                     </div>
 
                     <div>
                         <a
-                            href="#get-guide"
-                            className="btn-press inline-flex items-center gap-2 rounded-[14px] bg-white px-8 py-4 text-[15px] sm:text-[16px] font-black text-primary shadow-2xl hover:scale-[1.03] transition-all duration-200 min-h-[54px] mb-3"
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-press inline-flex items-center gap-2.5 rounded-[14px] bg-white px-8 py-4 text-[15px] sm:text-[16px] font-black text-primary shadow-2xl hover:scale-[1.03] transition-all duration-200 min-h-[54px] mb-3"
                         >
-                            <Sparkles size={18} className="text-secondary" />
-                            GET INSTANT ACCESS — ₹89
+                            <Smartphone size={18} className="text-secondary" />
+                            Download PharmaCode on Play Store
                             <ArrowRight size={18} strokeWidth={2.5} />
                         </a>
-                        <p className="font-sans text-[12px] text-white/60 mt-3">
-                            Digital PDF • One-time payment
+                        <p className="font-sans text-[12px] text-white/75 mt-3">
+                            Official Android App · Google Play Store
                         </p>
                     </div>
                 </div>

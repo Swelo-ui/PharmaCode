@@ -216,9 +216,11 @@ export default function CareerPage() {
                         <div className="rounded-[16px] sm:rounded-[20px] border-2 border-[#E8EDFF] bg-white p-2.5 sm:p-3 shadow-xl max-w-[460px] w-full">
                             <Image
                                 src="/pic1.png"
-                                alt="PharmaCode Career Guidance & Knowledge Roadmap Poster"
+                                alt="PharmaCode B.Pharm Career Guidance, Pharmacovigilance and Regulatory Affairs Roadmap"
                                 width={768}
                                 height={512}
+                                sizes="(max-width: 1024px) 100vw, 460px"
+                                loading="lazy"
                                 className="rounded-[12px] sm:rounded-[14px] w-full h-auto object-cover"
                             />
                         </div>

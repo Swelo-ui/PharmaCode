@@ -44,6 +44,8 @@ export function ProtectedDemoGrid({
                                 alt={`PharmaCode PV Guide Demo Page ${page.num} — ${page.title}`}
                                 width={340}
                                 height={450}
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
+                                loading="lazy"
                                 draggable={false}
                                 className="w-full h-full object-cover pointer-events-none select-none transition-transform duration-300 group-hover:scale-105"
                             />

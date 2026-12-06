@@ -456,18 +456,19 @@ export function StickyMobileCTA() {
             <div className="bg-white border-t border-[#E8EDFF] px-4 py-3 shadow-2xl safe-area-inset">
                 <div className="flex items-center gap-3 max-w-[480px] mx-auto">
                     <div className="flex-1 min-w-0">
-                        <div className="flex items-baseline gap-1.5">
-                            <span className="font-display text-[20px] font-black text-primary">₹89</span>
-                            <span className="text-[13px] text-[#9CA3AF] line-through font-sans">₹199</span>
-                        </div>
-                        <p className="text-[10px] text-[#6B7FA3] font-sans">Instant digital PDF access</p>
+                        <p className="font-display text-[14px] font-black text-primary leading-tight">
+                            PharmaCode App
+                        </p>
+                        <p className="text-[11px] text-[#6B7FA3] font-sans">RA Guide &amp; Sem 1 Free Notes</p>
                     </div>
                     <a
-                        href="#get-guide"
-                        className="btn-press shrink-0 inline-flex items-center gap-2 rounded-[12px] bg-secondary px-5 py-3 text-[14px] font-bold text-white shadow-lg min-h-[44px] active:scale-95 transition-transform"
+                        href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-press shrink-0 inline-flex items-center gap-2 rounded-[12px] bg-secondary px-4 py-3 text-[13px] font-bold text-white shadow-lg min-h-[44px] active:scale-95 transition-transform"
                     >
-                        <ShoppingCart size={16} strokeWidth={2.5} />
-                        Get Guide — ₹89
+                        <Smartphone size={15} strokeWidth={2.5} />
+                        Download on Play Store
                     </a>
                 </div>
             </div>

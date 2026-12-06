@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, articleSchema } from "@/lib/schema";
-import { absUrl } from "@/lib/site";
+import { absUrl, SITE } from "@/lib/site";
+import { Smartphone } from "lucide-react";
 import { ProtectedDemoGrid } from "@/components/ProtectedDemoGrid";
 import {
     BookOpen, CheckCircle2, GraduationCap, Shield,
@@ -269,14 +270,23 @@ export default function FreePVCoursesPage() {
                     <div className="fade-up fade-up-4 flex flex-wrap gap-3 items-center">
                         <a
                             href="#courses-list"
-                            className="btn-press inline-flex items-center gap-2 rounded-[12px] bg-[#34D399] px-5 py-3 text-[13px] sm:text-[14px] font-black text-[#064E3B] shadow-lg hover:bg-[#6EE7B7] transition-all duration-200"
+                            className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-[12px] bg-[#34D399] px-5 py-3 text-[13px] sm:text-[14px] font-black text-[#064E3B] shadow-lg hover:bg-[#6EE7B7] transition-all duration-200"
                         >
                             <ArrowDown size={16} strokeWidth={2.5} />
                             Explore All 10 Free Courses ↓
                         </a>
+                        <a
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-[12px] bg-white px-5 py-3 text-[13px] sm:text-[14px] font-bold text-[#0F1D5C] shadow-lg hover:bg-[#EEF2FF] transition-all duration-200"
+                        >
+                            <Smartphone size={15} strokeWidth={2.4} />
+                            Download PharmaCode on Play Store
+                        </a>
                         <Link
                             href={PV_INTERVIEW_KIT_URL}
-                            className="btn-press inline-flex items-center gap-2 rounded-[12px] bg-white/10 backdrop-blur-md border border-white/25 px-5 py-3 text-[13px] sm:text-[14px] font-bold text-white hover:bg-white/20 transition-all duration-200"
+                            className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-[12px] bg-white/10 backdrop-blur-md border border-white/25 px-5 py-3 text-[13px] sm:text-[14px] font-bold text-white hover:bg-white/20 transition-all duration-200"
                         >
                             <Bookmark size={15} strokeWidth={2} />
                             See PV Interview Preparation Kit

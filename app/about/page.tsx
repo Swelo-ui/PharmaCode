@@ -118,9 +118,10 @@ export default function AboutPage() {
                         <div className="relative rounded-[16px] sm:rounded-[20px] overflow-hidden border-2 border-white/20 shadow-2xl bg-white/5 backdrop-blur-sm p-1.5 sm:p-2 hover:scale-[1.01] transition-transform duration-300 w-full max-w-[500px]">
                             <Image
                                 src="/pic1.png"
-                                alt="PharmaCode — Your Career. Our Guidance. Real Opportunities."
+                                alt="PharmaCode B.Pharm Career Guidance, Free NEP 2020 Notes and Study Platform"
                                 width={600}
                                 height={400}
+                                sizes="(max-width: 1024px) 100vw, 500px"
                                 className="rounded-[12px] sm:rounded-[16px] object-cover w-full h-auto"
                                 priority
                             />
