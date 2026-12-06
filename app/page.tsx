@@ -15,9 +15,9 @@ import { HomepageFaqs } from "@/components/HomepageFaqs";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const metadata: Metadata = {
-    title: "B.Pharm Notes & NEP 2020 Syllabus Free Download | PharmaCode",
+    title: "Free B.Pharm Notes & NEP 2020 Syllabus | PharmaCode",
     description:
-        "Free B.Pharm notes PDF — all 8 semesters as per PCI NEP 2020 syllabus. Unit-wise notes for every subject including Python, AI, Medicinal Chemistry, Pharmacology. No login required.",
+        "Free B.Pharm notes PDF for all 8 semesters (PCI NEP 2020 syllabus). Unit-wise study material for Python, AI, Pharmacology & Med Chem. No login needed.",
     alternates: { canonical: absUrl("/") },
     keywords: [
         "B.Pharm notes free download",
