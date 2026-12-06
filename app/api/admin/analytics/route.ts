@@ -7,7 +7,7 @@ import {
 
 export async function GET(req: NextRequest) {
   const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
-  if (!verifySessionToken(sessionCookie)) {
+  if (!(await verifySessionToken(sessionCookie))) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
 

@@ -4,10 +4,17 @@ import {
   getStoredNotificationsAsync,
   saveNotification,
   deleteNotification,
+  validateAdminCsrf,
 } from '@/lib/admin-store';
 import { broadcastFcmNotification } from '@/lib/fcm-sender';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Read-only endpoint authentication
+  const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
+  if (!(await verifySessionToken(sessionCookie))) {
+    return NextResponse.json({ error: 'Unauthorized: Admin session required.' }, { status: 401 });
+  }
+
   const notifications = await getStoredNotificationsAsync();
   return NextResponse.json({
     success: true,
@@ -17,9 +24,17 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  // Check Admin Authorization
+  // 0. CSRF & Origin Validation
+  if (!validateAdminCsrf(req)) {
+    return NextResponse.json(
+      { error: 'Forbidden: CSRF validation failed (invalid origin).' },
+      { status: 403 }
+    );
+  }
+
+  // 1. Check Admin Authorization
   const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
-  if (!verifySessionToken(sessionCookie)) {
+  if (!(await verifySessionToken(sessionCookie))) {
     return NextResponse.json({ error: 'Unauthorized: Admin session required.' }, { status: 401 });
   }
 
@@ -64,8 +79,17 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  // 0. CSRF & Origin Validation
+  if (!validateAdminCsrf(req)) {
+    return NextResponse.json(
+      { error: 'Forbidden: CSRF validation failed (invalid origin).' },
+      { status: 403 }
+    );
+  }
+
+  // 1. Session Authorization
   const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
-  if (!verifySessionToken(sessionCookie)) {
+  if (!(await verifySessionToken(sessionCookie))) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
 

@@ -4,12 +4,19 @@ import {
   getStoredPdfsAsync,
   savePdf,
   deletePdf,
+  validateAdminCsrf,
 } from '@/lib/admin-store';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Read-only endpoint authentication
+  const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
+  if (!(await verifySessionToken(sessionCookie))) {
+    return NextResponse.json({ error: 'Unauthorized: Admin session required.' }, { status: 401 });
+  }
+
   const pdfs = await getStoredPdfsAsync();
   return NextResponse.json({
     success: true,
@@ -19,8 +26,17 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  // 0. CSRF & Origin Validation
+  if (!validateAdminCsrf(req)) {
+    return NextResponse.json(
+      { error: 'Forbidden: CSRF validation failed (invalid origin).' },
+      { status: 403 }
+    );
+  }
+
+  // 1. Session Authorization
   const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
-  if (!verifySessionToken(sessionCookie)) {
+  if (!(await verifySessionToken(sessionCookie))) {
     return NextResponse.json({ error: 'Unauthorized: Admin session required.' }, { status: 401 });
   }
 
@@ -85,8 +101,17 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  // 0. CSRF & Origin Validation
+  if (!validateAdminCsrf(req)) {
+    return NextResponse.json(
+      { error: 'Forbidden: CSRF validation failed (invalid origin).' },
+      { status: 403 }
+    );
+  }
+
+  // 1. Session Authorization
   const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
-  if (!verifySessionToken(sessionCookie)) {
+  if (!(await verifySessionToken(sessionCookie))) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
 
@@ -109,8 +134,17 @@ export async function DELETE(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  // 0. CSRF & Origin Validation
+  if (!validateAdminCsrf(req)) {
+    return NextResponse.json(
+      { error: 'Forbidden: CSRF validation failed (invalid origin).' },
+      { status: 403 }
+    );
+  }
+
+  // 1. Session Authorization
   const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
-  if (!verifySessionToken(sessionCookie)) {
+  if (!(await verifySessionToken(sessionCookie))) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
 

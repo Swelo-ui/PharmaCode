@@ -5,13 +5,22 @@ import {
   resetRateLimit,
   verifyAdminPassword,
   createSessionToken,
+  validateAdminCsrf,
 } from '@/lib/admin-store';
 
 export async function POST(req: NextRequest) {
+  // 0. CSRF & Origin Validation
+  if (!validateAdminCsrf(req)) {
+    return NextResponse.json(
+      { error: 'Forbidden: Cross-site request rejected (invalid origin).' },
+      { status: 403 }
+    );
+  }
+
   const ip = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || '127.0.0.1';
 
-  // 1. Check rate limit
-  const rateLimitStatus = checkRateLimit(ip);
+  // 1. Check distributed rate limit
+  const rateLimitStatus = await checkRateLimit(ip);
   if (!rateLimitStatus.allowed) {
     const remainingMins = Math.ceil((rateLimitStatus.remainingMs || 60000) / 60000);
     return NextResponse.json(
@@ -26,10 +35,10 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { password } = body;
 
-    // 2. Validate password
-    const isValid = verifyAdminPassword(password);
+    // 2. Validate password (Argon2id / Constant-time Hash)
+    const isValid = await verifyAdminPassword(password);
     if (!isValid) {
-      const { locked, attemptsLeft } = recordFailedAttempt(ip);
+      const { locked, attemptsLeft } = await recordFailedAttempt(ip);
       if (locked) {
         return NextResponse.json(
           {
@@ -47,7 +56,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Success: Reset rate limit and issue secure session token
-    resetRateLimit(ip);
+    await resetRateLimit(ip);
     const token = createSessionToken();
 
     const response = NextResponse.json({
