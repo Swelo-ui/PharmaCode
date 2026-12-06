@@ -144,7 +144,7 @@ export default function PVKitBlogPage() {
     ];
 
     return (
-        <div className="w-full">
+        <div className="w-full overflow-x-hidden">
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
@@ -385,8 +385,8 @@ export default function PVKitBlogPage() {
             </section>
 
             {/* ══════════════ GET THE GUIDE — PLAY STORE APP ══════════════ */}
-            <section id="get-guide" className="scroll-mt-[62px] mx-auto max-w-[1040px] px-5 sm:px-8 pt-10">
-                <PlayStoreBanner variant="sem1" />
+            <section id="get-guide" className="scroll-mt-[62px] mx-auto max-w-[1040px] px-4 sm:px-8 pt-10">
+                <PlayStoreBanner variant="pv" />
             </section>
 
             {/* ══════════════ FAQ ══════════════ */}

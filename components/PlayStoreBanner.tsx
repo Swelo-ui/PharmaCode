@@ -3,21 +3,94 @@ import Link from "next/link";
 import { CheckCircle2, ArrowRight, Smartphone } from "lucide-react";
 import { SITE } from "@/lib/site";
 
+type BannerVariant = "sem1" | "pv" | "ra" | "compact";
+
 interface PlayStoreBannerProps {
-    variant?: "sem1" | "compact";
+    variant?: BannerVariant;
     subjectCode?: string;
     semesterNum?: number;
     showPoster?: boolean;
 }
 
-const SEM1_PILLS = [
-    { code: "BP101T", label: "Python" },
-    { code: "BP102T", label: "General Pharmacy" },
-    { code: "BP103T", label: "Psychology" },
-    { code: "BP104T", label: "HAP-I" },
-    { code: "BP105T", label: "Pharmacognosy" },
-    { code: "BP106T", label: "Inorganic Chem" },
-];
+interface BannerContent {
+    badge: string;
+    titleStart: string;
+    titleGreen: string;
+    titlePink: string;
+    description: string;
+    pills: { code: string; label: string }[];
+    features: string[];
+    secondaryHref: string;
+    secondaryLabel: string;
+    posterSrc: string;
+    posterAlt: string;
+}
+
+const BANNER_CONTENT: Record<Exclude<BannerVariant, "compact">, BannerContent> = {
+    sem1: {
+        badge: "Sem 1 Free Unit PDFs",
+        titleStart: "Download App for",
+        titleGreen: "Sem 1 Free Notes.",
+        titlePink: "Offline PDFs & AI Tutor.",
+        description:
+            "Get all 30 Semester 1 unit-wise PDFs (BP101T–BP106T) free offline, full 8-semester PCI NEP 2020 syllabus, and instant doubts with PharmaHelper AI in English or Hinglish.",
+        pills: [
+            { code: "BP101T", label: "Python" },
+            { code: "BP102T", label: "General Pharmacy" },
+            { code: "BP103T", label: "Psychology" },
+            { code: "BP104T", label: "HAP-I" },
+            { code: "BP105T", label: "Pharmacognosy" },
+            { code: "BP106T", label: "Inorganic Chem" },
+        ],
+        features: ["Offline PDF Reader", "No Login Required", "100% Free Sem 1 Notes"],
+        secondaryHref: "/syllabus/semester-1/",
+        secondaryLabel: "View Sem 1 Syllabus",
+        posterSrc: "/pic1.png",
+        posterAlt: "PharmaCode App — Sem 1 Free B.Pharm Notes & Career Guidance on Google Play",
+    },
+    pv: {
+        badge: "PV Interview Kit · 44 Pages",
+        titleStart: "Get Pharmacovigilance",
+        titleGreen: "Interview Kit on App.",
+        titlePink: "15 Chapters & Case Studies.",
+        description:
+            "Access the complete 44-page Pharmacovigilance Guide & Interview Preparation Kit inside the official PharmaCode Android App — covering ICSR, MedDRA, WHO-UMC causality, PSUR, signal detection & HR/technical Q&A.",
+        pills: [
+            { code: "ICSR", label: "Case Processing" },
+            { code: "MedDRA", label: "SOC & PT Coding" },
+            { code: "WHO-UMC", label: "Causality" },
+            { code: "PSUR", label: "PBRER & GVP" },
+            { code: "Signal", label: "Detection" },
+            { code: "15+ Q&A", label: "Interview Prep" },
+        ],
+        features: ["Complete 44-Page PV Guide", "HR & Technical Q&A", "Built for B.Pharm Freshers"],
+        secondaryHref: "/career/",
+        secondaryLabel: "Explore Career Guidance",
+        posterSrc: "/blog/pv-kit/pharmacode-services.jpeg",
+        posterAlt: "PharmaCode Pharmacovigilance Complete Guide & Interview Kit on Google Play",
+    },
+    ra: {
+        badge: "RA Complete Guide · 20 Sections",
+        titleStart: "Get Regulatory Affairs",
+        titleGreen: "Complete Guide on App.",
+        titlePink: "CDSCO, CTD & eCTD Roadmap.",
+        description:
+            "Read the complete 20-section Regulatory Affairs Guide inside the official PharmaCode Android App — covering CDSCO, US FDA, EMA, CTD Modules 1–5, eCTD, NDA/ANDA/BLA, and 10 real RA interview Q&A.",
+        pills: [
+            { code: "CDSCO", label: "India 2026" },
+            { code: "CTD", label: "Modules 1–5" },
+            { code: "eCTD", label: "Dossier Flow" },
+            { code: "NDA", label: "ANDA & BLA" },
+            { code: "FDA / EMA", label: "Global MAA" },
+            { code: "10+ Q&A", label: "RA Interviews" },
+        ],
+        features: ["20 Structured RA Sections", "Dossier to Drug Approval", "10 Real RA Interview Q&A"],
+        secondaryHref: "#demo-preview",
+        secondaryLabel: "Preview Sample Pages",
+        posterSrc: "/blog/pv-kit/pharmacode-services.jpeg",
+        posterAlt: "PharmaCode Regulatory Affairs Complete Guide on Google Play",
+    },
+};
 
 function GooglePlayIcon({ className = "w-5 h-5" }: { className?: string }) {
     return (
@@ -58,7 +131,7 @@ export function PlayStoreBanner({
                             <Smartphone size={11} />
                             {isSem1 ? "Semester 1 Free Unit PDFs Live" : "Official Android App · Google Play"}
                         </div>
-                        <h3 className="font-display text-[16px] sm:text-[18px] font-black leading-snug text-white">
+                        <h3 className="font-display text-[16px] sm:text-[18px] font-black leading-snug text-white break-words">
                             {subjectCode
                                 ? `Get ${subjectCode} Free Notes & AI Tutor on PharmaCode App`
                                 : "For Semester 1 Free Notes — Download PharmaCode App on Play Store"}
@@ -81,44 +154,46 @@ export function PlayStoreBanner({
         );
     }
 
+    const content = BANNER_CONTENT[variant];
+
     return (
-        <section className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] bg-gradient-to-br from-[#0F1D5C] via-[#1A2B6B] to-[#3B59C8] p-5 xs:p-6 sm:p-10 text-white shadow-xl border border-white/10">
+        <section className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] bg-gradient-to-br from-[#0F1D5C] via-[#1A2B6B] to-[#3B59C8] p-4 xs:p-6 sm:p-10 text-white shadow-xl border border-white/10">
             {/* Ambient Glow Blobs */}
             <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#4C6EF5]/25 blur-3xl" aria-hidden />
             <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#93C5FD]/15 blur-3xl" aria-hidden />
 
             <div className={`relative z-10 grid grid-cols-1 ${showPoster ? "lg:grid-cols-12" : ""} gap-6 sm:gap-8 items-center`}>
                 {/* Left Content */}
-                <div className={`${showPoster ? "lg:col-span-7" : ""} space-y-3.5 sm:space-y-4`}>
+                <div className={`${showPoster ? "lg:col-span-7" : ""} min-w-0 space-y-3.5 sm:space-y-4`}>
                     {/* 2-Pill Badge System */}
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/25 border border-[#10B981]/40 px-3.5 py-1 text-[11px] font-extrabold text-[#6EE7B7] uppercase tracking-wider shadow-sm">
-                            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-                            Sem 1 Free Unit PDFs
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/25 border border-[#10B981]/40 px-3 py-1 text-[10.5px] sm:text-[11px] font-extrabold text-[#6EE7B7] uppercase tracking-wider shadow-sm">
+                            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse shrink-0" />
+                            {content.badge}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1 text-[11px] font-extrabold text-[#93C5FD] uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 text-[10.5px] sm:text-[11px] font-extrabold text-[#93C5FD] uppercase tracking-wider">
                             <GooglePlayIcon className="w-3.5 h-3.5 shrink-0" />
                             Official Google Play App
                         </span>
                     </div>
 
-                    <h2 className="font-display text-[24px] xs:text-[28px] sm:text-[36px] font-black leading-[1.15] tracking-tight text-white">
-                        Download App for{" "}
-                        <span className="text-[#6EE7B7]">Sem 1 Free Notes.</span>
+                    <h2 className="font-display text-[22px] xs:text-[26px] sm:text-[36px] font-black leading-[1.15] tracking-tight text-white break-words">
+                        {content.titleStart}{" "}
+                        <span className="text-[#6EE7B7]">{content.titleGreen}</span>
                         <br />
-                        <span className="text-[#FCA5A5]">Offline PDFs &amp; AI Tutor.</span>
+                        <span className="text-[#FCA5A5]">{content.titlePink}</span>
                     </h2>
 
-                    <p className="font-[DM_Sans] text-[13.5px] sm:text-[15.5px] text-[#C7D2FE] leading-relaxed max-w-[580px]">
-                        Get all 30 Semester 1 unit-wise PDFs (BP101T–BP106T) free offline, full 8-semester PCI NEP 2020 syllabus, and instant doubts with PharmaHelper AI in English or Hinglish.
+                    <p className="font-[DM_Sans] text-[13px] sm:text-[15.5px] text-[#C7D2FE] leading-relaxed max-w-[580px]">
+                        {content.description}
                     </p>
 
-                    {/* Sem 1 Subject Pills */}
+                    {/* Subject / Topic Pills */}
                     <div className="flex flex-wrap gap-1.5">
-                        {SEM1_PILLS.map((pill) => (
+                        {content.pills.map((pill) => (
                             <span
                                 key={pill.code}
-                                className="inline-flex items-center gap-1 rounded-[8px] bg-white/10 border border-white/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-white"
+                                className="inline-flex items-center gap-1 rounded-[8px] bg-white/10 border border-white/15 px-2.5 py-1 font-mono text-[10.5px] sm:text-[11px] font-semibold text-white max-w-full"
                             >
                                 <span className="text-[#93C5FD]">{pill.code}</span>
                                 <span className="font-[DM_Sans] text-[#E0E7FF]">· {pill.label}</span>
@@ -128,18 +203,12 @@ export function PlayStoreBanner({
 
                     {/* Feature Highlights */}
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] sm:text-[12.5px] text-[#E0E7FF]">
-                        <span className="inline-flex items-center gap-1.5">
-                            <CheckCircle2 size={14} className="text-[#6EE7B7]" />
-                            Offline PDF Reader
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                            <CheckCircle2 size={14} className="text-[#6EE7B7]" />
-                            No Login Required
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                            <CheckCircle2 size={14} className="text-[#6EE7B7]" />
-                            100% Free Sem 1 Notes
-                        </span>
+                        {content.features.map((feat) => (
+                            <span key={feat} className="inline-flex items-center gap-1.5">
+                                <CheckCircle2 size={14} className="text-[#6EE7B7] shrink-0" />
+                                {feat}
+                            </span>
+                        ))}
                     </div>
 
                     {/* CTA Buttons */}
@@ -148,18 +217,28 @@ export function PlayStoreBanner({
                             href={SITE.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full xs:w-auto min-h-[48px] px-5 sm:px-6 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-[DM_Sans] font-bold text-[13.5px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-95"
+                            className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-[DM_Sans] font-bold text-[13px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-95 text-center"
                         >
                             <GooglePlayIcon className="w-5 h-5 shrink-0" />
                             <span>Download App on Google Play</span>
                         </a>
-                        <Link
-                            href="/syllabus/semester-1/"
-                            className="w-full xs:w-auto min-h-[48px] px-5 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-[DM_Sans] font-semibold text-[13.5px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center gap-2 active:scale-95"
-                        >
-                            <span>View Sem 1 Syllabus</span>
-                            <ArrowRight size={15} />
-                        </Link>
+                        {content.secondaryHref.startsWith("#") ? (
+                            <a
+                                href={content.secondaryHref}
+                                className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-[DM_Sans] font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center gap-2 active:scale-95 text-center"
+                            >
+                                <span>{content.secondaryLabel}</span>
+                                <ArrowRight size={15} className="shrink-0" />
+                            </a>
+                        ) : (
+                            <Link
+                                href={content.secondaryHref}
+                                className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-[DM_Sans] font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center gap-2 active:scale-95 text-center"
+                            >
+                                <span>{content.secondaryLabel}</span>
+                                <ArrowRight size={15} className="shrink-0" />
+                            </Link>
+                        )}
                     </div>
                 </div>
 
@@ -168,8 +247,8 @@ export function PlayStoreBanner({
                     <div className="lg:col-span-5 flex justify-center">
                         <div className="relative rounded-[16px] sm:rounded-[20px] overflow-hidden border-2 border-white/20 shadow-2xl bg-white/5 backdrop-blur-sm p-1.5 sm:p-2 hover:scale-[1.01] transition-transform duration-300 w-full max-w-[480px]">
                             <Image
-                                src="/pic1.png"
-                                alt="PharmaCode App — Sem 1 Free B.Pharm Notes & Career Guidance on Google Play"
+                                src={content.posterSrc}
+                                alt={content.posterAlt}
                                 width={600}
                                 height={400}
                                 sizes="(max-width: 1024px) 100vw, 480px"

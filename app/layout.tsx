@@ -162,7 +162,7 @@ export default function RootLayout({
             </head>
             <body className="font-sans min-h-screen bg-[#FAFBFF]">
                 <Navbar />
-                <main className="w-full mx-auto">{children}</main>
+                <main className="w-full mx-auto overflow-x-hidden">{children}</main>
                 <Footer />
                 <Analytics />
             </body>

@@ -467,7 +467,7 @@ export default function SubjectPage({
                         </div>
                         <ol className="flex flex-col gap-3 list-decimal list-inside">
                             {subject.references.map((ref, i) => (
-                                <li key={i} className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.6]">
+                                <li key={i} className="font-[DM_Sans] text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.6] break-words [overflow-wrap:anywhere]">
                                     <span className="text-[#1F2937] font-medium">{ref}</span>
                                 </li>
                             ))}

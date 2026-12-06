@@ -309,7 +309,7 @@ export default function RAGuidePage() {
     ];
 
     return (
-        <div className="w-full">
+        <div className="w-full overflow-x-hidden pb-[76px] md:pb-0">
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
@@ -966,8 +966,8 @@ export default function RAGuidePage() {
             {/* ══════════════════════════════════════════
                 12 & 13. DOWNLOAD ON GOOGLE PLAY SECTION
             ══════════════════════════════════════════ */}
-            <section id="get-guide" className="scroll-mt-[62px] mx-auto max-w-[1040px] px-5 sm:px-8 py-10 sm:py-14">
-                <PlayStoreBanner variant="sem1" />
+            <section id="get-guide" className="scroll-mt-[62px] mx-auto max-w-[1040px] px-4 sm:px-8 py-10 sm:py-14">
+                <PlayStoreBanner variant="ra" />
             </section>
 
             {/* ══════════════════════════════════════════
@@ -1135,7 +1135,7 @@ export default function RAGuidePage() {
                             Regulatory Affairs (RA) — Complete Guide
                         </p>
                         <p className="font-sans text-[12px] text-[#6EE7B7] font-bold">
-                            20 Sections · Sem 1 Free Notes Included in App
+                            20 Sections · CDSCO, CTD/eCTD &amp; Interview Q&amp;A in App
                         </p>
                     </div>
 

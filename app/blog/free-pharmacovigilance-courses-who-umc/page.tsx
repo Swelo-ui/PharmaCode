@@ -196,7 +196,7 @@ export default function FreePVCoursesPage() {
     ];
 
     return (
-        <div className="w-full">
+        <div className="w-full overflow-x-hidden">
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd data={faqSchema(FAQS)} />
             <JsonLd
