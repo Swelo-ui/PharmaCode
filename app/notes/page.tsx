@@ -12,13 +12,16 @@ import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-    title: "B.Pharm Notes PDF Free Download — All 8 Semesters NEP 2020",
+    title: "B.Pharm Notes PDF Free — All 8 Semesters",
     description:
-        "Free B.Pharm notes PDF download — all 8 semesters as per PCI NEP 2020 syllabus. Unit-wise notes for 50+ subjects including Pharmacology, Medicinal Chemistry, Python, AI. No login required.",
+        "Download free B.Pharm & B.Pharmacy unit-wise PDF notes for 1st to 8th sem (PCI syllabus). Pharmacology, Med Chem, HAP & Python notes without login.",
     keywords: [
         "B.Pharm notes PDF free download",
+        "B Pharmacy notes PDF",
         "B.Pharm notes free download all semester",
-        "pharmacy notes PDF NEP 2020",
+        "B.Pharm handwritten notes PDF",
+        "B.Pharm study material PDF",
+        "PCI syllabus B.Pharm notes",
         "B.Pharm 1st sem notes PDF",
         "B.Pharm 2nd sem notes PDF",
         "B.Pharm 3rd sem notes PDF",
@@ -38,8 +41,8 @@ export const metadata: Metadata = {
     ],
     alternates: { canonical: absUrl("/notes/") },
     ...buildSocialMetadata({
-        title: "B.Pharm Notes PDF Free Download — All Semesters | PharmaCode",
-        description: "Free B.Pharm unit-wise PDF notes for all 8 semesters as per PCI NEP 2020 syllabus — Sem 1 PDFs offline on Play Store with no login required.",
+        title: "B.Pharm Notes PDF Free — All 8 Semesters | PharmaCode",
+        description: "Download free B.Pharm & B.Pharmacy unit-wise PDF notes for all 8 semesters as per PCI syllabus — Sem 1 PDFs offline on Play Store with no login.",
         path: "/notes/",
         imageAlt: "PharmaCode Free B.Pharm Notes PDF",
     }),
@@ -77,10 +80,10 @@ export default async function NotesPage() {
 
             <h1 className="fade-up mb-2 font-display text-[26px] sm:text-[32px] font-black text-primary leading-tight flex items-center gap-3">
                 <Download size={28} strokeWidth={2.5} className="text-secondary shrink-0" />
-                B.Pharm Notes — Free Download
+                B.Pharm Notes PDF — Free Download
             </h1>
             <p className="fade-up fade-up-1 mb-7 font-[DM_Sans] text-[13px] sm:text-[14px] text-[#6B7FA3]">
-                PCI NEP 2020 · All 8 Semesters · Verified PDF Kits · No login required
+                Latest PCI Syllabus (NEP 2020) · All 8 Semesters · Verified PDF Kits · No login required
             </p>
 
             {/* Primary Sem 1 Play Store Banner */}

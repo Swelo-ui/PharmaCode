@@ -9,12 +9,14 @@ import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const metadata: Metadata = {
-    title: "B.Pharm Complete Syllabus NEP 2020 — All 8 Semesters | PCI Approved",
-    description: `Complete B.Pharm syllabus as per PCI NEP 2020 — all 8 semesters, ${TOTAL_SUBJECTS}+ subjects, ${TOTAL_CREDITS} credits. Unit-wise breakdown with Python, ML & AI topics. Free notes PDF for every subject.`,
+    title: "B.Pharm Syllabus All 8 Semesters (PCI)",
+    description: `Complete B.Pharm & B.Pharmacy PCI syllabus for all 8 semesters (${TOTAL_SUBJECTS}+ subjects, ${TOTAL_CREDITS} credits). Updated 2026 curriculum & free notes PDF.`,
     keywords: [
+        "B.Pharm syllabus",
+        "B Pharmacy syllabus all semesters",
+        "PCI B.Pharm syllabus PDF",
+        "B.Pharm new syllabus 2026",
         "B.Pharm syllabus NEP 2020",
-        "B.Pharm complete syllabus all semesters",
-        "PCI NEP 2020 syllabus PDF",
         "B.Pharm 1st semester syllabus",
         "B.Pharm 2nd semester syllabus",
         "B.Pharm 3rd semester syllabus",
@@ -23,8 +25,8 @@ export const metadata: Metadata = {
         "B.Pharm 6th semester syllabus",
         "B.Pharm 7th semester syllabus",
         "B.Pharm 8th semester syllabus",
-        "pharmacy syllabus 2024 2025 2026",
-        "B.Pharm subjects list NEP 2020",
+        "pharmacy syllabus 2025 2026",
+        "B.Pharm subjects list semester wise",
         "B.Pharm credits semester wise",
         "new pharmacy syllabus India",
         "B.Pharm Python programming syllabus",
@@ -33,10 +35,10 @@ export const metadata: Metadata = {
     ],
     alternates: { canonical: absUrl("/syllabus/") },
     ...buildSocialMetadata({
-        title: "B.Pharm Complete Syllabus NEP 2020 — All 8 Semesters | PharmaCode",
-        description: `All ${TOTAL_SUBJECTS}+ PCI NEP 2020 B.Pharm subjects across 8 semesters (${TOTAL_CREDITS} credits) with Python, Machine Learning, AI & free unit notes.`,
+        title: "B.Pharm Syllabus All 8 Semesters (PCI) | PharmaCode",
+        description: `All ${TOTAL_SUBJECTS}+ PCI B.Pharm subjects across 8 semesters (${TOTAL_CREDITS} credits) with updated 2026 curriculum, Python, AI & free unit notes.`,
         path: "/syllabus/",
-        imageAlt: "PharmaCode B.Pharm NEP 2020 Syllabus",
+        imageAlt: "PharmaCode B.Pharm PCI Syllabus All 8 Semesters",
     }),
 };
 
@@ -84,10 +86,10 @@ export default function SyllabusPage() {
 
 
             <h1 className="fade-up mb-2.5 font-display text-[26px] sm:text-[36px] font-black text-primary leading-tight">
-                B.Pharm Complete Syllabus — NEP 2020
+                B.Pharm Complete Syllabus — PCI 8 Semesters
             </h1>
-            <p className="fade-up fade-up-1 mb-7 max-w-[560px] font-[DM_Sans] text-[14px] sm:text-[15px] text-[#6B7FA3]">
-                PCI approved curriculum · 8 Semesters · {TOTAL_CREDITS} Total Credits ·
+            <p className="fade-up fade-up-1 mb-7 max-w-[600px] font-[DM_Sans] text-[14px] sm:text-[15px] text-[#6B7FA3]">
+                Latest PCI curriculum (NEP 2020 · 2026 Batch) · 8 Semesters · {TOTAL_CREDITS} Total Credits ·
                 Python, ML &amp; AI integrated from Semester 1
             </p>
 

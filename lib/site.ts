@@ -1,13 +1,13 @@
 export const SITE = {
     name: "PharmaCode",
-    shortName: "PharmaCode — B.Pharm NEP 2020",
+    shortName: "PharmaCode — B.Pharm Notes & Syllabus",
     // Priority: custom domain > hardcoded fallback
     url: process.env.NEXT_PUBLIC_SITE_URL
         ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")
         : "https://pharmacode.in",
     tagline: "Code • Cure • Care",
     description:
-        "Complete B.Pharm syllabus as per PCI NEP 2020 — all 8 semesters, unit-wise notes, Python & AI integration. Free study material for pharmacy students in India.",
+        "Free B.Pharm & B.Pharmacy notes PDF and complete PCI syllabus for all 8 semesters (1st to 8th sem). Unit-wise study material & AI tutor — no login.",
     twitter: "@pharmacode",
     ogImage: "/og-image.png",
     locale: "en_IN",

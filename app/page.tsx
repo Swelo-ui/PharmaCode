@@ -15,30 +15,30 @@ import { HomepageFaqs } from "@/components/HomepageFaqs";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const metadata: Metadata = {
-    title: "Free B.Pharm Notes & NEP 2020 Syllabus | PharmaCode",
+    title: "Free B.Pharm Notes PDF & PCI Syllabus | PharmaCode",
     description:
-        "Free B.Pharm notes PDF for all 8 semesters (PCI NEP 2020 syllabus). Unit-wise study material for Python, AI, Pharmacology & Med Chem. No login needed.",
+        "Free B.Pharm & B.Pharmacy notes PDF for all 8 semesters (1st to 8th sem). Latest PCI syllabus, unit-wise study material & AI tutor — no login.",
     alternates: { canonical: absUrl("/") },
     keywords: [
         "B.Pharm notes free download",
         "B.Pharm notes PDF",
-        "B.Pharm NEP 2020 notes",
+        "B Pharmacy notes PDF",
+        "B.Pharm syllabus PCI",
         "pharmacy notes all semester",
-        "B.Pharm syllabus 2025",
-        "PCI NEP 2020 B.Pharm notes",
-        "B Pharmacy syllabus 2026",
+        "B.Pharm 1st semester notes PDF",
+        "B.Pharm study material download",
         "PCI B Pharm notes free download",
-        "B.Pharm 1st semester notes NEP 2020",
-        "bpharm new syllabus",
+        "B.Pharm new syllabus 2026",
+        "B.Pharm NEP 2020 notes",
+        "PCI NEP 2020 B.Pharm notes",
         "B.Pharm exit exam notes",
-        "pharmacy study material download",
         "GPAT preparation notes free",
     ],
     ...buildSocialMetadata({
-        title: "PharmaCode — Free B.Pharm Notes & NEP 2020 Syllabus",
-        description: "Unit-wise B.Pharm notes with Python & AI. Free Semester 1 PDFs on Play Store and complete 8-semester PCI NEP 2020 syllabus.",
+        title: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
+        description: "Free unit-wise B.Pharm & B.Pharmacy PDF notes and complete 8-semester PCI syllabus (1st to 8th sem) with Python, AI & offline app support.",
         path: "/",
-        imageAlt: "PharmaCode — B.Pharm NEP 2020 Syllabus Free Notes",
+        imageAlt: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
     }),
 };
 
@@ -132,7 +132,7 @@ export default function HomePage() {
                     <div className="fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-[5px] backdrop-blur-sm">
                         <span className="pulse-dot inline-block h-[7px] w-[7px] rounded-full bg-[#4ADE80]" />
                         <span className="font-[DM_Sans] text-[11px] sm:text-[12px] font-medium text-[#C7D2FE]">
-                            PCI NEP 2020 · Batch 2026–27 Onwards
+                            Latest PCI B.Pharm Syllabus · NEP 2020 (2026 Batch)
                         </span>
                     </div>
 
@@ -147,7 +147,7 @@ export default function HomePage() {
                             <div className="relative rounded-[24px] bg-white p-2 sm:p-2.5 shadow-2xl ring-4 ring-white/25">
                                 <Image
                                     src="/logo.png"
-                                    alt="PharmaCode — B.Pharm NEP 2020"
+                                    alt="PharmaCode — Free B.Pharm Notes & PCI Syllabus"
                                     width={92}
                                     height={92}
                                     className="rounded-[16px] object-contain w-[78px] h-[78px] sm:w-[96px] sm:h-[96px]"
@@ -159,13 +159,13 @@ export default function HomePage() {
 
                     {/* H1 */}
                     <h1 className="fade-up fade-up-2 mb-3 font-display text-[28px] sm:text-[40px] md:text-[48px] font-black leading-[1.1] text-white">
-                        B.Pharm Syllabus
+                        Free B.Pharm Notes{" "}
                         <br />
-                        <span className="text-[#93C5FD]">NEP 2020</span>
+                        <span className="text-[#93C5FD]">&amp; PCI Syllabus</span>
                     </h1>
 
                     <p className="fade-up fade-up-3 mb-2 font-[DM_Sans] text-[14px] sm:text-[16px] text-[#C7D2FE]">
-                        Complete unit-wise syllabus · Free notes · Python &amp; AI integrated
+                        All 8 semesters unit-wise PDF notes · New 2026 curriculum (Python &amp; AI) · 100% Free
                     </p>
 
                     {/* Code · Cure · Care */}

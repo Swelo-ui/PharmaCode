@@ -35,6 +35,36 @@ export async function generateStaticParams() {
     return pairs;
 }
 
+function truncateAtWord(text: string, maxLen: number): string {
+    if (text.length <= maxLen) return text;
+    const cut = text.slice(0, maxLen - 1);
+    const lastSpace = cut.lastIndexOf(" ");
+    return `${(lastSpace > 8 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+}
+
+function buildSubjectSeoTitle(code: string, name: string, semNum: number): string {
+    const withSem = `${code} ${name} Notes PDF (Sem ${semNum})`;
+    if (withSem.length <= 45) return withSem;
+    const plain = `${code} ${name} Notes PDF`;
+    if (plain.length <= 45) return plain;
+    const maxNameLen = Math.max(12, 45 - code.length - " Notes PDF".length - 1);
+    return `${code} ${truncateAtWord(name, maxNameLen)} Notes PDF`;
+}
+
+function buildSubjectSeoDescription(
+    code: string,
+    name: string,
+    unitCount: number,
+    semSuffix: string,
+    credits: number
+): string {
+    const tail = ` notes PDF & ${unitCount}-unit PCI syllabus (B.Pharm ${semSuffix} Sem, ${credits} credits). Free study material on PharmaCode.`;
+    const full = `${code} ${name}${tail}`;
+    if (full.length <= 155) return full;
+    const maxNameLen = Math.max(20, 155 - code.length - 1 - tail.length);
+    return `${code} ${truncateAtWord(name, maxNameLen)}${tail}`;
+}
+
 /* ── Metadata ──────────────────────────────────────── */
 export async function generateMetadata({
     params,
@@ -47,28 +77,35 @@ export async function generateMetadata({
     if (!subject) return {};
     const canonical = absUrl(`/syllabus/semester-${sem.num}/${subject.slug}/`);
     const semSuffix = ["1st","2nd","3rd","4th","5th","6th","7th","8th"][sem.num - 1];
+    const seoTitle = buildSubjectSeoTitle(subject.code, subject.name, sem.num);
+    const seoDesc = buildSubjectSeoDescription(
+        subject.code,
+        subject.name,
+        subject.units.length,
+        semSuffix,
+        subject.credits
+    );
     return {
-        // Format: "BP101T Python Programming Notes PDF | B.Pharm Sem 1 NEP 2020"
-        title: `${subject.code} ${subject.name} Notes | B.Pharm ${semSuffix} Sem NEP 2020`,
-        description: `${subject.code} ${subject.name} — Complete ${subject.units.length}-unit syllabus as per PCI NEP 2020. Free PDF notes download. B.Pharm Semester ${sem.num} (${sem.label}). ${subject.credits} credits.`,
+        title: seoTitle,
+        description: seoDesc,
         keywords: [
             `${subject.code} notes`,
             `${subject.code} notes PDF`,
             `${subject.code} ${subject.name}`,
             `${subject.name} B.Pharm notes`,
             `${subject.name} notes PDF free download`,
-            `${subject.name} syllabus NEP 2020`,
-            `B.Pharm semester ${sem.num} ${subject.name.split(" ")[0].toLowerCase()} notes`,
+            `${subject.name} syllabus PCI`,
+            `B.Pharm ${semSuffix} sem ${subject.name.split(" ")[0].toLowerCase()} notes`,
             `${subject.code} unit wise notes`,
-            `B.Pharm ${semSuffix} sem ${subject.name.split(" ")[0].toLowerCase()} syllabus`,
+            `B.Pharm semester ${sem.num} ${subject.name.split(" ")[0].toLowerCase()} syllabus`,
             `PCI NEP 2020 ${subject.name}`,
         ],
         alternates: { canonical },
         ...buildSocialMetadata({
-            title: `${subject.code} ${subject.name} Notes & Syllabus | PharmaCode`,
-            description: `Free PDF notes and ${subject.units.length}-module PCI NEP 2020 syllabus for ${subject.code} (${subject.name}), B.Pharm Semester ${sem.num} (${subject.credits} credits).`,
+            title: `${seoTitle} | PharmaCode`,
+            description: seoDesc,
             path: `/syllabus/semester-${sem.num}/${subject.slug}/`,
-            imageAlt: `${subject.code} ${subject.name} Notes`,
+            imageAlt: `${subject.code} ${subject.name} Notes PDF`,
         }),
     };
 }

@@ -30,26 +30,26 @@ export async function generateMetadata({
     if (!sem) return {};
     const canonical = absUrl(`/syllabus/semester-${sem.num}/`);
     const semSuffix = ["1st","2nd","3rd","4th","5th","6th","7th","8th"][sem.num - 1];
-    const theoryNames = sem.subjects.filter(s => s.type === "T").slice(0, 4).map(s => `${s.code} ${s.name}`).join(", ");
     return {
-        title: `B.Pharm Semester ${sem.num} (${semSuffix} Sem) Syllabus & Free Notes PDF | NEP 2020`,
-        description: `Complete B.Pharm Semester ${sem.num} (${sem.label}) syllabus as per PCI NEP 2020 — ${theoryNames} and more (${sem.credits} credits). Unit-wise topics with free notes PDF on PharmaCode.`,
+        title: `B.Pharm ${semSuffix} Sem Syllabus & Notes PDF`,
+        description: `B.Pharm ${semSuffix} Sem (Semester ${sem.num}) PCI syllabus & free notes PDF — ${sem.subjects.length} subjects (${sem.credits} credits), unit-wise topics & study material.`,
         keywords: [
-            `B.Pharm semester ${sem.num} syllabus`,
-            `B.Pharm ${semSuffix} semester syllabus NEP 2020`,
             `B.Pharm ${semSuffix} sem notes`,
+            `B.Pharm ${semSuffix} sem notes PDF`,
+            `B.Pharm semester ${sem.num} syllabus`,
+            `B Pharmacy ${semSuffix} semester notes`,
             `B Pharm ${semSuffix} sem syllabus PDF`,
             `B.Pharm semester ${sem.num} subjects list`,
             `B.Pharm semester ${sem.num} notes PDF free download`,
             `pharmacy ${semSuffix} semester syllabus India`,
-            `B.Pharm semester ${sem.num} PCI NEP 2020`,
+            `B.Pharm ${semSuffix} semester syllabus NEP 2020`,
             ...sem.subjects.filter(s=>s.type==="T").map(s=>`${s.code} syllabus`),
             ...sem.subjects.filter(s=>s.type==="T").map(s=>`${s.name} notes`),
         ],
         alternates: { canonical },
         ...buildSocialMetadata({
-            title: `B.Pharm Semester ${sem.num} (${semSuffix} Sem) Syllabus NEP 2020 | PharmaCode`,
-            description: `Complete B.Pharm Semester ${sem.num} (${sem.label}) syllabus as per PCI NEP 2020 — ${sem.subjects.length} subjects, ${sem.credits} credits, unit-wise topics and free notes PDF.`,
+            title: `B.Pharm ${semSuffix} Sem Syllabus & Notes PDF | PharmaCode`,
+            description: `Complete B.Pharm Semester ${sem.num} (${sem.label}) PCI syllabus — ${sem.subjects.length} subjects, ${sem.credits} credits, unit-wise topics and free notes PDF.`,
             path: `/syllabus/semester-${sem.num}/`,
             imageAlt: `PharmaCode B.Pharm Semester ${sem.num} Syllabus`,
         }),

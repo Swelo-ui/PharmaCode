@@ -11,26 +11,31 @@ export const metadata: Metadata = {
     metadataBase: new URL(SITE.url),
     title: {
         // Google SERP mein ye dikhega — "PharmaCode" clearly branding ke saath
-        default: "PharmaCode — B.Pharm Notes & NEP 2020 Syllabus | Free PDF",
+        default: "Free B.Pharm Notes PDF & PCI Syllabus | PharmaCode",
         template: `%s | PharmaCode`,
     },
     description: SITE.description,
     applicationName: "PharmaCode",
     keywords: [
-        // Primary high-volume keywords
+        // Primary high-volume student search keywords
         "B.Pharm notes",
+        "B Pharmacy notes",
+        "B.Pharm notes PDF free download",
         "B.Pharm notes free download",
-        "B.Pharm syllabus NEP 2020",
+        "B.Pharm syllabus",
         "B.Pharm syllabus PCI",
         "pharmacy notes PDF",
+        "B.Pharm 1st semester notes PDF",
         "B.Pharm 1st year notes",
         "B.Pharm 2nd year notes",
         "B.Pharm 3rd year notes",
         "B.Pharm 4th year notes",
+        "B.Pharm all semester notes PDF",
         "PharmaCode notes",
-        // NEP/PCI specific
+        // New 2026 PCI / NEP curriculum keywords
+        "B.Pharm new syllabus 2026",
         "PCI NEP 2020 syllabus",
-        "B.Pharm latest syllabus 2024 2025 2026",
+        "B.Pharm syllabus NEP 2020",
         "B.Pharm all semester syllabus",
         "pharmacy student India free notes",
         // Subject codes
@@ -75,7 +80,7 @@ export const metadata: Metadata = {
         siteName: "PharmaCode",
         locale: "en_IN",
         url: SITE.url,
-        title: "PharmaCode — Free B.Pharm Notes & NEP 2020 Syllabus",
+        title: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
         description: SITE.description,
         images: [
             {
@@ -83,7 +88,7 @@ export const metadata: Metadata = {
                 url: absUrl("/og-image.png"),
                 width: 1200,
                 height: 630,
-                alt: "PharmaCode — B.Pharm NEP 2020 Syllabus Free Notes India",
+                alt: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus India",
                 type: "image/png",
             },
         ],
@@ -92,7 +97,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         site: "@pharmacode",
-        title: "PharmaCode — Free B.Pharm Notes & NEP 2020 Syllabus",
+        title: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
         description: SITE.description,
         images: [absUrl("/og-image.png")],
     },
