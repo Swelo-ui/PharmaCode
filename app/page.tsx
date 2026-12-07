@@ -243,9 +243,9 @@ export default function HomePage() {
                     ))}
                 </div>
 
-                {/* ── FEATURED KEY SUBJECTS (INTERNAL LINKING FOR GOOGLEBOT) ── */}
-                <div className="rounded-[20px] bg-white border border-[#E8EDFF] p-6 sm:p-8 shadow-sm">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
+                {/* ── FEATURED KEY SUBJECTS (Unboxed on Mobile for Full Width) ── */}
+                <div className="sm:rounded-[20px] sm:bg-white sm:border sm:border-[#E8EDFF] sm:p-8 sm:shadow-sm">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 mb-5 sm:mb-6">
                         <div>
                             <h3 className="font-display text-[20px] sm:text-[24px] font-black text-primary">
                                 Featured B.Pharm Subjects &amp; Free Notes
@@ -262,7 +262,7 @@ export default function HomePage() {
                         </Link>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                         {[
                             { sem: 1, code: "BP101T", name: "Basics of Python Programming", slug: "bp101t-basics-of-python-programming-for-pharmaceutical-sciences" },
                             { sem: 1, code: "BP104T", name: "Human Anatomy & Physiology I", slug: "bp104t-human-anatomy-physiology-and-pathophysiology-i" },
@@ -279,16 +279,16 @@ export default function HomePage() {
                             <Link
                                 key={s.code}
                                 href={`/syllabus/semester-${s.sem}/${s.slug}/`}
-                                className="flex items-center gap-3 p-3 rounded-[12px] bg-[#F8FAFF] hover:bg-[#EEF2FF] border border-[#E0E8FF] transition-all group"
+                                className="flex items-center gap-3 p-3.5 sm:p-3 rounded-[14px] sm:rounded-[12px] bg-white sm:bg-[#F8FAFF] hover:bg-[#EEF2FF] border border-[#E0E8FF] shadow-xs sm:shadow-none transition-all group"
                             >
-                                <span className="shrink-0 font-mono text-[10px] font-bold px-2 py-1 rounded-[6px] bg-[#EEF2FF] text-[#3730A3] group-hover:bg-[#4C6EF5] group-hover:text-white transition-colors">
+                                <span className="shrink-0 font-mono text-[10.5px] sm:text-[10px] font-bold px-2.5 py-1 rounded-[7px] bg-[#EEF2FF] text-[#3730A3] group-hover:bg-[#4C6EF5] group-hover:text-white transition-colors">
                                     {s.code}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <div className="font-sans text-[13px] font-bold text-primary group-hover:text-[#4C6EF5] truncate">
+                                    <div className="font-sans text-[13.5px] sm:text-[13px] font-bold text-primary group-hover:text-[#4C6EF5] leading-snug">
                                         {s.name}
                                     </div>
-                                    <div className="font-sans text-[11px] text-[#9CA3AF]">
+                                    <div className="font-sans text-[11px] text-[#6B7FA3]">
                                         Semester {s.sem} · Free PDF Notes
                                     </div>
                                 </div>
@@ -349,12 +349,12 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* ── NEP 2020 OVERVIEW & COMPARISON (SEO / AEO / GEO) ─ */}
+            {/* ── NEP 2020 OVERVIEW & COMPARISON (Unboxed on Android, Table on sm+) ─ */}
             <section
                 id="nep-overview"
-                className="mx-auto w-full max-w-[960px] px-4 sm:px-6 py-10 sm:py-12"
+                className="mx-auto w-full max-w-[1080px] px-4 sm:px-8 py-10 sm:py-12"
             >
-                <div className="rounded-[20px] border border-[#DDE8FF] bg-white p-6 sm:p-8 shadow-sm">
+                <div className="sm:rounded-[20px] sm:border sm:border-[#DDE8FF] sm:bg-white sm:p-8 sm:shadow-sm">
                     <h2 className="mb-3 font-display text-[22px] sm:text-[26px] font-black text-primary tracking-tight">
                         What is the B.Pharm PCI NEP 2020 Syllabus?
                     </h2>
@@ -374,7 +374,35 @@ export default function HomePage() {
                         PharmaCode organizes every theory and practical subject into 5 clear units with free PDF notes, GPAT-aligned key topics, and official <cite className="not-italic font-semibold text-primary">PCI NEP 2020</cite> reference books.
                     </p>
 
-                    <div className="overflow-x-auto">
+                    {/* Mobile Stacked Cards (zero clipping on Android) */}
+                    <div className="sm:hidden space-y-2.5">
+                        {[
+                            { f: "Structure", old: "8 Semesters (Traditional)", nep: "8 Semesters, 193 Credits", pc: "All 8 semesters indexed" },
+                            { f: "Tech & AI", old: "Basic Computer Apps", nep: "Python, ML, AI & AI Ethics", pc: "Unit-wise notes & code" },
+                            { f: "Internships", old: "Optional / Short training", nep: "Mandatory Sem 4 & Sem 6", pc: "Report guides & templates" },
+                            { f: "Research", old: "Sem 8 Practice School", nep: "Sem 7 & 8 Research Project", pc: "Topic & citation guides" },
+                        ].map((row) => (
+                            <div key={row.f} className="rounded-[14px] border border-[#DDE8FF] bg-white p-3.5 text-[12.5px]">
+                                <div className="font-display font-extrabold text-primary mb-2 text-[13.5px]">{row.f}</div>
+                                <div className="grid grid-cols-2 gap-2 text-[12px]">
+                                    <div className="rounded-[8px] bg-[#F8FAFF] p-2">
+                                        <span className="block text-[10px] font-bold uppercase text-[#6B7FA3]">Old PCI</span>
+                                        <span className="text-[#334155]">{row.old}</span>
+                                    </div>
+                                    <div className="rounded-[8px] bg-[#EEF2FF] p-2">
+                                        <span className="block text-[10px] font-bold uppercase text-[#4C6EF5]">NEP 2020</span>
+                                        <span className="font-semibold text-primary">{row.nep}</span>
+                                    </div>
+                                </div>
+                                <div className="mt-2 text-[11.5px] text-[#059669] font-semibold">
+                                    PharmaCode: {row.pc}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Desktop Semantic Table (AEO & GEO) */}
+                    <div className="hidden sm:block overflow-x-auto">
                         <table className="w-full border-collapse text-left text-[13px] sm:text-[14px]">
                             <thead>
                                 <tr className="border-b border-[#DDE8FF] bg-[#F0F4FF] text-primary">

@@ -379,8 +379,8 @@ export default function RAGuidePage() {
                                 </a>
                                 . Everything you need to master RA concepts and interviews — <strong className="text-white">in one practical guide.</strong>
                             </p>
-                            <p className="fade-up fade-up-2 text-[12px] text-white/75 mb-5 font-sans">
-                                Reviewed by PharmaCode Editorial Board · Updated <time dateTime="2026-09-01">Sep 1, 2026</time>
+                            <p className="fade-up fade-up-2 text-[12px] text-white/75 mb-5 font-sans text-left">
+                                Reviewed by PharmaCode Editorial Board · Updated <time dateTime="2026-09-01" className="whitespace-nowrap">Sep 1, 2026</time>
                             </p>
 
                             {/* Badge pills */}
@@ -403,11 +403,11 @@ export default function RAGuidePage() {
                                         href={SITE.playStoreUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="btn-press inline-flex items-center gap-2.5 rounded-[14px] bg-white px-6 py-3.5 text-[14px] sm:text-[15px] font-black text-primary shadow-xl hover:bg-[#EEF2FF] transition-all duration-200 hover:scale-[1.02] min-h-[50px]"
+                                        className="btn-press inline-flex items-center justify-center gap-2 rounded-[14px] bg-white px-5 sm:px-6 py-3.5 text-[13.5px] sm:text-[15px] font-black text-primary shadow-xl hover:bg-[#EEF2FF] transition-all duration-200 hover:scale-[1.02] min-h-[48px] whitespace-nowrap"
                                     >
-                                        <Smartphone size={18} strokeWidth={2.5} className="text-secondary" />
-                                        Download PharmaCode on Play Store
-                                        <ArrowRight size={16} strokeWidth={2.5} />
+                                        <Smartphone size={17} strokeWidth={2.5} className="text-secondary shrink-0" />
+                                        Get App on Play Store
+                                        <ArrowRight size={15} strokeWidth={2.5} className="shrink-0" />
                                     </a>
                                     <a
                                         href="#demo-preview"

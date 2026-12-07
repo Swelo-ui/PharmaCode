@@ -39,6 +39,21 @@ a {
   text-decoration: none;
 }
 
+/* ─── GLOBAL JUSTIFY ALIGNMENT (Android + Desktop) ───── */
+.answer-block,
+.article-summary,
+.faq-answer,
+main p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.text-center p,
+main p.text-center,
+main p.text-left {
+  text-align: inherit;
+}
+
 /* ─── FOCUS RINGS ────────────────────────────────────── */
 :focus-visible {
   outline: 2px solid var(--color-secondary);
