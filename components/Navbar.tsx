@@ -61,16 +61,16 @@ export function Navbar() {
                 {/* Brand */}
                 <Link
                     href="/"
-                    className="btn-press flex items-center gap-2 shrink-0 min-w-0"
+                    className="btn-press flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0"
                     aria-label="PharmaCode home"
                 >
                     <Image
                         src="/nav-icon.png"
                         alt="PharmaCode logo"
-                        width={50}
-                        height={50}
-                        sizes="(max-width: 640px) 38px, 50px"
-                        className="rounded-[10px] sm:rounded-[12px] object-contain w-[38px] h-[38px] sm:w-[50px] sm:h-[50px] shrink-0"
+                        width={60}
+                        height={60}
+                        sizes="(max-width: 640px) 48px, 60px"
+                        className="object-contain w-[48px] h-[48px] sm:w-[58px] sm:h-[58px] shrink-0 scale-110"
                         priority
                     />
                     <div className="flex flex-col justify-center">
