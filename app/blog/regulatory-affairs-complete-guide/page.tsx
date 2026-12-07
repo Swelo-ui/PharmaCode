@@ -303,7 +303,7 @@ export default function RAGuidePage() {
     ];
 
     return (
-        <div className="w-full overflow-x-hidden pb-[76px] md:pb-0">
+        <div className="w-full overflow-x-clip pb-[76px] md:pb-0">
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd data={faqSchema(FAQS)} />
             <JsonLd
@@ -327,7 +327,7 @@ export default function RAGuidePage() {
                 1. HERO SECTION
             ══════════════════════════════════════════ */}
             <section
-                className="relative overflow-hidden"
+                className="relative overflow-x-clip overflow-y-hidden"
                 style={{
                     background: "linear-gradient(135deg, #0F1D5C 0%, #1A2B6B 30%, #243A8E 60%, #4C6EF5 100%)",
                 }}
@@ -344,7 +344,7 @@ export default function RAGuidePage() {
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                         {/* Left column — copy + CTA + pricing */}
-                        <div>
+                        <div className="min-w-0">
                             {/* Series badge */}
                             <div className="fade-up mb-4 flex flex-wrap items-center gap-2">
                                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1 text-[11px] font-extrabold text-white uppercase tracking-wider">
