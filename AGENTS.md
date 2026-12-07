@@ -97,3 +97,20 @@ When working on specific workflows, invoke and adhere to the corresponding speci
 - **Testing & E2E**: `pharmacode-quality-assurance`, `playwright-cli`
 - **SEO & Google Search Audits**: `seo` (Agentic SEO Skill — use for all technical SEO, sitemap, schema, metadata, Core Web Vitals, E-E-A-T, and Search Console tasks)
 - **Pharma Syllabus**: `pharmacode-content-accuracy`, `pharmacode-architecture`
+
+---
+
+## 11. SEO, GEO & AEO Standards (Mandatory for All New Pages & Blogs)
+Every new page, blog post, or content update on `pharmacode.in` must satisfy all three pillars out of the box:
+- **SEO (Technical & On-Page)**:
+  - Export Next.js `Metadata` with `alternates: { canonical: absUrl("/...") }` (trailing slash) and `buildSocialMetadata(...)`.
+  - Register the new route in [app/sitemap.ts](file:///h:/PharmaCode/app/sitemap.ts) and, if it is a major guide/hub, in [app/llms.txt/route.ts](file:///h:/PharmaCode/app/llms.txt/route.ts) and [app/llms-full.txt/route.ts](file:///h:/PharmaCode/app/llms-full.txt/route.ts).
+  - Always set explicit `sizes` on `<Image />` components and keep heading hierarchy strict (`<h1>` → `<h2>` → `<h3>`).
+- **AEO (Answer Engine Optimization)**:
+  - Include question-phrased `<h2>`/`<h3>` headings (e.g., `"What is ...?"`) followed immediately by a concise **40–55 word** direct-answer `<p>` (`.answer-block` or `.article-summary`) — never hide primary FAQ questions inside `<span>` tags.
+  - Use `<ol>`/`<ul>` lists (5–9 items) or a `<table>` (≤4 columns) for comparisons/steps.
+  - Emit `articleSchema(...)` (for blogs, includes `speakable`) and `breadcrumbSchema(...)` via `<JsonLd />` from `lib/schema.ts`.
+- **GEO (Generative Engine Optimization & E-E-A-T)**:
+  - Render content via Server Components (SSR) so AI crawlers see full text without JS execution.
+  - Cite authoritative primary sources (`pci.nic.in`, `cdsco.gov.in`, `who.int`, `ich.org`) using `<cite>` and `rel="noopener noreferrer"`.
+  - Display visible `datePublished` / `dateModified` and editorial/academic review attribution.
