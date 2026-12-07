@@ -125,20 +125,30 @@ export function Navbar() {
                     </a>
                 </div>
 
-                {/* Hamburger — animated X ↔ Menu */}
-                <button
-                    onClick={() => setMenuOpen((v) => !v)}
-                    aria-label={menuOpen ? "Close menu" : "Open menu"}
-                    aria-expanded={menuOpen}
-                    className="btn-press md:hidden flex items-center justify-center w-11 h-11 rounded-[10px] transition-colors duration-200 hover:bg-[#EEF2FF] active:bg-[#E0E8FF] focus:outline-none"
-                >
-                    <span className={clsx("transition-all duration-200", menuOpen ? "rotate-90 opacity-0 absolute" : "rotate-0 opacity-100")}>
-                        <Menu size={20} strokeWidth={2} className="text-primary" />
-                    </span>
-                    <span className={clsx("transition-all duration-200", menuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0 absolute")}>
-                        <X size={20} strokeWidth={2} className="text-primary" />
-                    </span>
-                </button>
+                {/* Mobile controls */}
+                <div className="flex md:hidden items-center gap-1">
+                    <Link
+                        href="/search/"
+                        aria-label="Search B.Pharm subjects and notes"
+                        className="flex items-center justify-center w-11 h-11 rounded-[10px] text-[#6B7FA3] hover:bg-[#EEF2FF] hover:text-primary transition-colors"
+                    >
+                        <Search size={19} strokeWidth={2.2} />
+                    </Link>
+                    {/* Hamburger — animated X ↔ Menu */}
+                    <button
+                        onClick={() => setMenuOpen((v) => !v)}
+                        aria-label={menuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={menuOpen}
+                        className="btn-press flex items-center justify-center w-11 h-11 rounded-[10px] transition-colors duration-200 hover:bg-[#EEF2FF] active:bg-[#E0E8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6EF5]"
+                    >
+                        <span className={clsx("transition-all duration-200", menuOpen ? "rotate-90 opacity-0 absolute" : "rotate-0 opacity-100")}>
+                            <Menu size={20} strokeWidth={2} className="text-primary" />
+                        </span>
+                        <span className={clsx("transition-all duration-200", menuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0 absolute")}>
+                            <X size={20} strokeWidth={2} className="text-primary" />
+                        </span>
+                    </button>
+                </div>
             </nav>
 
             {/* ── MOBILE DRAWER ────────────────────────────────── */}

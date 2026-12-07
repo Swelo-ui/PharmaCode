@@ -6,7 +6,7 @@ import SubjectRow from "@/components/SubjectRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
-import { semesterCourseSchema, faqSchema, itemListSchema } from "@/lib/schema";
+import { semesterCourseSchema, faqSchema, itemListSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import {
     ChevronLeft,
@@ -116,6 +116,7 @@ export default function SemesterPage({
     return (
         <>
             <JsonLd data={schema} />
+            <JsonLd data={webPageSpeakableSchema(`/syllabus/semester-${sem.num}/`, [".answer-block", ".faq-answer"])} />
             <JsonLd data={semesterCourseSchema(sem)} />
             <JsonLd data={semSubjectList} />
             <JsonLd data={faqSchema(semFaqs)} />
@@ -268,7 +269,7 @@ export default function SemesterPage({
                     <h2 className="font-display font-black text-[18px] sm:text-[21px] text-[#1A2B6B] mb-2">
                         B.Pharm {semSuffix} Semester ({sem.label}) — Curriculum &amp; Exam Guide
                     </h2>
-                    <p className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.7] mb-5">
+                    <p className="answer-block font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.7] mb-5">
                         Under the Pharmacy Council of India (PCI) NEP 2020 framework, <strong>B.Pharm Semester {sem.num}</strong> focuses on{" "}
                         <strong>{sem.label}</strong> with <strong>{sem.credits} total credits</strong> across{" "}
                         <strong>{sem.subjects.length} subjects</strong>. Tap any subject card above to view complete 5-unit topics, hours, course objectives, recommended textbooks, and direct Play Store app access for notes.
@@ -283,7 +284,7 @@ export default function SemesterPage({
                                 <h4 className="font-display text-[13px] sm:text-[14px] font-extrabold text-[#1A2B6B] mb-1">
                                     {faq.q}
                                 </h4>
-                                <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-[1.65]">
+                                <p className="faq-answer font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-[1.65]">
                                     {faq.a}
                                 </p>
                             </div>

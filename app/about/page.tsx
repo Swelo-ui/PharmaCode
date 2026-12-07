@@ -49,6 +49,7 @@ export default function AboutPage() {
         url: absUrl("/about/"),
         mainEntity: {
             "@type": "EducationalOrganization",
+            "@id": absUrl("/#organization"),
             name: "PharmaCode",
             url: absUrl("/"),
             logo: absUrl("/logo.png"),

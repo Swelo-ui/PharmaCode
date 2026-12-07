@@ -189,9 +189,19 @@ export default function PVKitBlogPage() {
                         <span className="text-[#6EE7B7]">Preparation Kit</span>
                     </h1>
 
-                    <p className="fade-up fade-up-2 text-[14px] sm:text-[16px] text-white/75 max-w-[600px] leading-[1.7] mb-6 font-sans">
-                        44-page structured PDF — from PV fundamentals to interview preparation.
-                        Built specifically for <strong className="text-white">B.Pharm/M.Pharm students</strong>, freshers and early-career professionals.
+                    <p className="article-summary fade-up fade-up-2 text-[14px] sm:text-[16px] text-white/80 max-w-[600px] leading-[1.7] mb-3 font-sans">
+                        44-page structured PDF covering ICSR, MedDRA, WHO-UMC causality, and signal detection aligned with{" "}
+                        <a href="https://who-umc.org/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#93C5FD]">
+                            <cite className="not-italic">WHO-UMC</cite>
+                        </a>{" "}
+                        and{" "}
+                        <a href="https://www.ich.org/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#93C5FD]">
+                            <cite className="not-italic">ICH E2B/E2C</cite>
+                        </a>{" "}
+                        standards — built for <strong className="text-white">B.Pharm/M.Pharm students</strong> and freshers.
+                    </p>
+                    <p className="fade-up fade-up-2 text-[12px] text-white/75 mb-6 font-sans">
+                        Reviewed by PharmaCode Editorial Board · Updated <time dateTime="2026-08-10">Aug 10, 2026</time>
                     </p>
 
                     {/* Feature pills */}

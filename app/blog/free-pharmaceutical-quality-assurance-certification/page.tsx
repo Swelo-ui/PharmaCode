@@ -221,8 +221,19 @@ export default function FreeQACoursePage() {
                         <span className="text-[#5EEAD4]">With Free Certificate</span> — Pharma Lesson Masterclass
                     </h1>
 
-                    <p className="fade-up fade-up-2 text-[13px] sm:text-[15px] md:text-[16px] text-white/85 max-w-[680px] leading-[1.7] mb-6 font-sans">
-                        Master essential industrial competencies in <strong className="text-white">Quality Assurance (QA), cGMP, ALCOA+ Data Integrity, In-Process Quality Control (IPQC), Line Clearance, and CAPA</strong>. Complete all modules, clear the 80% final assessment, and download your verified certificate of achievement.
+                    <p className="article-summary fade-up fade-up-2 text-[13px] sm:text-[15px] md:text-[16px] text-white/85 max-w-[680px] leading-[1.7] mb-3 font-sans">
+                        Master essential industrial competencies in <strong className="text-white">Quality Assurance (QA), cGMP, ALCOA+ Data Integrity, In-Process Quality Control (IPQC), Line Clearance, and CAPA</strong> aligned with{" "}
+                        <a href="https://www.ich.org/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#5EEAD4]">
+                            <cite className="not-italic">ICH Q10</cite>
+                        </a>{" "}
+                        and{" "}
+                        <a href="https://cdsco.gov.in/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#5EEAD4]">
+                            <cite className="not-italic">CDSCO Schedule M</cite>
+                        </a>{" "}
+                        standards. Complete all modules, clear the 80% final assessment, and download your verified certificate.
+                    </p>
+                    <p className="fade-up fade-up-2 text-[12px] text-white/75 mb-6 font-sans">
+                        Reviewed by PharmaCode Editorial Board · Updated <time dateTime="2026-08-15">Aug 15, 2026</time>
                     </p>
 
                     {/* Highlight Stats Pills */}

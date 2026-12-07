@@ -81,7 +81,7 @@ export default function SyllabusPage() {
     return (
         <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 py-8 sm:py-10">
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
-            <JsonLd data={webPageSpeakableSchema("/syllabus/", ["h1", ".answer-block", ".faq-answer"])} />
+            <JsonLd data={webPageSpeakableSchema("/syllabus/", ["h1", ".faq-answer"])} />
             <JsonLd data={faqSchema(faqs)} />
             <Breadcrumb items={breadcrumbs} />
 

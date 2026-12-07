@@ -211,18 +211,17 @@ export function articleSchema(params: {
         datePublished: params.datePublished || "2026-08-01",
         dateModified: params.dateModified || "2026-09-01",
         author: {
-            "@type": "Person",
+            "@type": "Organization",
+            "@id": absUrl("/#organization"),
             name: params.authorName || "PharmaCode Academic Editorial Board",
-            jobTitle: "B.Pharm & Regulatory Curriculum Reviewer",
-            worksFor: { "@id": absUrl("/#organization") },
             url: absUrl("/about/"),
         },
         ...(params.reviewedBy
             ? {
                   reviewedBy: {
-                      "@type": "Person",
+                      "@type": "Organization",
+                      "@id": absUrl("/#organization"),
                       name: params.reviewedBy,
-                      worksFor: { "@id": absUrl("/#organization") },
                   },
               }
             : {}),

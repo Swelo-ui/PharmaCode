@@ -11,7 +11,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
-import { faqSchema } from "@/lib/schema";
+import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import {
     Download,
     ArrowLeft,
@@ -318,6 +318,7 @@ export default function SubjectPage({
     return (
         <>
             <JsonLd data={jsonLd} />
+            <JsonLd data={webPageSpeakableSchema(`/syllabus/semester-${sem.num}/${subject.slug}/`, [".answer-block", ".faq-answer"])} />
             <JsonLd data={breadcrumbLd} />
             <JsonLd data={subjectFaqs} />
             <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-6 sm:py-8">

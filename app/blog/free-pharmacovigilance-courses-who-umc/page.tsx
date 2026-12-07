@@ -247,9 +247,20 @@ export default function FreePVCoursesPage() {
                         <span className="text-[#93C5FD]">With Certificates</span> — WHO-UMC Platform
                     </h1>
 
-                    <p className="fade-up fade-up-2 text-[14px] sm:text-[16px] text-white/80 max-w-[660px] leading-[1.7] mb-6 font-sans">
+                    <p className="article-summary fade-up fade-up-2 text-[14px] sm:text-[16px] text-white/85 max-w-[660px] leading-[1.7] mb-3 font-sans">
                         Planning a career in <strong className="text-white">Pharmacovigilance, Drug Safety, CRO, or Regulatory Affairs</strong>?
-                        Learn directly from the <strong className="text-white">Uppsala Monitoring Centre (WHO-UMC)</strong> learning portal for free and boost your resume.
+                        Learn directly from the{" "}
+                        <a href="https://who-umc.org/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#93C5FD]">
+                            <cite className="not-italic">Uppsala Monitoring Centre (WHO-UMC)</cite>
+                        </a>{" "}
+                        and{" "}
+                        <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#93C5FD]">
+                            <cite className="not-italic">WHO</cite>
+                        </a>{" "}
+                        learning portal for free and boost your resume.
+                    </p>
+                    <p className="fade-up fade-up-2 text-[12px] text-white/75 mb-6 font-sans">
+                        Reviewed by PharmaCode Editorial Board · Updated <time dateTime="2026-08-12">Aug 12, 2026</time>
                     </p>
 
                     {/* Highlight Stats Pills */}
