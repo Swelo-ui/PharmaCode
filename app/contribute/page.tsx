@@ -8,7 +8,7 @@ import { CopyEmailBox } from "@/components/CopyEmailBox";
 import { FileUp, HeartHandshake, CheckCircle2, ArrowRight, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Contribute Study Material & Notes — PharmaCode",
+    title: "Contribute Study Material & Notes",
     description:
         "Help pharmacy students across India by contributing B.Pharm notes, unit summaries, and syllabus updates on PharmaCode.",
     alternates: { canonical: absUrl("/contribute/") },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         "share pharmacy study material",
     ],
     ...buildSocialMetadata({
-        title: "Contribute Study Material & Notes — PharmaCode",
+        title: "Contribute Study Material & Notes",
         description: "Help build India's largest free resource for B.Pharm NEP 2020 students by sharing unit notes and GPAT revision summaries.",
         path: "/contribute/",
         imageAlt: "Contribute to PharmaCode",

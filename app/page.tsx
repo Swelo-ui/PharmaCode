@@ -15,7 +15,9 @@ import { HomepageFaqs } from "@/components/HomepageFaqs";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const metadata: Metadata = {
-    title: "Free B.Pharm Notes PDF & PCI Syllabus | PharmaCode",
+    title: {
+        absolute: "Free B.Pharm Notes PDF & PCI Syllabus | PharmaCode",
+    },
     description:
         "Download free B.Pharm & B.Pharmacy unit-wise notes PDF for 1st to 8th sem (PCI syllabus). Pharmacology, Pharmaceutics, HAP, Med Chem & GPAT prep.",
     alternates: { canonical: absUrl("/") },

@@ -35,7 +35,6 @@ ${subjectsList}`;
 - Free Notes PDF Hub: ${SITE.url}/notes/
 - Career Guidance: ${SITE.url}/career/
 - Blog & Certification Guides: ${SITE.url}/blog/
-- Search Subjects & Guides: ${SITE.url}/search/
 - About & Academic Standards: ${SITE.url}/about/
 
 ## Complete 8-Semester B.Pharm NEP 2020 Syllabus

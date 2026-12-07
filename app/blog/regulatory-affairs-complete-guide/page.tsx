@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbSchema, articleSchema } from "@/lib/schema";
+import { breadcrumbSchema, articleSchema, faqSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Regulatory Affairs (RA) Complete Guide — From Dossier to Drug Approval | PharmaCode",
+    title: "Regulatory Affairs (RA) Complete Guide — From Dossier to Drug Approval",
     description:
         "Get the complete Regulatory Affairs guide by PharmaCode — 20-section structured PDF covering CDSCO, CTD, eCTD, NDA, MAA, career roadmap and interview preparation. Built for B.Pharm, M.Pharm, Pharm.D students and freshers.",
     alternates: { canonical: absUrl("/blog/regulatory-affairs-complete-guide/") },
@@ -305,6 +305,7 @@ export default function RAGuidePage() {
     return (
         <div className="w-full overflow-x-hidden pb-[76px] md:pb-0">
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+            <JsonLd data={faqSchema(FAQS)} />
             <JsonLd
                 data={articleSchema({
                     title: "Regulatory Affairs (RA) Complete Guide — From Dossier to Drug Approval",
@@ -313,6 +314,9 @@ export default function RAGuidePage() {
                     url: "/blog/regulatory-affairs-complete-guide/",
                     imageUrl:
                         "https://res.cloudinary.com/dhf7udqhi/image/upload/v1788238873/48909edc-90b9-4e4f-ae81-64c3dd81a507.png",
+                    datePublished: "2026-09-01",
+                    dateModified: "2026-09-01",
+                    reviewedBy: "PharmaCode Regulatory & Curriculum Team",
                 })}
             />
 
@@ -360,8 +364,23 @@ export default function RAGuidePage() {
                             <p className="fade-up fade-up-2 font-display text-[16px] sm:text-[20px] font-extrabold text-[#93C5FD] mb-3 leading-snug">
                                 Complete Guide — From Dossier to Drug Approval
                             </p>
-                            <p className="fade-up fade-up-2 text-[14px] sm:text-[15px] text-white/80 max-w-[560px] leading-[1.7] mb-5 font-sans">
-                                Everything you need to understand RA concepts, prepare for interviews and build a strong foundation — <strong className="text-white">in one practical guide.</strong>
+                            <p className="article-summary fade-up fade-up-2 text-[14px] sm:text-[15px] text-white/85 max-w-[560px] leading-[1.7] mb-3 font-sans">
+                                Pharmaceutical Regulatory Affairs governs drug approvals, dossier submissions (CTD/eCTD), and post-approval compliance across{" "}
+                                <a href="https://cdsco.gov.in/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#93C5FD]">
+                                    <cite className="not-italic">CDSCO</cite>
+                                </a>
+                                ,{" "}
+                                <a href="https://www.ich.org/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#93C5FD]">
+                                    <cite className="not-italic">ICH</cite>
+                                </a>
+                                , and{" "}
+                                <a href="https://www.fda.gov/" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#93C5FD]">
+                                    <cite className="not-italic">US FDA</cite>
+                                </a>
+                                . Everything you need to master RA concepts and interviews — <strong className="text-white">in one practical guide.</strong>
+                            </p>
+                            <p className="fade-up fade-up-2 text-[12px] text-white/75 mb-5 font-sans">
+                                Reviewed by PharmaCode Editorial Board · Updated <time dateTime="2026-09-01">Sep 1, 2026</time>
                             </p>
 
                             {/* Badge pills */}

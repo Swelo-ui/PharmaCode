@@ -181,6 +181,8 @@ export default function FreeQACoursePage() {
                     description: "Enroll in the 100% Free Pharmaceutical Quality Assurance (QA) certification course by Pharma Lesson. Master GMP, ALCOA+, IPQC, CAPA, and Audits. Pass the 80% test and claim your certificate.",
                     url: "/blog/free-pharmaceutical-quality-assurance-certification/",
                     imageUrl: "/blog/free-qa-course/pharma-lesson-masterclass.png",
+                    datePublished: "2026-08-15",
+                    dateModified: "2026-08-15",
                 })}
             />
 

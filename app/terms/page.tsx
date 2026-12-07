@@ -7,13 +7,13 @@ import { CopyEmailBox } from "@/components/CopyEmailBox";
 import { FileText, AlertTriangle, BookOpen, Bot, ShieldAlert, Scale, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Terms of Service & Academic Disclaimer — PharmaCode",
+    title: "Terms of Service & Academic Disclaimer",
     description:
         "Terms of Service, acceptable use policy, and critical medical and academic disclaimers for PharmaCode and the PharmaHelper AI study tutor.",
     alternates: { canonical: absUrl("/terms/") },
     keywords: ["PharmaCode terms of service", "medical disclaimer pharmacy app", "Google Play 2026 compliance", "B.Pharm study terms"],
     ...buildSocialMetadata({
-        title: "Terms of Service & Academic Disclaimer — PharmaCode",
+        title: "Terms of Service & Academic Disclaimer",
         description: "PCI B.Pharm NEP 2020 educational study terms, acceptable use policy, and critical medical disclaimers for PharmaCode.",
         path: "/terms/",
         imageAlt: "Terms of Service PharmaCode",

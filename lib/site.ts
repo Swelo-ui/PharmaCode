@@ -15,6 +15,9 @@ export const SITE = {
 } as const;
 
 export function absUrl(path: string): string {
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+        return path;
+    }
     const base = SITE.url.replace(/\/$/, "");
     const p = path.startsWith("/") ? path : `/${path}`;
     return `${base}${p}`;

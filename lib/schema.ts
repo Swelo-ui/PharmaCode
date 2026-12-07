@@ -91,6 +91,7 @@ export function webPageSpeakableSchema(
         url: absUrl(path),
         inLanguage: "en-IN",
         isPartOf: { "@id": absUrl("/#website") },
+        publisher: { "@id": absUrl("/#organization") },
         speakable: {
             "@type": "SpeakableSpecification",
             cssSelector: cssSelectors,
@@ -106,6 +107,7 @@ export function semesterCourseSchema(sem: Semester) {
         description: `${sem.label}. Complete subject and unit breakdown for B.Pharm Semester ${sem.num} as per PCI NEP 2020 (${sem.credits} credits).`,
         provider: {
             "@type": "EducationalOrganization",
+            "@id": absUrl("/#organization"),
             name: SITE.name,
             sameAs: SITE.url,
         },
@@ -114,6 +116,12 @@ export function semesterCourseSchema(sem: Semester) {
         courseCode: `BPHARM-S${sem.num}`,
         inLanguage: "en-IN",
         isAccessibleForFree: true,
+        offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "INR",
+            category: "Free",
+        },
         teaches: sem.subjects.map(s => s.name),
     };
 }
@@ -126,6 +134,7 @@ export function subjectCourseSchema(sem: Semester, sub: Subject) {
         description: `${sub.name} — Semester ${sem.num} B.Pharm NEP 2020. Unit-wise syllabus, key topics and free PDF notes.`,
         provider: {
             "@type": "EducationalOrganization",
+            "@id": absUrl("/#organization"),
             name: SITE.name,
             sameAs: SITE.url,
         },
@@ -134,6 +143,12 @@ export function subjectCourseSchema(sem: Semester, sub: Subject) {
         educationalLevel: "Undergraduate — B.Pharm",
         inLanguage: "en-IN",
         isAccessibleForFree: true,
+        offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "INR",
+            category: "Free",
+        },
         numberOfCredits: sub.credits,
     };
 }
@@ -154,20 +169,22 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
     };
 }
 
-/* ── ItemList Schema — Notes page ke liye ── */
+/* ── ItemList Schema — Notes & Semester pages ke liye ── */
 export function itemListSchema(
-    items: { name: string; url: string; position: number }[]
+    items: { name: string; url: string; position: number }[],
+    name = "B.Pharm Notes PDF — All Semesters (PCI NEP 2020)",
+    description = "Free B.Pharm unit-wise notes PDF for all 8 semesters as per PCI NEP 2020 syllabus."
 ) {
     return {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: "B.Pharm Notes PDF — All Semesters (PCI NEP 2020)",
-        description: "Free B.Pharm unit-wise notes PDF for all 8 semesters as per PCI NEP 2020 syllabus.",
+        name,
+        description,
         numberOfItems: items.length,
-        itemListElement: items.map(({ name, url, position }) => ({
+        itemListElement: items.map(({ name: itemName, url, position }) => ({
             "@type": "ListItem",
             position,
-            name,
+            name: itemName,
             url: absUrl(url),
         })),
     };
@@ -182,6 +199,7 @@ export function articleSchema(params: {
     datePublished?: string;
     dateModified?: string;
     authorName?: string;
+    reviewedBy?: string;
 }) {
     return {
         "@context": "https://schema.org",
@@ -191,14 +209,26 @@ export function articleSchema(params: {
         url: absUrl(params.url),
         image: absUrl(params.imageUrl),
         datePublished: params.datePublished || "2026-08-01",
-        dateModified: params.dateModified || "2026-08-14",
+        dateModified: params.dateModified || "2026-09-01",
         author: {
-            "@type": "EducationalOrganization",
-            name: params.authorName || "PharmaCode Team",
-            url: SITE.url,
+            "@type": "Person",
+            name: params.authorName || "PharmaCode Academic Editorial Board",
+            jobTitle: "B.Pharm & Regulatory Curriculum Reviewer",
+            worksFor: { "@id": absUrl("/#organization") },
+            url: absUrl("/about/"),
         },
+        ...(params.reviewedBy
+            ? {
+                  reviewedBy: {
+                      "@type": "Person",
+                      name: params.reviewedBy,
+                      worksFor: { "@id": absUrl("/#organization") },
+                  },
+              }
+            : {}),
         publisher: {
             "@type": "EducationalOrganization",
+            "@id": absUrl("/#organization"),
             name: "PharmaCode",
             logo: {
                 "@type": "ImageObject",

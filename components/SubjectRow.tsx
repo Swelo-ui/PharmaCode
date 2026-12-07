@@ -86,7 +86,7 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                             onClick={() => setOpen((v) => !v)}
                             aria-expanded={open}
                             aria-label={`Toggle unit accordion for ${subject.code}`}
-                            className="p-1 rounded-[6px] hover:bg-[#EEF2FF] transition-colors text-[#9CA3AF]"
+                            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[8px] hover:bg-[#EEF2FF] transition-colors text-[#9CA3AF]"
                         >
                             <ChevronDown
                                 size={16}

@@ -90,7 +90,9 @@ export default function SemesterPage({
             name: `${sub.code}: ${sub.name} (B.Pharm Sem ${sem.num})`,
             url: `/syllabus/semester-${sem.num}/${sub.slug}/`,
             position: idx + 1,
-        }))
+        })),
+        `B.Pharm Semester ${sem.num} Subjects — ${sem.label}`,
+        `Complete list of ${sem.subjects.length} subjects (${sem.credits} credits) in B.Pharm Semester ${sem.num} under PCI NEP 2020.`
     );
     const semFaqs = [
         {

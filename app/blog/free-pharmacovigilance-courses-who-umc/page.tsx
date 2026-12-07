@@ -207,6 +207,8 @@ export default function FreePVCoursesPage() {
                     description: "Access 10 free Pharmacovigilance & Drug Safety courses with certificates from Uppsala Monitoring Centre (WHO-UMC). Perfect for B.Pharm, M.Pharm students & freshers.",
                     url: "/blog/free-pharmacovigilance-courses-who-umc/",
                     imageUrl: "/blog/free-pv-courses/who-umc-free-pv-courses.jpeg",
+                    datePublished: "2026-08-12",
+                    dateModified: "2026-08-12",
                 })}
             />
 

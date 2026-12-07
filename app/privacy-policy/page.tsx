@@ -7,13 +7,13 @@ import { CopyEmailBox } from "@/components/CopyEmailBox";
 import { ShieldCheck, Lock, EyeOff, FileText, Smartphone, Trash2, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy — PharmaCode",
+    title: "Privacy Policy",
     description:
         "PharmaCode Privacy Policy — transparent information on data protection, zero registration policy, Google Play Data Safety, and analytics.",
     alternates: { canonical: absUrl("/privacy-policy/") },
     keywords: ["PharmaCode privacy policy", "data protection B.Pharm platform", "Google Play Data Safety"],
     ...buildSocialMetadata({
-        title: "Privacy Policy — PharmaCode",
+        title: "Privacy Policy",
         description: "Transparent information on data protection, zero mandatory registration, Google Play Data Safety, and analytics on PharmaCode.",
         path: "/privacy-policy/",
         imageAlt: "Privacy Policy PharmaCode",

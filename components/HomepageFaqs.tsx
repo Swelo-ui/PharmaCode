@@ -52,7 +52,7 @@ export function HomepageFaqs({ faqs }: HomepageFaqsProps) {
                             <h3 className="m-0">
                                 <button
                                     onClick={() => toggleFaq(i)}
-                                    className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 focus:outline-none select-none"
+                                    className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6EF5] rounded-[16px] select-none"
                                     aria-expanded={isOpen}
                                 >
                                     <span className="font-display text-[14px] sm:text-[16px] font-extrabold text-primary leading-snug">
@@ -78,7 +78,7 @@ export function HomepageFaqs({ faqs }: HomepageFaqsProps) {
                             <div
                                 className="overflow-hidden transition-all duration-300 ease-in-out"
                                 style={{
-                                    maxHeight: isOpen ? "220px" : "0px",
+                                    maxHeight: isOpen ? "320px" : "0px",
                                     opacity: isOpen ? 1 : 0,
                                 }}
                             >

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { clsx } from "@/lib/format";
 import { SITE } from "@/lib/site";
-import { Home, BookOpen, FileText, PenLine, Download, Smartphone, X, Menu } from "lucide-react";
+import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu } from "lucide-react";
 
 const NAV_ITEMS = [
     { href: "/", label: "Home", icon: Home },
@@ -99,6 +99,14 @@ export function Navbar() {
                             </Link>
                         );
                     })}
+                    <Link
+                        href="/search/"
+                        aria-label="Search B.Pharm subjects and notes"
+                        title="Search subjects & notes"
+                        className="ml-1 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-[#6B7FA3] transition-colors hover:bg-[#F4F6FF] hover:text-primary"
+                    >
+                        <Search size={17} strokeWidth={2.2} />
+                    </Link>
                     <Link
                         href="/notes/"
                         className="btn-press ml-2 flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-[#DDE6FF] bg-[#F0F4FF] px-3.5 py-2 text-[13px] font-bold text-primary transition-all duration-200 hover:bg-[#E0E8FF] active:scale-95"

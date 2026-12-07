@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "B.Pharm Career Guidance — QA, QC, PV, RA & Clinical Research | PharmaCode",
+    title: "B.Pharm Career Guidance — QA, QC, PV, RA & Clinical Research",
     description:
         "PharmaCode Career Partner — guidance into Pharmacovigilance (PV), Regulatory Affairs (RA), QA/QC, and Clinical Research with ATS resume building and interview prep.",
     alternates: { canonical: absUrl("/career/") },

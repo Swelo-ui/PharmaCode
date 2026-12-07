@@ -259,8 +259,15 @@ export default function SubjectPage({
         educationalLevel: "Undergraduate — B.Pharm",
         inLanguage: "en-IN",
         isAccessibleForFree: true,
+        offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "INR",
+            category: "Free",
+        },
         provider: {
             "@type": "EducationalOrganization",
+            "@id": absUrl("/#organization"),
             name: "PharmaCode",
             url: absUrl("/"),
         },
@@ -283,8 +290,7 @@ export default function SubjectPage({
         ],
     };
 
-    /* FAQ Schema — subject specific common student questions */
-    const subjectFaqs = faqSchema([
+    const faqItems = [
         {
             q: `What are the units in ${subject.code} ${subject.name}?`,
             a: subject.units.length > 0
@@ -305,7 +311,8 @@ export default function SubjectPage({
             q: `Where can I download ${subject.code} notes PDF for free?`,
             a: `You can access free ${subject.code} ${subject.name} unit-wise notes PDF, topic summaries, and complete PCI syllabus directly on PharmaCode and the official Android app on Google Play.`,
         },
-    ]);
+    ];
+    const subjectFaqs = faqSchema(faqItems);
 
 
     return (
@@ -520,10 +527,14 @@ export default function SubjectPage({
                             {subject.code} Curriculum Snapshot &amp; Exam Guide
                         </h2>
                     </div>
-                    <p className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.65] mb-3">
+                    <p className="answer-block font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.65] mb-3">
                         <strong>{subject.code} — {subject.name}</strong> is a{" "}
                         <strong>{subject.credits}-credit {tm.label.toLowerCase()}</strong> course in{" "}
-                        <strong>B.Pharm Semester {sem.num}</strong> ({sem.label}) under the PCI NEP 2020 framework
+                        <strong>B.Pharm Semester {sem.num}</strong> ({sem.label}) under the{" "}
+                        <a href="https://www.pci.nic.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#4C6EF5] underline">
+                            <cite className="not-italic">PCI NEP 2020</cite>
+                        </a>{" "}
+                        framework
                         {totalHours > 0 ? `, spanning ${totalHours} total hours across ${subject.units.length} structured modules` : ""}.
                     </p>
                     {subject.units.length > 0 && (
@@ -537,6 +548,25 @@ export default function SubjectPage({
                         </div>
                     )}
                 </div>
+
+                {/* ── Visible Subject FAQs (AEO Parity) ────────── */}
+                <section className="mt-6 rounded-[16px] px-4 py-4 sm:px-5 sm:py-5 bg-white border border-[#E8EDFF]">
+                    <h2 className="font-display font-extrabold text-[15px] sm:text-[16px] text-[#1A2B6B] mb-3">
+                        {subject.code} — Frequently Asked Questions
+                    </h2>
+                    <div className="space-y-3">
+                        {faqItems.map((f) => (
+                            <div key={f.q} className="border-b border-[#F0F4FF] pb-3 last:border-b-0 last:pb-0">
+                                <h3 className="font-display font-bold text-[13.5px] sm:text-[14px] text-[#1A2B6B] mb-1">
+                                    {f.q}
+                                </h3>
+                                <p className="faq-answer font-sans text-[13px] text-[#4B5563] leading-[1.6]">
+                                    {f.a}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
 
                 {/* ── Other subjects in this semester ──────────── */}
                 <div className="mt-8 mb-2">

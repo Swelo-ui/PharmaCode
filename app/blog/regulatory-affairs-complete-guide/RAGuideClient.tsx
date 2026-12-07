@@ -18,44 +18,55 @@ export interface FAQItem {
 }
 
 export function FAQAccordion({ items }: { items: FAQItem[] }) {
-    const [open, setOpen] = useState<number | null>(null);
+    const [open, setOpen] = useState<number | null>(0);
 
     return (
         <div className="space-y-3 max-w-[760px] mx-auto">
-            {items.map((item, i) => (
-                <div
-                    key={i}
-                    className="rounded-[14px] border border-[#E8EDFF] bg-white overflow-hidden transition-all duration-200 hover:border-[#C7D2FE]"
-                >
-                    <button
-                        type="button"
-                        onClick={() => setOpen(open === i ? null : i)}
-                        className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-1 cursor-pointer"
-                        aria-expanded={open === i}
+            {items.map((item, i) => {
+                const isOpen = open === i;
+                return (
+                    <div
+                        key={i}
+                        className="rounded-[14px] border border-[#E8EDFF] bg-white overflow-hidden transition-all duration-200 hover:border-[#C7D2FE]"
                     >
-                        <span className="flex items-center gap-3 flex-1 min-w-0">
-                            <span className="shrink-0 w-6 h-6 rounded-full bg-[#EEF2FF] text-secondary text-[11px] font-black flex items-center justify-center">
-                                Q
-                            </span>
-                            <span className="font-display text-[13px] sm:text-[14px] font-extrabold text-primary leading-tight">
-                                {item.q}
-                            </span>
-                        </span>
-                        <ChevronDown
-                            size={16}
-                            strokeWidth={2.5}
-                            className={`shrink-0 text-secondary transition-transform duration-200 ${open === i ? "rotate-180" : ""}`}
-                        />
-                    </button>
-                    {open === i && (
-                        <div className="accordion-enter px-5 pb-4 pl-14 border-t border-[#F1F5F9] pt-3">
-                            <p className="font-sans text-[12px] sm:text-[13px] text-[#6B7FA3] leading-[1.7]">
-                                {item.a}
-                            </p>
+                        <h3 className="m-0">
+                            <button
+                                type="button"
+                                onClick={() => setOpen(isOpen ? null : i)}
+                                className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-1 cursor-pointer"
+                                aria-expanded={isOpen}
+                            >
+                                <span className="flex items-center gap-3 flex-1 min-w-0">
+                                    <span className="shrink-0 w-6 h-6 rounded-full bg-[#EEF2FF] text-secondary text-[11px] font-black flex items-center justify-center">
+                                        Q
+                                    </span>
+                                    <span className="font-display text-[13px] sm:text-[14px] font-extrabold text-primary leading-tight">
+                                        {item.q}
+                                    </span>
+                                </span>
+                                <ChevronDown
+                                    size={16}
+                                    strokeWidth={2.5}
+                                    className={`shrink-0 text-secondary transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                                />
+                            </button>
+                        </h3>
+                        <div
+                            className="overflow-hidden transition-all duration-300 ease-in-out"
+                            style={{
+                                maxHeight: isOpen ? "320px" : "0px",
+                                opacity: isOpen ? 1 : 0,
+                            }}
+                        >
+                            <div className="px-5 pb-4 pl-14 border-t border-[#F1F5F9] pt-3">
+                                <p className="faq-answer font-sans text-[12px] sm:text-[13px] text-[#6B7FA3] leading-[1.7]">
+                                    {item.a}
+                                </p>
+                            </div>
                         </div>
-                    )}
-                </div>
-            ))}
+                    </div>
+                );
+            })}
         </div>
     );
 }

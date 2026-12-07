@@ -4,7 +4,7 @@ import { SEMESTERS, TOTAL_CREDITS, TOTAL_SUBJECTS } from "@/lib/syllabus";
 import { SemCard } from "@/components/SemCard";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
@@ -81,6 +81,7 @@ export default function SyllabusPage() {
     return (
         <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 py-8 sm:py-10">
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+            <JsonLd data={webPageSpeakableSchema("/syllabus/", ["h1", ".answer-block", ".faq-answer"])} />
             <JsonLd data={faqSchema(faqs)} />
             <Breadcrumb items={breadcrumbs} />
 
@@ -166,6 +167,25 @@ export default function SyllabusPage() {
                                     </Link>
                                 ))}
                             </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            {/* Visible FAQs matching FAQPage JSON-LD for AEO/GEO parity */}
+            <section className="mt-10 rounded-[18px] border border-[#E8EDFF] bg-white p-6">
+                <h2 className="mb-4 font-display text-[19px] font-black text-primary">
+                    B.Pharm NEP 2020 Syllabus — Frequently Asked Questions
+                </h2>
+                <div className="space-y-4">
+                    {faqs.map((f) => (
+                        <div key={f.q} className="border-b border-[#F0F4FF] pb-4 last:border-b-0 last:pb-0">
+                            <h3 className="font-display text-[15px] font-extrabold text-primary mb-1.5">
+                                {f.q}
+                            </h3>
+                            <p className="faq-answer font-sans text-[13.5px] leading-[1.65] text-[#4B5563]">
+                                {f.a}
+                            </p>
                         </div>
                     ))}
                 </div>

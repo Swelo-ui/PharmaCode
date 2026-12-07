@@ -154,6 +154,8 @@ export default function PVKitBlogPage() {
                     description: "Complete Pharmacovigilance Interview Preparation Kit by PharmaCode covering PV fundamentals, ICSR, MedDRA, causality assessment, signal detection, PSUR, GVP, HR & technical interview Q&A.",
                     url: "/blog/pharmacovigilance-interview-preparation-kit/",
                     imageUrl: "/blog/pv-kit/pharmacode-services.jpeg",
+                    datePublished: "2026-08-10",
+                    dateModified: "2026-08-10",
                 })}
             />
 

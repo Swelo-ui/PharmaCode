@@ -27,7 +27,7 @@ body {
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  touch-action: pan-y;
+  touch-action: manipulation;
 }
 
 * {
@@ -103,12 +103,10 @@ a {
 /* ─── Page fade-in ───────────────────────────────────── */
 @keyframes page-in {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(6px);
   }
 
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
