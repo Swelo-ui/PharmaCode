@@ -118,12 +118,10 @@ main {
 /* ─── Fade up (for staggered cards) ─────────────────── */
 @keyframes fade-up {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(10px);
   }
 
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -167,12 +165,10 @@ main {
 /* ─── Scale in (for stat pills, badges) ─────────────── */
 @keyframes scale-in {
   from {
-    opacity: 0;
-    transform: scale(0.88);
+    transform: scale(0.96);
   }
 
   to {
-    opacity: 1;
     transform: scale(1);
   }
 }

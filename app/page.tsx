@@ -131,28 +131,23 @@ export default function HomePage() {
 
                 <div className="relative mx-auto max-w-[680px]">
                     {/* Live badge */}
-                    <div className="fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-[5px] backdrop-blur-sm">
-                        <span className="pulse-dot inline-block h-[7px] w-[7px] rounded-full bg-[#4ADE80]" />
-                        <span className="font-sans text-[11px] sm:text-[12px] font-medium text-[#C7D2FE]">
+                    <div className="mb-4 sm:mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 sm:px-4 py-[5px]">
+                        <span className="pulse-dot inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-[#4ADE80]" />
+                        <span className="font-sans text-[10.5px] sm:text-[12px] font-medium text-[#C7D2FE] leading-snug">
                             Latest PCI B.Pharm Syllabus · NEP 2020 (2026 Batch)
                         </span>
                     </div>
 
                     {/* Logo */}
-                    <div className="fade-up fade-up-1 mb-4 flex justify-center">
+                    <div className="mb-4 flex justify-center">
                         <div className="relative">
-                            <div
-                                className="absolute -inset-2 rounded-[28px] blur-xl pointer-events-none"
-                                style={{ background: "rgba(147,197,253,0.45)" }}
-                                aria-hidden
-                            />
                             <div className="relative rounded-[24px] bg-white p-2 sm:p-2.5 shadow-2xl ring-4 ring-white/25">
                                 <Image
                                     src="/logo.png"
                                     alt="PharmaCode — Free B.Pharm Notes & PCI Syllabus"
                                     width={92}
                                     height={92}
-                                    sizes="96px"
+                                    sizes="(max-width: 640px) 78px, 96px"
                                     className="rounded-[16px] object-contain w-[78px] h-[78px] sm:w-[96px] sm:h-[96px]"
                                     priority
                                 />
@@ -161,18 +156,18 @@ export default function HomePage() {
                     </div>
 
                     {/* H1 */}
-                    <h1 className="fade-up fade-up-2 mb-3 font-display text-[28px] sm:text-[40px] md:text-[48px] font-black leading-[1.1] text-white">
+                    <h1 className="mb-3 font-display text-[26px] xs:text-[28px] sm:text-[40px] md:text-[48px] font-black leading-[1.12] text-white">
                         Free B.Pharm Notes{" "}
                         <br />
                         <span className="text-[#93C5FD]">&amp; PCI Syllabus</span>
                     </h1>
 
-                    <p className="fade-up fade-up-3 mb-2 font-sans text-[14px] sm:text-[16px] text-[#C7D2FE]">
+                    <p className="mb-2 font-sans text-[13.5px] sm:text-[16px] text-[#C7D2FE] leading-relaxed px-1 sm:px-0">
                         All 8 semesters unit-wise PDF notes · New 2026 curriculum (Python &amp; AI) · 100% Free
                     </p>
 
                     {/* Code · Cure · Care */}
-                    <div className="fade-up fade-up-3 mb-5 sm:mb-7 mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
+                    <div className="mb-5 sm:mb-7 mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
                         {(["Code", "Cure", "Care"] as const).map((w, i) => (
                             <span
                                 key={w}
@@ -185,7 +180,7 @@ export default function HomePage() {
                     </div>
 
                     {/* CTA Buttons */}
-                    <div className="fade-up fade-up-4 flex flex-col xs:flex-row flex-wrap justify-center gap-3 mb-8 sm:mb-9 px-2 xs:px-0">
+                    <div className="flex flex-col xs:flex-row flex-wrap justify-center gap-2.5 sm:gap-3 mb-7 sm:mb-9 px-2 xs:px-0">
                         <Link
                             href="/syllabus/"
                             className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-[14px] bg-white text-primary text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#EEF2FF] active:scale-95"
@@ -195,7 +190,7 @@ export default function HomePage() {
                         </Link>
                         <Link
                             href="/notes/"
-                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-sans border border-white/30 backdrop-blur-sm transition-all duration-200 hover:bg-white/20 active:scale-95"
+                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-sans border border-white/30 transition-all duration-200 hover:bg-white/20 active:scale-95"
                         >
                             <FileDown size={17} strokeWidth={2} />
                             Free Notes
@@ -212,9 +207,9 @@ export default function HomePage() {
                     </div>
 
                     {/* Stats */}
-                    <div className="fade-up fade-up-5 mt-4 flex justify-center flex-wrap gap-5 sm:gap-9">
-                        {STATS.map(([n, l], i) => (
-                            <div key={l} className={`text-center scale-in`} style={{ animationDelay: `${0.5 + i * 0.07}s` }}>
+                    <div className="mt-4 flex justify-center flex-wrap gap-5 sm:gap-9">
+                        {STATS.map(([n, l]) => (
+                            <div key={l} className="text-center">
                                 <div className="font-display text-[24px] sm:text-[30px] font-black text-white">
                                     {n}
                                 </div>

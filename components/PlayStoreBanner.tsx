@@ -158,54 +158,60 @@ export function PlayStoreBanner({
 
     return (
         <section className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] bg-gradient-to-br from-[#0F1D5C] via-[#1A2B6B] to-[#3B59C8] p-4 xs:p-6 sm:p-10 text-white shadow-xl border border-white/10">
-            {/* Ambient Glow Blobs */}
-            <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#4C6EF5]/25 blur-3xl" aria-hidden />
-            <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#93C5FD]/15 blur-3xl" aria-hidden />
+            {/* Ambient Glow Blobs (lightweight radial gradients, zero blur-3xl GPU lag) */}
+            <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                    backgroundImage:
+                        "radial-gradient(circle at 90% 10%, rgba(76,110,245,0.28) 0%, transparent 45%), radial-gradient(circle at 10% 90%, rgba(147,197,253,0.16) 0%, transparent 45%)",
+                }}
+                aria-hidden
+            />
 
-            <div className={`relative z-10 grid grid-cols-1 ${showPoster ? "lg:grid-cols-12" : ""} gap-6 sm:gap-8 items-center`}>
+            <div className={`relative z-10 grid grid-cols-1 ${showPoster ? "lg:grid-cols-12" : ""} gap-5 sm:gap-8 items-center`}>
                 {/* Left Content */}
-                <div className={`${showPoster ? "lg:col-span-7" : ""} min-w-0 space-y-3.5 sm:space-y-4`}>
+                <div className={`${showPoster ? "lg:col-span-7" : ""} min-w-0 space-y-3 sm:space-y-4`}>
                     {/* 2-Pill Badge System */}
-                    <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/25 border border-[#10B981]/40 px-3 py-1 text-[10.5px] sm:text-[11px] font-extrabold text-[#6EE7B7] uppercase tracking-wider shadow-sm">
-                            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse shrink-0" />
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/25 border border-[#10B981]/40 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-extrabold text-[#6EE7B7] uppercase tracking-wider shadow-sm">
+                            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10B981] shrink-0" />
                             {content.badge}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 text-[10.5px] sm:text-[11px] font-extrabold text-[#93C5FD] uppercase tracking-wider">
-                            <GooglePlayIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-extrabold text-[#93C5FD] uppercase tracking-wider">
+                            <GooglePlayIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                             Official Google Play App
                         </span>
                     </div>
 
-                    <h2 className="font-display text-[22px] xs:text-[26px] sm:text-[36px] font-black leading-[1.15] tracking-tight text-white break-words">
+                    <h2 className="font-display text-[22px] xs:text-[25px] sm:text-[34px] font-black leading-[1.18] tracking-tight text-white break-words">
                         {content.titleStart}{" "}
                         <span className="text-[#6EE7B7]">{content.titleGreen}</span>
                         <br />
                         <span className="text-[#FCA5A5]">{content.titlePink}</span>
                     </h2>
 
-                    <p className="font-sans text-[13px] sm:text-[15.5px] text-[#C7D2FE] leading-relaxed max-w-[580px]">
+                    <p className="font-sans text-[13px] sm:text-[15px] text-[#C7D2FE] leading-[1.6] max-w-[580px]">
                         {content.description}
                     </p>
 
-                    {/* Subject / Topic Pills */}
-                    <div className="flex flex-wrap gap-1.5">
+                    {/* Subject / Topic Pills — clean 2-col grid on Android, flex-wrap on sm+ */}
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
                         {content.pills.map((pill) => (
                             <span
                                 key={pill.code}
-                                className="inline-flex items-center gap-1 rounded-[8px] bg-white/10 border border-white/15 px-2.5 py-1 font-mono text-[10.5px] sm:text-[11px] font-semibold text-white max-w-full"
+                                className="inline-flex items-center gap-1 rounded-[8px] bg-white/10 border border-white/15 px-2.5 py-1.5 sm:py-1 font-mono text-[10.5px] sm:text-[11px] font-semibold text-white min-w-0"
                             >
-                                <span className="text-[#93C5FD]">{pill.code}</span>
-                                <span className="font-sans text-[#E0E7FF]">· {pill.label}</span>
+                                <span className="text-[#93C5FD] shrink-0">{pill.code}</span>
+                                <span className="font-sans text-[#E0E7FF] truncate">· {pill.label}</span>
                             </span>
                         ))}
                     </div>
 
                     {/* Feature Highlights */}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] sm:text-[12.5px] text-[#E0E7FF]">
+                    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[11.5px] sm:text-[12.5px] text-[#E0E7FF]">
                         {content.features.map((feat) => (
                             <span key={feat} className="inline-flex items-center gap-1.5">
-                                <CheckCircle2 size={14} className="text-[#6EE7B7] shrink-0" />
+                                <CheckCircle2 size={13} className="text-[#6EE7B7] shrink-0" />
                                 {feat}
                             </span>
                         ))}
@@ -244,14 +250,14 @@ export function PlayStoreBanner({
 
                 {/* Right Poster Graphic */}
                 {showPoster && (
-                    <div className="lg:col-span-5 flex justify-center">
-                        <div className="relative rounded-[16px] sm:rounded-[20px] overflow-hidden border-2 border-white/20 shadow-2xl bg-white/5 backdrop-blur-sm p-1.5 sm:p-2 hover:scale-[1.01] transition-transform duration-300 w-full max-w-[480px]">
+                    <div className="lg:col-span-5 flex justify-center mt-1 lg:mt-0">
+                        <div className="relative rounded-[16px] sm:rounded-[20px] overflow-hidden border-2 border-white/20 shadow-2xl bg-white/5 p-1.5 sm:p-2 w-full max-w-[360px] sm:max-w-[440px]">
                             <Image
                                 src={content.posterSrc}
                                 alt={content.posterAlt}
                                 width={600}
                                 height={400}
-                                sizes="(max-width: 1024px) 100vw, 480px"
+                                sizes="(max-width: 640px) 340px, (max-width: 1024px) 440px, 480px"
                                 loading="lazy"
                                 className="rounded-[12px] sm:rounded-[16px] object-cover w-full h-auto"
                             />

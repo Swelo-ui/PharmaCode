@@ -61,7 +61,7 @@ export function Navbar() {
                 {/* Brand */}
                 <Link
                     href="/"
-                    className="btn-press flex items-center gap-2 shrink-0"
+                    className="btn-press flex items-center gap-2 shrink-0 min-w-0"
                     aria-label="PharmaCode home"
                 >
                     <Image
@@ -69,12 +69,11 @@ export function Navbar() {
                         alt="PharmaCode logo"
                         width={50}
                         height={50}
-                        sizes="50px"
-                        className="rounded-[12px] object-contain"
-                        style={{ width: "50px", height: "50px" }}
+                        sizes="(max-width: 640px) 38px, 50px"
+                        className="rounded-[10px] sm:rounded-[12px] object-contain w-[38px] h-[38px] sm:w-[50px] sm:h-[50px] shrink-0"
                         priority
                     />
-                    <span className="font-display text-[21px] sm:text-[23px] font-black leading-none tracking-tight">
+                    <span className="font-display text-[18px] sm:text-[23px] font-black leading-none tracking-tight whitespace-nowrap">
                         <span className="text-primary">Pharma</span>
                         <span className="text-secondary">Code</span>
                     </span>
