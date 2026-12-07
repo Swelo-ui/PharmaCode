@@ -13,7 +13,7 @@ interface HomepageFaqsProps {
 }
 
 export function HomepageFaqs({ faqs }: HomepageFaqsProps) {
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     const toggleFaq = (index: number) => {
         setOpenIndex(openIndex === index ? null : index);
@@ -49,39 +49,41 @@ export function HomepageFaqs({ faqs }: HomepageFaqsProps) {
                             }}
                         >
                             {/* Accordion Header */}
-                            <button
-                                onClick={() => toggleFaq(i)}
-                                className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 focus:outline-none select-none"
-                                aria-expanded={isOpen}
-                            >
-                                <span className="font-display text-[14px] sm:text-[16px] font-extrabold text-primary leading-snug">
-                                    {faq.q}
-                                </span>
-                                <div
-                                    className="shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200"
-                                    style={{
-                                        background: isOpen ? "#EEF2FF" : "#F3F4F6",
-                                        color: isOpen ? "#4C6EF5" : "#9CA3AF",
-                                    }}
+                            <h3 className="m-0">
+                                <button
+                                    onClick={() => toggleFaq(i)}
+                                    className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 focus:outline-none select-none"
+                                    aria-expanded={isOpen}
                                 >
-                                    <ChevronDown
-                                        size={16}
-                                        className="transition-transform duration-200"
-                                        style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-                                    />
-                                </div>
-                            </button>
+                                    <span className="font-display text-[14px] sm:text-[16px] font-extrabold text-primary leading-snug">
+                                        {faq.q}
+                                    </span>
+                                    <div
+                                        className="shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200"
+                                        style={{
+                                            background: isOpen ? "#EEF2FF" : "#F3F4F6",
+                                            color: isOpen ? "#4C6EF5" : "#9CA3AF",
+                                        }}
+                                    >
+                                        <ChevronDown
+                                            size={16}
+                                            className="transition-transform duration-200"
+                                            style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                                        />
+                                    </div>
+                                </button>
+                            </h3>
 
                             {/* Accordion Content */}
                             <div
                                 className="overflow-hidden transition-all duration-300 ease-in-out"
                                 style={{
-                                    maxHeight: isOpen ? "160px" : "0px",
+                                    maxHeight: isOpen ? "220px" : "0px",
                                     opacity: isOpen ? 1 : 0,
                                 }}
                             >
                                 <div className="px-5 pb-5 pt-1">
-                                    <p className="font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#6B7FA3]">
+                                    <p className="faq-answer font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#6B7FA3]">
                                         {faq.a}
                                     </p>
                                 </div>

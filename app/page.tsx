@@ -10,7 +10,7 @@ import {
     BookMarked, FileDown, Smartphone,
 } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
-import { faqSchema } from "@/lib/schema";
+import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { HomepageFaqs } from "@/components/HomepageFaqs";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
@@ -352,7 +352,74 @@ export default function HomePage() {
                 </div>
             </section>
 
+            {/* ── NEP 2020 OVERVIEW & COMPARISON (SEO / AEO / GEO) ─ */}
+            <section
+                id="nep-overview"
+                className="mx-auto w-full max-w-[960px] px-4 sm:px-6 py-10 sm:py-12"
+            >
+                <div className="rounded-[20px] border border-[#DDE8FF] bg-white p-6 sm:p-8 shadow-sm">
+                    <h2 className="mb-3 font-display text-[22px] sm:text-[26px] font-black text-primary tracking-tight">
+                        What is the B.Pharm PCI NEP 2020 Syllabus?
+                    </h2>
+                    <p className="answer-block mb-4 font-sans text-[14px] sm:text-[15px] leading-[1.7] text-[#334155]">
+                        The B.Pharm PCI NEP 2020 syllabus is the updated 8-semester undergraduate pharmacy curriculum regulated by the{" "}
+                        <a
+                            href="https://www.pci.nic.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-[#4C6EF5] underline hover:text-primary"
+                        >
+                            Pharmacy Council of India (PCI)
+                        </a>
+                        . It spans 193 credits across 88+ subjects, adding Python programming, Machine Learning, AI in drug discovery, and mandatory internships in Semesters 4 and 6.
+                    </p>
+                    <p className="mb-6 font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#6B7FA3]">
+                        PharmaCode organizes every theory and practical subject into 5 clear units with free PDF notes, GPAT-aligned key topics, and official <cite className="not-italic font-semibold text-primary">PCI NEP 2020</cite> reference books.
+                    </p>
+
+                    <div className="overflow-x-auto">
+                        <table className="w-full border-collapse text-left text-[13px] sm:text-[14px]">
+                            <thead>
+                                <tr className="border-b border-[#DDE8FF] bg-[#F0F4FF] text-primary">
+                                    <th className="py-3 px-4 font-display font-extrabold">Feature</th>
+                                    <th className="py-3 px-4 font-display font-extrabold">Old PCI B.Pharm</th>
+                                    <th className="py-3 px-4 font-display font-extrabold">NEP 2020 B.Pharm</th>
+                                    <th className="py-3 px-4 font-display font-extrabold">PharmaCode Support</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#EEF2FF] text-[#334155]">
+                                <tr>
+                                    <td className="py-3 px-4 font-semibold text-primary">Structure</td>
+                                    <td className="py-3 px-4">8 Semesters (Traditional)</td>
+                                    <td className="py-3 px-4">8 Semesters, 193 Credits</td>
+                                    <td className="py-3 px-4">All 8 semesters indexed</td>
+                                </tr>
+                                <tr>
+                                    <td className="py-3 px-4 font-semibold text-primary">Tech &amp; AI</td>
+                                    <td className="py-3 px-4">Basic Computer Apps</td>
+                                    <td className="py-3 px-4">Python, ML, AI &amp; AI Ethics</td>
+                                    <td className="py-3 px-4">Unit-wise notes &amp; code</td>
+                                </tr>
+                                <tr>
+                                    <td className="py-3 px-4 font-semibold text-primary">Internships</td>
+                                    <td className="py-3 px-4">Optional / Short training</td>
+                                    <td className="py-3 px-4">Mandatory Sem 4 &amp; Sem 6</td>
+                                    <td className="py-3 px-4">Report guides &amp; templates</td>
+                                </tr>
+                                <tr>
+                                    <td className="py-3 px-4 font-semibold text-primary">Research</td>
+                                    <td className="py-3 px-4">Sem 8 Practice School</td>
+                                    <td className="py-3 px-4">Sem 7 &amp; 8 Research Project</td>
+                                    <td className="py-3 px-4">Topic &amp; citation guides</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             {/* ── FAQ SECTION (SEO & User) ─────────────────────── */}
+            <JsonLd data={webPageSpeakableSchema("/")} />
             <JsonLd data={faqSchema(HOMEPAGE_FAQS)} />
             <HomepageFaqs faqs={HOMEPAGE_FAQS} />
 

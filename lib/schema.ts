@@ -23,15 +23,19 @@ export function organizationSchema() {
     return {
         "@context": "https://schema.org",
         "@type": "EducationalOrganization",
+        "@id": absUrl("/#organization"),
         name: "PharmaCode",
         legalName: "PharmaCode",
         alternateName: ["PharmaCode", "Pharma Code", "PharmaCode India", "PharmaCode — B.Pharm NEP 2020"],
         url: SITE.url,
         logo: absUrl("/logo.png"),
         description: "Free B.Pharm study material, NEP 2020 syllabus, unit-wise notes and PDF downloads for pharmacy students in India.",
+        disambiguatingDescription: "Indian B.Pharm NEP 2020 educational platform providing free unit-wise pharmacy notes and syllabus guides (distinct from the PharmaCode barcode standard).",
         sameAs: [
             "https://www.linkedin.com/company/pharmacode-edu/",
             "https://github.com/Swelo-ui",
+            "https://x.com/pharmacode",
+            SITE.playStoreUrl,
         ],
         knowsAbout: [
             "B.Pharm NEP 2020 Syllabus",
@@ -54,13 +58,42 @@ export function websiteSchema() {
     return {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": absUrl("/#website"),
         name: "PharmaCode",
         alternateName: ["PharmaCode", "Pharma Code", "PharmaCode India", "PharmaCode B.Pharm"],
         url: SITE.url,
+        inLanguage: "en-IN",
         publisher: {
             "@type": "EducationalOrganization",
+            "@id": absUrl("/#organization"),
             name: "PharmaCode",
             logo: absUrl("/logo.png"),
+        },
+        potentialAction: {
+            "@type": "SearchAction",
+            target: {
+                "@type": "EntryPoint",
+                urlTemplate: `${SITE.url}/search/?q={search_term_string}`,
+            },
+            "query-input": "required name=search_term_string",
+        },
+    };
+}
+
+export function webPageSpeakableSchema(
+    path: string,
+    cssSelectors: string[] = [".answer-block", ".faq-answer", "#nep-overview"]
+) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": absUrl(path),
+        url: absUrl(path),
+        inLanguage: "en-IN",
+        isPartOf: { "@id": absUrl("/#website") },
+        speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: cssSelectors,
         },
     };
 }
@@ -175,6 +208,10 @@ export function articleSchema(params: {
         mainEntityOfPage: {
             "@type": "WebPage",
             "@id": absUrl(params.url),
+        },
+        speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: ["h1", ".article-summary", ".answer-block"],
         },
         inLanguage: "en-IN",
     };

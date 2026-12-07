@@ -19,6 +19,7 @@ const AI_CRAWLERS = [
   "CCBot",
   "Bytespider",
   "Amazonbot",
+  "FacebookBot",
 ];
 
 const DISALLOW_PATHS = ["/api/", "/pc-portal-88/", "/pc-master-88/"];
