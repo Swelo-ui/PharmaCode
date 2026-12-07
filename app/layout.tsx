@@ -9,21 +9,21 @@ import { Analytics } from "@vercel/analytics/react";
 
 const nunito = Nunito({
     subsets: ["latin"],
-    weight: ["700", "800", "900"],
+    weight: ["600", "700", "800", "900"],
     variable: "--font-nunito",
     display: "swap",
 });
 
 const dmSans = DM_Sans({
     subsets: ["latin"],
-    weight: ["400", "500", "700"],
+    weight: ["400", "500", "600", "700"],
     variable: "--font-dm-sans",
     display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
     subsets: ["latin"],
-    weight: ["500", "700"],
+    weight: ["400", "500", "700"],
     variable: "--font-jetbrains-mono",
     display: "swap",
 });

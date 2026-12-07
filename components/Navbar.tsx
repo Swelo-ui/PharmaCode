@@ -73,10 +73,23 @@ export function Navbar() {
                         className="rounded-[10px] sm:rounded-[12px] object-contain w-[38px] h-[38px] sm:w-[50px] sm:h-[50px] shrink-0"
                         priority
                     />
-                    <span className="font-display text-[18px] sm:text-[23px] font-black leading-none tracking-tight whitespace-nowrap">
-                        <span className="text-primary">Pharma</span>
-                        <span className="text-secondary">Code</span>
-                    </span>
+                    <div className="flex flex-col justify-center">
+                        <span className="font-display text-[17px] sm:text-[22px] font-black leading-none tracking-tight whitespace-nowrap">
+                            <span className="text-primary">Pharma</span>
+                            <span className="text-secondary">Code</span>
+                        </span>
+                        <div className="flex items-center gap-1.5 sm:gap-2 mt-[3px]">
+                            {(["Code", "Cure", "Care"] as const).map((w, i) => (
+                                <span
+                                    key={w}
+                                    className="font-sans text-[9.5px] sm:text-[11px] font-extrabold leading-none whitespace-nowrap"
+                                    style={{ color: ["#4C6EF5", "#047857", "#E11D48"][i] }}
+                                >
+                                    • {w}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
                 </Link>
 
                 {/* Desktop links */}
