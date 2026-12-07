@@ -53,8 +53,8 @@ export function Navbar() {
                 className={clsx(
                     "sticky top-0 z-50 flex h-[68px] items-center justify-between px-5 sm:px-7 transition-all duration-300",
                     scrolled
-                        ? "bg-white/98 border-b border-[#E0E8FF] shadow-sm"
-                        : "bg-white/95 border-b border-[#E0E8FF]",
+                        ? "bg-white border-b border-[#E0E8FF] shadow-sm"
+                        : "bg-white border-b border-[#E0E8FF]",
                 )}
                 style={{ backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)" }}
             >
@@ -104,7 +104,7 @@ export function Navbar() {
                                     "rounded-[9px] px-[13px] py-2 text-[13px] transition-all duration-200",
                                     active
                                         ? "bg-[#EEF2FF] font-bold text-secondary"
-                                        : "font-medium text-[#6B7FA3] hover:bg-[#F4F6FF] hover:text-primary",
+                                        : "font-semibold text-[#475569] hover:bg-[#F4F6FF] hover:text-primary",
                                 )}
                             >
                                 {label}
@@ -115,7 +115,7 @@ export function Navbar() {
                         href="/search/"
                         aria-label="Search B.Pharm subjects and notes"
                         title="Search subjects & notes"
-                        className="ml-1 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-[#6B7FA3] transition-colors hover:bg-[#F4F6FF] hover:text-primary"
+                        className="ml-1 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-[#475569] transition-colors hover:bg-[#F4F6FF] hover:text-primary"
                     >
                         <Search size={17} strokeWidth={2.2} />
                     </Link>
