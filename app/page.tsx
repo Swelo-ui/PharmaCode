@@ -42,6 +42,10 @@ export const metadata: Metadata = {
         path: "/",
         imageAlt: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
     }),
+    other: {
+        "article:published_time": "2026-05-01T00:00:00+05:30",
+        "article:modified_time": "2026-12-08T00:00:00+05:30",
+    },
 };
 
 

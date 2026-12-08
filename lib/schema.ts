@@ -82,7 +82,9 @@ export function websiteSchema() {
 
 export function webPageSpeakableSchema(
     path: string,
-    cssSelectors: string[] = [".answer-block", ".faq-answer", "#nep-overview"]
+    cssSelectors: string[] = [".answer-block", ".faq-answer", "#nep-overview"],
+    datePublished = "2026-05-01T00:00:00+05:30",
+    dateModified = "2026-12-08T00:00:00+05:30"
 ) {
     return {
         "@context": "https://schema.org",
@@ -90,8 +92,15 @@ export function webPageSpeakableSchema(
         "@id": absUrl(path),
         url: absUrl(path),
         inLanguage: "en-IN",
+        datePublished,
+        dateModified,
         isPartOf: { "@id": absUrl("/#website") },
         publisher: { "@id": absUrl("/#organization") },
+        author: {
+            "@type": "Organization",
+            name: "PharmaCode Team",
+            url: absUrl("/about/"),
+        },
         speakable: {
             "@type": "SpeakableSpecification",
             cssSelector: cssSelectors,
