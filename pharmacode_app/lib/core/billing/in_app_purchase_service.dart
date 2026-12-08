@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../constants/api_constants.dart';
 import '../../services/auth_service.dart';
 
 /// Predefined Google Play One-Time Product IDs for PharmaCode Pre-Booking & VIP Access
@@ -24,6 +25,10 @@ class PlayProducts {
   static const String guideRaDossier = 'guide_ra_dossier_99';
   static const String guidePharmaInterview = 'guide_pharma_interview_149';
   static const String guidePharmaInterviewAlias = 'pharma_interview_prep_149';
+  static const String guideCdmManual = 'guide_cdm_manual_149';
+  static const String guideCdmManualAlias = 'cdm_training_manual_149';
+  static const String guideQaQmsMastery = 'guide_qa_qms_199';
+  static const String guideQaQmsMasteryAlias = 'qa_qms_mastery_199';
 
   static const Set<String> defaultProducts = {
     vipPreBook499,
@@ -35,6 +40,10 @@ class PlayProducts {
     guideRaDossier,
     guidePharmaInterview,
     guidePharmaInterviewAlias,
+    guideCdmManual,
+    guideCdmManualAlias,
+    guideQaQmsMastery,
+    guideQaQmsMasteryAlias,
   };
 }
 
@@ -75,6 +84,7 @@ class InAppPurchaseService {
 
   bool _isAvailable = false;
   bool get isAvailable => _isAvailable;
+  Future<void>? _initFuture;
 
   final Map<String, ProductDetails> _products = {};
   Map<String, ProductDetails> get products => _products;
@@ -112,7 +122,7 @@ class InAppPurchaseService {
     discountTag: '75% OFF · Lifetime Pass',
     bulletPoints: [
       '100% Ad-Free Experience (Zero Banners, Popups, or Interruptions across Entire App)',
-      'Automatically Unlocks PV Guide (₹49), RA Guide (₹99) & Pharma Interview Prep Kit (₹149) FREE',
+      'Automatically Unlocks PV Guide (₹49), RA Guide (₹99), Interview Prep Kit (₹149), CDM Manual (₹149) & QA & QMS Kit (₹199) FREE',
       'All Future Semester Notes & PDFs Free (Zero extra charges forever)',
       'Unit-Wise PCI NEP 2020 Study Guides & Rapid Revision Flowcharts',
       'Real-Time 1-on-1 Student Doubt Support on WhatsApp & Email',
@@ -132,7 +142,11 @@ class InAppPurchaseService {
   }
 
   /// Initialize the Billing client and listen for purchase stream events
-  Future<void> init() async {
+  Future<void> init() {
+    return _initFuture ??= _performInit();
+  }
+
+  Future<void> _performInit() async {
     await _loadPersistedPurchases();
 
     // Isolated per-user entitlement lifecycle (PhysicsWallah / Classplus multi-account standard)
@@ -200,26 +214,58 @@ class InAppPurchaseService {
     }
   }
 
-  /// Check whether a given product or guide is unlocked
+  static const Map<String, Set<String>> _productAliases = {
+    PlayProducts.guidePharmaInterview: {
+      PlayProducts.guidePharmaInterview,
+      PlayProducts.guidePharmaInterviewAlias,
+    },
+    PlayProducts.guidePharmaInterviewAlias: {
+      PlayProducts.guidePharmaInterview,
+      PlayProducts.guidePharmaInterviewAlias,
+    },
+    PlayProducts.guideCdmManual: {
+      PlayProducts.guideCdmManual,
+      PlayProducts.guideCdmManualAlias,
+    },
+    PlayProducts.guideCdmManualAlias: {
+      PlayProducts.guideCdmManual,
+      PlayProducts.guideCdmManualAlias,
+    },
+    PlayProducts.guideQaQmsMastery: {
+      PlayProducts.guideQaQmsMastery,
+      PlayProducts.guideQaQmsMasteryAlias,
+    },
+    PlayProducts.guideQaQmsMasteryAlias: {
+      PlayProducts.guideQaQmsMastery,
+      PlayProducts.guideQaQmsMasteryAlias,
+    },
+  };
+
+  /// Check whether a given product or guide is unlocked (resolving aliases)
   bool isUnlocked(String? productId) {
     if (isVipUnlocked) return true;
     if (productId == null || productId.trim().isEmpty) return false;
-    return unlockedProducts.contains(productId.trim());
+    final cleanId = productId.trim();
+    if (unlockedProducts.contains(cleanId)) return true;
+    final aliases = _productAliases[cleanId];
+    if (aliases != null && aliases.any(unlockedProducts.contains)) {
+      return true;
+    }
+    return false;
   }
 
   /// Fetch localized price string (e.g. "₹499.00" or fallback)
   String getProductPrice(String productId, {String? fallback}) {
     final product = _products[productId];
     if (product != null && product.price.isNotEmpty) {
-      if (productId.contains('vip') && product.price.contains('500')) {
-        return product.price.replaceAll('500.00', '499.00').replaceAll('500', '499');
-      }
       return product.price;
     }
     if (fallback != null) return fallback;
     if (productId == PlayProducts.guidePvInterview) return '₹49';
     if (productId == PlayProducts.guideRaDossier) return '₹99';
     if (productId == PlayProducts.guidePharmaInterview || productId == PlayProducts.guidePharmaInterviewAlias) return '₹149';
+    if (productId == PlayProducts.guideCdmManual || productId == PlayProducts.guideCdmManualAlias) return '₹149';
+    if (productId == PlayProducts.guideQaQmsMastery || productId == PlayProducts.guideQaQmsMasteryAlias) return '₹199';
     return '₹499';
   }
 
@@ -300,14 +346,13 @@ class InAppPurchaseService {
             purchaseStatusMessage.value = purchase.status == PurchaseStatus.restored
                 ? 'VIP Purchase restored & verified successfully!'
                 : 'Payment verified! Premium access unlocked!';
+            if (purchase.pendingCompletePurchase) {
+              await _iap.completePurchase(purchase);
+            }
           } else {
-            // Anti-Theft Protection (PW / Classplus architecture):
-            // DO NOT deliver product when verification fails or token is bound to another user!
+            // Anti-Theft & Refund Protection:
+            // DO NOT deliver or acknowledge on Google Play when verification fails.
             debugPrint('[InAppPurchaseService] Purchase delivery BLOCKED: verification failed or token claimed by another account.');
-          }
-
-          if (purchase.pendingCompletePurchase) {
-            await _iap.completePurchase(purchase);
           }
           isPurchasingNotifier.value = false;
           break;
@@ -346,7 +391,7 @@ class InAppPurchaseService {
     while (attempts < 3) {
       attempts++;
       try {
-        final uri = Uri.parse('https://pharmacode.vercel.app/api/purchase/verify/');
+        final uri = Uri.parse(ApiConstants.purchaseVerifyUrl);
         final res = await http
             .post(
               uri,
@@ -389,8 +434,12 @@ class InAppPurchaseService {
     }
 
     // If all network attempts fail, fallback ONLY to previously verified secure cache for this exact user
-    final cached = await _secureStorage.read(key: 'entitlement_${userId}_${purchase.productID}');
-    return cached != null;
+    try {
+      final cached = await _secureStorage.read(key: 'entitlement_${userId}_${purchase.productID}');
+      return cached != null;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Sync user entitlements from backend database
@@ -403,7 +452,7 @@ class InAppPurchaseService {
           ? '&email=${Uri.encodeComponent(targetEmail)}'
           : '';
       final uri = Uri.parse(
-          'https://pharmacode.vercel.app/api/purchase/entitlements/?userId=${Uri.encodeComponent(userId)}$emailParam');
+          '${ApiConstants.purchaseEntitlementsUrl}?userId=${Uri.encodeComponent(userId)}$emailParam');
       final res = await http.get(uri).timeout(const Duration(seconds: 8));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
@@ -417,7 +466,9 @@ class InAppPurchaseService {
 
           final prefs = await SharedPreferences.getInstance();
           await prefs.setStringList(_userPrefKey(userId), updated.toList());
-          await _secureStorage.write(key: 'user_entitlements_$userId', value: jsonEncode(ids));
+          try {
+            await _secureStorage.write(key: 'user_entitlements_$userId', value: jsonEncode(ids));
+          } catch (_) {}
         }
       }
 
@@ -458,10 +509,12 @@ class InAppPurchaseService {
     if (targetUserId != null && targetUserId.isNotEmpty) {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setStringList(_userPrefKey(targetUserId), updated.toList());
-      await _secureStorage.write(
-        key: 'entitlement_${targetUserId}_$productId',
-        value: DateTime.now().toIso8601String(),
-      );
+      try {
+        await _secureStorage.write(
+          key: 'entitlement_${targetUserId}_$productId',
+          value: DateTime.now().toIso8601String(),
+        );
+      } catch (_) {}
 
       // Persist to user's private Firebase RTDB node
       if (user != null && user.uid == targetUserId) {
@@ -487,9 +540,9 @@ class InAppPurchaseService {
     purchaseStatusMessage.value = 'Test Simulation: Product ($id) unlocked!';
   }
 
-  /// Developer Test Toggle: Quickly test VIP unlock/lock on device without Google Play billing
-  /// (Easily removable for final store build)
+  /// Developer Test Toggle: Quickly test VIP unlock/lock on device without Google Play billing (Debug Only)
   Future<bool> toggleVipForTesting() async {
+    if (!kDebugMode) return isVipUnlocked;
     String userId = 'test_user';
     try {
       final user = AuthService().currentUser;

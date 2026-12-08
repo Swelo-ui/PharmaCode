@@ -45,6 +45,7 @@ class _GuidedTourOverlayState extends State<GuidedTourOverlay>
   void _nextStep() {
     if (_currentIndex < widget.steps.length - 1) {
       _animCtrl.reverse().then((_) {
+        if (!mounted) return;
         setState(() {
           _currentIndex++;
         });
@@ -58,6 +59,7 @@ class _GuidedTourOverlayState extends State<GuidedTourOverlay>
   void _previousStep() {
     if (_currentIndex > 0) {
       _animCtrl.reverse().then((_) {
+        if (!mounted) return;
         setState(() {
           _currentIndex--;
         });

@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { verifyAndRecordPurchase, isProductEntitled } from '@/lib/admin-store';
+import { verifyAndRecordPurchase, isProductEntitledAsync } from '@/lib/admin-store';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+function withNoStoreHeaders(res: NextResponse): NextResponse {
+  res.headers.set('Cache-Control', 'no-store, private');
+  res.headers.set('Access-Control-Allow-Origin', '*');
+  res.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  return res;
+}
 
 /**
  * Production-ready In-App Purchase verification endpoint
@@ -65,13 +73,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    return NextResponse.json(
-      {
-        success: true,
-        message: 'Purchase successfully verified and entitlement unlocked.',
-        entitlement: result.entitlement,
-      },
-      { status: 200 }
+    return withNoStoreHeaders(
+      NextResponse.json(
+        {
+          success: true,
+          message: 'Purchase successfully verified and entitlement unlocked.',
+          entitlement: result.entitlement,
+        },
+        { status: 200 }
+      )
     );
   } catch (error: any) {
     console.error('Purchase verification endpoint error:', error);
@@ -95,9 +105,13 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const hasAccess = isProductEntitled(userId, productId);
-    return NextResponse.json({ success: true, hasAccess });
+    const hasAccess = await isProductEntitledAsync(userId, productId);
+    return withNoStoreHeaders(NextResponse.json({ success: true, hasAccess }));
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
   }
+}
+
+export async function OPTIONS() {
+  return withNoStoreHeaders(new NextResponse(null, { status: 204 }));
 }

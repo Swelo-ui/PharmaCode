@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/animations.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/ad_banner_widget.dart';
@@ -168,7 +169,7 @@ class _BookmarksScreenState extends ConsumerState<BookmarksScreen>
       children: [
         Expanded(
           child: ListView.builder(
-            physics: const BouncingScrollPhysics(),
+            physics: kSmoothScrollPhysics,
             padding: AppSpacing.screenPaddingAll,
             itemCount: bookmarkedSubjects.length,
             itemBuilder: (context, index) {

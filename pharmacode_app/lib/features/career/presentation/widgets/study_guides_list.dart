@@ -64,6 +64,14 @@ class StudyGuidesList extends StatelessWidget {
                         context,
                         MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'cro')),
                       );
+                    } else if (blog.id == 'qa-qms-mastery-kit' ||
+                        blog.id.contains('qa-qms') ||
+                        blog.id.contains('qms-mastery') ||
+                        blog.id == 'quality-assurance-qms-mastery-kit') {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'qa')),
+                      );
                     } else if (blog.id == 'pharma-interview-preparation-kit' ||
                         blog.id.contains('interview-preparation') ||
                         blog.id.contains('qa-qc-production')) {

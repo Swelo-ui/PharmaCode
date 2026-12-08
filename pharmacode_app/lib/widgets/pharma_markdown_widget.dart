@@ -997,12 +997,15 @@ class PharmaMarkdownWidget extends StatelessWidget {
               ],
             ),
             clipBehavior: Clip.antiAlias,
-            child: SingleChildScrollView(
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  minWidth: MediaQuery.of(context).size.width - 48,
+                  minWidth: constraints.maxWidth.isFinite
+                      ? constraints.maxWidth
+                      : MediaQuery.of(context).size.width - 48,
                 ),
                 child: Table(
                   defaultVerticalAlignment: TableCellVerticalAlignment.middle,
@@ -1080,6 +1083,7 @@ class PharmaMarkdownWidget extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
             ),
           ),
         ],

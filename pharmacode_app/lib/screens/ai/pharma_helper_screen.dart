@@ -62,44 +62,49 @@ class _PharmaHelperScreenState extends State<PharmaHelperScreen> {
   }
 
   Future<void> _saveAiQueries(int count) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_prefAiQueries, count);
     if (mounted) {
       setState(() {
         _remainingQueries = count;
       });
+    } else {
+      _remainingQueries = count;
     }
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(_prefAiQueries, count);
+    } catch (_) {}
   }
 
-  void _watchRewardedAdForBonus([String? pendingQuery]) {
+  Future<void> _watchRewardedAdForBonus([String? pendingQuery]) async {
     AdService.instance.showRewardedAd(
-      onUserEarnedReward: (reward) {
-        _saveAiQueries(_remainingQueries + 5);
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('+5 Free AI Questions Added! Total: $_remainingQueries'),
-              backgroundColor: const Color(0xFF059669),
-            ),
-          );
-          if (pendingQuery != null && pendingQuery.isNotEmpty) {
-            _handleSendMessage(pendingQuery);
-          }
+      onUserEarnedReward: (reward) async {
+        final newCount = _remainingQueries + 5;
+        await _saveAiQueries(newCount);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('+5 Free AI Questions Added! Total: $newCount'),
+            backgroundColor: const Color(0xFF059669),
+          ),
+        );
+        if (pendingQuery != null && pendingQuery.isNotEmpty) {
+          _handleSendMessage(pendingQuery);
         }
       },
-      onFailed: () {
-        if (mounted) {
-          // Fallback: If ad failed to fill, give the student questions anyway so they aren't blocked!
-          _saveAiQueries(_remainingQueries + 3);
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Sponsor video unavailable right now. +3 bonus questions granted!'),
-              backgroundColor: Color(0xFF2563EB),
-            ),
-          );
-          if (pendingQuery != null && pendingQuery.isNotEmpty) {
-            _handleSendMessage(pendingQuery);
-          }
+      onFailed: () async {
+        if (!mounted) return;
+        // Fallback: If ad failed to fill, give the student questions anyway so they aren't blocked!
+        final newCount = _remainingQueries + 3;
+        await _saveAiQueries(newCount);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Sponsor video unavailable right now. +3 bonus questions granted!'),
+            backgroundColor: Color(0xFF2563EB),
+          ),
+        );
+        if (pendingQuery != null && pendingQuery.isNotEmpty) {
+          _handleSendMessage(pendingQuery);
         }
       },
     );
@@ -217,10 +222,14 @@ class _PharmaHelperScreenState extends State<PharmaHelperScreen> {
       _loadInitialGreeting();
     }
 
-    // If an initial prompt was passed (e.g. from Unit or Blog screen)
+    // If an initial prompt was passed (e.g. from Unit or Blog screen), wait for query quota to load first
     if (widget.initialPrompt != null && widget.initialPrompt!.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _handleSendMessage(widget.initialPrompt!);
+      _loadAiQueries().then((_) {
+        if (mounted) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _handleSendMessage(widget.initialPrompt!);
+          });
+        }
       });
     }
   }
@@ -2003,8 +2012,8 @@ class _PharmaHelperScreenState extends State<PharmaHelperScreen> {
               ),
               const SizedBox(width: 4),
               Container(
-                width: 28,
-                height: 28,
+                width: 44,
+                height: 44,
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     colors: [Color(0xFF1E3A8A), Color(0xFF2563EB)],
@@ -2017,11 +2026,11 @@ class _PharmaHelperScreenState extends State<PharmaHelperScreen> {
                   padding: EdgeInsets.zero,
                   icon: _isLoading
                       ? const SizedBox(
-                          width: 12,
-                          height: 12,
+                          width: 14,
+                          height: 14,
                           child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                         )
-                      : const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 15),
+                      : const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 18),
                   onPressed: _isLoading ? null : () => _handleSendMessage(_textCtrl.text),
                 ),
               ),

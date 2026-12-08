@@ -9,6 +9,10 @@ export async function GET(req: NextRequest) {
   const id = searchParams.get('id');
   const subjectCode = searchParams.get('subjectCode');
   const unit = searchParams.get('unit');
+  const isAppClient =
+    searchParams.get('source') === 'app' ||
+    searchParams.get('raw') === '1' ||
+    (req.headers.get('user-agent') || '').toLowerCase().includes('dart');
 
   const [pdfs, config] = await Promise.all([
     getStoredPdfsAsync(),
@@ -91,8 +95,9 @@ export async function GET(req: NextRequest) {
 
   // Handle destination redirection
   if (targetUrl) {
-    // If Admin configured Ad-Interstitial mode:
+    // If Admin configured Ad-Interstitial mode (browser only; skip for mobile app binary downloads):
     if (
+      !isAppClient &&
       config.downloadMode === 'ad_interstitial' &&
       config.adInterstitialUrl &&
       config.adInterstitialUrl.trim()
@@ -113,6 +118,15 @@ export async function GET(req: NextRequest) {
     const response = NextResponse.redirect(finalTarget, 302);
     response.headers.set('Access-Control-Allow-Origin', '*');
     return response;
+  }
+
+  if (isAppClient) {
+    const notFoundRes = NextResponse.json(
+      { success: false, error: 'PDF document not found.' },
+      { status: 404 }
+    );
+    notFoundRes.headers.set('Access-Control-Allow-Origin', '*');
+    return notFoundRes;
   }
 
   // Fallback to website free notes directory

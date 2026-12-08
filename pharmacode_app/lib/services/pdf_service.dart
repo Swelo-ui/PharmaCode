@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/billing/in_app_purchase_service.dart';
+import '../core/constants/api_constants.dart';
+import '../data/sem1_notes_data.dart';
 
 class AdminPdfItem {
   final String id;
@@ -103,6 +105,32 @@ class AdminPdfItem {
       playProductId = PlayProducts.guidePharmaInterview;
       priceRupees = 149;
       description = 'The complete interview handbook for B.Pharm freshers: HR, Production, QA and QC questions, scenario-based answers, full forms, rapid revision and tips.';
+    } else if (id == 'pdf-cdm-guide' || id == 'pdf-cdm-manual' || id == 'pdf-clinical-data-management') {
+      title = 'Clinical Data Management (CDM) Training Manual (2026 Edition)';
+      subjectCode = 'CDM-OPS';
+      subjectName = 'Clinical Data Management & Research';
+      unit = '13 Chapters & 4 Appendices';
+      category = 'Career Kit';
+      fileSize = '1.7 MB';
+      pages = 36;
+      previewPages = 7;
+      isPremium = true;
+      playProductId = PlayProducts.guideCdmManual;
+      priceRupees = 149;
+      description = 'Practitioner-to-leadership guide to CDM in clinical research: DMP, eCRF, CDISC standards (CDASH/SDTM/ADaM), edit checks, query lifecycle, SAE reconciliation, MedDRA/WHO-DD coding, and database lock.';
+    } else if (id == 'pdf-qa-qms-guide' || id == 'pdf-qa-qms-mastery-kit' || id == 'pdf-qa-guide') {
+      title = 'Pharma Quality Assurance & QMS Mastery Kit';
+      subjectCode = 'QA-QMS';
+      subjectName = 'Quality Assurance, IPQA & QMS Playbook';
+      unit = '14 Chapters · 8 Technical Visuals · 5 Forms · 55 Pages';
+      category = 'Career Kit';
+      fileSize = '3.4 MB';
+      pages = 55;
+      previewPages = 6;
+      isPremium = true;
+      playProductId = PlayProducts.guideQaQmsMastery;
+      priceRupees = 199;
+      description = 'Industrial QA, IPQA & QMS Playbook: Deviations, CAPA, OOS/OOT, Change Control, ALCOA+, Revised Schedule M & Top 30 Technical Interview Q&A (Included in ₹499 VIP Pass).';
     }
 
     return AdminPdfItem(
@@ -123,6 +151,22 @@ class AdminPdfItem {
       previewPages: previewPages,
       description: description,
     );
+  }
+
+  bool get isSyllabusNote => category.toLowerCase() == 'notes' && !isPremium;
+  bool get allowOfflineSave => isPremium || category.toLowerCase() == 'notes';
+
+  int get unitOrder {
+    final upper = unit.toUpperCase();
+    final digitMatch = RegExp(r'(\d+)').firstMatch(upper);
+    if (digitMatch != null) {
+      return int.tryParse(digitMatch.group(1) ?? '') ?? 99;
+    }
+    const romans = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6};
+    for (final token in upper.split(RegExp(r'[^A-Z]+'))) {
+      if (romans.containsKey(token)) return romans[token]!;
+    }
+    return 99;
   }
 
   Map<String, dynamic> toJson() => {
@@ -152,15 +196,155 @@ class PdfService {
 
   static PdfService get instance => _instance;
 
-  List<AdminPdfItem> _cachedPdfs = [];
-  bool _isLoaded = false;
+  static final List<AdminPdfItem> _builtInCareerGuides = [
+    AdminPdfItem(
+      id: 'pdf-pv-guide',
+      title: 'Pharmacovigilance (PV) Master Interview Guide & ICSR Cases',
+      subjectCode: 'BP805ET',
+      subjectName: 'Pharmacovigilance',
+      semester: 8,
+      unit: 'Complete Interview Kit',
+      category: 'Notes',
+      url: '',
+      fileSize: '11.6 MB',
+      pages: 44,
+      downloadsCount: 340,
+      isPremium: true,
+      playProductId: PlayProducts.guidePvInterview,
+      priceRupees: 49,
+      description: '15 Chapters: Argus Safety, MedDRA & Solved ICSR Cases (Included in ₹499 VIP Pass)',
+    ),
+    AdminPdfItem(
+      id: 'pdf-ra-guide',
+      title: 'Regulatory Affairs (RA) Complete eCTD Dossier & Filing Guide',
+      subjectCode: 'BP707T',
+      subjectName: 'Regulatory Affairs',
+      semester: 7,
+      unit: 'Modules 1-5 Dossier Kit',
+      category: 'Notes',
+      url: '',
+      fileSize: '1.2 MB',
+      pages: 26,
+      downloadsCount: 280,
+      isPremium: true,
+      playProductId: PlayProducts.guideRaDossier,
+      priceRupees: 99,
+      description: 'eCTD Modules 1-5, USFDA 21 CFR, DMF & ANDA (Included in ₹499 VIP Pass)',
+    ),
+    AdminPdfItem(
+      id: 'pdf-cro-manual',
+      title: 'CRO Operations Manual – Clinical Research & Trial Operations (2026 Edition)',
+      subjectCode: 'CRO-OPS',
+      subjectName: 'Clinical Research & Trials',
+      semester: 8,
+      unit: '36 Pages · Complete Handbook',
+      category: 'Career Kit',
+      url: '',
+      fileSize: '1.8 MB',
+      pages: 36,
+      downloadsCount: 410,
+      isPremium: false,
+      playProductId: '',
+      priceRupees: 0,
+      description: '100% Free CRO & Clinical Research handbook (ICH E6(R3) aligned).',
+    ),
+    AdminPdfItem(
+      id: 'pdf-pharma-interview-guide',
+      title: 'Pharma Interview Complete Preparation Kit (QA | QC | Production)',
+      subjectCode: 'INTERVIEW-KIT',
+      subjectName: 'QA | QC | Production Career Kit',
+      semester: 8,
+      unit: '11 Sections · 200+ Q&A · 58 Pages',
+      category: 'Career Kit',
+      url: '',
+      fileSize: '8.4 MB',
+      pages: 58,
+      downloadsCount: 150,
+      isPremium: true,
+      playProductId: PlayProducts.guidePharmaInterview,
+      priceRupees: 149,
+      description: 'Complete Interview Handbook for B.Pharm Freshers (Included in ₹499 VIP Pass)',
+    ),
+    AdminPdfItem(
+      id: 'pdf-cdm-guide',
+      title: 'Clinical Data Management (CDM) Training Manual (2026 Edition)',
+      subjectCode: 'CDM-OPS',
+      subjectName: 'Clinical Data Management & Research',
+      semester: 8,
+      unit: '13 Chapters & 4 Appendices · 36 Pages',
+      category: 'Career Kit',
+      url: '',
+      fileSize: '1.7 MB',
+      pages: 36,
+      downloadsCount: 120,
+      isPremium: true,
+      playProductId: PlayProducts.guideCdmManual,
+      priceRupees: 149,
+      description: 'Practitioner-to-leadership guide to CDM in clinical research (Included in ₹499 VIP Pass)',
+    ),
+    AdminPdfItem(
+      id: 'pdf-qa-qms-guide',
+      title: 'Pharma Quality Assurance & QMS Mastery Kit',
+      subjectCode: 'QA-QMS',
+      subjectName: 'Quality Assurance, IPQA & QMS Playbook',
+      semester: 6,
+      unit: '14 Chapters · 8 Technical Visuals · 5 Forms · 55 Pages',
+      category: 'Career Kit',
+      url: '',
+      fileSize: '3.4 MB',
+      pages: 55,
+      downloadsCount: 180,
+      isPremium: true,
+      playProductId: PlayProducts.guideQaQmsMastery,
+      priceRupees: 199,
+      description: 'Industrial QA, IPQA & QMS Playbook (Included in ₹499 VIP Pass)',
+    ),
+  ];
+
+  List<AdminPdfItem> _cachedPdfs = [
+    ...Sem1NotesData.items,
+    ..._builtInCareerGuides,
+  ];
+  bool _isLoaded = true;
+  Future<void>? _initFuture;
+  final ValueNotifier<int> versionNotifier = ValueNotifier<int>(0);
 
   bool get isLoaded => _isLoaded;
   List<AdminPdfItem> get allPdfs => List.unmodifiable(_cachedPdfs);
 
-  Future<void> initialize() async {
+  /// Career Guides & Paid Kits shown in the "Verified Study Guides & Kits" section
+  List<AdminPdfItem> get featuredCareerGuides =>
+      List.unmodifiable(_cachedPdfs.where((p) => !p.id.startsWith('note-')));
+
+  /// Returns all unit-wise PDFs for a given subject code, ordered Unit I -> V
+  List<AdminPdfItem> getUnitPdfsForSubject(String subjectCode) {
+    final cleanCode = subjectCode.toUpperCase().trim();
+    final list = _cachedPdfs.where((p) => p.subjectCode.toUpperCase().trim() == cleanCode).toList()
+      ..sort((a, b) => a.unitOrder.compareTo(b.unitOrder));
+    return list;
+  }
+
+  Future<void> initialize() {
+    return _initFuture ??= _performInitialize();
+  }
+
+  Future<void> _performInitialize() async {
     await _loadFromCache();
     unawaited(fetchPdfs());
+  }
+
+  List<AdminPdfItem> _mergeWithBuiltInNotes(List<AdminPdfItem> remoteItems) {
+    final byId = <String, AdminPdfItem>{};
+    for (final item in Sem1NotesData.items) {
+      byId[item.id] = item;
+    }
+    for (final guide in _builtInCareerGuides) {
+      byId[guide.id] = guide;
+    }
+    for (final item in remoteItems) {
+      byId[item.id] = item;
+    }
+    return byId.values.toList();
   }
 
   Future<void> _loadFromCache() async {
@@ -169,22 +353,24 @@ class PdfService {
       final raw = prefs.getString('cached_admin_pdfs');
       if (raw != null) {
         final List<dynamic> list = jsonDecode(raw);
-        _cachedPdfs = list
+        final remote = list
             .where((e) {
               final id = e['id']?.toString() ?? '';
               final code = (e['subjectCode']?.toString() ?? '').toUpperCase().trim();
-              return id != 'pdf-2' && id != 'pdf-3' && code != 'BP102T' && code != 'BP604T';
+              return id != 'pdf-2' && id != 'pdf-3' && code != 'BP604T';
             })
             .map((e) => AdminPdfItem.fromJson(e as Map<String, dynamic>))
             .toList();
+        _cachedPdfs = _mergeWithBuiltInNotes(remote);
         _isLoaded = true;
+        versionNotifier.value++;
       }
     } catch (_) {}
   }
 
   Future<List<AdminPdfItem>> fetchPdfs() async {
     try {
-      final uri = Uri.parse('https://pharmacode.vercel.app/api/pdfs/?t=${DateTime.now().millisecondsSinceEpoch}');
+      final uri = Uri.parse('${ApiConstants.pdfsUrl}?t=${DateTime.now().millisecondsSinceEpoch}');
       final res = await http.get(uri).timeout(const Duration(seconds: 6));
       if (res.statusCode == 200) {
         final Map<String, dynamic> data = jsonDecode(res.body);
@@ -192,11 +378,13 @@ class PdfService {
         final filteredList = rawList.where((e) {
           final id = e['id']?.toString() ?? '';
           final code = (e['subjectCode']?.toString() ?? '').toUpperCase().trim();
-          return id != 'pdf-2' && id != 'pdf-3' && code != 'BP102T' && code != 'BP604T';
+          return id != 'pdf-2' && id != 'pdf-3' && code != 'BP604T';
         }).toList();
 
-        _cachedPdfs = filteredList.map((e) => AdminPdfItem.fromJson(e as Map<String, dynamic>)).toList();
+        final remote = filteredList.map((e) => AdminPdfItem.fromJson(e as Map<String, dynamic>)).toList();
+        _cachedPdfs = _mergeWithBuiltInNotes(remote);
         _isLoaded = true;
+        versionNotifier.value++;
 
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('cached_admin_pdfs', jsonEncode(filteredList));
@@ -207,54 +395,64 @@ class PdfService {
     return _cachedPdfs;
   }
 
+  int? _extractUnitNumber(String text) {
+    final upper = text.toUpperCase();
+    final digitMatch = RegExp(r'(\d+)').firstMatch(upper);
+    if (digitMatch != null) {
+      return int.tryParse(digitMatch.group(1) ?? '');
+    }
+    const romans = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6};
+    for (final token in upper.split(RegExp(r'[^A-Z]+'))) {
+      if (romans.containsKey(token)) return romans[token];
+    }
+    return null;
+  }
+
+  /// Resolves a PDF for a specific subject & optional unit (e.g. unitNum "I" or "Unit I")
   AdminPdfItem? getPdfForSubject(String subjectCode, {String? unit}) {
     final cleanCode = subjectCode.toUpperCase().trim();
-    if (_cachedPdfs.isEmpty) return null;
+    final subjectItems = getUnitPdfsForSubject(cleanCode);
+    if (subjectItems.isEmpty) return null;
 
-    if (unit != null && unit.isNotEmpty) {
-      final cleanUnit = unit.toLowerCase();
-      final matchWithUnit = _cachedPdfs.firstWhere(
-        (p) => p.subjectCode == cleanCode && (p.unit.toLowerCase().contains(cleanUnit) || cleanUnit.contains(p.unit.toLowerCase())),
-        orElse: () => _cachedPdfs.firstWhere(
-          (p) => p.subjectCode == cleanCode,
-          orElse: () => AdminPdfItem(
-            id: '',
-            title: '',
-            subjectCode: '',
-            subjectName: '',
-            semester: 1,
-            unit: '',
-            category: '',
-            url: '',
-            fileSize: '',
-            pages: 0,
-            downloadsCount: 0,
-          ),
-        ),
-      );
-      return matchWithUnit.id.isNotEmpty ? matchWithUnit : null;
+    if (unit != null && unit.trim().isNotEmpty) {
+      final requestedUnitNum = _extractUnitNumber(unit);
+      if (requestedUnitNum != null) {
+        for (final item in subjectItems) {
+          if (item.unitOrder == requestedUnitNum) return item;
+        }
+      }
+      final cleanUnit = unit.toLowerCase().trim();
+      for (final item in subjectItems) {
+        if (item.unit.toLowerCase().trim() == cleanUnit ||
+            item.title.toLowerCase().contains(cleanUnit)) {
+          return item;
+        }
+      }
     }
 
-    final match = _cachedPdfs.firstWhere(
-      (p) => p.subjectCode == cleanCode,
-      orElse: () => AdminPdfItem(
-        id: '',
-        title: '',
-        subjectCode: '',
-        subjectName: '',
-        semester: 1,
-        unit: '',
-        category: '',
-        url: '',
-        fileSize: '',
-        pages: 0,
-        downloadsCount: 0,
-      ),
-    );
-    return match.id.isNotEmpty ? match : null;
+    return subjectItems.first;
+  }
+
+  /// Resolves the exact unit PDF for [subjectCode] matching [unitNum] (e.g. "I".."V")
+  /// or [oneBasedUnitIndex] (1..5). Returns null if that specific unit has no PDF yet.
+  AdminPdfItem? getExactUnitPdf(
+    String subjectCode,
+    String unitNum, [
+    int? oneBasedUnitIndex,
+  ]) {
+    final subjectItems = getUnitPdfsForSubject(subjectCode);
+    if (subjectItems.isEmpty) return null;
+
+    final targetOrder = _extractUnitNumber(unitNum) ?? oneBasedUnitIndex;
+    if (targetOrder == null) return null;
+
+    for (final item in subjectItems) {
+      if (item.unitOrder == targetOrder) return item;
+    }
+    return null;
   }
 
   String getTrackedDownloadUrl(String id) {
-    return 'https://pharmacode.vercel.app/api/pdfs/download/?id=$id';
+    return ApiConstants.pdfDownloadUrl(id);
   }
 }

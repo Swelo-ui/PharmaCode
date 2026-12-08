@@ -88,8 +88,9 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
   }
 
   void _openSecureReader() {
+    final nav = Navigator.of(context, rootNavigator: true);
     Navigator.of(context).pop();
-    Navigator.of(context).push(
+    nav.push(
       MaterialPageRoute(
         builder: (_) => SecurePdfReaderScreen(pdfItem: widget.pdfItem),
       ),
@@ -114,7 +115,10 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
         top: 12,
         left: 20,
         right: 20,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+        bottom: (MediaQuery.of(context).viewInsets.bottom > MediaQuery.of(context).viewPadding.bottom
+                ? MediaQuery.of(context).viewInsets.bottom
+                : MediaQuery.of(context).viewPadding.bottom) +
+            24,
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(
@@ -303,8 +307,9 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
           // VIP Pass Upsell Banner (Unlocks both PV + RA + all future notes + 100% Ad-Free for ₹499)
           InkWell(
             onTap: () {
+              final rootCtx = Navigator.of(context, rootNavigator: true).context;
               Navigator.pop(context);
-              showPreBookVipSheet(context);
+              showPreBookVipSheet(rootCtx);
             },
             borderRadius: BorderRadius.circular(12),
             child: Container(
@@ -481,12 +486,28 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
   Widget _buildCurriculumBreakdown() {
     final isPv = widget.pdfItem.id == 'pdf-pv-guide' || widget.pdfItem.playProductId == PlayProducts.guidePvInterview;
     final isRa = widget.pdfItem.id == 'pdf-ra-guide' || widget.pdfItem.playProductId == PlayProducts.guideRaDossier;
+    final isInterview = widget.pdfItem.id == 'pdf-pharma-interview-guide' ||
+        widget.pdfItem.playProductId == PlayProducts.guidePharmaInterview ||
+        widget.pdfItem.playProductId == PlayProducts.guidePharmaInterviewAlias;
+    final isCdm = widget.pdfItem.id == 'pdf-cdm-guide' ||
+        widget.pdfItem.playProductId == PlayProducts.guideCdmManual ||
+        widget.pdfItem.playProductId == PlayProducts.guideCdmManualAlias;
+    final isQa = widget.pdfItem.id == 'pdf-qa-qms-guide' ||
+        widget.pdfItem.id == 'pdf-qa-qms-mastery-kit' ||
+        widget.pdfItem.playProductId == PlayProducts.guideQaQmsMastery ||
+        widget.pdfItem.playProductId == PlayProducts.guideQaQmsMasteryAlias;
 
-    if (!isPv && !isRa) return const SizedBox.shrink();
+    if (!isPv && !isRa && !isInterview && !isCdm && !isQa) return const SizedBox.shrink();
 
     final title = isPv
         ? '15 Core Modules & Topics Included:'
-        : '20 Structured Dossier Sections Included:';
+        : isRa
+            ? '20 Structured Dossier Sections Included:'
+            : isCdm
+                ? '13 Chapters & 4 Appendices Included:'
+                : isQa
+                    ? '14 Chapters, 8 Visuals & 5 Forms Included:'
+                    : '11 Sections · 200+ Q&A Included:';
 
     final items = isPv
         ? [
@@ -506,25 +527,78 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
             'Practical Scenario-Based Case Studies & Narratives',
             'ATS-Optimized Resume Tips & Quick Revision Cheat Sheet',
           ]
-        : [
-            'What is Regulatory Affairs & Industry Scope',
-            'Day-to-Day Role of the RA Professional',
-            'Global Regulatory Agencies (USFDA, EMA, MHRA, PMDA)',
-            'India Spotlight: CDSCO Structure, DCGI & 2026 Status',
-            'Drug Master File (DMF Types I-V & Open/Closed Parts)',
-            'Common Technical Document (ICH M4 CTD Triangle)',
-            'CTD Modules 1 to 5 Comprehensive Breakdown',
-            'eCTD Electronic Submissions, XML Backbone & Lifecycle',
-            'US New Drug Application (NDA Review Pathways)',
-            'IND, ANDA (Generic Hatch-Waxman) & BLA (Biologics)',
-            'EU Marketing Authorisation (Centralised, MRP, DCP)',
-            'Side-by-Side Matrix: USFDA vs EMA vs CDSCO',
-            'Lifecycle Variations, Post-Approval Changes & Annual Reports',
-            'RA Salary Growth Ladder & Hiring Companies Map',
-            'Top 10 Real Interview Questions with Model Answers',
-            'Tricky Confusions: CTD vs eCTD, NDA vs MAA Solved',
-            'Comprehensive Regulatory Acronym & Abbreviation Glossary',
-          ];
+        : isRa
+            ? [
+                'What is Regulatory Affairs & Industry Scope',
+                'Day-to-Day Role of the RA Professional',
+                'Global Regulatory Agencies (USFDA, EMA, MHRA, PMDA)',
+                'India Spotlight: CDSCO Structure, DCGI & 2026 Status',
+                'Drug Master File (DMF Types I-V & Open/Closed Parts)',
+                'Common Technical Document (ICH M4 CTD Triangle)',
+                'CTD Modules 1 to 5 Comprehensive Breakdown',
+                'eCTD Electronic Submissions, XML Backbone & Lifecycle',
+                'US New Drug Application (NDA Review Pathways)',
+                'IND, ANDA (Generic Hatch-Waxman) & BLA (Biologics)',
+                'EU Marketing Authorisation (Centralised, MRP, DCP)',
+                'Side-by-Side Matrix: USFDA vs EMA vs CDSCO',
+                'Lifecycle Variations, Post-Approval Changes & Annual Reports',
+                'RA Salary Growth Ladder & Hiring Companies Map',
+                'Top 10 Real Interview Questions with Model Answers',
+                'Tricky Confusions: CTD vs eCTD, NDA vs MAA Solved',
+                'Comprehensive Regulatory Acronym & Abbreviation Glossary',
+              ]
+            : isCdm
+                ? [
+                    '01 Foundations of CDM & Lifecycle Overview',
+                    '02 Data Management Plan (DMP) Governance',
+                    '03 CRF & eCRF Design & Validation Workflow',
+                    '04 Clinical Data Standards (CDASH, SDTM, ADaM)',
+                    '05 Automated Validation & Edit Check Specs',
+                    '06 Discrepancy & Query Management Lifecycle',
+                    '07 Safety vs Clinical SAE Reconciliation',
+                    '08 Medical Coding: MedDRA & WHO Drug Dictionary',
+                    '09 External Data: Labs, ePRO & Wearables DTA',
+                    '10 Risk-Based Quality Management (RBQM & QTLs)',
+                    '11 Database Lock, Soft Lock & Controlled Unlock',
+                    '12 Technology Stack: EDC, CTMS & RTSM Systems',
+                    '13 Quality Systems, Sponsor Audits & Inspections',
+                    'Appendix A: CDM Roles & RACI Matrix',
+                    'Appendix B: Alphabetical Glossary of 40+ Terms',
+                    'Appendix C: Sample DMP Table of Contents',
+                    'Appendix D: Quality Metrics Study Dashboard',
+                  ]
+                : isQa
+                    ? [
+                        '01 QA vs QC vs Production & Plant Reporting Hierarchy',
+                        '02 GMP, cGMP & Revised Schedule M 2023/2024 Rules',
+                        '03 Pharmaceutical Quality System (ICH Q10 Lifecycle)',
+                        '04 Deviations & Incidents (Minor/Major/Critical & SOP)',
+                        '05 CAPA & Root Cause Analysis (6M Fishbone & 5-Why)',
+                        '06 Change Control Management & Impact Assessment',
+                        '07 OOS, OOT & OOC Investigation (FDA 2022 Decision Tree)',
+                        '08 Data Integrity, ALCOA+ & 21 CFR Part 11 Audit Trails',
+                        '09 IPQA in Action: Line Clearance, AQL Sampling & Checks',
+                        '10 Validation & Qualification (URS to PQ V-Model & Cleaning)',
+                        '11 Market Complaints & Product Recall (Class I-III CDSCO)',
+                        '12 Audit Facing & US FDA Form 483 Response Roadmap',
+                        '13 Top 30 Technical QA/QC Interview Q&A with Keywords',
+                        '14 One-Page Industrial Cheat Sheet & Quick Revision',
+                        '8 Technical Visuals (OOS Tree, ALCOA+ Wheel, RCA 6M)',
+                        '5 Industrial Forms (Deviation, CAPA, Change Control, Line Clearance)',
+                      ]
+                    : [
+                    '01 Introduction: QA vs QC vs Production',
+                    '02 HR Interview Model Q&A (STAR Technique)',
+                    '03 Production Questions & Granulation Flow',
+                    '04 QA: Deviation, CAPA, OOS & Change Control',
+                    '05 QC: HPLC, Dissolution & Stability Studies',
+                    '06 Scenario Answers for Real Plant Situations',
+                    '07 Short Notes: GMP, GLP, GDP & Cleanroom Grades',
+                    '08 65+ Full Forms Grouped for Memory',
+                    '09 Rapid Revision One-Line Night-Before Notes',
+                    '10 Interview Tips & Resume Keyword Guide',
+                    '11 Practice Zone: 30-Question Mock Test',
+                  ];
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),

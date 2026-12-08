@@ -110,7 +110,7 @@ class _BlogDetailScreenState extends State<BlogDetailScreen> {
       ShareParams(
         text: '📖 ${widget.blog.title}\n\n'
             '${widget.blog.description}\n\n'
-            'Read full guide on PharmaCode:\n${widget.blog.actionUrl.isNotEmpty ? widget.blog.actionUrl : "https://pharmacode.vercel.app/blog/"}',
+            'Read full guide on PharmaCode:\n${widget.blog.actionUrl.isNotEmpty ? widget.blog.actionUrl : "https://pharmacode.in/blog/"}',
         subject: widget.blog.title,
       ),
     );

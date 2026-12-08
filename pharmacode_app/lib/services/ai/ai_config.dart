@@ -48,9 +48,9 @@ class AiConfig {
   static const Map<AiProvider, AiProviderConfig> providers = {
     AiProvider.gemini: AiProviderConfig(
       provider: AiProvider.gemini,
-      displayName: 'Google Gemini 3.6 Flash',
+      displayName: 'Google Gemini 2.5 Flash',
       endpoint: 'https://generativelanguage.googleapis.com/v1beta/models',
-      primaryModel: 'gemini-3.6-flash',
+      primaryModel: 'gemini-2.5-flash',
       fallbackModel: 'gemini-2.0-flash',
       requiresKey: false,
       keySignupUrl: 'https://aistudio.google.com/app/apikey',
@@ -68,13 +68,13 @@ class AiConfig {
     ),
     AiProvider.nvidia: AiProviderConfig(
       provider: AiProvider.nvidia,
-      displayName: 'NVIDIA NIM (Nemotron AI)',
+      displayName: 'NVIDIA NIM (Llama 3.3 70B)',
       endpoint: 'https://integrate.api.nvidia.com/v1/chat/completions',
-      primaryModel: 'nvidia/nemotron-3.5-lightning-30b-a3b',
-      fallbackModel: 'moonshotai/kimi-k3',
+      primaryModel: 'meta/llama-3.3-70b-instruct',
+      fallbackModel: 'nvidia/llama-3.1-nemotron-70b-instruct',
       requiresKey: false,
       keySignupUrl: 'https://build.nvidia.com',
-      description: 'Enterprise GPU inference with multi-step academic thinking tokens.',
+      description: 'Enterprise GPU inference with multi-step academic reasoning.',
     ),
     AiProvider.openrouter: AiProviderConfig(
       provider: AiProvider.openrouter,
@@ -88,13 +88,13 @@ class AiConfig {
     ),
     AiProvider.ovhcloud: AiProviderConfig(
       provider: AiProvider.ovhcloud,
-      displayName: 'Kepler AI Engine (Zero-Key)',
+      displayName: 'Kepler AI Engine (Mistral Small)',
       endpoint: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-      primaryModel: 'Mistral-7B-Instruct-v0.3',
-      fallbackModel: 'Mistral-Nemo-Instruct-2407',
+      primaryModel: 'Mistral-Small-3.2-24B-Instruct-2506',
+      fallbackModel: '',
       requiresKey: false,
       keySignupUrl: 'https://freellm.net',
-      description: 'Anonymous zero-key high speed endpoint from awesome-freellm-apis.',
+      description: 'Anonymous zero-key high speed endpoint.',
     ),
     AiProvider.pollinations: AiProviderConfig(
       provider: AiProvider.pollinations,

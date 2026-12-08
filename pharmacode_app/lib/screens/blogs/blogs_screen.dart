@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../core/animations.dart';
 import '../../core/billing/in_app_purchase_service.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/security/secure_doc_resolver.dart';
@@ -33,7 +34,7 @@ class BlogsScreen extends ConsumerWidget {
       height: 38,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
+        physics: kSmoothInnerScrollPhysics,
         padding: AppSpacing.horizontalMd,
         itemCount: categories.length,
         itemBuilder: (context, index) {
@@ -86,7 +87,7 @@ class BlogsScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
+        physics: kSmoothScrollPhysics,
         padding: const EdgeInsets.only(bottom: AppSpacing.xl),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,12 +309,67 @@ class BlogsScreen extends ConsumerWidget {
       ),
     );
 
-    final billing = InAppPurchaseService.instance;
-    final isPvUnlocked = billing.isUnlocked(PlayProducts.guidePvInterview);
-    final isRaUnlocked = billing.isUnlocked(PlayProducts.guideRaDossier);
-    final isInterviewUnlocked = billing.isUnlocked(PlayProducts.guidePharmaInterview);
+    final cdmPdf = allPdfs.firstWhere(
+      (p) =>
+          p.id == 'pdf-cdm-guide' ||
+          p.id == 'pdf-cdm-manual' ||
+          p.playProductId == PlayProducts.guideCdmManual ||
+          p.playProductId == PlayProducts.guideCdmManualAlias,
+      orElse: () => AdminPdfItem(
+        id: 'pdf-cdm-guide',
+        title: 'Clinical Data Management (CDM) Training Manual (2026 Edition)',
+        subjectCode: 'CDM-OPS',
+        subjectName: 'Clinical Data Management & Research',
+        semester: 8,
+        unit: '13 Chapters & 4 Appendices · 36 Pages',
+        category: 'Career Kit',
+        url: SecureDocResolver.resolveSecureUrl('pdf-cdm-guide'),
+        fileSize: '1.7 MB',
+        pages: 36,
+        downloadsCount: 120,
+        isPremium: true,
+        playProductId: PlayProducts.guideCdmManual,
+        priceRupees: 149,
+        description: 'Practitioner-to-leadership guide to CDM in clinical research (Included in ₹499 VIP Pass)',
+      ),
+    );
 
-    return Padding(
+    final qaPdf = allPdfs.firstWhere(
+      (p) =>
+          p.id == 'pdf-qa-qms-guide' ||
+          p.id == 'pdf-qa-qms-mastery-kit' ||
+          p.playProductId == PlayProducts.guideQaQmsMastery ||
+          p.playProductId == PlayProducts.guideQaQmsMasteryAlias,
+      orElse: () => AdminPdfItem(
+        id: 'pdf-qa-qms-guide',
+        title: 'Pharma Quality Assurance & QMS Mastery Kit',
+        subjectCode: 'QA-QMS',
+        subjectName: 'Quality Assurance, IPQA & QMS Playbook',
+        semester: 6,
+        unit: '14 Chapters · 8 Technical Visuals · 5 Forms · 55 Pages',
+        category: 'Career Kit',
+        url: SecureDocResolver.resolveSecureUrl('pdf-qa-qms-guide'),
+        fileSize: '3.4 MB',
+        pages: 55,
+        downloadsCount: 180,
+        isPremium: true,
+        playProductId: PlayProducts.guideQaQmsMastery,
+        priceRupees: 199,
+        description: 'Industrial QA, IPQA & QMS Playbook: Deviations, CAPA, OOS/OOT, Change Control, ALCOA+, Revised Schedule M & Top 30 Technical Interview Q&A (Included in ₹499 VIP Pass)',
+      ),
+    );
+
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: InAppPurchaseService.instance.unlockedNotifier,
+      builder: (context, _, _) {
+        final billing = InAppPurchaseService.instance;
+        final isPvUnlocked = billing.isUnlocked(PlayProducts.guidePvInterview);
+        final isRaUnlocked = billing.isUnlocked(PlayProducts.guideRaDossier);
+        final isInterviewUnlocked = billing.isUnlocked(PlayProducts.guidePharmaInterview);
+        final isCdmUnlocked = billing.isUnlocked(PlayProducts.guideCdmManual);
+        final isQaUnlocked = billing.isUnlocked(PlayProducts.guideQaQmsMastery);
+
+        return Padding(
       padding: AppSpacing.horizontalMd,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -794,8 +850,242 @@ class BlogsScreen extends ConsumerWidget {
               ),
             ),
           ),
+
+          // 5. Clinical Data Management (CDM) Manual (₹149)
+          Container(
+            margin: const EdgeInsets.only(bottom: 14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isCdmUnlocked ? const Color(0xFFA7F3D0) : const Color(0xFF99F6E4),
+                width: 1.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => GuideDetailScreen(guideType: 'cdm', pdfItem: cdmPdf),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF0FDFA),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(Icons.dataset_linked_rounded, color: Color(0xFF0D9488), size: 24),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: isCdmUnlocked ? const Color(0xFFECFDF5) : const Color(0xFFF0FDFA),
+                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(
+                                      color: isCdmUnlocked ? const Color(0xFFA7F3D0) : const Color(0xFF99F6E4),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    isCdmUnlocked ? 'UNLOCKED' : '₹149 ONLY',
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w900,
+                                      color: isCdmUnlocked ? const Color(0xFF059669) : const Color(0xFF0D9488),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                const Text(
+                                  'CDM Training Manual',
+                                  style: TextStyle(
+                                    fontFamily: 'Nunito',
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF94A3B8),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              'Clinical Data Management (CDM) Training Manual',
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF0F172A),
+                                height: 1.25,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            const Text(
+                              '13 Chapters & 4 Appendices: CDISC (CDASH/SDTM), eCRF, DBL & QMS',
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 11,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        isCdmUnlocked ? Icons.lock_open_rounded : Icons.arrow_forward_ios_rounded,
+                        color: isCdmUnlocked ? const Color(0xFF059669) : const Color(0xFF0D9488),
+                        size: 16,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // 6. Pharma Quality Assurance & QMS Mastery Kit (₹199)
+          Container(
+            margin: const EdgeInsets.only(bottom: 14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isQaUnlocked ? const Color(0xFFA7F3D0) : const Color(0xFF6EE7B7),
+                width: 1.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => GuideDetailScreen(guideType: 'qa', pdfItem: qaPdf),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFF7ED),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(Icons.verified_rounded, color: Color(0xFFEA580C), size: 24),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: isQaUnlocked ? const Color(0xFFFFF7ED) : const Color(0xFFFFFBEB),
+                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(
+                                      color: isQaUnlocked ? const Color(0xFFFED7AA) : const Color(0xFFFDE68A),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    isQaUnlocked ? 'UNLOCKED' : '₹199 ONLY',
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w900,
+                                      color: isQaUnlocked ? const Color(0xFFC2410C) : const Color(0xFFEA580C),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                const Text(
+                                  'QA & QMS Mastery Kit',
+                                  style: TextStyle(
+                                    fontFamily: 'Nunito',
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF94A3B8),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              'Pharma Quality Assurance & QMS Mastery Kit',
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF0F172A),
+                                height: 1.25,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            const Text(
+                              '14 Chapters, 8 Technical Visuals, 5 Forms & 30 Technical Interview Q&As',
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 11,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        isQaUnlocked ? Icons.lock_open_rounded : Icons.arrow_forward_ios_rounded,
+                        color: isQaUnlocked ? const Color(0xFFC2410C) : const Color(0xFFEA580C),
+                        size: 16,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
+    );
+      },
     );
   }
 }

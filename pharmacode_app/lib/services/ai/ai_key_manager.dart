@@ -176,10 +176,12 @@ class AiKeyManager {
       rotateProviderKey(provider);
     }
 
-    // Only apply a brief 15s cooldown on true HTTP 429 rate limit
     if (statusCode == 429) {
       _providerHealth[provider]?.recordFailure(cooldownSeconds: 15);
       debugPrint('[AiKeyManager] Provider ${provider.name} rate limited (429). Cooldown: 15s');
+    } else if (statusCode == 401 || statusCode == 403 || statusCode == 404) {
+      _providerHealth[provider]?.recordFailure(cooldownSeconds: 120);
+      debugPrint('[AiKeyManager] Provider ${provider.name} failed with $statusCode. Cooldown: 120s');
     } else {
       debugPrint('[AiKeyManager] Provider ${provider.name} failed with $statusCode.');
     }

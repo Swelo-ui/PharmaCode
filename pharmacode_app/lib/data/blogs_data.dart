@@ -76,8 +76,8 @@ Key Responsibilities:
     title: 'Quality Assurance & QC',
     shortName: 'QA / QC',
     tag: 'Industry Standard',
-    colorHex: '#059669',
-    bgHex: '#ECFDF5',
+    colorHex: '#EA580C',
+    bgHex: '#FFF7ED',
     iconType: 'qa',
     description: 'HPLC, Dissolution, GMP, GLP, validation, OOS/OOT investigation (BP505T), and ICH Q8/Q9/Q10 quality systems.',
     topRoles: [
@@ -92,7 +92,7 @@ Key Responsibilities:
       'Deviation, OOS, OOT, & CAPA Management',
       'Cleanroom Standards (ISO 14644 & Schedule M)',
     ],
-    targetGuideId: 'free-pharmaceutical-quality-assurance-certification',
+    targetGuideId: 'qa-qms-mastery-kit',
     eligibility: 'B.Pharm, M.Pharm (Quality Assurance/Analysis), B.Sc/M.Sc Chemistry',
     avgSalary: '₹2.8 LPA - ₹5.0 LPA (Plant-based & corporate roles)',
     detailedOverview: '''
@@ -212,6 +212,68 @@ Key Responsibilities:
 /// Rich Career Guides, Kits, and Certification Masterclasses
 const List<Blog> blogsData = [
   Blog(
+    id: 'qa-qms-mastery-kit',
+    tag: 'QA & QMS Mastery Kit',
+    title: 'Pharma Quality Assurance & QMS Mastery Kit (Industrial Playbook)',
+    date: 'Nov 2026',
+    colorHex: '#EA580C',
+    bgHex: '#FFF7ED',
+    readTime: '18 min read',
+    isNew: true,
+    category: 'KIT',
+    actionUrl: 'https://pharmacode.in/blog/qa-qms-mastery-kit/',
+    actionLabel: 'Open QA & QMS Kit',
+    description: 'Industrial QA, IPQA & QMS Playbook: 14 Chapters, 8 Technical Visuals, 5 Industrial Forms, Revised Schedule M, Master OOS Tree, ALCOA+ & Top 30 Technical Interview Q&As.',
+    content: '''
+SECTION: 14-Chapter Industrial Curriculum Overview
+Chapter 01: QA vs QC vs Production — Roles, Coordination, Plant Hierarchy & Independent Quality Unit Authority
+Chapter 02: GMP, cGMP & Revised Schedule M — Good Manufacturing Practice, Legal Mandates & US FDA 21 CFR 211 / WHO Comparison
+Chapter 03: Pharmaceutical Quality System (QMS) — ICH Q10 Lifecycle, Management Governance, CAPA System & Continual Improvement
+Chapter 04: Deviations & Incidents — Minor, Major & Critical Classifications, 24h Reporting, 30-Day Closure & Sample Deviation Form
+Chapter 05: CAPA & Root Cause Analysis — Correction vs Corrective Action, Fishbone 6M (Man, Machine, Material, Method, Measurement, Milieu), 5-Why Analysis & CAPA Form
+Chapter 06: Change Control Management — Triggers, Minor vs Major Changes, Cross-Functional Assessment & Change Control Request Form
+Chapter 07: OOS, OOT & OOC Investigation — FDA May 2022 Guidance, Phase I Lab Investigation, Phase II Manufacturing Investigation & Master Decision Tree
+Chapter 08: Data Integrity, ALCOA+ & 21 CFR Part 11 — 9 Principles (Attributable to Available), Audit Trails, Hybrid Systems & User Access Governance
+Chapter 09: IPQA in Action — Shop Floor Mastery, Line Clearance (A/B/C), Environmental Monitoring, AQL Sampling Plans & In-Process Testing
+Chapter 10: Validation & Qualification — URS to PQ (V-Model), Process Validation (Stages 1-3), Cleaning Validation, Swab/Rinse & MAC Calculation
+Chapter 11: Market Complaints & Product Recall — Complaint Triage, Retain Sample Testing, Class I, II, III CDSCO Criteria & Mock Recalls
+Chapter 12: Audit Facing & US FDA Form 483 — Front Room / Back Room Strategy, Form 483 15-Day Response Roadmap, Warning Letters & Import Alerts
+Chapter 13: Top 30 Technical QA/QC Interview Q&A — 4-Part Structure: Definition, Practical Plant Explanation, Real Example & Keywords
+Chapter 14: One-Page Industrial Cheat Sheet — Core Terminology, Key Timelines, Formulas, Limits & Investigation Flowcharts
+
+SECTION: 8 Technical Visuals & 5 Sample Forms Included
+• Visual 1: Plant Departments & QMS Structure (Page 6)
+• Visual 2: QMS Event-to-CAPA Lifecycle (Page 12)
+• Visual 3: Fishbone 6M & 5-Why RCA (Page 20)
+• Visual 4: Change Control Workflow (Page 24)
+• Visual 5: Master OOS Decision Tree (Page 27)
+• Visual 6: ALCOA+ Data-Integrity Wheel (Page 31)
+• Visual 7: IPQA Line-Clearance Map (Page 35)
+• Visual 8: Qualification V-Model (Page 38)
+• Form 1: Deviation Report (Page 16)
+• Form 2: CAPA Record Form (Page 19)
+• Form 3: Change Control Request (Page 23)
+• Form 4: OOS Investigation Report (Page 28)
+• Form 5: Line Clearance Checklist (Page 36)
+
+SECTION: Top 5 Technical Interview Answers Solved
+Q1: What is the difference between an Incident and a Deviation?
+Answer: An incident is an unexpected shop-floor or laboratory event requiring documentation and assessment. If it represents a confirmed departure from an approved instruction, specification, or BMR requirement, it is formally logged and investigated as a Deviation.
+
+Q2: What is the difference between Correction and Corrective Action?
+Answer: Correction immediately fixes the detected failure (e.g. stopping packaging, quarantining mislabelled cartons). Corrective Action (CA) eliminates the root cause (determined via 5-Why or 6M Fishbone) to permanently prevent recurrence.
+
+Q3: Explain the Phase I vs Phase II OOS Investigation workflow per US FDA 2022 guidance.
+Answer: Phase I is the laboratory investigation checking analyst technique, calculations, standard/sample prep, and system suitability. If lab error is ruled out, Phase II investigates manufacturing, raw materials, equipment logs, and environmental data across related batches.
+
+Q4: What are the 9 principles of ALCOA+ in Data Integrity?
+Answer: Attributable, Legible, Contemporaneous, Original, Accurate + Complete, Consistent, Enduring, and Available. Under 21 CFR Part 11, audit trails and individual passwords must be maintained without exception.
+
+Q5: What are the 3 stages of Line Clearance verified by IPQA?
+Answer: 1) Clearing Previous Batch (zero leftover materials, foils, cartons), 2) Cleaning & Status Labeling (equipment cleanliness and valid "CLEANED" tags), 3) Readiness Verification (correct BMR/BPR, target packaging materials, and active environmental parameters).
+''',
+  ),
+  Blog(
     id: 'pharmacovigilance-interview-preparation-kit',
     tag: 'PV Interview Kit',
     title: 'Pharmacovigilance (PV) — Complete Guide & Interview Preparation Kit',
@@ -221,7 +283,7 @@ const List<Blog> blogsData = [
     readTime: '15 min read',
     isNew: true,
     category: 'KIT',
-    actionUrl: 'https://pharmacode.vercel.app/blog/pharmacovigilance-interview-preparation-kit/',
+    actionUrl: 'https://pharmacode.in/blog/pharmacovigilance-interview-preparation-kit/',
     actionLabel: 'Open Full PV Guide',
     description: 'The definitive PV interview handbook for freshers & professionals. Covers 15 structured chapters: ICSR case processing, MedDRA coding, WHO-UMC causality, Argus Safety, and 100+ solved interview questions.',
     content: '''
@@ -269,7 +331,7 @@ Answer: 1) Death, 2) Life-threatening condition, 3) In-patient hospitalization o
     readTime: '12 min read',
     isNew: true,
     category: 'KIT',
-    actionUrl: 'https://pharmacode.vercel.app/blog/regulatory-affairs-complete-guide/',
+    actionUrl: 'https://pharmacode.in/blog/regulatory-affairs-complete-guide/',
     actionLabel: 'Open Full RA Guide',
     description: 'A comprehensive handbook for B.Pharm and M.Pharm students covering eCTD Modules 1-5, DMF filings, IND/NDA pathways, USFDA, EMA, CDSCO regulations, and freshers interview questions.',
     content: '''
@@ -300,8 +362,8 @@ CDSCO (India): Headed by DCGI, managed through Sugam online portal under New Dru
     tag: 'Free QA Course',
     title: 'Free Pharmaceutical Quality Assurance (QA) Course with Certificate — Pharma Lesson',
     date: 'Aug 2026',
-    colorHex: '#059669',
-    bgHex: '#ECFDF5',
+    colorHex: '#EA580C',
+    bgHex: '#FFF7ED',
     readTime: '8 min read',
     isNew: true,
     category: 'COURSE',
@@ -339,7 +401,7 @@ Preparing for inspections from USFDA, MHRA, and CDSCO. Best practices and docume
     readTime: '10 min read',
     isNew: true,
     category: 'COURSE',
-    actionUrl: 'https://pharmacode.vercel.app/blog/free-pharmacovigilance-courses-who-umc/',
+    actionUrl: 'https://pharmacode.in/blog/free-pharmacovigilance-courses-who-umc/',
     actionLabel: 'Explore All 10 Courses',
     description: 'Complete list of 10 free Pharmacovigilance (PV) courses offered directly by the WHO Uppsala Monitoring Centre (UMC). Learn ICSR processing, MedDRA coding, signal detection, and aggregate reporting.',
     content: '''
@@ -369,7 +431,7 @@ Course 10: Good Pharmacovigilance Practices — Core principles of international
     readTime: '9 min read',
     isNew: false,
     category: 'KIT',
-    actionUrl: 'https://pharmacode.vercel.app/career/',
+    actionUrl: 'https://pharmacode.in/career/',
     actionLabel: 'Explore Career Resources',
     description: 'How to build an ATS-compliant CV for pharma MNCs (IQVIA, Cognizant, TCS, Novartis). Essential keywords for PV, RA, QA, and high-impact project descriptions.',
     content: '''
@@ -401,7 +463,7 @@ SECTION: Interview Etiquette & Tips
     readTime: '6 min read',
     isNew: false,
     category: 'TECH',
-    actionUrl: 'https://pharmacode.vercel.app/syllabus/semester-1/bp101t-basics-of-python-programming-for-pharmaceutical-sciences/',
+    actionUrl: 'https://pharmacode.in/syllabus/semester-1/bp101t-basics-of-python-programming-for-pharmaceutical-sciences/',
     actionLabel: 'View BP101T Syllabus & Code',
     description: 'How to score top marks in BP101T Python programming even if you have zero prior coding experience. Key code snippets for dosage calculations and dissolution curve plotting.',
     content: '''
@@ -425,7 +487,7 @@ Matplotlib Visualisation: Plotting zero-order and first-order drug dissolution r
     readTime: '7 min read',
     isNew: false,
     category: 'SYLLABUS',
-    actionUrl: 'https://pharmacode.vercel.app/syllabus/',
+    actionUrl: 'https://pharmacode.in/syllabus/',
     actionLabel: 'Browse NEP 2020 Syllabus',
     description: 'Detailed analysis of how PCI National Education Policy (NEP) 2020 transforms the B.Pharm syllabus: inclusion of Python, AI, Biostatistics, and mandatory 4th & 6th semester internships.',
     content: '''

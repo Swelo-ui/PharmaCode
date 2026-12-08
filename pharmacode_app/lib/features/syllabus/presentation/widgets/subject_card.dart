@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/theme.dart';
+import '../../../../core/widgets/unit_notes_sheet.dart';
 import '../../../../models/syllabus_models.dart';
+import '../../../../services/pdf_service.dart';
 import '../../../bookmarks/presentation/bookmarks_controller.dart';
 import '../../../../screens/syllabus/subject_detail_screen.dart';
 import '../../../../screens/ai/pharma_helper_screen.dart';
@@ -55,6 +57,7 @@ class SubjectCard extends ConsumerWidget {
     final isBookmarked = bookmarkedCodes.contains(subject.code);
     final color = AppTheme.getSemesterColor(semesterNum);
     final bg = AppTheme.getSemesterBg(semesterNum);
+    final unitPdfs = PdfService.instance.getUnitPdfsForSubject(subject.code);
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -186,6 +189,32 @@ class SubjectCard extends ConsumerWidget {
                       '${subject.units.fold(0, (sum, u) => sum + u.topics.length)} Topics',
                       style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11.5),
                     ),
+                    if (unitPdfs.isNotEmpty) ...[
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEEF2FF),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: const Color(0xFFC7D2FE)),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.picture_as_pdf_rounded, size: 11, color: AppTheme.primaryNavy),
+                            const SizedBox(width: 3),
+                            Text(
+                              '${unitPdfs.length} PDF${unitPdfs.length > 1 ? 's' : ''} Ready',
+                              style: GoogleFonts.dmSans(
+                                color: AppTheme.primaryNavy,
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ],
                 ),
 
@@ -194,23 +223,67 @@ class SubjectCard extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.md),
                   const Divider(color: AppTheme.borderSoft),
                   const SizedBox(height: AppSpacing.sm),
-                  ...subject.units.map((u) => Padding(
-                        padding: const EdgeInsets.only(bottom: 6),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(4)),
-                              child: Text(u.num, style: GoogleFonts.dmSans(color: color, fontSize: 9.5, fontWeight: FontWeight.w900)),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: Text(u.title, style: GoogleFonts.dmSans(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppTheme.textDark)),
-                            ),
-                          ],
+                  ...List.generate(subject.units.length, (idx) {
+                    final u = subject.units[idx];
+                    final unitPdf = PdfService.instance.getExactUnitPdf(subject.code, u.num, idx + 1);
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: InkWell(
+                        onTap: unitPdf == null
+                            ? null
+                            : () => UnitNotesSheet.show(
+                                  context,
+                                  subject: subject,
+                                  semesterNum: semesterNum,
+                                  focusUnit: u,
+                                ),
+                        borderRadius: BorderRadius.circular(8),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 2),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(4)),
+                                child: Text(u.num, style: GoogleFonts.dmSans(color: color, fontSize: 9.5, fontWeight: FontWeight.w900)),
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                              Expanded(
+                                child: Text(u.title, style: GoogleFonts.dmSans(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppTheme.textDark)),
+                              ),
+                              if (unitPdf != null) ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFEEF2FF),
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(color: const Color(0xFFC7D2FE)),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(Icons.lock_open_rounded, size: 11, color: Color(0xFF1E3A8A)),
+                                      const SizedBox(width: 3),
+                                      Text(
+                                        'PDF',
+                                        style: GoogleFonts.dmSans(
+                                          color: const Color(0xFF1E3A8A),
+                                          fontSize: 9.5,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
                         ),
-                      )),
+                      ),
+                    );
+                  }),
                   const SizedBox(height: AppSpacing.sm),
                   Row(
                     children: [

@@ -22,31 +22,37 @@ class NotificationListNotifier extends StateNotifier<List<AppNotification>> {
   }
 
   void _load() {
+    if (!mounted) return;
     state = List.from(_service.history);
   }
 
   Future<void> markAsRead(String id) async {
     await _service.markAsRead(id);
+    if (!mounted) return;
     state = List.from(_service.history);
   }
 
   Future<void> markAllAsRead() async {
     await _service.markAllAsRead();
+    if (!mounted) return;
     state = List.from(_service.history);
   }
 
   Future<void> deleteNotification(String id) async {
     await _service.deleteNotification(id);
+    if (!mounted) return;
     state = List.from(_service.history);
   }
 
   Future<void> sync() async {
-    await _service.syncRemoteNotifications();
+    await _service.syncRemoteNotifications(force: true);
+    if (!mounted) return;
     state = List.from(_service.history);
   }
 
   Future<void> triggerTest() async {
     await _service.triggerTestNotification();
+    if (!mounted) return;
     state = _service.history;
   }
 

@@ -73,7 +73,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           ),
         );
         if (widget.onSignUpSuccess != null) {
+          Navigator.of(context).pop(true);
           widget.onSignUpSuccess!();
+          return;
         }
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
@@ -86,9 +88,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         });
       }
     } catch (e) {
-      setState(() {
-        _errorMessage = e.toString();
-      });
+      if (mounted) {
+        setState(() {
+          _errorMessage = e.toString();
+        });
+      }
     } finally {
       if (mounted) {
         setState(() {
@@ -124,7 +128,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           ),
         );
         if (widget.onSignUpSuccess != null) {
+          Navigator.of(context).pop(true);
           widget.onSignUpSuccess!();
+          return;
         }
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
@@ -139,10 +145,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         }
       }
     } catch (e) {
-      setState(() {
-        final msg = e.toString();
-        _errorMessage = msg.startsWith('Exception: ') ? msg.substring(11) : msg;
-      });
+      if (mounted) {
+        setState(() {
+          final msg = e.toString();
+          _errorMessage = msg.startsWith('Exception: ') ? msg.substring(11) : msg;
+        });
+      }
     } finally {
       if (mounted) {
         setState(() {

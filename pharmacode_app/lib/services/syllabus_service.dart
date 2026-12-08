@@ -27,9 +27,11 @@ class SyllabusService {
       _isLoaded = true;
 
       final prefs = await SharedPreferences.getInstance();
-      final savedBookmarks = prefs.getStringList('saved_bookmarks') ?? [];
+      final legacy = prefs.getStringList('saved_bookmarks') ?? [];
+      final master = prefs.getStringList('saved_bookmarks_master_all') ?? [];
       _bookmarkedCodes.clear();
-      _bookmarkedCodes.addAll(savedBookmarks);
+      _bookmarkedCodes.addAll(legacy);
+      _bookmarkedCodes.addAll(master);
     } catch (e) {
       // Fallback or error logging
       _isLoaded = false;
@@ -78,6 +80,11 @@ class SyllabusService {
 
   bool isBookmarked(String code) => _bookmarkedCodes.contains(code);
 
+  void setBookmarkedCodes(Set<String> codes) {
+    _bookmarkedCodes.clear();
+    _bookmarkedCodes.addAll(codes);
+  }
+
   Future<bool> toggleBookmark(String code) async {
     if (_bookmarkedCodes.contains(code)) {
       _bookmarkedCodes.remove(code);
@@ -85,7 +92,9 @@ class SyllabusService {
       _bookmarkedCodes.add(code);
     }
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList('saved_bookmarks', _bookmarkedCodes.toList());
+    final list = _bookmarkedCodes.toList();
+    await prefs.setStringList('saved_bookmarks', list);
+    await prefs.setStringList('saved_bookmarks_master_all', list);
     return _bookmarkedCodes.contains(code);
   }
 

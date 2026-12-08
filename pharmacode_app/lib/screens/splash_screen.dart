@@ -1,17 +1,13 @@
 import 'dart:async';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../core/ads/ad_service.dart';
-import '../core/billing/in_app_purchase_service.dart';
 import '../core/theme.dart';
 import '../core/tour/guided_tour_service.dart';
 import '../services/syllabus_service.dart';
 import '../services/pdf_service.dart';
-import '../core/notification_service.dart';
 import 'main_navigation_screen.dart';
-import 'notes/offline_downloads_screen.dart';
 import 'onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -58,58 +54,25 @@ class _SplashScreenState extends State<SplashScreen>
     _initApp();
   }
 
-  Future<bool> _checkInternetConnection() async {
-    try {
-      final res = await InternetAddress.lookup('dns.google')
-          .timeout(const Duration(milliseconds: 1200));
-      return res.isNotEmpty && res[0].rawAddress.isNotEmpty;
-    } catch (_) {
-      try {
-        final res2 = await InternetAddress.lookup('google.com')
-            .timeout(const Duration(milliseconds: 1000));
-        return res2.isNotEmpty && res2[0].rawAddress.isNotEmpty;
-      } catch (_) {
-        return false;
-      }
-    }
-  }
-
   Future<void> _initApp() async {
     final sw = Stopwatch()..start();
 
-    bool isOnline = true;
-    // Fast-path initialization: load syllabus, core services, and test internet connection concurrently
+    // Fast-path initialization: load bundled syllabus & non-blocking core services
+    // Never block launch on DNS lookup or trap users away from offline syllabus
     try {
-      final results = await Future.wait([
+      await Future.wait([
         SyllabusService().initialize(),
         _initCoreServices(),
-        _checkInternetConnection(),
       ]);
-      isOnline = results[2] as bool;
     } catch (e) {
       debugPrint('Startup initialization note: $e');
-      isOnline = false;
     }
 
     final elapsed = sw.elapsedMilliseconds;
-    if (elapsed < 1400 && mounted) {
-      await _safeDelay(1400 - elapsed);
+    if (elapsed < 750 && mounted) {
+      await _safeDelay(750 - elapsed);
     }
     if (!mounted) return;
-
-    // 🚀 OFFLINE RESILIENCE: If launched without internet, open directly into Offline Downloads Screen
-    if (!isOnline) {
-      debugPrint('No internet detected at launch -> Opening Offline Downloads directly.');
-      Navigator.of(context).pushReplacement(
-        PageRouteBuilder(
-          pageBuilder: (context, anim, _) => const OfflineDownloadsScreen(isOfflineLaunch: true),
-          transitionsBuilder: (context, anim, _, child) =>
-              FadeTransition(opacity: anim, child: child),
-          transitionDuration: const Duration(milliseconds: 400),
-        ),
-      );
-      return;
-    }
 
     final onboardingCompleted = await GuidedTourService().isOnboardingCompleted();
 
@@ -136,10 +99,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   Future<void> _initCoreServices() async {
     try {
-      // Background message handler is already registered in main()
-      // Run push notifications, IAP, PDF sync and AdMob in background without delaying splash
-      unawaited(InAppPurchaseService.instance.init());
-      unawaited(NotificationService().initialize());
+      // IAP and Notifications already initialize in main(); run PDF sync and AdMob here
       unawaited(PdfService.instance.initialize());
       unawaited(AdService.instance.initialize());
     } catch (e) {

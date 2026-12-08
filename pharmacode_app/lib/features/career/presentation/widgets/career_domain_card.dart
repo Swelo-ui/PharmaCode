@@ -198,8 +198,14 @@ class CareerDomainCard extends StatelessWidget {
                         context,
                         MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'cro')),
                       );
-                    } else if (domain.id == 'quality-assurance' ||
-                        domain.id == 'quality-control' ||
+                    } else if (domain.id == 'quality-assurance-qc' ||
+                        domain.id == 'quality-assurance' ||
+                        domain.id == 'qa-qms') {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'qa')),
+                      );
+                    } else if (domain.id == 'quality-control' ||
                         domain.id == 'production' ||
                         domain.id == 'qa-qc' ||
                         domain.id == 'pharma-interview') {

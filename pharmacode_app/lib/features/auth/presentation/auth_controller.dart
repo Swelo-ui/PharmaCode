@@ -18,13 +18,14 @@ class AuthController extends StateNotifier<AuthState> {
     state = const AuthLoading();
     try {
       final user = await _repository.getCurrentUserEntity();
+      if (!mounted) return;
       if (user != null) {
         state = Authenticated(user);
       } else {
         state = const Unauthenticated();
       }
     } catch (e) {
-      state = AuthError(e.toString());
+      if (mounted) state = AuthError(e.toString());
     }
   }
 
@@ -95,24 +96,26 @@ class AuthController extends StateNotifier<AuthState> {
         semester: semester,
       );
       final updated = await _repository.getCurrentUserEntity();
+      if (!mounted) return;
       if (updated != null) {
         state = Authenticated(updated);
       }
     } catch (e) {
-      state = AuthError(e.toString());
+      if (mounted) state = AuthError(e.toString());
     }
   }
 
   Future<void> refreshUser() async {
     try {
       final user = await _repository.getCurrentUserEntity();
+      if (!mounted) return;
       if (user != null) {
         state = Authenticated(user);
       } else {
         state = const Unauthenticated();
       }
     } catch (e) {
-      state = AuthError(e.toString());
+      if (mounted) state = AuthError(e.toString());
     }
   }
 

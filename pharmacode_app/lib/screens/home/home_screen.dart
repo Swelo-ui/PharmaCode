@@ -17,12 +17,14 @@ import '../blogs/guide_detail_screen.dart';
 import '../../widgets/pharma_mascot_widget.dart';
 
 class HomeScreen extends StatefulWidget {
+  final bool isActive;
   final Function(int) onNavigateToSemester;
   final VoidCallback onNavigateToNotes;
   final VoidCallback onNavigateToBlogs;
 
   const HomeScreen({
     super.key,
+    this.isActive = true,
     required this.onNavigateToSemester,
     required this.onNavigateToNotes,
     required this.onNavigateToBlogs,
@@ -32,20 +34,91 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen>
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   late AnimationController _tickerCtrl;
   late Animation<double> _tickerFade;
-  int _currentTicker = 0;
+  late PageController _guidePageCtrl;
+  final ValueNotifier<int> _tickerIndexNotifier = ValueNotifier<int>(0);
+  final ValueNotifier<int> _guideIndexNotifier = ValueNotifier<int>(0);
   int _expandedFaq = -1;
   Timer? _tickerTimer;
+  Timer? _guideTimer;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _tickerCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
     _tickerFade = CurvedAnimation(parent: _tickerCtrl, curve: Curves.easeInOut);
+    _guidePageCtrl = PageController(initialPage: 4200);
     _tickerCtrl.forward();
-    _startTicker();
+    if (widget.isActive) {
+      _startTicker();
+      _startGuideCarousel();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive != oldWidget.isActive) {
+      if (widget.isActive) {
+        _startTicker();
+        _startGuideCarousel();
+      } else {
+        _pauseTimers();
+      }
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && widget.isActive) {
+      _startTicker();
+      _startGuideCarousel();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.detached) {
+      _pauseTimers();
+    }
+  }
+
+  void _pauseTimers() {
+    _tickerTimer?.cancel();
+    _tickerTimer = null;
+    _guideTimer?.cancel();
+    _guideTimer = null;
+  }
+
+  void _startGuideCarousel() {
+    _guideTimer?.cancel();
+    _guideTimer = Timer.periodic(const Duration(milliseconds: 4000), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      if (_guidePageCtrl.hasClients) {
+        _guidePageCtrl.nextPage(
+          duration: const Duration(milliseconds: 550),
+          curve: Curves.easeInOutCubic,
+        );
+      }
+    });
+  }
+
+  void _goToGuidePage(int targetIndex, int totalItems) {
+    if (!_guidePageCtrl.hasClients) return;
+    final currentPage = _guidePageCtrl.page?.round() ?? 4200;
+    final currentMod = currentPage % totalItems;
+    final diff = targetIndex - currentMod;
+    final targetPage = currentPage + diff;
+    _guidePageCtrl.animateToPage(
+      targetPage,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOutCubic,
+    );
+    _startGuideCarousel();
   }
 
   void _startTicker() {
@@ -57,7 +130,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       }
       _tickerCtrl.reverse().then((_) {
         if (!mounted) return;
-        setState(() => _currentTicker = (_currentTicker + 1) % tickerItems.length);
+        _tickerIndexNotifier.value = (_tickerIndexNotifier.value + 1) % tickerItems.length;
         _tickerCtrl.forward();
       });
     });
@@ -65,8 +138,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-    _tickerTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    _pauseTimers();
+    _guidePageCtrl.dispose();
     _tickerCtrl.dispose();
+    _tickerIndexNotifier.dispose();
+    _guideIndexNotifier.dispose();
     super.dispose();
   }
 
@@ -74,57 +151,58 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final svc = SyllabusService();
     final semesters = svc.semesters;
-    final ticker = tickerItems[_currentTicker];
     final screenW = MediaQuery.of(context).size.width;
 
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // ─── 1. HERO ──────────────────────────────────────────────────────
-          _buildHero(context),
+    return ListView(
+      physics: kSmoothScrollPhysics,
+      children: [
+        // ─── 1. SEM 1 LIMITED-TIME FREE MARQUEE BANNER ───────────────────
+        _Sem1MarqueeBanner(
+          isActive: widget.isActive,
+          onTap: () => widget.onNavigateToSemester(1),
+        ),
 
-          // ─── 2. TICKER ─────────────────────────────────────────────────────
-          _buildTicker(ticker),
+        // ─── 2. HERO ──────────────────────────────────────────────────────
+        RepaintBoundary(child: _buildHero(context)),
 
-          // ─── 3. AI PHARMAHELPER CARD ───────────────────────────────────────
-          _buildAiTutorCard(context),
-
-          // ─── 4. SEMESTER GRID ──────────────────────────────────────────────
-          _buildSectionHeader(context, 'All 8 Semesters', Icons.menu_book_rounded, AppTheme.brandBlue),
-          _buildSemesterGrid(semesters, screenW),
-
-          // ─── 4. PHOTO CAROUSEL ────────────────────────────────────────────
-          _buildPhotoCarousel(context),
-
-          // ─── 5. FEATURED SUBJECTS ──────────────────────────────────────────
-          _buildSectionHeader(context, 'Key B.Pharm Subjects', Icons.star_rounded, AppTheme.brandAmber),
-          _buildFeaturedSubjects(context, svc),
-
-          // ─── 5.3 IN-FEED NATIVE AD (Zero shift on failure, 100% Ad-Free for VIP) ───
-          const AdNativeCard(),
-
-          // ─── 5.5 CAREER KITS & PREMIUM GUIDES ─────────────────────────────
-          _buildSectionHeader(
-            context,
-            'Career Kits & Premium Guides',
-            Icons.workspace_premium_rounded,
-            const Color(0xFFD97706),
-            onMore: widget.onNavigateToBlogs,
+        // ─── 3. TICKER (ISOLATED REBUILD) ─────────────────────────────────
+        RepaintBoundary(
+          child: ValueListenableBuilder<int>(
+            valueListenable: _tickerIndexNotifier,
+            builder: (context, idx, _) => _buildTicker(tickerItems[idx]),
           ),
-          _buildPremiumGuidesStrip(context),
+        ),
 
-          // ─── 7. WHY PHARMACODE ────────────────────────────────────────────
-          _buildWhySection(context),
+        // ─── 4. CAREER KITS & PRO GUIDES (HIGH PRIORITY SPOTLIGHT) ────────
+        _buildCareerKitsHeader(context),
+        RepaintBoundary(child: _buildPremiumGuidesStrip(context)),
 
-          // ─── 8. FAQ ───────────────────────────────────────────────────────
-          _buildSectionHeader(context, 'Frequently Asked', Icons.help_outline_rounded, AppTheme.brandTeal),
-          _buildFaqs(context),
+        // ─── 4. AI PHARMAHELPER CARD ───────────────────────────────────────
+        RepaintBoundary(child: _buildAiTutorCard(context)),
 
-          const SizedBox(height: 32),
-        ],
-      ),
+        // ─── 5. SEMESTER GRID ──────────────────────────────────────────────
+        _buildSectionHeader(context, 'All 8 Semesters', Icons.menu_book_rounded, AppTheme.brandBlue),
+        RepaintBoundary(child: _buildSemesterGrid(semesters, screenW)),
+
+        // ─── 6. PHOTO CAROUSEL ────────────────────────────────────────────
+        RepaintBoundary(child: _buildPhotoCarousel(context)),
+
+        // ─── 7. FEATURED SUBJECTS ──────────────────────────────────────────
+        _buildSectionHeader(context, 'Key B.Pharm Subjects', Icons.star_rounded, AppTheme.brandAmber),
+        RepaintBoundary(child: _buildFeaturedSubjects(context, svc)),
+
+        // ─── 8. IN-FEED NATIVE AD (Zero shift on failure, 100% Ad-Free for VIP) ───
+        const RepaintBoundary(child: AdNativeCard()),
+
+        // ─── 9. WHY PHARMACODE ────────────────────────────────────────────
+        RepaintBoundary(child: _buildWhySection(context)),
+
+        // ─── 10. FAQ ───────────────────────────────────────────────────────
+        _buildSectionHeader(context, 'Frequently Asked', Icons.help_outline_rounded, AppTheme.brandTeal),
+        RepaintBoundary(child: _buildFaqs(context)),
+
+        const SizedBox(height: 32),
+      ],
     );
   }
 
@@ -132,7 +210,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget _buildHero(BuildContext context) {
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.all(16),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -162,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 color: Colors.white.withValues(alpha: 0.04)))),
 
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -232,7 +310,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     );
                   },
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 12),
 
                 // Logo + Headline row
                 Row(
@@ -276,7 +354,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
 
                 // Stats Row
                 Row(
@@ -300,7 +378,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     _statChip('100%', 'Free'),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 14),
 
                 // CTA Buttons
                 Row(
@@ -313,7 +391,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
                           foregroundColor: AppTheme.primaryNavy,
-                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),
                       ),
@@ -322,11 +400,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: widget.onNavigateToNotes,
-                        icon: const Icon(Icons.download_rounded, size: 16, color: Colors.white),
+                        icon: const Icon(Icons.auto_stories_rounded, size: 16, color: Colors.white),
                         label: Text('Free Notes', style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 13, color: Colors.white)),
                         style: OutlinedButton.styleFrom(
                           side: const BorderSide(color: Colors.white54, width: 1.5),
-                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),
                       ),
@@ -370,7 +448,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget _buildTicker(TickerItem ticker) {
     final color = AppTheme.parseHex(ticker.colorHex);
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 4),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: const Color(0xFF0F1D5C),
@@ -722,7 +800,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   // ─── PHOTO CAROUSEL ───────────────────────────────────────────────────────
   Widget _buildPhotoCarousel(BuildContext context) {
     final photos = [
-      ('assets/images/pic1.png', 'B.Pharm NEP 2020 Curriculum', 'Official Career Guidance Banner'),
+      ('assets/images/pic1.webp', 'B.Pharm NEP 2020 Curriculum', 'Official Career Guidance Banner'),
       ('assets/images/pic2.jpg', 'Career Roadmap & Training', 'Student Knowledge & Skills Chart'),
       ('assets/images/pic3.jpg', 'Guidance & Success Roadmap', 'Your Career. Our Guidance.'),
       ('assets/images/pic4.jpg', 'Smart Resource & Community Hub', 'Empowering Pharmacy Students'),
@@ -817,7 +895,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                   child: Image.asset(
                                     src,
                                     fit: BoxFit.contain,
-                                    filterQuality: FilterQuality.high,
+                                    cacheWidth: 520,
+                                    filterQuality: FilterQuality.medium,
                                   ),
                                 ),
                               ),
@@ -1036,6 +1115,345 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     description: 'Complete Interview Handbook for B.Pharm Freshers: HR, QA, QC & Production (Included in ₹499 VIP Pass)',
   );
 
+  static final AdminPdfItem _defaultCdmGuide = AdminPdfItem(
+    id: 'pdf-cdm-guide',
+    title: 'Clinical Data Management (CDM) Training Manual (2026 Edition)',
+    subjectCode: 'CDM-OPS',
+    subjectName: 'Clinical Data Management & Research',
+    semester: 8,
+    unit: '13 Chapters & 4 Appendices · 36 Pages',
+    category: 'Career Kit',
+    url: SecureDocResolver.resolveSecureUrl('pdf-cdm-guide'),
+    fileSize: '1.7 MB',
+    pages: 36,
+    downloadsCount: 120,
+    isPremium: true,
+    playProductId: PlayProducts.guideCdmManual,
+    priceRupees: 149,
+    description: 'Practitioner-to-leadership guide to CDM in clinical research: DMP, eCRF, CDISC, edit checks, SAE reconciliation, MedDRA/WHO-DD coding (Included in ₹499 VIP Pass)',
+  );
+
+  static final AdminPdfItem _defaultQaGuide = AdminPdfItem(
+    id: 'pdf-qa-qms-guide',
+    title: 'Pharma Quality Assurance & QMS Mastery Kit',
+    subjectCode: 'QA-QMS',
+    subjectName: 'Quality Assurance, IPQA & QMS Playbook',
+    semester: 6,
+    unit: '14 Chapters · 8 Technical Visuals · 5 Forms · 55 Pages',
+    category: 'Career Kit',
+    url: SecureDocResolver.resolveSecureUrl('pdf-qa-qms-guide'),
+    fileSize: '3.4 MB',
+    pages: 55,
+    downloadsCount: 180,
+    isPremium: true,
+    playProductId: PlayProducts.guideQaQmsMastery,
+    priceRupees: 199,
+    description: 'Industrial QA, IPQA & QMS Playbook: Deviations, CAPA, OOS/OOT, Change Control, ALCOA+, Revised Schedule M & Top 30 Technical Interview Q&A (Included in ₹499 VIP Pass)',
+  );
+
+  // ─── CAREER KITS & PRO GUIDES SPOTLIGHT ─────────────────────────────
+  Widget _buildCareerKitsHeader(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFD97706).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                alignment: Alignment.center,
+                child: const Icon(Icons.workspace_premium_rounded, color: Color(0xFFD97706), size: 16),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Career Kits & Pro Guides',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.dmSans(
+                    color: AppTheme.textDark,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+              InkWell(
+                borderRadius: BorderRadius.circular(6),
+                onTap: widget.onNavigateToBlogs,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'See all',
+                        style: GoogleFonts.dmSans(
+                          color: AppTheme.brandBlue,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                      const SizedBox(width: 3),
+                      const Icon(Icons.arrow_forward_ios_rounded, size: 10, color: AppTheme.brandBlue),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 5),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFFBEB),
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: const Color(0xFFFDE68A), width: 0.9),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.lunch_dining_rounded, size: 13, color: Color(0xFFD97706)),
+                    const SizedBox(width: 5),
+                    Text(
+                      'At the price of a burger, grow your knowledge & career',
+                      style: GoogleFonts.dmSans(
+                        color: const Color(0xFF92400E),
+                        fontWeight: FontWeight.w800,
+                        fontSize: 10.5,
+                        letterSpacing: 0.1,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(Icons.arrow_downward_rounded, size: 11, color: Color(0xFFD97706)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildShowcaseCard(BuildContext context, _HomeGuideCardData item, {Key? key}) {
+    return Container(
+      key: key,
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: item.gradientColors,
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.18), width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: item.accentColor.withValues(alpha: 0.28),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: item.onTap,
+          child: Stack(
+            children: [
+              // Decorative ambient circles
+              Positioned(
+                top: -30,
+                right: -30,
+                child: Container(
+                  width: 130,
+                  height: 130,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(alpha: 0.08),
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: -20,
+                left: 80,
+                child: Container(
+                  width: 90,
+                  height: 90,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(alpha: 0.04),
+                  ),
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 15, 16, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // 1. Top Row: Domain Pill + Price Pill
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(item.domainIcon, size: 12, color: Colors.white),
+                              const SizedBox(width: 5),
+                              Text(
+                                item.domainTag,
+                                style: GoogleFonts.dmSans(
+                                  color: Colors.white,
+                                  fontSize: 9.5,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.3,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Spacer(),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3.5),
+                          decoration: BoxDecoration(
+                            color: item.isUnlocked ? const Color(0xFF10B981) : Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.15),
+                                blurRadius: 6,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (item.isUnlocked) ...[
+                                const Icon(Icons.check_circle_rounded, size: 11, color: Colors.white),
+                                const SizedBox(width: 3),
+                              ],
+                              Text(
+                                item.priceText,
+                                style: GoogleFonts.dmSans(
+                                  color: item.isUnlocked ? Colors.white : const Color(0xFF0F172A),
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 10.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+
+                    // 2. Middle Row: Title + Subtitle
+                    Text(
+                      item.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.dmSans(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15.5,
+                        height: 1.25,
+                        letterSpacing: -0.2,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      item.subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.dmSans(
+                        color: Colors.white.withValues(alpha: 0.85),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // 3. Bottom Row: Meta specs + CTA action button
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.22),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.layers_rounded, size: 11, color: Colors.white70),
+                              const SizedBox(width: 4),
+                              Text(
+                                item.metaText,
+                                style: GoogleFonts.dmSans(
+                                  color: Colors.white.withValues(alpha: 0.95),
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Spacer(),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.22),
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                item.actionText,
+                                style: GoogleFonts.dmSans(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 11,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.arrow_forward_rounded, size: 12, color: Colors.white),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildPremiumGuidesStrip(BuildContext context) {
     final allPdfs = PdfService.instance.allPdfs;
 
@@ -1063,6 +1481,24 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       orElse: () => _defaultInterviewGuide,
     );
 
+    final cdmPdf = allPdfs.firstWhere(
+      (p) =>
+          p.id == 'pdf-cdm-guide' ||
+          p.id == 'pdf-cdm-manual' ||
+          p.playProductId == PlayProducts.guideCdmManual ||
+          p.playProductId == PlayProducts.guideCdmManualAlias,
+      orElse: () => _defaultCdmGuide,
+    );
+
+    final qaPdf = allPdfs.firstWhere(
+      (p) =>
+          p.id == 'pdf-qa-qms-guide' ||
+          p.id == 'pdf-qa-qms-mastery-kit' ||
+          p.playProductId == PlayProducts.guideQaQmsMastery ||
+          p.playProductId == PlayProducts.guideQaQmsMasteryAlias,
+      orElse: () => _defaultQaGuide,
+    );
+
     return ValueListenableBuilder<Set<String>>(
       valueListenable: InAppPurchaseService.instance.unlockedNotifier,
       builder: (context, unlockedSet, _) {
@@ -1071,21 +1507,21 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         final isPvUnlocked = billing.isUnlocked(PlayProducts.guidePvInterview);
         final isRaUnlocked = billing.isUnlocked(PlayProducts.guideRaDossier);
         final isInterviewUnlocked = billing.isUnlocked(PlayProducts.guidePharmaInterview);
+        final isCdmUnlocked = billing.isUnlocked(PlayProducts.guideCdmManual);
+        final isQaUnlocked = billing.isUnlocked(PlayProducts.guideQaQmsMastery);
 
         final items = [
           // 1. PV Guide
           _HomeGuideCardData(
-            tag: isPvUnlocked ? 'UNLOCKED' : 'INTERVIEW KIT · ₹49',
-            tagIcon: isPvUnlocked ? Icons.check_circle_rounded : Icons.verified_rounded,
-            tagBg: isPvUnlocked ? const Color(0xFFECFDF5) : const Color(0xFFFEF2F2),
-            tagColor: isPvUnlocked ? const Color(0xFF059669) : const Color(0xFFDC2626),
-            title: 'Pharmacovigilance (PV) Master Interview Guide',
-            subtitle: 'ICSR Cases, Argus Safety & WHO-UMC Causality',
-            chipLabel: '15 Chapters · MedDRA & Argus Safety',
-            chipIcon: Icons.medical_services_rounded,
-            sampleBadge: '8 Sample Previews Included',
-            sampleBadgeIcon: Icons.remove_red_eye_outlined,
-            buttonLabel: isPvUnlocked ? 'Read Kit' : 'Explore & Unlock · ₹49',
+            domainTag: 'PV & DRUG SAFETY',
+            domainIcon: Icons.health_and_safety_rounded,
+            accentColor: const Color(0xFFFB7185),
+            gradientColors: const [Color(0xFF4C0519), Color(0xFF881337), Color(0xFFBE123C)],
+            title: 'Pharmacovigilance (PV) Master Kit',
+            subtitle: 'Argus Safety · ICSR Processing · MedDRA Cases',
+            metaText: '44 Pages · 8 Previews',
+            priceText: isPvUnlocked ? 'UNLOCKED' : '₹49',
+            actionText: isPvUnlocked ? 'Read Kit' : 'Explore',
             isUnlocked: isPvUnlocked,
             onTap: () {
               Navigator.push(
@@ -1096,17 +1532,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
           // 2. RA Guide
           _HomeGuideCardData(
-            tag: isRaUnlocked ? 'UNLOCKED' : 'DOSSIER GUIDE · ₹99',
-            tagIcon: isRaUnlocked ? Icons.check_circle_rounded : Icons.description_rounded,
-            tagBg: isRaUnlocked ? const Color(0xFFECFDF5) : const Color(0xFFEFF6FF),
-            tagColor: isRaUnlocked ? const Color(0xFF059669) : const Color(0xFF2563EB),
-            title: 'Regulatory Affairs (RA) eCTD Dossier & Filing Guide',
-            subtitle: 'Modules 1-5, USFDA 21 CFR, DMF & ANDA',
-            chipLabel: '20 Sections · CTD Triangle & CDSCO',
-            chipIcon: Icons.policy_rounded,
-            sampleBadge: '6 Sample Previews Included',
-            sampleBadgeIcon: Icons.remove_red_eye_outlined,
-            buttonLabel: isRaUnlocked ? 'Read Guide' : 'Explore & Unlock · ₹99',
+            domainTag: 'REGULATORY AFFAIRS',
+            domainIcon: Icons.description_rounded,
+            accentColor: const Color(0xFF60A5FA),
+            gradientColors: const [Color(0xFF0C1E4A), Color(0xFF1E3A8A), Color(0xFF2563EB)],
+            title: 'RA eCTD Dossier & Filing Guide',
+            subtitle: 'Modules 1–5 · USFDA 21 CFR · DMF & ANDA',
+            metaText: '26 Pages · 6 Previews',
+            priceText: isRaUnlocked ? 'UNLOCKED' : '₹99',
+            actionText: isRaUnlocked ? 'Read Guide' : 'Explore',
             isUnlocked: isRaUnlocked,
             onTap: () {
               Navigator.push(
@@ -1117,17 +1551,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
           // 3. Pharma Interview Prep Kit (QA | QC | Production)
           _HomeGuideCardData(
-            tag: isInterviewUnlocked ? 'UNLOCKED' : 'INTERVIEW PREP · ₹149',
-            tagIcon: isInterviewUnlocked ? Icons.check_circle_rounded : Icons.psychology_rounded,
-            tagBg: isInterviewUnlocked ? const Color(0xFFECFDF5) : const Color(0xFFF5F3FF),
-            tagColor: isInterviewUnlocked ? const Color(0xFF059669) : const Color(0xFF7C3AED),
-            title: 'Pharma Interview Complete Preparation Kit',
-            subtitle: 'QA, QC, Production & HR: 200+ Q&A & Flowcharts',
-            chipLabel: '11 Sections · 200+ Q&A · 58 Pages',
-            chipIcon: Icons.menu_book_rounded,
-            sampleBadge: '6 Sample Previews Included',
-            sampleBadgeIcon: Icons.remove_red_eye_outlined,
-            buttonLabel: isInterviewUnlocked ? 'Read Kit' : 'Explore & Unlock · ₹149',
+            domainTag: 'QA · QC · PRODUCTION',
+            domainIcon: Icons.psychology_rounded,
+            accentColor: const Color(0xFFA78BFA),
+            gradientColors: const [Color(0xFF240747), Color(0xFF4C1D95), Color(0xFF7C3AED)],
+            title: 'Pharma Interview Preparation Kit',
+            subtitle: '200+ Questions & Answers · QA, QC & Production',
+            metaText: '58 Pages · 6 Previews',
+            priceText: isInterviewUnlocked ? 'UNLOCKED' : '₹149',
+            actionText: isInterviewUnlocked ? 'Read Kit' : 'Explore',
             isUnlocked: isInterviewUnlocked,
             onTap: () {
               Navigator.push(
@@ -1136,19 +1568,36 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               );
             },
           ),
-          // 4. 100% Free CRO Operations Manual (Ad Supported)
+          // 4. Clinical Data Management (CDM) Training Manual
           _HomeGuideCardData(
-            tag: '100% FREE GUIDE',
-            tagIcon: Icons.biotech_rounded,
-            tagBg: const Color(0xFFECFDF5),
-            tagColor: const Color(0xFF059669),
+            domainTag: 'CLINICAL DATA MANAGEMENT',
+            domainIcon: Icons.dataset_linked_rounded,
+            accentColor: const Color(0xFF2DD4BF),
+            gradientColors: const [Color(0xFF042F2E), Color(0xFF0F766E), Color(0xFF0D9488)],
+            title: 'Clinical Data Management (CDM) Manual',
+            subtitle: 'CDISC · eCRF · SAE Reconciliation · DB Lock',
+            metaText: '36 Pages · 7 Previews',
+            priceText: isCdmUnlocked ? 'UNLOCKED' : '₹149',
+            actionText: isCdmUnlocked ? 'Read Manual' : 'Explore',
+            isUnlocked: isCdmUnlocked,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => GuideDetailScreen(guideType: 'cdm', pdfItem: cdmPdf)),
+              );
+            },
+          ),
+          // 5. 100% Free CRO Operations Manual
+          _HomeGuideCardData(
+            domainTag: 'CLINICAL RESEARCH',
+            domainIcon: Icons.biotech_rounded,
+            accentColor: const Color(0xFF34D399),
+            gradientColors: const [Color(0xFF063326), Color(0xFF065F46), Color(0xFF059669)],
             title: 'CRO Operations Manual (2026 Edition)',
-            subtitle: 'Complete Clinical Research & Trial Ops',
-            chipLabel: '15 Chapters · CRA, CDM, QA & GCP Manual',
-            chipIcon: Icons.verified_rounded,
-            sampleBadge: '5 Sample Previews Included',
-            sampleBadgeIcon: Icons.remove_red_eye_outlined,
-            buttonLabel: 'Explore & Read Free',
+            subtitle: 'Clinical Trials · CRA · CDM · QA & GCP Manual',
+            metaText: '41 Pages · 15 Chapters',
+            priceText: 'FREE',
+            actionText: 'Read Free',
             isUnlocked: true,
             onTap: () {
               Navigator.push(
@@ -1157,201 +1606,95 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               );
             },
           ),
-          // 5. All-Access VIP Pass Banner
+          // 6. QA & QMS Mastery Kit (₹199)
           _HomeGuideCardData(
-            tag: isVip ? 'VIP ACTIVE · AD-FREE' : 'ALL-ACCESS PASS · ₹499',
-            tagIcon: isVip ? Icons.check_circle_rounded : Icons.workspace_premium_rounded,
-            tagBg: isVip ? const Color(0xFFECFDF5) : const Color(0xFFFEF3C7),
-            tagColor: isVip ? const Color(0xFF059669) : const Color(0xFFD97706),
+            domainTag: 'QA · IPQA · QMS MASTERY',
+            domainIcon: Icons.verified_rounded,
+            accentColor: const Color(0xFFFB923C),
+            gradientColors: const [Color(0xFF7C2D12), Color(0xFFC2410C), Color(0xFFEA580C)],
+            title: 'QA & QMS Mastery Kit (2026)',
+            subtitle: 'Deviations · CAPA · OOS Tree · ALCOA+ · 30 Q&A',
+            metaText: '55 Pages · 6 Previews',
+            priceText: isQaUnlocked ? 'UNLOCKED' : '₹199',
+            actionText: isQaUnlocked ? 'Read Kit' : 'Explore',
+            isUnlocked: isQaUnlocked,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => GuideDetailScreen(guideType: 'qa', pdfItem: qaPdf)),
+              );
+            },
+          ),
+          // 7. All-Access VIP Pass Banner
+          _HomeGuideCardData(
+            domainTag: 'ALL-ACCESS VIP PASS',
+            domainIcon: Icons.stars_rounded,
+            accentColor: const Color(0xFFFCD34D),
+            gradientColors: const [Color(0xFF3B1502), Color(0xFF78350F), Color(0xFFD97706)],
             title: 'PharmaCode VIP Study Pass',
-            subtitle: 'Unlocks PV (₹49) + RA (₹99) + Interview Kit (₹149) & All Notes Ad-Free!',
-            chipLabel: 'Lifetime Access · 100% Ad-Free',
-            chipIcon: Icons.stars_rounded,
-            sampleBadge: 'Unlocks All Present & Future Guides',
-            sampleBadgeIcon: Icons.auto_awesome_rounded,
-            buttonLabel: isVip ? 'VIP Active' : 'Get Pass · ₹499',
+            subtitle: 'Unlocks All 6 Guides + All Notes 100% Ad-Free',
+            metaText: 'Lifetime All-Access',
+            priceText: isVip ? 'ACTIVE' : '₹499',
+            actionText: isVip ? 'VIP Active' : 'Get Pass',
             isUnlocked: isVip,
             onTap: () => showPreBookVipSheet(context),
           ),
         ];
 
-        return SizedBox(
-          height: 220,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            physics: const BouncingScrollPhysics(),
-            itemCount: items.length,
-            itemBuilder: (context, i) {
-              final item = items[i];
-              return Container(
-                width: 265,
-                margin: const EdgeInsets.only(right: 12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: item.isUnlocked ? const Color(0xFFA7F3D0) : AppTheme.borderSoft,
-                    width: 1.5,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.03),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: 154,
+              child: NotificationListener<ScrollNotification>(
+                onNotification: (notification) {
+                  if (notification is ScrollStartNotification) {
+                    _guideTimer?.cancel();
+                  } else if (notification is ScrollEndNotification) {
+                    _startGuideCarousel();
+                  }
+                  return false;
+                },
+                child: PageView.builder(
+                  controller: _guidePageCtrl,
+                  physics: const BouncingScrollPhysics(),
+                  onPageChanged: (page) {
+                    _guideIndexNotifier.value = page % items.length;
+                  },
+                  itemBuilder: (context, index) {
+                    final item = items[index % items.length];
+                    return _buildShowcaseCard(context, item);
+                  },
                 ),
-                child: Material(
-                  color: Colors.transparent,
-                  borderRadius: BorderRadius.circular(16),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(16),
-                    onTap: item.onTap,
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: item.tagBg,
-                                  borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: item.tagColor.withValues(alpha: 0.3)),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(item.tagIcon, size: 11.5, color: item.tagColor),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      item.tag,
-                                      style: GoogleFonts.dmSans(
-                                        color: item.tagColor,
-                                        fontWeight: FontWeight.w900,
-                                        fontSize: 9.5,
-                                        letterSpacing: 0.2,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const Spacer(),
-                              Icon(
-                                item.isUnlocked ? Icons.lock_open_rounded : Icons.lock_outline_rounded,
-                                size: 15,
-                                color: item.isUnlocked ? const Color(0xFF059669) : const Color(0xFF94A3B8),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  item.title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.dmSans(
-                                    color: AppTheme.textDark,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 13,
-                                    height: 1.25,
-                                  ),
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  item.subtitle,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.dmSans(
-                                    color: AppTheme.textMuted,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                const SizedBox(height: 5),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFF1F5F9),
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(item.chipIcon, size: 11, color: const Color(0xFF475569)),
-                                      const SizedBox(width: 4),
-                                      Flexible(
-                                        child: Text(
-                                          item.chipLabel,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: GoogleFonts.dmSans(
-                                            color: const Color(0xFF334155),
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 9.5,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                if (item.sampleBadge != null)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 4),
-                                    child: Row(
-                                      children: [
-                                        Icon(item.sampleBadgeIcon ?? Icons.remove_red_eye_rounded, size: 11, color: item.tagColor),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          item.sampleBadge!,
-                                          style: GoogleFonts.dmSans(
-                                            color: item.tagColor,
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 9.5,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: item.tagColor.withValues(alpha: 0.08),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Row(
-                              children: [
-                                Text(
-                                  item.buttonLabel,
-                                  style: GoogleFonts.dmSans(
-                                    color: item.tagColor,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 11.5,
-                                  ),
-                                ),
-                                const Spacer(),
-                                Icon(Icons.arrow_forward_rounded, size: 13, color: item.tagColor),
-                              ],
-                            ),
-                          ),
-                        ],
+              ),
+            ),
+            const SizedBox(height: 6),
+            // Animated indicator pills (isolated ValueListenable rebuild)
+            ValueListenableBuilder<int>(
+              valueListenable: _guideIndexNotifier,
+              builder: (context, activeIdx, _) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(items.length, (index) {
+                    final isActive = index == (activeIdx % items.length);
+                    return GestureDetector(
+                      onTap: () => _goToGuidePage(index, items.length),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 280),
+                        margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
+                        width: isActive ? 22 : 6,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: isActive ? items[index].accentColor : AppTheme.borderSoft,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
+                    );
+                  }),
+                );
+              },
+            ),
+          ],
         );
       },
     );
@@ -1488,33 +1831,201 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 }
 
 class _HomeGuideCardData {
-  final String tag;
-  final IconData tagIcon;
-  final Color tagBg;
-  final Color tagColor;
+  final String domainTag;
+  final IconData domainIcon;
+  final Color accentColor;
+  final List<Color> gradientColors;
   final String title;
   final String subtitle;
-  final String chipLabel;
-  final IconData chipIcon;
-  final String? sampleBadge;
-  final IconData? sampleBadgeIcon;
-  final String buttonLabel;
+  final String metaText;
+  final String priceText;
+  final String actionText;
   final bool isUnlocked;
   final VoidCallback onTap;
 
   _HomeGuideCardData({
-    required this.tag,
-    required this.tagIcon,
-    required this.tagBg,
-    required this.tagColor,
+    required this.domainTag,
+    required this.domainIcon,
+    required this.accentColor,
+    required this.gradientColors,
     required this.title,
     required this.subtitle,
-    required this.chipLabel,
-    required this.chipIcon,
-    this.sampleBadge,
-    this.sampleBadgeIcon,
-    required this.buttonLabel,
+    required this.metaText,
+    required this.priceText,
+    required this.actionText,
     required this.isUnlocked,
     required this.onTap,
   });
+}
+
+class _Sem1MarqueeBanner extends StatefulWidget {
+  final VoidCallback onTap;
+  final bool isActive;
+
+  const _Sem1MarqueeBanner({required this.onTap, this.isActive = true});
+
+  @override
+  State<_Sem1MarqueeBanner> createState() => _Sem1MarqueeBannerState();
+}
+
+class _Sem1MarqueeBannerState extends State<_Sem1MarqueeBanner>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+  final GlobalKey _textKey = GlobalKey();
+  double _itemWidth = 0;
+
+  static const String _marqueeText =
+      'Semester 1 Complete Unit-Wise Notes FREE for Limited Time  •  All 6 Subjects (30/30 PDFs) Live in Secure Viewer  •  BP101T Python Programming  •  BP102T General Pharmacy  •  BP103T Healthcare Psychology  •  BP104T Human Anatomy & Physiology I  •  BP105T Pharmacognosy  •  BP106T Pharmaceutical Inorganic & Analytical Chemistry  •  Tap to Explore Subjects   ★   ';
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 26),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) => _measureAndStart());
+  }
+
+  @override
+  void didUpdateWidget(covariant _Sem1MarqueeBanner oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive != oldWidget.isActive && _itemWidth > 0) {
+      if (widget.isActive) {
+        if (!_ctrl.isAnimating) _ctrl.repeat();
+      } else {
+        _ctrl.stop();
+      }
+    }
+  }
+
+  void _measureAndStart() {
+    final renderObj = _textKey.currentContext?.findRenderObject();
+    if (renderObj is RenderBox && renderObj.hasSize && mounted) {
+      final width = renderObj.size.width;
+      if (width > 0) {
+        _itemWidth = width;
+        final durationMs = ((width / 42.0) * 1000).round().clamp(4000, 60000);
+        _ctrl.duration = Duration(milliseconds: durationMs);
+        if (widget.isActive) {
+          _ctrl.repeat();
+        }
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = GoogleFonts.dmSans(
+      color: Colors.white,
+      fontSize: 11.5,
+      fontWeight: FontWeight.w700,
+    );
+
+    final marqueeRow = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(_marqueeText, key: _textKey, style: textStyle),
+        Text(_marqueeText, style: textStyle),
+      ],
+    );
+
+    return RepaintBoundary(
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+        decoration: BoxDecoration(
+          color: AppTheme.primaryNavy,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppTheme.brandBlue.withValues(alpha: 0.45)),
+          boxShadow: [
+            BoxShadow(
+              color: AppTheme.primaryNavy.withValues(alpha: 0.16),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            onTap: widget.onTap,
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              height: 40,
+              child: Row(
+                children: [
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF59E0B),
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.campaign_rounded, size: 13, color: Color(0xFF0F172A)),
+                        const SizedBox(width: 4),
+                        Text(
+                          'SEM 1 FREE',
+                          style: GoogleFonts.dmSans(
+                            color: const Color(0xFF0F172A),
+                            fontWeight: FontWeight.w900,
+                            fontSize: 9.5,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: ClipRect(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          return Stack(
+                            alignment: Alignment.centerLeft,
+                            children: [
+                              OverflowBox(
+                                minWidth: 0,
+                                maxWidth: double.infinity,
+                                minHeight: 0,
+                                maxHeight: constraints.maxHeight,
+                                alignment: Alignment.centerLeft,
+                                child: AnimatedBuilder(
+                                  animation: _ctrl,
+                                  child: marqueeRow,
+                                  builder: (context, child) {
+                                    return Transform.translate(
+                                      offset: Offset(-_ctrl.value * _itemWidth, 0),
+                                      child: child,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.only(right: 8, left: 4),
+                    child: Icon(Icons.arrow_forward_ios_rounded, size: 12, color: Colors.white70),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../models/syllabus_models.dart';
 import '../../../services/syllabus_service.dart';
@@ -10,14 +12,37 @@ final bookmarksRepositoryProvider = Provider<BookmarksRepository>((ref) {
 
 class BookmarksController extends StateNotifier<Set<String>> {
   final BookmarksRepository _repository;
+  StreamSubscription<User?>? _authSub;
 
   BookmarksController(this._repository) : super({}) {
     _load();
+    _initAuthListener();
+  }
+
+  void _initAuthListener() {
+    try {
+      _authSub = FirebaseAuth.instance.authStateChanges().listen((user) async {
+        if (user != null) {
+          final synced = await _repository.syncFromCloud();
+          if (!mounted) return;
+          state = synced;
+          SyllabusService().setBookmarkedCodes(synced);
+        }
+      });
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
   }
 
   Future<void> _load() async {
     final saved = await _repository.loadBookmarks();
+    if (!mounted) return;
     state = saved;
+    SyllabusService().setBookmarkedCodes(saved);
   }
 
   Future<bool> toggleBookmark(String code) async {
@@ -33,11 +58,7 @@ class BookmarksController extends StateNotifier<Set<String>> {
 
     // Keep SyllabusService cache aligned
     final syllabusSvc = SyllabusService();
-    if (isAdded && !syllabusSvc.isBookmarked(code)) {
-      await syllabusSvc.toggleBookmark(code);
-    } else if (!isAdded && syllabusSvc.isBookmarked(code)) {
-      await syllabusSvc.toggleBookmark(code);
-    }
+    syllabusSvc.setBookmarkedCodes(next);
 
     return isAdded;
   }

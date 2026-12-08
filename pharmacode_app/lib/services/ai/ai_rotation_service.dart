@@ -260,7 +260,7 @@ Aap pharmacy ka kaunsa topic seekhna chahenge?''';
           messages: messages,
           provider: provider,
           extraHeaders: {
-            'HTTP-Referer': 'https://pharmacode.vercel.app',
+            'HTTP-Referer': 'https://pharmacode.in',
             'X-Title': 'PharmaCode B.Pharm AI',
           },
         );
@@ -303,13 +303,23 @@ Aap pharmacy ka kaunsa topic seekhna chahenge?''';
             systemInstructionText = m['content'];
             continue;
           }
+          final text = (m['content'] ?? '').trim();
+          if (text.isEmpty) continue;
           final role = m['role'] == 'assistant' ? 'model' : 'user';
-          contents.add({
-            'role': role,
-            'parts': [
-              {'text': m['content'] ?? ''}
-            ]
-          });
+          // Gemini requires strictly alternating user/model turns starting with user
+          if (contents.isEmpty && role != 'user') continue;
+          if (contents.isNotEmpty && contents.last['role'] == role) {
+            final prevParts = contents.last['parts'] as List<dynamic>;
+            final prevText = prevParts.first['text'] as String? ?? '';
+            prevParts[0] = {'text': '$prevText\n\n$text'};
+          } else {
+            contents.add({
+              'role': role,
+              'parts': [
+                {'text': text}
+              ]
+            });
+          }
         }
 
         final payload = <String, dynamic>{
@@ -352,9 +362,9 @@ Aap pharmacy ka kaunsa topic seekhna chahenge?''';
           }
         }
 
-        if (res.statusCode == 429) {
-          _keyManager.markProviderFailure(provider, statusCode: 429);
-          throw Exception('Gemini HTTP 429 rate limit');
+        if (res.statusCode == 429 || res.statusCode == 401 || res.statusCode == 403) {
+          _keyManager.markProviderFailure(provider, statusCode: res.statusCode);
+          break;
         }
       } catch (e) {
         debugPrint('[AiRotationService] Gemini $model attempt notice: $e');
@@ -418,10 +428,10 @@ Aap pharmacy ka kaunsa topic seekhna chahenge?''';
           }
         }
 
-        // On 429 (Rate Limit), notify key manager and break
-        if (res.statusCode == 429) {
+        // On 429/401/403, notify key manager and break immediately to next provider
+        if (res.statusCode == 429 || res.statusCode == 401 || res.statusCode == 403) {
           _keyManager.markProviderFailure(provider, statusCode: res.statusCode);
-          throw Exception('Provider $provider returned HTTP 429');
+          break;
         }
       } catch (e) {
         debugPrint('[AiRotationService] $provider model $currentModel notice: $e');
@@ -431,27 +441,35 @@ Aap pharmacy ka kaunsa topic seekhna chahenge?''';
     throw Exception('Provider $provider failed on all model tiers');
   }
 
-  /// Pollinations Zero-Key Serverless Fallback
+  /// Pollinations Zero-Key Serverless Fallback (POST OpenAI endpoint preserves full prompt + RAG + history)
   Future<String?> _callPollinations(List<Map<String, String>> messages) async {
     try {
-      final lastUserMessage = messages.lastWhere((m) => m['role'] == 'user', orElse: () => {'content': ''})['content'] ?? '';
-      if (lastUserMessage.isEmpty) return null;
-
-      final prompt = Uri.encodeComponent(lastUserMessage);
-      final uri = Uri.parse('https://text.pollinations.ai/$prompt?model=openai');
-
-      final res = await http.get(uri, headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 PharmaCode/1.0',
-      }).timeout(const Duration(seconds: 10));
+      final res = await http
+          .post(
+            Uri.parse('https://text.pollinations.ai/openai'),
+            headers: {
+              'Content-Type': 'application/json',
+              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 PharmaCode/1.0',
+            },
+            body: jsonEncode({
+              'model': 'openai',
+              'messages': messages,
+            }),
+          )
+          .timeout(const Duration(seconds: 12));
 
       if (res.statusCode == 200) {
-        final text = utf8.decode(res.bodyBytes).trim();
-        if (text.isNotEmpty &&
-            !text.startsWith('{') &&
-            !text.contains('"error"') &&
-            !text.contains('OpenAI') &&
-            !text.contains("ChatGPT")) {
-          return text;
+        final raw = utf8.decode(res.bodyBytes).trim();
+        if (raw.startsWith('{')) {
+          final data = jsonDecode(raw);
+          final choices = data['choices'] as List?;
+          final msg = (choices != null && choices.isNotEmpty) ? choices[0]['message'] : null;
+          final content = msg is Map ? msg['content'] as String? : null;
+          if (content != null && content.trim().isNotEmpty) {
+            return content.trim();
+          }
+        } else if (raw.isNotEmpty && !raw.contains('"error"')) {
+          return raw;
         }
       }
       return null;

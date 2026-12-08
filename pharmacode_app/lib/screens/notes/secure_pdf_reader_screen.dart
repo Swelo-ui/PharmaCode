@@ -3,9 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
-import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
-import '../../core/security/secure_doc_resolver.dart';
 import '../../core/services/offline_storage_service.dart';
 import '../../core/services/security_service.dart';
 import '../../services/auth_service.dart';
@@ -49,6 +47,13 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
   bool _isSavingOffline = false;
   Uint8List? _cachedRawBytes;
 
+  // Smart single-tap detector for Android PDFView PlatformView
+  int _activePointers = 0;
+  Offset _pointerDownPos = Offset.zero;
+  DateTime _pointerDownTime = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _tapCandidate = false;
+  Timer? _tapDebounceTimer;
+
   @override
   void initState() {
     super.initState();
@@ -63,7 +68,10 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
   }
 
   Future<void> _checkOfflineStatus() async {
-    final downloaded = await OfflineStorageService.instance.isPdfDownloaded(widget.pdfItem.id);
+    final downloaded = await OfflineStorageService.instance.isPdfDownloaded(
+      widget.pdfItem.id,
+      item: widget.pdfItem,
+    );
     if (mounted) {
       setState(() => _isDownloaded = downloaded);
     }
@@ -79,6 +87,7 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
 
   @override
   void dispose() {
+    _tapDebounceTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
 
     // Turn off FLAG_SECURE when leaving the protected document viewer
@@ -103,64 +112,65 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
 
   Future<void> _loadSecurePdf() async {
     try {
+      await _cleanupSandboxFile();
+      if (!mounted) return;
       setState(() {
+        _localFilePath = null;
         _isLoading = true;
         _errorMessage = null;
         _loadingMessage = 'Securing document and preparing high-res pages...';
       });
 
-      // 1. Check if document exists in Offline Storage
-      final isOffline = await OfflineStorageService.instance.isPdfDownloaded(widget.pdfItem.id);
+      // 1. Check if document exists in Offline Storage (O(1) lookup)
+      final isOffline = await OfflineStorageService.instance.isPdfDownloaded(
+        widget.pdfItem.id,
+        item: widget.pdfItem,
+      );
       if (isOffline) {
-        final decryptedFile = await OfflineStorageService.instance.getDecryptedOfflineFile(widget.pdfItem.id);
+        final decryptedFile = await OfflineStorageService.instance.getDecryptedOfflineFile(
+          widget.pdfItem.id,
+          item: widget.pdfItem,
+        );
         if (decryptedFile != null && await decryptedFile.exists()) {
-          final bytes = await decryptedFile.readAsBytes();
-          if (mounted) {
-            setState(() {
-              _localFilePath = decryptedFile.path;
-              _cachedRawBytes = bytes;
-              _isDownloaded = true;
-              _isLoading = false;
-            });
+          if (!mounted) {
+            try { await decryptedFile.delete(); } catch (_) {}
+            return;
           }
+          setState(() {
+            _localFilePath = decryptedFile.path;
+            _isDownloaded = true;
+            _isLoading = false;
+          });
           return;
         }
       }
 
-      // 2. Not in offline storage: Fetch via Secure Resolver (Obfuscated & Anti-Reverse Engineered)
-      final url = SecureDocResolver.resolveSecureUrl(
-        widget.pdfItem.id,
-        fallbackUrl: widget.pdfItem.url.isNotEmpty
-            ? widget.pdfItem.url
-            : PdfService.instance.getTrackedDownloadUrl(widget.pdfItem.id),
-      );
+      // 2. Not in offline storage: Fetch via Secure Resolver + Drive/PDF validation
+      final pdfBytes = await OfflineStorageService.instance.fetchPdfBytes(widget.pdfItem);
+      if (!mounted) return;
 
-      final uri = Uri.parse(url);
-      final response = await http.get(uri).timeout(const Duration(seconds: 25));
-
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        _cachedRawBytes = response.bodyBytes;
-
-        // Store in private app support directory (Inaccessible by external file explorers)
-        final dir = await getApplicationSupportDirectory();
-        final secureDir = Directory('${dir.path}/secure_docs');
-        if (!await secureDir.exists()) {
-          await secureDir.create(recursive: true);
-        }
-
-        final filePath = '${secureDir.path}/doc_${widget.pdfItem.id}_${DateTime.now().millisecondsSinceEpoch}.bin';
-        final file = File(filePath);
-        await file.writeAsBytes(response.bodyBytes, flush: true);
-
-        if (mounted) {
-          setState(() {
-            _localFilePath = filePath;
-            _isLoading = false;
-          });
-        }
-      } else {
-        throw Exception('Server returned status code: ${response.statusCode}');
+      // Store in private app support directory (Inaccessible by external file explorers)
+      final dir = await getApplicationSupportDirectory();
+      final secureDir = Directory('${dir.path}/secure_docs');
+      if (!await secureDir.exists()) {
+        await secureDir.create(recursive: true);
       }
+
+      final cleanId = widget.pdfItem.id.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+      final filePath = '${secureDir.path}/doc_${cleanId}_${DateTime.now().millisecondsSinceEpoch}.bin';
+      final file = File(filePath);
+      await file.writeAsBytes(pdfBytes, flush: true);
+      // Release RAM copy immediately; offline save reads directly from filePath if needed
+      _cachedRawBytes = null;
+
+      if (!mounted) {
+        try { await file.delete(); } catch (_) {}
+        return;
+      }
+      setState(() {
+        _localFilePath = filePath;
+        _isLoading = false;
+      });
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -173,13 +183,12 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
 
   /// Handles user tapping the Download / Offline button
   Future<void> _handleDownloadAction() async {
-    // POLICY ENFORCEMENT: Free study guides cannot be saved offline (Ad supported streaming only)
-    if (!widget.pdfItem.isPremium) {
+    // Free Career Guides remain streaming-only; Syllabus Notes and VIP Guides allow encrypted offline saving
+    if (!widget.pdfItem.allowOfflineSave) {
       _showFreeDownloadLockedDialog();
       return;
     }
 
-    // PAID / VIP GUIDES:
     if (_isDownloaded) {
       _showOfflineOptionsDialog();
       return;
@@ -211,22 +220,25 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
             _isDownloaded = true;
             _isSavingOffline = false;
           });
+          final savedMsg = widget.pdfItem.isSyllabusNote
+              ? 'Saved offline in Sem ${widget.pdfItem.semester} → ${widget.pdfItem.subjectCode}!'
+              : 'Saved offline! Access anytime without mobile data.';
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               content: Row(
                 children: [
-                  Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 18),
-                  SizedBox(width: 8),
+                  const Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 18),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '✓ Saved offline! Access anytime without mobile data.',
-                      style: TextStyle(fontWeight: FontWeight.w700),
+                      savedMsg,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
               ),
-              backgroundColor: Color(0xFF0F172A),
-              duration: Duration(seconds: 3),
+              backgroundColor: const Color(0xFF0F172A),
+              duration: const Duration(seconds: 3),
             ),
           );
         }
@@ -357,7 +369,7 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
           ],
         ),
         content: Text(
-          'This guide is safely encrypted in your private app storage. You can read it anytime with zero mobile data.\n\nWould you like to remove this offline copy to free up storage?',
+          'This document is safely encrypted in your private app storage. You can read it anytime with zero mobile data.\n\nWould you like to remove this offline copy to free up storage?',
           style: TextStyle(
             fontFamily: 'Nunito',
             fontSize: 13,
@@ -418,6 +430,44 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
     return 'PharmaCode • $maskedEmail • ID: $uidPart';
   }
 
+  void _onPdfPointerDown(PointerDownEvent event) {
+    _tapDebounceTimer?.cancel();
+    _activePointers++;
+    if (_activePointers == 1) {
+      _pointerDownPos = event.position;
+      _pointerDownTime = DateTime.now();
+      _tapCandidate = true;
+    } else {
+      _tapCandidate = false;
+    }
+  }
+
+  void _onPdfPointerMove(PointerMoveEvent event) {
+    if (_tapCandidate && (event.position - _pointerDownPos).distance > 12.0) {
+      _tapCandidate = false;
+    }
+  }
+
+  void _onPdfPointerUp(PointerUpEvent event) {
+    _activePointers = (_activePointers - 1).clamp(0, 10);
+    if (_tapCandidate && _activePointers == 0) {
+      _tapCandidate = false;
+      final elapsed = DateTime.now().difference(_pointerDownTime).inMilliseconds;
+      if (elapsed <= 280) {
+        _tapDebounceTimer = Timer(const Duration(milliseconds: 180), () {
+          if (mounted) {
+            setState(() => _isToolbarVisible = !_isToolbarVisible);
+          }
+        });
+      }
+    }
+  }
+
+  void _onPdfPointerCancel(PointerCancelEvent event) {
+    _activePointers = (_activePointers - 1).clamp(0, 10);
+    _tapCandidate = false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -425,40 +475,60 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
       body: SafeArea(
         child: Stack(
           children: [
-            // ─── MAIN PDF VIEW CANVAS ─────────────────────────────────────────
-            GestureDetector(
-              onTap: () {
-                setState(() => _isToolbarVisible = !_isToolbarVisible);
-              },
-              child: _buildPdfContent(),
-            ),
-
-            // ─── CLASSPLUS-STYLE NON-INTRUSIVE WATERMARK LAYER ────────────────
-            // Ignores touch events completely so pinch-to-zoom is 100% fluid
+            // ─── MAIN PDF VIEW CANVAS (FULL SCREEN + SMART TAP TO TOGGLE BARS) ──
             Positioned.fill(
-              child: IgnorePointer(
-                child: _buildElegantWatermarkGrid(),
+              child: Listener(
+                behavior: HitTestBehavior.translucent,
+                onPointerDown: _onPdfPointerDown,
+                onPointerMove: _onPdfPointerMove,
+                onPointerUp: _onPdfPointerUp,
+                onPointerCancel: _onPdfPointerCancel,
+                child: _buildPdfContent(),
               ),
             ),
 
-            // ─── TOP APP BAR (AUTOHIDES ON TAP) ───────────────────────────────
-            AnimatedPositioned(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeInOut,
-              top: _isToolbarVisible ? 0 : -80,
-              left: 0,
-              right: 0,
-              child: _buildTopBar(),
+            // ─── CLASSPLUS-STYLE NON-INTRUSIVE WATERMARK LAYER ────────────────
+            // Ignores touch events completely and isolates repaint via RepaintBoundary
+            Positioned.fill(
+              child: IgnorePointer(
+                child: RepaintBoundary(
+                  child: _buildElegantWatermarkGrid(),
+                ),
+              ),
             ),
 
-            // ─── BOTTOM CONTROLS & PAGE PILL ──────────────────────────────────
+            // ─── TOP APP BAR (AUTOHIDES ON TAP FOR FULL-SCREEN READING) ───────
             AnimatedPositioned(
-              duration: const Duration(milliseconds: 200),
+              duration: const Duration(milliseconds: 220),
               curve: Curves.easeInOut,
-              bottom: _isToolbarVisible ? 16 : -80,
+              top: _isToolbarVisible ? 0 : -110,
+              left: 0,
+              right: 0,
+              child: IgnorePointer(
+                ignoring: !_isToolbarVisible,
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 180),
+                  opacity: _isToolbarVisible ? 1.0 : 0.0,
+                  child: _buildTopBar(),
+                ),
+              ),
+            ),
+
+            // ─── BOTTOM CONTROLS & PAGE PILL (AUTOHIDES ON TAP) ───────────────
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeInOut,
+              bottom: _isToolbarVisible ? 16 : -100,
               left: 20,
               right: 20,
-              child: _buildBottomControls(),
+              child: IgnorePointer(
+                ignoring: !_isToolbarVisible,
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 180),
+                  opacity: _isToolbarVisible ? 1.0 : 0.0,
+                  child: _buildBottomControls(),
+                ),
+              ),
             ),
           ],
         ),
@@ -569,11 +639,13 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
       fitPolicy: FitPolicy.WIDTH,
       nightMode: _nightMode,
       onRender: (pages) {
+        if (!mounted) return;
         setState(() {
           _totalPages = pages ?? 0;
         });
       },
       onError: (error) {
+        if (!mounted) return;
         setState(() {
           _errorMessage = error.toString();
         });
@@ -587,6 +659,7 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
         }
       },
       onPageChanged: (int? page, int? total) {
+        if (!mounted) return;
         setState(() {
           _currentPage = page ?? 0;
           _totalPages = total ?? _totalPages;
@@ -744,9 +817,9 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
             },
           ),
           // Download / Save Offline button (Functional Classplus-Style Offline Gating)
-          if (!widget.pdfItem.isPremium)
+          if (!widget.pdfItem.allowOfflineSave)
             IconButton(
-              tooltip: 'Free Note (Streaming Only)',
+              tooltip: 'Free Guide (Streaming Only)',
               icon: Icon(
                 Icons.file_download_off_rounded,
                 size: 20,
@@ -905,8 +978,11 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
             ),
             onPressed: () async {
               Navigator.pop(ctx);
+              if (!_controller.isCompleted) return;
               final controller = await _controller.future;
-              await controller.setPage(target - 1);
+              if (mounted) {
+                await controller.setPage(target - 1);
+              }
             },
             child: const Text('Jump', style: TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.bold)),
           ),

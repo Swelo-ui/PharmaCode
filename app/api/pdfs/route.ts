@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { getStoredPdfsAsync } from '@/lib/admin-store';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET() {
   const pdfs = await getStoredPdfsAsync();
   const res = NextResponse.json({

@@ -35,7 +35,8 @@ void main() {
       expect(billing.isUnlocked(PlayProducts.guidePvInterview), isFalse);
       expect(billing.isUnlocked(PlayProducts.guideRaDossier), isFalse);
       expect(billing.isUnlocked(PlayProducts.guidePharmaInterview), isFalse);
-      expect(billing.isUnlocked(PlayProducts.guidePharmaInterview), isFalse);
+      expect(billing.isUnlocked(PlayProducts.guideCdmManual), isFalse);
+      expect(billing.isUnlocked(PlayProducts.guideQaQmsMastery), isFalse);
       expect(billing.isUnlocked('pdf_unit1_pharmacology'), isFalse);
       expect(billing.isUnlocked(null), isFalse);
       expect(billing.isUnlocked(''), isFalse);
@@ -67,16 +68,43 @@ void main() {
       expect(billing.isUnlocked(PlayProducts.guidePharmaInterview), isTrue, reason: 'Interview Kit must be unlocked');
       expect(billing.isUnlocked(PlayProducts.guidePvInterview), isFalse, reason: 'PV Guide must remain locked');
       expect(billing.isUnlocked(PlayProducts.guideRaDossier), isFalse, reason: 'RA Guide must remain locked');
+      expect(billing.isUnlocked(PlayProducts.guideCdmManual), isFalse, reason: 'CDM Manual must remain locked');
       expect(billing.isUnlocked('pdf_unit1_pharmacology'), isFalse, reason: 'Notes must remain locked');
     });
 
-    test('4. VIP Pass Purchase (₹499): AUTOMATICALLY unlocks PV, RA, Pharma Interview Kit, and ALL Notes', () {
+    test('3c. Single Purchase - CDM Manual Only (₹149): Only CDM Manual is UNLOCKED, others LOCKED', () {
+      billing.unlockedNotifier.value = {PlayProducts.guideCdmManual};
+
+      expect(billing.isVipUnlocked, isFalse, reason: 'VIP should NOT be unlocked when only CDM Manual is purchased');
+      expect(billing.isUnlocked(PlayProducts.guideCdmManual), isTrue, reason: 'CDM Manual must be unlocked');
+      expect(billing.isUnlocked(PlayProducts.guidePvInterview), isFalse, reason: 'PV Guide must remain locked');
+      expect(billing.isUnlocked(PlayProducts.guideRaDossier), isFalse, reason: 'RA Guide must remain locked');
+      expect(billing.isUnlocked(PlayProducts.guidePharmaInterview), isFalse, reason: 'Interview Kit must remain locked');
+      expect(billing.isUnlocked(PlayProducts.guideQaQmsMastery), isFalse, reason: 'QA & QMS Kit must remain locked');
+      expect(billing.isUnlocked('pdf_unit1_pharmacology'), isFalse, reason: 'Notes must remain locked');
+    });
+
+    test('3d. Single Purchase - QA & QMS Kit Only (₹199): Only QA & QMS Kit is UNLOCKED, others LOCKED', () {
+      billing.unlockedNotifier.value = {PlayProducts.guideQaQmsMastery};
+
+      expect(billing.isVipUnlocked, isFalse, reason: 'VIP should NOT be unlocked when only QA & QMS Kit is purchased');
+      expect(billing.isUnlocked(PlayProducts.guideQaQmsMastery), isTrue, reason: 'QA & QMS Kit must be unlocked');
+      expect(billing.isUnlocked(PlayProducts.guidePvInterview), isFalse, reason: 'PV Guide must remain locked');
+      expect(billing.isUnlocked(PlayProducts.guideRaDossier), isFalse, reason: 'RA Guide must remain locked');
+      expect(billing.isUnlocked(PlayProducts.guidePharmaInterview), isFalse, reason: 'Interview Kit must remain locked');
+      expect(billing.isUnlocked(PlayProducts.guideCdmManual), isFalse, reason: 'CDM Manual must remain locked');
+      expect(billing.isUnlocked('pdf_unit1_pharmacology'), isFalse, reason: 'Notes must remain locked');
+    });
+
+    test('4. VIP Pass Purchase (₹499): AUTOMATICALLY unlocks PV, RA, Pharma Interview Kit, CDM Manual, QA & QMS Kit, and ALL Notes', () {
       billing.unlockedNotifier.value = {PlayProducts.vipPreBook499};
 
       expect(billing.isVipUnlocked, isTrue, reason: 'VIP Pass (₹499) must be active');
       expect(billing.isUnlocked(PlayProducts.guidePvInterview), isTrue, reason: 'PV Guide must automatically unlock with VIP');
       expect(billing.isUnlocked(PlayProducts.guideRaDossier), isTrue, reason: 'RA Guide must automatically unlock with VIP');
       expect(billing.isUnlocked(PlayProducts.guidePharmaInterview), isTrue, reason: 'Pharma Interview Kit must automatically unlock with VIP');
+      expect(billing.isUnlocked(PlayProducts.guideCdmManual), isTrue, reason: 'CDM Manual must automatically unlock with VIP');
+      expect(billing.isUnlocked(PlayProducts.guideQaQmsMastery), isTrue, reason: 'QA & QMS Kit must automatically unlock with VIP');
       expect(billing.isUnlocked('pdf_unit1_pharmacology'), isTrue, reason: 'Semester Notes must unlock with VIP');
       expect(billing.isUnlocked('random_future_pdf_id'), isTrue, reason: 'Any future content must unlock with VIP');
     });

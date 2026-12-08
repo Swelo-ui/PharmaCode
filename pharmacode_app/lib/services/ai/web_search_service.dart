@@ -109,9 +109,10 @@ class WebSearchService {
   bool _isRelevantResult(String title, String snippet, String query) {
     final combined = '$title $snippet'.toLowerCase();
 
-    // Reject obvious music/entertainment false positives
-    final blacklistedEntertainment = ['album', 'lyrics', 'the who', 'song', 'billboard', 'tracklist'];
-    if (blacklistedEntertainment.any((b) => combined.contains(b))) {
+    // Reject obvious music/entertainment false positives without blocking "the WHO" (World Health Organization)
+    final blacklistedEntertainment = ['album', 'lyrics', 'song', 'billboard', 'tracklist'];
+    if (blacklistedEntertainment.any((b) => combined.contains(b)) ||
+        RegExp(r'\bthe who\b.*\b(band|rock|tour|concert|album|song|guitarist)\b').hasMatch(combined)) {
       return false;
     }
 
@@ -254,8 +255,8 @@ class WebSearchService {
               final rawTitle = tMatch?.group(2) ?? '';
               final rawSnippet = sMatch?.group(1) ?? '';
 
-              final cleanTitle = rawTitle.replaceAll(RegExp(r'<[^>]*>'), '').trim();
-              final cleanSnippet = rawSnippet.replaceAll(RegExp(r'<[^>]*>'), '').trim();
+              final cleanTitle = _decodeHtmlEntities(rawTitle.replaceAll(RegExp(r'<[^>]*>'), '')).trim();
+              final cleanSnippet = _decodeHtmlEntities(rawSnippet.replaceAll(RegExp(r'<[^>]*>'), '')).trim();
               final realUrl = _extractDestinationUrl(rawHref);
 
               if (seenUrls.contains(realUrl) || realUrl.isEmpty) continue;
@@ -281,9 +282,9 @@ class WebSearchService {
             for (int i = 0; i < tMatches.length && results.length < maxResults; i++) {
               final rawHref = tMatches[i].group(1) ?? '';
               final rawTitle = tMatches[i].group(2) ?? '';
-              final cleanTitle = rawTitle.replaceAll(RegExp(r'<[^>]*>'), '').trim();
+              final cleanTitle = _decodeHtmlEntities(rawTitle.replaceAll(RegExp(r'<[^>]*>'), '')).trim();
               final rawSnippet = i < sMatches.length ? (sMatches[i].group(1) ?? '') : '';
-              final cleanSnippet = rawSnippet.replaceAll(RegExp(r'<[^>]*>'), '').trim();
+              final cleanSnippet = _decodeHtmlEntities(rawSnippet.replaceAll(RegExp(r'<[^>]*>'), '')).trim();
               final realUrl = _extractDestinationUrl(rawHref);
 
               if (seenUrls.contains(realUrl) || realUrl.isEmpty) continue;
@@ -309,6 +310,17 @@ class WebSearchService {
     }
 
     return results;
+  }
+
+  String _decodeHtmlEntities(String input) {
+    return input
+        .replaceAll('&amp;', '&')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#x27;', "'")
+        .replaceAll('&#39;', "'")
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&nbsp;', ' ');
   }
 
   /// Format search results into a clean context string for LLM injection

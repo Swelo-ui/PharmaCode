@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../core/animations.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/ad_native_card.dart';
@@ -24,16 +25,24 @@ class SyllabusScreen extends ConsumerStatefulWidget {
 class _SyllabusScreenState extends ConsumerState<SyllabusScreen>
     with TickerProviderStateMixin {
   TabController? _tabCtrl;
+  final TextEditingController _searchCtrl = TextEditingController();
   String _searchQuery = '';
   int _expandedSubject = -1;
+  int _lastTabIndex = -1;
 
   void _setupTabController(int count) {
     if (_tabCtrl != null && _tabCtrl!.length == count) return;
-    _tabCtrl?.dispose();
+    final oldCtrl = _tabCtrl;
     final idx = (widget.initialSemester - 1).clamp(0, count - 1);
+    _lastTabIndex = idx;
     _tabCtrl = TabController(length: count, vsync: this, initialIndex: idx);
+    if (oldCtrl != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => oldCtrl.dispose());
+    }
     _tabCtrl!.addListener(() {
-      if (mounted) {
+      if (_tabCtrl!.index != _lastTabIndex && mounted) {
+        _lastTabIndex = _tabCtrl!.index;
+        _searchCtrl.clear();
         setState(() {
           _expandedSubject = -1;
           _searchQuery = '';
@@ -43,7 +52,19 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen>
   }
 
   @override
+  void didUpdateWidget(covariant SyllabusScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialSemester != oldWidget.initialSemester && _tabCtrl != null) {
+      final targetIdx = (widget.initialSemester - 1).clamp(0, _tabCtrl!.length - 1);
+      if (_tabCtrl!.index != targetIdx) {
+        _tabCtrl!.animateTo(targetIdx);
+      }
+    }
+  }
+
+  @override
   void dispose() {
+    _searchCtrl.dispose();
     _tabCtrl?.dispose();
     super.dispose();
   }
@@ -129,7 +150,7 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen>
             Expanded(
               child: TabBarView(
                 controller: _tabCtrl,
-                physics: const BouncingScrollPhysics(),
+                physics: kSmoothInnerScrollPhysics,
                 children: List.generate(
                   semesters.length,
                   (i) => _buildSemesterTab(semesters[i]),
@@ -156,7 +177,7 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen>
           }).toList();
 
     return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
+      physics: kSmoothScrollPhysics,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,6 +226,7 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen>
 
           // Search Field
           TextField(
+            controller: _searchCtrl,
             onChanged: (val) => setState(() => _searchQuery = val.trim()),
             decoration: InputDecoration(
               hintText: 'Search semester ${sem.num} subjects or units...',
@@ -212,7 +234,10 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen>
               suffixIcon: _searchQuery.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear_rounded, size: 18),
-                      onPressed: () => setState(() => _searchQuery = ''),
+                      onPressed: () {
+                        _searchCtrl.clear();
+                        setState(() => _searchQuery = '');
+                      },
                     )
                   : null,
             ),

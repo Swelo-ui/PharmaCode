@@ -49,6 +49,7 @@ class _AdNativeCardState extends State<AdNativeCard> {
         onAdFailedToLoad: (ad, error) {
           debugPrint('NativeAd failed to load: ${error.message}');
           ad.dispose();
+          _nativeAd = null;
           if (mounted) {
             setState(() {
               _isLoaded = false;
@@ -90,43 +91,49 @@ class _AdNativeCardState extends State<AdNativeCard> {
   @override
   void dispose() {
     _nativeAd?.dispose();
+    _nativeAd = null;
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // 100% Ad-Free for VIP Pass holders
-    if (InAppPurchaseService.instance.isVipUnlocked) {
-      return const SizedBox.shrink();
-    }
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: InAppPurchaseService.instance.unlockedNotifier,
+      builder: (context, _, _) {
+        // 100% Ad-Free for VIP Pass holders (reactive in IndexedStack)
+        if (InAppPurchaseService.instance.isVipUnlocked) {
+          return const SizedBox.shrink();
+        }
 
-    if (!_isLoaded || _nativeAd == null) {
-      return const SizedBox.shrink();
-    }
+        if (!_isLoaded || _nativeAd == null) {
+          return const SizedBox.shrink();
+        }
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final double cardHeight = widget.templateType == TemplateType.small ? 96.0 : 320.0;
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final double cardHeight = widget.templateType == TemplateType.small ? 96.0 : 320.0;
 
-    return Container(
-      margin: widget.margin,
-      height: cardHeight,
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDark ? AppColors.darkBorderSoft : AppColors.lightBorder,
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+        return Container(
+          margin: widget.margin,
+          height: cardHeight,
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: isDark ? AppColors.darkBorderSoft : AppColors.lightBorder,
+              width: 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: AdWidget(ad: _nativeAd!),
+          clipBehavior: Clip.antiAlias,
+          child: AdWidget(ad: _nativeAd!),
+        );
+      },
     );
   }
 }

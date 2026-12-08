@@ -2,6 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Fast, crisp 120Hz PhysicsWallah-style scroll physics across the entire app
+const ScrollPhysics kSmoothScrollPhysics = BouncingScrollPhysics(
+  decelerationRate: ScrollDecelerationRate.fast,
+  parent: AlwaysScrollableScrollPhysics(),
+);
+
+const ScrollPhysics kSmoothInnerScrollPhysics = BouncingScrollPhysics(
+  decelerationRate: ScrollDecelerationRate.fast,
+);
+
 /// Centralized Haptic Touch Feedback Manager (Synchronized with App Settings)
 class AppHaptics {
   static bool isEnabled = true;
@@ -52,8 +62,8 @@ class BouncingCard extends StatefulWidget {
     super.key,
     required this.child,
     this.onTap,
-    this.scaleFactor = 0.965,
-    this.duration = const Duration(milliseconds: 110),
+    this.scaleFactor = 0.975,
+    this.duration = const Duration(milliseconds: 80),
     this.borderRadius,
   });
 
@@ -93,13 +103,13 @@ class _BouncingCardState extends State<BouncingCard>
   void _onTapDown(TapDownDetails details) {
     if (widget.onTap != null) {
       _controller.forward();
-      AppHaptics.selectionClick();
     }
   }
 
   void _onTapUp(TapUpDetails details) {
     if (widget.onTap != null) {
       _controller.reverse();
+      AppHaptics.selectionClick();
       widget.onTap!();
     }
   }
@@ -114,18 +124,20 @@ class _BouncingCardState extends State<BouncingCard>
   Widget build(BuildContext context) {
     if (widget.onTap == null) return widget.child;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: _onTapDown,
-      onTapUp: _onTapUp,
-      onTapCancel: _onTapCancel,
-      child: AnimatedBuilder(
-        animation: _scaleAnimation,
-        builder: (context, child) => Transform.scale(
-          scale: _scaleAnimation.value,
-          child: child,
+    return RepaintBoundary(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: _onTapDown,
+        onTapUp: _onTapUp,
+        onTapCancel: _onTapCancel,
+        child: AnimatedBuilder(
+          animation: _scaleAnimation,
+          builder: (context, child) => Transform.scale(
+            scale: _scaleAnimation.value,
+            child: child,
+          ),
+          child: widget.child,
         ),
-        child: widget.child,
       ),
     );
   }

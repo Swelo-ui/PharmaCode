@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../core/animations.dart';
 import '../../core/theme.dart';
 import '../../core/in_app_browser.dart';
 import '../../core/widgets/empty_state_view.dart';
@@ -53,7 +54,7 @@ class NotificationsScreen extends ConsumerWidget {
         },
         child: list.isEmpty
             ? ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
+                physics: kSmoothScrollPhysics,
                 children: const [
                   SizedBox(height: 100),
                   EmptyStateView(
@@ -64,7 +65,7 @@ class NotificationsScreen extends ConsumerWidget {
                 ],
               )
             : ListView.separated(
-                physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                physics: kSmoothScrollPhysics,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                 itemCount: list.length,
                 separatorBuilder: (ctx, idx) => const SizedBox(height: 10),
@@ -139,7 +140,7 @@ class NotificationsScreen extends ConsumerWidget {
                             final link = notif.deepLink!.trim();
                             final fullUrl = link.startsWith('http')
                                 ? link
-                                : 'https://pharmacode.vercel.app${link.startsWith('/') ? link : '/$link'}';
+                                : 'https://pharmacode.in${link.startsWith('/') ? link : '/$link'}';
                             openInAppUrl(context, fullUrl);
                           }
                         },

@@ -15,6 +15,7 @@ class AiBookmarkService {
 
   static const String _firebaseProjectId = 'pharmacode-f95c9';
   static const String _localPrefPrefix = 'ai_bookmarks_v1_';
+  static const String _masterKey = 'ai_bookmarks_v1_master';
 
   final ValueNotifier<List<AiBookmark>> bookmarksNotifier = ValueNotifier<List<AiBookmark>>([]);
   bool _isInitialized = false;
@@ -22,7 +23,11 @@ class AiBookmarkService {
   List<AiBookmark> get bookmarks => bookmarksNotifier.value;
 
   String get _currentUserId {
-    return FirebaseAuth.instance.currentUser?.uid ?? 'guest';
+    try {
+      return FirebaseAuth.instance.currentUser?.uid ?? 'guest';
+    } catch (_) {
+      return 'guest';
+    }
   }
 
   String get _prefKey => '$_localPrefPrefix$_currentUserId';
@@ -35,41 +40,66 @@ class AiBookmarkService {
     await _loadLocalBookmarks();
 
     // Listen to Firebase Auth state changes: sync from cloud whenever user logs in
-    FirebaseAuth.instance.authStateChanges().listen((user) async {
-      await _loadLocalBookmarks();
-      if (user != null) {
-        // Sync in background without blocking UI
-        syncFromCloud().catchError((e) {
-          debugPrint('[AiBookmarkService] Cloud sync notice: $e');
-        });
-      }
-    });
+    try {
+      FirebaseAuth.instance.authStateChanges().listen((user) async {
+        await _loadLocalBookmarks();
+        if (user != null) {
+          // Sync in background without blocking UI
+          syncFromCloud().catchError((e) {
+            debugPrint('[AiBookmarkService] Cloud sync notice: $e');
+          });
+        }
+      });
+    } catch (_) {}
   }
 
-  /// Load bookmarks from local SharedPreferences
+  /// Load bookmarks from local SharedPreferences with cross-account migration & master preservation
   Future<void> _loadLocalBookmarks() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final rawList = prefs.getStringList(_prefKey) ?? [];
-      final list = <AiBookmark>[];
-      for (final item in rawList) {
-        try {
-          list.add(AiBookmark.fromJson(item));
-        } catch (_) {}
+      
+      // Load current user, master, and guest pools
+      final userRaw = prefs.getStringList(_prefKey) ?? [];
+      final masterRaw = prefs.getStringList(_masterKey) ?? [];
+      final guestRaw = prefs.getStringList('${_localPrefPrefix}guest') ?? [];
+
+      final Map<String, AiBookmark> map = {};
+
+      void parseAndAdd(List<String> raw) {
+        for (final item in raw) {
+          try {
+            final b = AiBookmark.fromJson(item);
+            if (!map.containsKey(b.id) || b.timestamp.isAfter(map[b.id]!.timestamp)) {
+              map[b.id] = b;
+            }
+          } catch (_) {}
+        }
       }
-      // Sort newest first
-      list.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+
+      parseAndAdd(guestRaw);
+      parseAndAdd(masterRaw);
+      parseAndAdd(userRaw);
+
+      final list = map.values.toList()..sort((a, b) => b.timestamp.compareTo(a.timestamp));
       bookmarksNotifier.value = list;
+
+      // Always keep master key and user key in sync
+      final serialized = list.map((b) => b.toJson()).toList();
+      await prefs.setStringList(_masterKey, serialized);
+      if (_currentUserId != 'guest') {
+        await prefs.setStringList(_prefKey, serialized);
+      }
     } catch (e) {
       debugPrint('[AiBookmarkService] Error loading local bookmarks: $e');
     }
   }
 
-  /// Save current list to local storage
+  /// Save current list to local storage across both user and master key
   Future<void> _saveLocalBookmarks(List<AiBookmark> list) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final rawList = list.map((b) => b.toJson()).toList();
+      await prefs.setStringList(_masterKey, rawList);
       await prefs.setStringList(_prefKey, rawList);
     } catch (e) {
       debugPrint('[AiBookmarkService] Error persisting local bookmarks: $e');
@@ -145,7 +175,12 @@ class AiBookmarkService {
 
   /// Sync local bookmarks with Firebase Cloud Firestore REST API
   Future<void> syncFromCloud() async {
-    final user = FirebaseAuth.instance.currentUser;
+    User? user;
+    try {
+      user = FirebaseAuth.instance.currentUser;
+    } catch (_) {
+      user = null;
+    }
     if (user == null) return;
 
     try {
@@ -189,6 +224,19 @@ class AiBookmarkService {
           bookmarksNotifier.value = mergedList;
           await _saveLocalBookmarks(mergedList);
           debugPrint('[AiBookmarkService] Synced ${cloudBookmarks.length} bookmarks from cloud.');
+
+          // Two-way sync: Push any local bookmarks missing from cloud
+          final cloudIds = cloudBookmarks.map((c) => c.id).toSet();
+          for (final b in mergedList) {
+            if (!cloudIds.contains(b.id)) {
+              _syncToCloudAsync(b);
+            }
+          }
+        } else {
+          // Cloud has no documents yet: back up all current local bookmarks to cloud
+          for (final b in bookmarksNotifier.value) {
+            _syncToCloudAsync(b);
+          }
         }
       }
     } catch (e) {
@@ -199,7 +247,12 @@ class AiBookmarkService {
   /// Fire-and-forget sync of single bookmark to Cloud Firestore
   void _syncToCloudAsync(AiBookmark bookmark) {
     Future(() async {
-      final user = FirebaseAuth.instance.currentUser;
+      User? user;
+      try {
+        user = FirebaseAuth.instance.currentUser;
+      } catch (_) {
+        user = null;
+      }
       if (user == null) return;
 
       try {
@@ -230,7 +283,12 @@ class AiBookmarkService {
   /// Fire-and-forget deletion from Cloud Firestore
   void _deleteFromCloudAsync(String id) {
     Future(() async {
-      final user = FirebaseAuth.instance.currentUser;
+      User? user;
+      try {
+        user = FirebaseAuth.instance.currentUser;
+      } catch (_) {
+        user = null;
+      }
       if (user == null) return;
 
       try {

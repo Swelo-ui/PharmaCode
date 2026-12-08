@@ -273,7 +273,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             height: 44,
                             decoration: const BoxDecoration(shape: BoxShape.circle),
                             child: ClipOval(
-                              child: Image.network(_photoUrl, fit: BoxFit.cover),
+                              child: Image.network(
+                                _photoUrl,
+                                fit: BoxFit.cover,
+                                cacheWidth: 132,
+                                cacheHeight: 132,
+                                errorBuilder: (_, _, _) => const Icon(
+                                  Icons.person_rounded,
+                                  color: AppTheme.brandBlue,
+                                  size: 24,
+                                ),
+                              ),
                             ),
                           ),
                           onSelect: () => _setAvatar('google', ctx),
@@ -387,6 +397,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _setAvatar(String key, BuildContext ctx) async {
     await _auth.setUserAvatar(key);
+    if (!mounted) return;
     setState(() => _avatarKey = key);
     widget.onProfileUpdated?.call();
     if (ctx.mounted) Navigator.pop(ctx);
@@ -455,6 +466,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       final prefs = await SharedPreferences.getInstance();
                       await prefs.setInt('user_semester', semNum);
                       await ref.read(authControllerProvider.notifier).updateProfile(semester: semNum);
+                      if (!mounted) return;
                       setState(() => _selectedSemester = semNum);
                       widget.onProfileUpdated?.call();
                       if (ctx.mounted) Navigator.pop(ctx);
@@ -538,6 +550,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               onPressed: () async {
                 final newCol = controller.text.trim();
                 await _auth.setUserCollege(newCol);
+                if (!mounted) return;
                 setState(() => _college = newCol);
                 if (ctx.mounted) Navigator.pop(ctx);
               },
@@ -646,6 +659,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           : null,
                       onTap: () async {
                         await _auth.setUserBatch(b);
+                        if (!mounted) return;
                         setState(() => _batch = b);
                         widget.onProfileUpdated?.call();
                         if (ctx.mounted) Navigator.pop(ctx);
@@ -885,22 +899,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             '📲 *Download Android App on Google Play Store:*\n'
             'https://play.google.com/store/apps/details?id=com.pharmacode.bpharm\n\n'
             '🌐 *Visit Official Website & Web Portal:*\n'
-            'https://pharmacode.vercel.app',
+            'https://pharmacode.in',
         subject: 'PharmaCode — Complete B.Pharm Study Companion',
       ),
     );
   }
 
   void _openWebsite() {
-    openInAppUrl(context, 'https://pharmacode.vercel.app');
+    openInAppUrl(context, 'https://pharmacode.in');
   }
 
   void _openPrivacyPolicy() {
-    openInAppUrl(context, 'https://pharmacode.vercel.app/privacy-policy/');
+    openInAppUrl(context, 'https://pharmacode.in/privacy-policy/');
   }
 
   void _openTerms() {
-    openInAppUrl(context, 'https://pharmacode.vercel.app/terms/');
+    openInAppUrl(context, 'https://pharmacode.in/terms/');
   }
 
   @override
@@ -1064,7 +1078,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             // Footer
             Center(
               child: Text(
-                'PharmaCode v1.0.18 • B.Pharm PCI NEP 2020\nCrafted with ❤️ for Pharmacy Students',
+                'PharmaCode v1.0.55 • B.Pharm PCI NEP 2020\nCrafted with ❤️ for Pharmacy Students',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11, height: 1.5),
               ),
@@ -1686,7 +1700,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 14),
             ),
             subtitle: Text(
-              'pharmacode.vercel.app',
+              'pharmacode.in',
               style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 12),
             ),
             trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppTheme.textMuted),

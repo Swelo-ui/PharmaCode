@@ -5,6 +5,9 @@ import {
   recordAppHeartbeat,
 } from '@/lib/admin-store';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(req: NextRequest) {
   const sessionCookie = req.cookies.get('pharmacode_admin_session')?.value;
   if (!(await verifySessionToken(sessionCookie))) {

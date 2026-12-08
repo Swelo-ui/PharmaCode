@@ -1,7 +1,7 @@
 name: pharmacode_app
 description: "PharmaCode — Complete B.Pharm NEP 2020 Study Companion"
 publish_to: 'none'
-version: 1.0.40+43
+version: 1.0.55+58
 
 environment:
   sdk: ^3.12.2
@@ -45,4 +45,6 @@ flutter:
     - assets/images/ra_preview/
     - assets/images/cro_preview/
     - assets/images/interview_prep_preview/
+    - assets/images/cdm_preview/
+    - assets/images/qa_preview/
     - assets/data/

@@ -43,6 +43,9 @@
 -keep class com.google.firebase.auth.FirebaseUser { *; }
 -keep class com.google.firebase.messaging.FirebaseMessagingService { *; }
 -keep class io.flutter.plugins.firebase.messaging.** { *; }
+-keep class io.flutter.plugins.firebase.auth.** { *; }
+-keep class io.flutter.plugins.firebase.core.** { *; }
+-keep class io.flutter.plugins.googlesignin.** { *; }
 -dontwarn com.google.firebase.**
 
 # ─── Google Play Services & Google Sign-In ────────────────────────────────────
@@ -63,13 +66,22 @@
 -keep class com.android.billingclient.api.** { public *; }
 -keep class io.flutter.plugins.inapppurchase.** { *; }
 
-# ─── Flutter PDFView ──────────────────────────────────────────────────────────
--keep class com.github.barteksc.pdfviewer.** { public *; }
--keep class io.endigo.plugins.pdfviewflutter.** { public *; }
+# ─── Flutter PDFView & PdfiumAndroid JNI ──────────────────────────────────────
+-keep class com.shockwave.** { *; }
+-keep class com.github.barteksc.pdfviewer.** { *; }
+-keep class io.endigo.plugins.pdfviewflutter.** { *; }
 
-# ─── AndroidX, Multidex & Crypto ──────────────────────────────────────────────
+# ─── Gson (used by flutter_local_notifications ScheduledNotificationReceiver) ─
+-keep class com.google.gson.** { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+
+# ─── AndroidX, Multidex & Crypto (Tink for flutter_secure_storage v11+) ───────
 -keep class androidx.multidex.** { *; }
--keep class androidx.security.crypto.** { public *; }
+-keep class androidx.security.crypto.** { *; }
+-keep class com.google.crypto.tink.** { *; }
 -keep class androidx.lifecycle.ProcessLifecycleOwnerInitializer { *; }
 -dontwarn androidx.**
 

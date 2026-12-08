@@ -176,7 +176,7 @@ const BASELINE_NOTIFICATIONS: AdminNotification[] = [
     body: 'Master high-yield SAR shortcuts and key mechanisms in Pharmacology. Boost your preparation now!',
     category: 'exam',
     topic: 'all_students',
-    deepLink: '/notes',
+    deepLink: '/notes/',
     priority: 'urgent',
     timestamp: 'Just now',
     sentAt: Date.now() - 3600000,
@@ -188,7 +188,7 @@ const BASELINE_NOTIFICATIONS: AdminNotification[] = [
     body: 'AI Applications in Pharmaceutical Sciences unit-wise notes & diagrams are now live for free download.',
     category: 'notes',
     topic: 'all_students',
-    deepLink: '/syllabus/semester-6/bp604t-ai-applications-in-pharmaceutical-sciences',
+    deepLink: '/syllabus/semester-6/bp604t-ai-applications-in-pharmaceutical-sciences/',
     priority: 'high',
     timestamp: 'Today',
     sentAt: Date.now() - 86400000,
@@ -200,7 +200,7 @@ const BASELINE_NOTIFICATIONS: AdminNotification[] = [
     body: 'Environmental Sciences & Ethics are credit-bearing theory subjects under NEP 2020. Read Unit 1 notes today.',
     category: 'tips',
     topic: 'all_students',
-    deepLink: '/syllabus',
+    deepLink: '/syllabus/',
     priority: 'normal',
     timestamp: 'Yesterday',
     sentAt: Date.now() - 172800000,
@@ -441,8 +441,17 @@ async function pushCloudStore(data: {
   fcmServerKey?: string;
   entitlements?: UserEntitlement[];
 }): Promise<boolean> {
-  if (data.entitlements && Array.isArray(data.entitlements)) {
-    syncFirebaseRTDB(data.entitlements);
+  const store = getMemoryStore();
+  const payloadData = {
+    pdfs: data.pdfs,
+    notifications: data.notifications,
+    config: data.config ?? store.config,
+    fcmServerKey: data.fcmServerKey ?? store.fcmServerKey,
+    entitlements: data.entitlements ?? store.entitlements,
+  };
+
+  if (payloadData.entitlements && Array.isArray(payloadData.entitlements)) {
+    syncFirebaseRTDB(payloadData.entitlements);
   }
   if (!GITHUB_TOKEN) {
     // Cloud sync requires GITHUB_TOKEN environment variable
@@ -454,7 +463,7 @@ async function pushCloudStore(data: {
       const payload = JSON.stringify({
         files: {
           'pharmacode_store.json': {
-            content: JSON.stringify(data, null, 2),
+            content: JSON.stringify(payloadData, null, 2),
           },
         },
       });
@@ -1024,7 +1033,24 @@ export async function getStoredPdfsAsync(): Promise<AdminPdf[]> {
   const store = getMemoryStore();
   const cloud = await fetchCloudStore();
   if (cloud && Array.isArray(cloud.pdfs)) {
-    store.pdfs = cloud.pdfs.filter((p) => !store.deletedPdfIds.has(p.id) && p.id !== 'pdf-2' && p.id !== 'pdf-3');
+    const filteredCloud = cloud.pdfs.filter(
+      (p) => !store.deletedPdfIds.has(p.id) && p.id !== 'pdf-2' && p.id !== 'pdf-3'
+    );
+    if (filteredCloud.length > 0) {
+      // Preserve baseline guides unless explicitly deleted
+      const byId = new Map<string, AdminPdf>();
+      for (const base of BASELINE_PDFS) {
+        if (!store.deletedPdfIds.has(base.id)) {
+          byId.set(base.id, base);
+        }
+      }
+      for (const remote of filteredCloud) {
+        byId.set(remote.id, remote);
+      }
+      store.pdfs = Array.from(byId.values());
+    } else if (store.pdfs.length === 0) {
+      store.pdfs = BASELINE_PDFS.filter((p) => !store.deletedPdfIds.has(p.id));
+    }
     store.lastCloudSync = Date.now();
   }
   return store.pdfs.filter((p) => !store.deletedPdfIds.has(p.id) && p.id !== 'pdf-2' && p.id !== 'pdf-3');
@@ -1287,6 +1313,15 @@ export function isProductEntitled(userId: string, productId: string, email?: str
     if (normalizedEmail && e.email && e.email.trim().toLowerCase() === normalizedEmail) return true;
     return false;
   });
+}
+
+export async function isProductEntitledAsync(
+  userId: string,
+  productId: string,
+  email?: string
+): Promise<boolean> {
+  const entitlements = await getUserEntitlements(userId, email);
+  return entitlements.some((e) => e.productId === productId && e.status === 'ACTIVE');
 }
 
 export function isPurchaseTokenUsed(purchaseToken: string): boolean {

@@ -49,22 +49,31 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
       } catch (_) {}
     }
 
+    if (!mounted) {
+      _isLoading = false;
+      return;
+    }
+
     _bannerAd = BannerAd(
       adUnitId: AdService.instance.bannerAdUnitId,
       size: targetSize,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (ad) {
-          if (mounted) {
-            setState(() {
-              _isLoaded = true;
-              _isLoading = false;
-            });
+          if (!mounted) {
+            ad.dispose();
+            _bannerAd = null;
+            return;
           }
+          setState(() {
+            _isLoaded = true;
+            _isLoading = false;
+          });
         },
         onAdFailedToLoad: (ad, error) {
           debugPrint('BannerAd failed to load: ${error.message}');
           ad.dispose();
+          _bannerAd = null;
           if (mounted) {
             setState(() {
               _isLoaded = false;
@@ -81,29 +90,35 @@ class _AdBannerWidgetState extends State<AdBannerWidget> {
   @override
   void dispose() {
     _bannerAd?.dispose();
+    _bannerAd = null;
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // 100% Ad-Free for VIP Pass holders
-    if (InAppPurchaseService.instance.isVipUnlocked) {
-      return const SizedBox.shrink();
-    }
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: InAppPurchaseService.instance.unlockedNotifier,
+      builder: (context, _, _) {
+        // 100% Ad-Free for VIP Pass holders (reactive in IndexedStack)
+        if (InAppPurchaseService.instance.isVipUnlocked) {
+          return const SizedBox.shrink();
+        }
 
-    if (!_isLoaded || _bannerAd == null) {
-      return const SizedBox.shrink();
-    }
+        if (!_isLoaded || _bannerAd == null) {
+          return const SizedBox.shrink();
+        }
 
-    return Padding(
-      padding: widget.padding,
-      child: Center(
-        child: SizedBox(
-          width: _bannerAd!.size.width.toDouble(),
-          height: _bannerAd!.size.height.toDouble(),
-          child: AdWidget(ad: _bannerAd!),
-        ),
-      ),
+        return Padding(
+          padding: widget.padding,
+          child: Center(
+            child: SizedBox(
+              width: _bannerAd!.size.width.toDouble(),
+              height: _bannerAd!.size.height.toDouble(),
+              child: AdWidget(ad: _bannerAd!),
+            ),
+          ),
+        );
+      },
     );
   }
 }

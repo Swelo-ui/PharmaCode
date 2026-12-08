@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/notification_service.dart';
 import '../core/services/offline_storage_service.dart';
 import '../core/animations.dart';
+import '../core/constants/api_constants.dart';
 import '../core/in_app_browser.dart';
 import '../core/theme.dart';
 import '../core/tour/guided_tour_model.dart';
@@ -74,7 +75,12 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      NotificationService().startPeriodicSync();
       NotificationService().syncRemoteNotifications();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.detached) {
+      NotificationService().stopPeriodicSync();
     }
   }
 
@@ -170,7 +176,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
   }
 
   void _openWebsite() {
-    openInAppUrl(context, 'https://pharmacode.vercel.app');
+    openInAppUrl(context, ApiConstants.baseUrl);
   }
 
   void _shareApp() {
@@ -185,7 +191,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
             '📲 *Download Android App on Google Play Store:*\n'
             'https://play.google.com/store/apps/details?id=com.pharmacode.bpharm\n\n'
             '🌐 *Visit Official Website & Web Portal:*\n'
-            'https://pharmacode.vercel.app',
+            '${ApiConstants.baseUrl}',
         subject: 'PharmaCode — Complete B.Pharm Study Companion',
       ),
     );
@@ -223,11 +229,12 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
 
     final List<Widget> screens = [
       HomeScreen(
+        isActive: _currentIndex == 0,
         onNavigateToSemester: _navigateToSemester,
         onNavigateToNotes: () => setState(() => _currentIndex = 2),
         onNavigateToBlogs: () => setState(() => _currentIndex = 3),
       ),
-      SyllabusScreen(key: ValueKey<int>(_targetSemester), initialSemester: _targetSemester),
+      SyllabusScreen(initialSemester: _targetSemester),
       const NotesScreen(),
       BlogsScreen(onNavigateToNotes: () => setState(() => _currentIndex = 2)),
       const BookmarksScreen(),
@@ -254,18 +261,9 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
               unreadCount: unreadCount,
             ),
             drawer: _buildDrawer(isLoggedIn: isLoggedIn, user: user, unreadCount: unreadCount),
-            body: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              switchInCurve: Curves.easeOutCubic,
-              switchOutCurve: Curves.easeInCubic,
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: child,
-              ),
-              child: KeyedSubtree(
-                key: ValueKey<int>(_currentIndex),
-                child: screens[_currentIndex],
-              ),
+            body: IndexedStack(
+              index: _currentIndex,
+              children: screens,
             ),
             bottomNavigationBar: _buildBottomNav(),
           ),
@@ -929,7 +927,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
                 ListTile(
                   leading: const Icon(Icons.public_rounded, color: AppTheme.textMuted, size: 22),
                   title: Text('Visit Website', style: GoogleFonts.dmSans(fontWeight: FontWeight.w700, fontSize: 14)),
-                  subtitle: Text('pharmacode.vercel.app', style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11)),
+                  subtitle: Text(ApiConstants.domain, style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11)),
                   onTap: () { Navigator.pop(context); _openWebsite(); },
                 ),
                 ListTile(
@@ -944,7 +942,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
           // Footer
           Container(
             padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 12, top: 12),
-            child: Text('PharmaCode v1.0.18 · PCI NEP 2020',
+            child: Text('PharmaCode v1.0.55 · PCI NEP 2020',
               style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11)),
           ),
         ],

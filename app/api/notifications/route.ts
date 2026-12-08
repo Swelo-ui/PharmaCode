@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { getStoredNotificationsAsync } from '@/lib/admin-store';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET() {
   const notifications = await getStoredNotificationsAsync();
   const res = NextResponse.json({

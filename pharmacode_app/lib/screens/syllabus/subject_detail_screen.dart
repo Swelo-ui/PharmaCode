@@ -6,12 +6,15 @@ import '../../core/ads/ad_service.dart';
 import '../../core/widgets/ad_native_card.dart';
 import '../../core/billing/in_app_purchase_service.dart';
 import '../../core/in_app_browser.dart';
+import '../../core/services/offline_storage_service.dart';
 import '../../core/theme.dart';
 import '../../features/bookmarks/presentation/bookmarks_controller.dart';
 import '../../models/syllabus_models.dart';
 import '../../services/syllabus_service.dart';
 import '../../services/pdf_service.dart';
 import '../ai/pharma_helper_screen.dart';
+import '../notes/offline_downloads_screen.dart';
+import '../notes/secure_pdf_reader_screen.dart';
 import '../../widgets/pharma_mascot_widget.dart';
 
 class SubjectDetailScreen extends ConsumerStatefulWidget {
@@ -24,6 +27,52 @@ class SubjectDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
+  final Set<String> _offlinePdfIds = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshOfflineUnitStatuses();
+    OfflineStorageService.instance.offlineCountNotifier.addListener(_refreshOfflineUnitStatuses);
+  }
+
+  @override
+  void dispose() {
+    OfflineStorageService.instance.offlineCountNotifier.removeListener(_refreshOfflineUnitStatuses);
+    super.dispose();
+  }
+
+  Future<void> _refreshOfflineUnitStatuses() async {
+    final unitPdfs = PdfService.instance.getUnitPdfsForSubject(widget.subject.code);
+    if (unitPdfs.isEmpty) return;
+    final allOfflineIds = await OfflineStorageService.instance.getDownloadedPdfIds();
+    final downloaded = unitPdfs.where((p) => allOfflineIds.contains(p.id)).map((p) => p.id).toSet();
+    if (mounted) {
+      setState(() {
+        _offlinePdfIds
+          ..clear()
+          ..addAll(downloaded);
+      });
+    }
+  }
+
+  void _openUnitSecureReader(AdminPdfItem pdfItem) {
+    final isOffline = _offlinePdfIds.contains(pdfItem.id);
+    void pushReader() {
+      if (!mounted) return;
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => SecurePdfReaderScreen(pdfItem: pdfItem)),
+      ).then((_) => _refreshOfflineUnitStatuses());
+    }
+
+    if (isOffline || InAppPurchaseService.instance.isVipUnlocked) {
+      pushReader();
+    } else {
+      AdService.instance.showInterstitialAd(onDismissed: pushReader);
+    }
+  }
+
   void _toggleBookmark() async {
     final status = await ref.read(bookmarksProvider.notifier).toggleBookmark(widget.subject.code);
     if (mounted) {
@@ -47,7 +96,7 @@ class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
       ShareParams(
         text: '${widget.subject.code}: ${widget.subject.name}\n'
             'PCI B.Pharm NEP 2020 Syllabus · ${widget.subject.credits} Credits · ${widget.subject.units.length} Units\n\n'
-            'Explore on PharmaCode: https://pharmacode.vercel.app/syllabus/',
+            'Explore on PharmaCode: https://pharmacode.in/syllabus/',
         subject: '${widget.subject.code} Syllabus - PharmaCode',
       ),
     );
@@ -69,40 +118,30 @@ class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
     }
   }
 
-  void _openNotes() {
-    int? semNum;
+  int? _findSubjectSemester() {
     for (final sem in SyllabusService().semesters) {
       if (sem.subjects.any((s) => s.code == widget.subject.code)) {
-        semNum = sem.num;
-        break;
+        return sem.num;
       }
     }
+    return null;
+  }
 
-    final adminPdf = PdfService.instance.getPdfForSubject(widget.subject.code);
-    final targetUrl = adminPdf != null
-        ? PdfService.instance.getTrackedDownloadUrl(adminPdf.id)
-        : ((semNum != null && widget.subject.slug.isNotEmpty)
-            ? 'https://pharmacode.vercel.app/syllabus/semester-$semNum/${widget.subject.slug}/'
-            : 'https://pharmacode.vercel.app/notes/');
-
-    _openNotesWithAd(targetUrl);
+  void _openOfflineVault() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const OfflineDownloadsScreen()),
+    ).then((_) => _refreshOfflineUnitStatuses());
   }
 
   void _downloadUnitNotes(SubjectUnit unit) {
-    int? semNum;
-    for (final sem in SyllabusService().semesters) {
-      if (sem.subjects.any((s) => s.code == widget.subject.code)) {
-        semNum = sem.num;
-        break;
-      }
-    }
-
+    final semNum = _findSubjectSemester();
     final adminPdf = PdfService.instance.getPdfForSubject(widget.subject.code, unit: unit.title);
     final targetUrl = adminPdf != null
         ? PdfService.instance.getTrackedDownloadUrl(adminPdf.id)
         : ((semNum != null && widget.subject.slug.isNotEmpty)
-            ? 'https://pharmacode.vercel.app/syllabus/semester-$semNum/${widget.subject.slug}/'
-            : 'https://pharmacode.vercel.app/notes/');
+            ? 'https://pharmacode.in/syllabus/semester-$semNum/${widget.subject.slug}/'
+            : 'https://pharmacode.in/notes/');
 
     _openNotesWithAd(targetUrl);
   }
@@ -360,15 +399,23 @@ class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
                     children: [
                       Expanded(
                         child: ElevatedButton.icon(
-                          onPressed: _openNotes,
-                          icon: const Icon(Icons.download_rounded, size: 15),
+                          onPressed: _openOfflineVault,
+                          icon: Icon(
+                            _offlinePdfIds.isNotEmpty ? Icons.offline_pin_rounded : Icons.folder_open_rounded,
+                            size: 16,
+                          ),
                           label: Text(
-                            'Free Notes',
+                            _offlinePdfIds.isNotEmpty
+                                ? 'Offline (${_offlinePdfIds.length})'
+                                : 'Offline Vault',
                             style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 12.5),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.white,
                             foregroundColor: AppTheme.primaryNavy,
+                            minimumSize: const Size(0, 44),
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
@@ -395,6 +442,7 @@ class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF38BDF8),
                             foregroundColor: const Color(0xFF0F172A),
+                            minimumSize: const Size(0, 44),
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
@@ -511,16 +559,25 @@ class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
                 itemCount: s.units.length,
                 itemBuilder: (context, index) {
                   final unit = s.units[index];
-                  final unitWidget = Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    decoration: BoxDecoration(
+                  final unitPdf = PdfService.instance.getExactUnitPdf(s.code, unit.num, index + 1);
+                  final isOffline = unitPdf != null && _offlinePdfIds.contains(unitPdf.id);
+                  final hasSubjectNotes = PdfService.instance.getUnitPdfsForSubject(s.code).isNotEmpty;
+
+                  final unitWidget = Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Material(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppTheme.borderSoft, width: 1.5),
-                    ),
-                    child: Theme(
-                      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                      child: ExpansionTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: const BorderSide(
+                          color: AppTheme.borderSoft,
+                          width: 1.5,
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Theme(
+                        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                        child: ExpansionTile(
                         initiallyExpanded: index == 0,
                         tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
                         leading: Container(
@@ -561,36 +618,93 @@ class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
                           ),
                         ),
                         subtitle: Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Row(
-                            children: [
-                              if (unit.hours.isNotEmpty) ...[
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFF1F5F9),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: Text(
-                                    unit.hours,
+                          padding: const EdgeInsets.only(top: 5),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (unit.hours.isNotEmpty) ...[
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFF1F5F9),
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child: Text(
+                                        unit.hours,
+                                        style: GoogleFonts.dmSans(
+                                          color: const Color(0xFF475569),
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                  ],
+                                  Text(
+                                    '${unit.topics.length} topics',
                                     style: GoogleFonts.dmSans(
-                                      color: const Color(0xFF475569),
-                                      fontSize: 10.5,
-                                      fontWeight: FontWeight.w700,
+                                      color: AppTheme.textMuted,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                              ],
-                              Text(
-                                '${unit.topics.length} topics',
-                                style: GoogleFonts.dmSans(
-                                  color: AppTheme.textMuted,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                  if (unitPdf != null) ...[
+                                    const SizedBox(width: 6),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                                      decoration: BoxDecoration(
+                                        color: isOffline ? const Color(0xFFF1F5F9) : const Color(0xFFEEF2FF),
+                                        borderRadius: BorderRadius.circular(6),
+                                        border: Border.all(
+                                          color: isOffline ? const Color(0xFFCBD5E1) : AppTheme.borderSoft,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            isOffline ? Icons.offline_pin_rounded : Icons.picture_as_pdf_rounded,
+                                            size: 11,
+                                            color: isOffline ? AppTheme.brandGreen : AppTheme.primaryNavy,
+                                          ),
+                                          const SizedBox(width: 3),
+                                          Text(
+                                            isOffline ? 'Offline · ${unitPdf.pages}p' : 'PDF · ${unitPdf.pages}p',
+                                            style: GoogleFonts.dmSans(
+                                              color: AppTheme.primaryNavy,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ] else if (hasSubjectNotes) ...[
+                                    const SizedBox(width: 6),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFFFBEB),
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child: Text(
+                                        'Uploading Soon',
+                                        style: GoogleFonts.dmSans(
+                                          color: const Color(0xFFD97706),
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ],
                               ),
-                            ],
+                            ),
                           ),
                         ),
                         childrenPadding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -602,62 +716,127 @@ class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
                             children: unit.topics.map(_buildTopicItem).toList(),
                           ),
                           const SizedBox(height: 12),
-                          Row(
-                            children: [
-                              Expanded(
-                                flex: 3,
-                                child: ElevatedButton.icon(
-                                  onPressed: () => _downloadUnitNotes(unit),
-                                  icon: const Icon(Icons.download_rounded, size: 16),
-                                  label: Text(
-                                    'Download Unit Notes',
-                                    style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 11.5),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFF2563EB),
-                                    foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                    elevation: 0,
+                          if (unitPdf != null)
+                            Row(
+                              children: [
+                                Expanded(
+                                  flex: 3,
+                                  child: ElevatedButton.icon(
+                                    onPressed: () => _openUnitSecureReader(unitPdf),
+                                    icon: Icon(
+                                      isOffline ? Icons.offline_pin_rounded : Icons.menu_book_rounded,
+                                      size: 16,
+                                    ),
+                                    label: Text(
+                                      isOffline ? 'Read Offline' : 'Read Unit PDF',
+                                      style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 12),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppTheme.primaryNavy,
+                                      foregroundColor: Colors.white,
+                                      minimumSize: const Size(0, 44),
+                                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                      elevation: 0,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                flex: 2,
-                                child: OutlinedButton.icon(
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => PharmaHelperScreen(
-                                          attachedSubject: widget.subject,
-                                          initialPrompt: 'Explain Unit ${unit.num}: ${unit.title} in detail with important 5-mark and 10-mark exam questions.',
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  flex: 2,
+                                  child: OutlinedButton.icon(
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => PharmaHelperScreen(
+                                            attachedSubject: widget.subject,
+                                            initialPrompt: 'Explain Unit ${unit.num}: ${unit.title} in detail with important 5-mark and 10-mark exam questions.',
+                                          ),
                                         ),
-                                      ),
-                                    );
-                                  },
-                                  icon: const PharmaMascotWidget(size: 16, showBadge: false),
-                                  label: Text(
-                                    'AI Tutor',
-                                    style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 11.5),
-                                  ),
-                                  style: OutlinedButton.styleFrom(
-                                    foregroundColor: const Color(0xFF2563EB),
-                                    side: const BorderSide(color: Color(0xFFBFDBFE)),
-                                    padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                      );
+                                    },
+                                    icon: const PharmaMascotWidget(size: 16, showBadge: false),
+                                    label: Text(
+                                      'AI Tutor',
+                                      style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 12),
+                                    ),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: AppTheme.brandBlue,
+                                      side: const BorderSide(color: AppTheme.borderSoft, width: 1.5),
+                                      minimumSize: const Size(0, 44),
+                                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
+                              ],
+                            )
+                          else
+                            Row(
+                              children: [
+                                Expanded(
+                                  flex: 3,
+                                  child: ElevatedButton.icon(
+                                    onPressed: () => _downloadUnitNotes(unit),
+                                    icon: Icon(
+                                      hasSubjectNotes ? Icons.schedule_rounded : Icons.download_rounded,
+                                      size: 16,
+                                    ),
+                                    label: Text(
+                                      hasSubjectNotes ? 'Unit Notes Soon' : 'Download Unit Notes',
+                                      style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 11.5),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: hasSubjectNotes ? const Color(0xFF64748B) : const Color(0xFF2563EB),
+                                      foregroundColor: Colors.white,
+                                      minimumSize: const Size(0, 44),
+                                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                      elevation: 0,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  flex: 2,
+                                  child: OutlinedButton.icon(
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => PharmaHelperScreen(
+                                            attachedSubject: widget.subject,
+                                            initialPrompt: 'Explain Unit ${unit.num}: ${unit.title} in detail with important 5-mark and 10-mark exam questions.',
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    icon: const PharmaMascotWidget(size: 16, showBadge: false),
+                                    label: Text(
+                                      'AI Tutor',
+                                      style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 11.5),
+                                    ),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: const Color(0xFF2563EB),
+                                      side: const BorderSide(color: Color(0xFFBFDBFE)),
+                                      minimumSize: const Size(0, 44),
+                                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                         ],
                       ),
                     ),
-                  );
+                  ),
+                );
 
                   if (index == 1) {
                     return Column(

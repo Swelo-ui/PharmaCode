@@ -26,7 +26,11 @@ class CareerHeroBanner extends StatelessWidget {
       Navigator.push(context, MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'cro')));
       return;
     }
-    if (lower.contains('interview') || lower.contains('qa') || lower.contains('qc') || lower.contains('production') || lower.contains('prep')) {
+    if (lower.contains('qms') || (lower.contains('qa') && !lower.contains('interview'))) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'qa')));
+      return;
+    }
+    if (lower.contains('interview') || lower.contains('production') || lower.contains('prep') || lower.contains('qc')) {
       Navigator.push(context, MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'interview')));
       return;
     }

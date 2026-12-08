@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
+import 'constants/api_constants.dart';
 
 // ─── SHARED CONSTANTS ────────────────────────────────────────────────────────
 const String _kChannelId = 'pharmacode_alerts_v2';
@@ -184,7 +185,8 @@ class NotificationService {
 
   bool _isInitialized = false;
   bool _hasInitialSynced = false;
-  Completer<void>? _initCompleter;
+  DateTime? _lastSyncAt;
+  Future<void>? _initFuture;
   String? _fcmToken;
   final List<AppNotification> _notificationsHistory = [];
   final Set<String> _alertedNotifIds = {};
@@ -216,21 +218,17 @@ class NotificationService {
 
   void _updateUnreadCount() => _notifyListeners();
 
-  Future<void> ensureInitialized() async {
-    if (_isInitialized) return;
-    if (_initCompleter != null) {
-      await _initCompleter!.future;
-      return;
-    }
-    _initCompleter = Completer<void>();
-    await initialize();
-    if (!_initCompleter!.isCompleted) {
-      _initCompleter!.complete();
-    }
+  Future<void> ensureInitialized() {
+    if (_isInitialized) return Future.value();
+    return initialize();
   }
 
-  Future<void> initialize() async {
-    if (_isInitialized) return;
+  Future<void> initialize() {
+    if (_isInitialized) return Future.value();
+    return _initFuture ??= _performInitialize();
+  }
+
+  Future<void> _performInitialize() async {
 
     const AndroidInitializationSettings androidSettings =
         AndroidInitializationSettings('@mipmap/ic_notification');
@@ -296,6 +294,7 @@ class NotificationService {
       unawaited(scheduleRecurringStudyNotifications());
     } catch (e) {
       debugPrint('Notification initialization error: $e');
+      _initFuture = null;
     }
   }
 
@@ -357,40 +356,54 @@ class NotificationService {
 
   void startPeriodicSync() {
     _pollingTimer?.cancel();
-    // Poll every 15 seconds while app is in foreground/memory for instant alert broadcast
-    _pollingTimer = Timer.periodic(const Duration(seconds: 15), (_) {
+    // Poll every 5 minutes only while app is active in foreground (FCM handles instant pushes)
+    _pollingTimer = Timer.periodic(const Duration(minutes: 5), (_) {
       syncRemoteNotifications();
     });
   }
 
   void stopPeriodicSync() {
     _pollingTimer?.cancel();
+    _pollingTimer = null;
   }
 
   /// Syncs notifications broadcast from Admin Panel and records active user heartbeat
-  Future<void> syncRemoteNotifications() async {
+  Future<void> syncRemoteNotifications({bool force = false}) async {
     await ensureInitialized();
+    final now = DateTime.now();
+    if (!force &&
+        _lastSyncAt != null &&
+        now.difference(_lastSyncAt!) < const Duration(seconds: 90)) {
+      return;
+    }
+    _lastSyncAt = now;
+
     try {
       final prefs = await SharedPreferences.getInstance();
 
-      // 1. Send anonymous heartbeat for active users count
+      // 1. Send anonymous heartbeat for active users count (safely caught so timeout never crashes)
       try {
         var deviceId = prefs.getString('device_unique_id');
         if (deviceId == null) {
-          deviceId = 'apk_${DateTime.now().millisecondsSinceEpoch}_${(1000 + (DateTime.now().microsecond % 9000))}';
+          deviceId = 'apk_${now.millisecondsSinceEpoch}_${(1000 + (now.microsecond % 9000))}';
           await prefs.setString('device_unique_id', deviceId);
         }
 
-        final heartbeatUri = Uri.parse('https://pharmacode.vercel.app/api/admin/analytics');
-        unawaited(http.post(
-          heartbeatUri,
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({'platform': 'Android App', 'deviceId': deviceId}),
-        ).timeout(const Duration(seconds: 4)));
+        final heartbeatUri = Uri.parse(ApiConstants.analyticsUrl);
+        unawaited(
+          http
+              .post(
+                heartbeatUri,
+                headers: {'Content-Type': 'application/json'},
+                body: jsonEncode({'platform': 'Android App', 'deviceId': deviceId}),
+              )
+              .timeout(const Duration(seconds: 4))
+              .catchError((_) => http.Response('', 408)),
+        );
       } catch (_) {}
 
       // 2. Fetch remote notifications feed from Admin Panel with cache-buster
-      final feedUri = Uri.parse('https://pharmacode.vercel.app/api/notifications/?t=${DateTime.now().millisecondsSinceEpoch}');
+      final feedUri = Uri.parse('${ApiConstants.notificationsUrl}?t=${now.millisecondsSinceEpoch}');
       final res = await http.get(feedUri).timeout(const Duration(seconds: 6));
       if (res.statusCode == 200) {
         final Map<String, dynamic> data = jsonDecode(res.body);

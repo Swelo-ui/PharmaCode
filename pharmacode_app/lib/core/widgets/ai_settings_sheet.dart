@@ -84,7 +84,10 @@ class _AiSettingsSheetState extends State<AiSettingsSheet> {
           left: 20,
           right: 20,
           top: 18,
-          bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+          bottom: (MediaQuery.of(context).viewInsets.bottom > MediaQuery.of(context).viewPadding.bottom
+                  ? MediaQuery.of(context).viewInsets.bottom
+                  : MediaQuery.of(context).viewPadding.bottom) +
+              24,
         ),
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),

@@ -41,11 +41,22 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       widget.guideType.toLowerCase() == 'interview' ||
       widget.guideType.toLowerCase() == 'pharma_interview' ||
       widget.guideType.toLowerCase() == 'prep_kit';
+  bool get _isCdm =>
+      widget.guideType.toLowerCase() == 'cdm' ||
+      widget.guideType.toLowerCase() == 'clinical_data_management' ||
+      widget.guideType.toLowerCase() == 'data_management';
+  bool get _isQa =>
+      widget.guideType.toLowerCase() == 'qa' ||
+      widget.guideType.toLowerCase() == 'qms' ||
+      widget.guideType.toLowerCase() == 'qa_qms' ||
+      widget.guideType.toLowerCase() == 'quality_assurance';
 
   String get _productId {
     if (_isPv) return PlayProducts.guidePvInterview;
     if (_isCro) return '';
     if (_isInterview) return PlayProducts.guidePharmaInterview;
+    if (_isCdm) return PlayProducts.guideCdmManual;
+    if (_isQa) return PlayProducts.guideQaQmsMastery;
     return PlayProducts.guideRaDossier;
   }
 
@@ -68,6 +79,28 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
             p.id == 'pdf-pharma-interview-guide' ||
             p.id == 'pdf-interview-prep-guide',
         orElse: () => _defaultInterviewItem,
+      );
+    }
+
+    if (_isCdm) {
+      return all.firstWhere(
+        (p) =>
+            p.playProductId == _productId ||
+            p.playProductId == PlayProducts.guideCdmManualAlias ||
+            p.id == 'pdf-cdm-guide' ||
+            p.id == 'pdf-cdm-manual',
+        orElse: () => _defaultCdmItem,
+      );
+    }
+
+    if (_isQa) {
+      return all.firstWhere(
+        (p) =>
+            p.playProductId == _productId ||
+            p.playProductId == PlayProducts.guideQaQmsMasteryAlias ||
+            p.id == 'pdf-qa-qms-guide' ||
+            p.id == 'pdf-qa-qms-mastery-kit',
+        orElse: () => _defaultQaItem,
       );
     }
 
@@ -158,42 +191,179 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       'title': 'Official Cover — QA | QC | Production',
       'tag': 'Cover',
       'desc': 'PharmaCode Interview Series: The complete interview handbook for B.Pharm freshers.',
-      'asset': 'assets/images/interview_prep_preview/preview-01.png',
+      'asset': 'assets/images/interview_prep_preview/preview-01.webp',
       'url': '',
     },
     {
       'title': 'Contents & 11-Section Roadmap',
       'tag': 'Table of Contents',
       'desc': '11-section structured curriculum with page numbers and topic flow.',
-      'asset': 'assets/images/interview_prep_preview/preview-02.png',
+      'asset': 'assets/images/interview_prep_preview/preview-02.webp',
       'url': '',
     },
     {
       'title': 'Production — Granulation Flow Diagrams',
       'tag': 'Section 03',
       'desc': 'Wet, dry and direct-compression granulation flow diagrams and critical process parameters.',
-      'asset': 'assets/images/interview_prep_preview/preview-03.png',
+      'asset': 'assets/images/interview_prep_preview/preview-03.webp',
       'url': '',
     },
     {
       'title': 'QA — OOS Investigation & Change Control',
       'tag': 'Section 04',
       'desc': 'Phase 1 & Phase 2 Out of Specification investigation workflow and change control process.',
-      'asset': 'assets/images/interview_prep_preview/preview-04.png',
+      'asset': 'assets/images/interview_prep_preview/preview-04.webp',
       'url': '',
     },
     {
       'title': 'QC — Dissolution Test & Q-Value Criteria',
       'tag': 'Section 05',
       'desc': 'Dissolution apparatus table (USP 1-7), calibration and Stage S1, S2, S3 acceptance criteria.',
-      'asset': 'assets/images/interview_prep_preview/preview-05.png',
+      'asset': 'assets/images/interview_prep_preview/preview-05.webp',
       'url': '',
     },
     {
       'title': 'Scenario Answers — Step-by-Step Problem Solving',
       'tag': 'Section 06',
       'desc': 'Model answers to real plant situations: batch failure, contamination and low yield.',
-      'asset': 'assets/images/interview_prep_preview/preview-06.png',
+      'asset': 'assets/images/interview_prep_preview/preview-06.webp',
+      'url': '',
+    },
+  ];
+
+  static final AdminPdfItem _defaultCdmItem = AdminPdfItem(
+    id: 'pdf-cdm-guide',
+    title: 'Clinical Data Management (CDM) Training Manual (2026 Edition)',
+    subjectCode: 'CDM-OPS',
+    subjectName: 'Clinical Data Management & Research',
+    semester: 8,
+    unit: '13 Chapters & 4 Appendices · 36 Pages',
+    category: 'Career Kit',
+    url: SecureDocResolver.resolveSecureUrl('pdf-cdm-guide'),
+    fileSize: '1.7 MB',
+    pages: 36,
+    downloadsCount: 120,
+    isPremium: true,
+    playProductId: PlayProducts.guideCdmManual,
+    priceRupees: 149,
+    previewPages: 7,
+    description:
+        'Practitioner-to-leadership guide to CDM in clinical research: DMP, eCRF, CDISC standards (CDASH/SDTM/ADaM), edit checks, query lifecycle, SAE reconciliation, MedDRA/WHO-DD coding, and database lock.',
+  );
+
+  static final List<Map<String, String>> _cdmPreviews = [
+    {
+      'title': 'Official Cover — CDM Training Manual',
+      'tag': 'Cover',
+      'desc': 'PharmaCode Corporate Training Series: Practitioner-to-leadership guide to Clinical Data Management.',
+      'asset': 'assets/images/cdm_preview/cdm-01.webp',
+      'url': '',
+    },
+    {
+      'title': 'Manual Contents & 13-Chapter Roadmap',
+      'tag': 'Contents',
+      'desc': 'Complete syllabus roadmap across 13 core chapters and Appendices A-D.',
+      'asset': 'assets/images/cdm_preview/cdm-02.webp',
+      'url': '',
+    },
+    {
+      'title': 'Abbreviations & Shortforms Quick Reference',
+      'tag': 'Reference',
+      'desc': 'Essential CDM shorthand: CDASH, SDTM, ADaM, DBL, eCRF, QTL, SAE, and MedDRA.',
+      'asset': 'assets/images/cdm_preview/cdm-03.webp',
+      'url': '',
+    },
+    {
+      'title': 'Chapter 01 — Foundations of CDM',
+      'tag': 'Chapter 01',
+      'desc': 'Core definitions, data quality as a regulatory requirement & end-to-end CDM lifecycle.',
+      'asset': 'assets/images/cdm_preview/cdm-04.webp',
+      'url': '',
+    },
+    {
+      'title': 'Chapter 13 — Quality, Audits & Inspections',
+      'tag': 'Chapter 13',
+      'desc': 'CDM Quality Management System (QMS), sponsor audits and common regulatory findings.',
+      'asset': 'assets/images/cdm_preview/cdm-05.webp',
+      'url': '',
+    },
+    {
+      'title': 'Appendix A — CDM Roles & RACI Matrix',
+      'tag': 'Appendix A',
+      'desc': 'RACI ownership matrix across Data Associates, Lead DM, Biostat, Safety, CRA & PI.',
+      'asset': 'assets/images/cdm_preview/cdm-06.webp',
+      'url': '',
+    },
+    {
+      'title': 'Appendix B — Glossary of Key Terms (A-Z)',
+      'tag': 'Appendix B',
+      'desc': 'Plain-English industry explanations of vital clinical data management concepts.',
+      'asset': 'assets/images/cdm_preview/cdm-07.webp',
+      'url': '',
+    },
+  ];
+
+  static final AdminPdfItem _defaultQaItem = AdminPdfItem(
+    id: 'pdf-qa-qms-guide',
+    title: 'Pharma Quality Assurance & QMS Mastery Kit',
+    subjectCode: 'QA-QMS',
+    subjectName: 'Quality Assurance, IPQA & QMS Playbook',
+    semester: 6,
+    unit: '14 Chapters · 8 Technical Visuals · 5 Forms · 55 Pages',
+    category: 'Career Kit',
+    url: SecureDocResolver.resolveSecureUrl('pdf-qa-qms-guide'),
+    fileSize: '3.4 MB',
+    pages: 55,
+    downloadsCount: 180,
+    isPremium: true,
+    playProductId: PlayProducts.guideQaQmsMastery,
+    priceRupees: 199,
+    previewPages: 6,
+    description:
+        'Industrial QA, IPQA & QMS Playbook: Deviations, CAPA, OOS/OOT, Change Control, ALCOA+, Revised Schedule M & Top 30 Technical Interview Q&A (Included in ₹499 VIP Pass).',
+  );
+
+  static final List<Map<String, String>> _qaPreviews = [
+    {
+      'title': 'Official Cover — QA & QMS Mastery Kit',
+      'tag': 'Cover · Page 1',
+      'desc': 'Industrial QA, IPQA & QMS Playbook: Complete practical guide to pharmaceutical quality systems.',
+      'asset': 'assets/images/qa_preview/qa-01.webp',
+      'url': '',
+    },
+    {
+      'title': 'Complete 14-Chapter Index & Visual Roadmap',
+      'tag': 'Contents · Page 3',
+      'desc': '14 chapters, 8 technical visuals, 5 sample forms & checklists, and top 30 technical interview Q&A.',
+      'asset': 'assets/images/qa_preview/qa-02.webp',
+      'url': '',
+    },
+    {
+      'title': 'Plant Structure & Hierarchy Case Study',
+      'tag': 'Chapter 1 · Page 6',
+      'desc': 'Plant departments, reporting hierarchy, and independent QA authority when line clearance fails.',
+      'asset': 'assets/images/qa_preview/qa-03.webp',
+      'url': '',
+    },
+    {
+      'title': 'Industrial CAPA Form & Root Cause Analysis',
+      'tag': 'Chapter 5 · Page 19',
+      'desc': 'Real plant CAPA record template with Fishbone 6M & 5-Why root cause analysis framework.',
+      'asset': 'assets/images/qa_preview/qa-04.webp',
+      'url': '',
+    },
+    {
+      'title': 'Master OOS Investigation Decision Tree',
+      'tag': 'Chapter 7 · Page 27',
+      'desc': 'FDA May 2022 compliant Phase I laboratory vs Phase II manufacturing investigation workflow.',
+      'asset': 'assets/images/qa_preview/qa-05.webp',
+      'url': '',
+    },
+    {
+      'title': 'Top 30 Technical QA/QC Interview Q&A',
+      'tag': 'Chapter 13 · Page 47',
+      'desc': 'Real plant questions with Definition, Practical Explanation, Plant Example & Interview Keywords.',
+      'asset': 'assets/images/qa_preview/qa-06.webp',
       'url': '',
     },
   ];
@@ -204,42 +374,42 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       'title': 'Official Cover & Overview',
       'tag': 'Cover',
       'desc': 'PharmaCode Learning Series: From Dossier to Drug Approval, Simplified.',
-      'asset': 'assets/images/ra_preview/ra-01.png',
+      'asset': 'assets/images/ra_preview/ra-01.webp',
       'url': 'https://res.cloudinary.com/dhf7udqhi/image/upload/v1788238873/48909edc-90b9-4e4f-ae81-64c3dd81a507.png',
     },
     {
       'title': 'Contents & Curriculum',
       'tag': 'Curriculum',
       'desc': 'Complete 20-section roadmap, 9 regulatory body corrections & study guide.',
-      'asset': 'assets/images/ra_preview/ra-02.png',
+      'asset': 'assets/images/ra_preview/ra-02.webp',
       'url': 'https://res.cloudinary.com/dhf7udqhi/image/upload/v1788238888/70da3ac5-beb7-47d2-b2e9-1c8620faeab1.png',
     },
     {
       'title': 'What Is Regulatory Affairs?',
       'tag': 'Section 01',
       'desc': 'Core definition, RA vs QA vs PV comparison & role inside pharma.',
-      'asset': 'assets/images/ra_preview/ra-03.png',
+      'asset': 'assets/images/ra_preview/ra-03.webp',
       'url': 'https://res.cloudinary.com/dhf7udqhi/image/upload/v1788239051/df5f1141-d700-4a9e-b96a-05a43b7b51c2.png',
     },
     {
       'title': 'Regulatory Bodies of the World',
       'tag': 'Section 03',
       'desc': 'Country-wise list (FDA, EMA, MHRA, CDSCO) & updated agency names.',
-      'asset': 'assets/images/ra_preview/ra-04.png',
+      'asset': 'assets/images/ra_preview/ra-04.webp',
       'url': 'https://res.cloudinary.com/dhf7udqhi/image/upload/v1788238979/4dd3e64a-5c50-481e-9fcb-2a97ebd08cb2.png',
     },
     {
       'title': 'The CTD Triangle & Modules 1–5',
       'tag': 'Section 08',
       'desc': 'Visual dossier hierarchy, Module 1 regional admin vs Modules 2–5 scientific data.',
-      'asset': 'assets/images/ra_preview/ra-05.png',
+      'asset': 'assets/images/ra_preview/ra-05.webp',
       'url': 'https://res.cloudinary.com/dhf7udqhi/image/upload/v1788239079/3716fc61-19db-4892-9db5-2d7a1a27b1e1.png',
     },
     {
       'title': '10 Real RA Interview Questions',
       'tag': 'Section 17',
       'desc': 'Model answers for freshers: NDA vs MAA, CTD in 30s, eCTD & DMF.',
-      'asset': 'assets/images/ra_preview/ra-06.png',
+      'asset': 'assets/images/ra_preview/ra-06.webp',
       'url': 'https://res.cloudinary.com/dhf7udqhi/image/upload/v1788239152/a98654b1-c24e-4365-b4cc-3c3c58059fb7.png',
     },
   ];
@@ -249,57 +419,57 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       'title': 'Cover & Positioning',
       'tag': 'Page 1',
       'desc': 'Official PharmaCode guide positioning for B.Pharm freshers.',
-      'asset': 'assets/images/pv_preview/demo-01.png',
-      'url': 'https://pharmacode.vercel.app/blog/pv-kit/demo-01.png',
+      'asset': 'assets/images/pv_preview/demo-01.webp',
+      'url': 'https://pharmacode.in/blog/pv-kit/demo-01.png',
     },
     {
       'title': '15-Chapter Table of Contents',
       'tag': 'Pages 2-3',
       'desc': 'Structured sequence from PV basics to advanced Q&A.',
-      'asset': 'assets/images/pv_preview/demo-02.png',
-      'url': 'https://pharmacode.vercel.app/blog/pv-kit/demo-02.png',
+      'asset': 'assets/images/pv_preview/demo-02.webp',
+      'url': 'https://pharmacode.in/blog/pv-kit/demo-02.png',
     },
     {
       'title': 'How to Use the Kit',
       'tag': 'Page 4',
       'desc': 'Maximizing your preparation strategy for MNC interviews.',
-      'asset': 'assets/images/pv_preview/demo-03.png',
-      'url': 'https://pharmacode.vercel.app/blog/pv-kit/demo-03.png',
+      'asset': 'assets/images/pv_preview/demo-03.webp',
+      'url': 'https://pharmacode.in/blog/pv-kit/demo-03.png',
     },
     {
       'title': 'Chapter 01 — PV Foundations',
       'tag': 'Pages 5-7',
       'desc': 'Core terminology, definitions, Thalidomide tragedy & evolution.',
-      'asset': 'assets/images/pv_preview/demo-04.png',
-      'url': 'https://pharmacode.vercel.app/blog/pv-kit/demo-04.png',
+      'asset': 'assets/images/pv_preview/demo-04.webp',
+      'url': 'https://pharmacode.in/blog/pv-kit/demo-04.png',
     },
     {
       'title': 'MedDRA & Signal Detection',
       'tag': 'Pages 8-11',
       'desc': '5-tier hierarchy, coding conventions & signal management.',
-      'asset': 'assets/images/pv_preview/demo-05.png',
-      'url': 'https://pharmacode.vercel.app/blog/pv-kit/demo-05.png',
+      'asset': 'assets/images/pv_preview/demo-05.webp',
+      'url': 'https://pharmacode.in/blog/pv-kit/demo-05.png',
     },
     {
       'title': 'ICSR & Case Processing',
       'tag': 'Pages 12-15',
       'desc': 'End-to-end flowchart from case receipt to regulatory submission.',
-      'asset': 'assets/images/pv_preview/demo-06.png',
-      'url': 'https://pharmacode.vercel.app/blog/pv-kit/demo-06.png',
+      'asset': 'assets/images/pv_preview/demo-06.webp',
+      'url': 'https://pharmacode.in/blog/pv-kit/demo-06.png',
     },
     {
       'title': 'Causality Assessment WHO-UMC',
       'tag': 'Pages 16-19',
       'desc': 'WHO-UMC criteria, Naranjo scoring & decision matrix.',
-      'asset': 'assets/images/pv_preview/demo-07.png',
-      'url': 'https://pharmacode.vercel.app/blog/pv-kit/demo-07.png',
+      'asset': 'assets/images/pv_preview/demo-07.webp',
+      'url': 'https://pharmacode.in/blog/pv-kit/demo-07.png',
     },
     {
       'title': 'Interview Questions Solved',
       'tag': 'Pages 20-25',
       'desc': 'High-yield technical and HR interview questions answered.',
-      'asset': 'assets/images/pv_preview/demo-08.png',
-      'url': 'https://pharmacode.vercel.app/blog/pv-kit/demo-08.png',
+      'asset': 'assets/images/pv_preview/demo-08.webp',
+      'url': 'https://pharmacode.in/blog/pv-kit/demo-08.png',
     },
   ];
 
@@ -308,35 +478,35 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       'title': 'Official Cover & 2026 Edition',
       'tag': 'Cover',
       'desc': "A Fresher's Field Guide to Contract Research Organizations & Clinical Trial Operations (ICH E6(R3)-aligned).",
-      'asset': 'assets/images/cro_preview/cro-01.png',
+      'asset': 'assets/images/cro_preview/cro-01.webp',
       'url': '',
     },
     {
       'title': 'Table of Contents & Structure',
       'tag': 'Page 1',
       'desc': '15 structured chapters: What is a CRO, Anatomy, BD & Trial Lifecycle Roadmap.',
-      'asset': 'assets/images/cro_preview/cro-02.png',
+      'asset': 'assets/images/cro_preview/cro-02.webp',
       'url': '',
     },
     {
       'title': 'Definition & 4 Types of CROs',
       'tag': 'Page 6',
       'desc': 'Full-Service CRO, Functional Service Provider (FSP), Boutique & Virtual CRO comparison.',
-      'asset': 'assets/images/cro_preview/cro-03.png',
+      'asset': 'assets/images/cro_preview/cro-03.webp',
       'url': '',
     },
     {
       'title': 'The Clinical Trial Journey',
       'tag': 'Page 12',
       'desc': 'Phases I-IV breakdown, study lifecycle from protocol design to closeout & key terms.',
-      'asset': 'assets/images/cro_preview/cro-04.png',
+      'asset': 'assets/images/cro_preview/cro-04.webp',
       'url': '',
     },
     {
       'title': 'Glossary of CRO Abbreviations',
       'tag': 'Page 36',
       'desc': 'Essential shorthand used in SOPs: CRA, CRF, ALCOA+, CTMS, MedDRA, and SAE.',
-      'asset': 'assets/images/cro_preview/cro-05.png',
+      'asset': 'assets/images/cro_preview/cro-05.webp',
       'url': '',
     },
   ];
@@ -347,6 +517,7 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
     if (_isCro) {
       AdService.instance.showInterstitialAd(
         onDismissed: () {
+          if (!mounted) return;
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -390,19 +561,27 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
 
   void _shareGuide() {
     final url = _isPv
-        ? 'https://pharmacode.vercel.app/blog/pharmacovigilance-interview-preparation-kit/'
+        ? 'https://pharmacode.in/blog/pharmacovigilance-interview-preparation-kit/'
         : _isCro
-            ? 'https://pharmacode.vercel.app/career/'
+            ? 'https://pharmacode.in/career/'
             : _isInterview
-                ? 'https://pharmacode.vercel.app/blog/pharma-interview-preparation-kit/'
-                : 'https://pharmacode.vercel.app/blog/regulatory-affairs-complete-guide/';
+                ? 'https://pharmacode.in/blog/pharma-interview-preparation-kit/'
+                : _isCdm
+                    ? 'https://pharmacode.in/blog/clinical-data-management-guide/'
+                    : _isQa
+                        ? 'https://pharmacode.in/blog/qa-qms-mastery-kit/'
+                        : 'https://pharmacode.in/blog/regulatory-affairs-complete-guide/';
     final title = _isPv
         ? 'Pharmacovigilance Complete Guide & Interview Preparation Kit'
         : _isCro
             ? 'CRO Operations Manual – PharmaCode (2026 Edition)'
             : _isInterview
                 ? 'Pharma Interview Complete Preparation Kit (QA | QC | Production)'
-                : 'Regulatory Affairs (RA) Complete Guide — From Dossier to Drug Approval';
+                : _isCdm
+                    ? 'Clinical Data Management (CDM) Training Manual (2026 Edition)'
+                    : _isQa
+                        ? 'Pharma Quality Assurance & QMS Mastery Kit (Industrial QA, IPQA & QMS Playbook)'
+                        : 'Regulatory Affairs (RA) Complete Guide — From Dossier to Drug Approval';
 
     SharePlus.instance.share(
       ShareParams(
@@ -425,14 +604,22 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                 ? const Color(0xFF059669)
                 : _isInterview
                     ? const Color(0xFF7C3AED)
-                    : const Color(0xFF2563EB);
+                    : _isCdm
+                        ? const Color(0xFF0D9488)
+                        : _isQa
+                            ? const Color(0xFFEA580C)
+                            : const Color(0xFF2563EB);
         final gradientColors = _isPv
             ? [const Color(0xFF991B1B), const Color(0xFFDC2626)]
             : _isCro
                 ? [const Color(0xFF065F46), const Color(0xFF059669)]
                 : _isInterview
                     ? [const Color(0xFF4C1D95), const Color(0xFF7C3AED)]
-                    : [const Color(0xFF1E3A8A), const Color(0xFF2563EB)];
+                    : _isCdm
+                        ? [const Color(0xFF042F2E), const Color(0xFF0F766E), const Color(0xFF0D9488)]
+                        : _isQa
+                            ? [const Color(0xFF7C2D12), const Color(0xFFC2410C), const Color(0xFFEA580C)]
+                            : [const Color(0xFF1E3A8A), const Color(0xFF2563EB)];
 
         return Scaffold(
           backgroundColor: AppTheme.background,
@@ -444,7 +631,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                       ? 'CRO Operations Manual'
                       : _isInterview
                           ? 'Pharma Interview Prep Kit'
-                          : 'RA Complete Guide',
+                          : _isCdm
+                              ? 'CDM Training Manual'
+                              : _isQa
+                                  ? 'QA & QMS Mastery Kit'
+                                  : 'RA Complete Guide',
               style: GoogleFonts.dmSans(
                 color: AppTheme.primaryNavy,
                 fontWeight: FontWeight.w900,
@@ -461,7 +652,7 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
           ),
           bottomNavigationBar: _buildStickyBottomBar(isUnlocked, primaryColor),
           body: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
+            physics: kSmoothScrollPhysics,
             padding: const EdgeInsets.only(bottom: 30),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -543,7 +734,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                             ? 'CRO OPERATIONS MANUAL'
                             : _isInterview
                                 ? 'INTERVIEW PREP & CAREER KIT'
-                                : 'COMPLETE DOSSIER & REGULATORY KIT',
+                                : _isCdm
+                                    ? 'CDM TRAINING MANUAL & WORKFLOW'
+                                    : _isQa
+                                        ? 'INDUSTRIAL QA, IPQA & QMS PLAYBOOK'
+                                        : 'COMPLETE DOSSIER & REGULATORY KIT',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.dmSans(
@@ -589,7 +784,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     ? 'CRO Operations Manual (2026 Edition)'
                     : _isInterview
                         ? 'Pharma Interview Complete Preparation Kit (QA | QC | Production)'
-                        : 'Regulatory Affairs (RA) Complete eCTD Guide',
+                        : _isCdm
+                            ? 'Clinical Data Management (CDM) Training Manual'
+                            : _isQa
+                                ? 'Pharma Quality Assurance & QMS Mastery Kit'
+                                : 'Regulatory Affairs (RA) Complete eCTD Guide',
             style: GoogleFonts.dmSans(
               color: Colors.white,
               fontSize: 21,
@@ -604,8 +803,12 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                 ? 'The definitive handbook covering ICSR case processing, MedDRA coding, WHO-UMC causality, and 100+ solved interview questions.'
                 : _isCro
                     ? 'Comprehensive operational manual covering ICH-GCP E6(R2), clinical trial monitoring, SAE reporting, TMF management, and 50+ interview Q&As.'
-                    : _isInterview
-                        ? 'The complete interview handbook for B.Pharm freshers. Covers HR, Production, QA and QC questions, scenario-based answers, full forms, rapid revision and interview tips, all in simple, easy English.'
+                : _isInterview
+                    ? 'The complete interview handbook for B.Pharm freshers. Covers HR, Production, QA and QC questions, scenario-based answers, full forms, rapid revision and interview tips, all in simple, easy English.'
+                : _isCdm
+                    ? 'A practitioner-to-leadership guide covering DMP, eCRF design, CDISC standards (CDASH/SDTM/ADaM), edit checks, query lifecycle, SAE reconciliation, MedDRA/WHO-DD coding, and database lock.'
+                    : _isQa
+                        ? 'The complete industrial playbook covering Deviations, CAPA, OOS/OOT Decision Trees, ALCOA+ Data Integrity, Revised Schedule M, and Top 30 Technical Interview Q&As.'
                         : 'The complete eCTD handbook covering Modules 1-5, USFDA 21 CFR, DMF, ANDA filing pathways, CDSCO regulations, and MNC interview Q&As.',
             style: GoogleFonts.dmSans(
               color: Colors.white.withValues(alpha: 0.9),
@@ -624,29 +827,45 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                       ? 'Free Manual'
                       : _isInterview
                           ? 'Interview Kit'
-                          : 'eCTD Dossier'),
+                          : _isCdm
+                              ? 'CDM Manual'
+                              : _isQa
+                                  ? 'QA & QMS Kit'
+                                  : 'eCTD Dossier'),
               _buildWhiteTag(_isPv
                   ? '15 Chapters'
                   : _isCro
                       ? '15 Chapters'
                       : _isInterview
                           ? '11 Sections'
-                          : '20 Sections'),
+                          : _isCdm
+                              ? '13 Chapters'
+                              : _isQa
+                                  ? '14 Chapters'
+                                  : '20 Sections'),
               _buildWhiteTag(_isPv
                   ? 'Argus & MedDRA'
                   : _isCro
                       ? 'CRA & GCP Manual'
                       : _isInterview
                           ? '200+ Q&A'
-                          : 'Modules 1-5 eCTD'),
+                          : _isCdm
+                              ? 'CDISC Standards'
+                              : _isQa
+                                  ? '8 Tech Visuals'
+                                  : 'Modules 1-5 eCTD'),
               _buildWhiteTag(_isPv
                   ? 'Offline Reading Enabled'
                   : _isCro
                       ? '100% Free Access'
                       : _isInterview
                           ? '58 Pages'
-                          : 'Offline Reading Enabled'),
-              if (_isInterview) _buildWhiteTag('Offline Reading Enabled'),
+                          : _isCdm
+                              ? '36 Pages'
+                              : _isQa
+                                  ? '55 Pages'
+                                  : 'Offline Reading Enabled'),
+              if (_isInterview || _isCdm || _isQa) _buildWhiteTag('Offline Reading Enabled'),
             ],
           ),
         ],
@@ -694,7 +913,21 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     {'icon': Icons.text_fields_rounded, 'title': '65+ Full Forms', 'desc': 'Written-test favourites, grouped for easy memory'},
                     {'icon': Icons.quiz_rounded, 'title': 'Practice Zone', 'desc': 'Self-test with answer key, mock interview sheet & 7-day plan'},
                   ]
-                : [
+                : _isCdm
+                    ? [
+                        {'icon': Icons.table_chart_rounded, 'title': 'CDISC Standards', 'desc': 'CDASH, SDTM, ADaM, controlled terminology & Define-XML'},
+                        {'icon': Icons.rule_folder_rounded, 'title': 'Validation & Queries', 'desc': 'Automated edit checks, discrepancy workflows & SLA tracking'},
+                        {'icon': Icons.sync_alt_rounded, 'title': 'SAE Reconciliation', 'desc': 'Clinical EDC vs safety database reconciliation matrix'},
+                        {'icon': Icons.lock_clock_rounded, 'title': 'Database Lock (DBL)', 'desc': 'Soft lock, hard lock, unlock governance & readiness checklist'},
+                      ]
+                    : _isQa
+                        ? [
+                            {'icon': Icons.account_tree_rounded, 'title': '8 Technical Visuals', 'desc': 'Master OOS decision tree, 6M Fishbone, QMS lifecycle & V-model'},
+                            {'icon': Icons.assignment_rounded, 'title': '5 Sample Forms', 'desc': 'Deviation, CAPA, Change Control, OOS report & Line Clearance checklists'},
+                            {'icon': Icons.rule_folder_rounded, 'title': 'Revised Schedule M', 'desc': '2023/2024 compliance, WHO & US FDA 21 CFR 211 cross-mapped'},
+                            {'icon': Icons.forum_rounded, 'title': 'Top 30 Technical Q&A', 'desc': '4-part structured interview answers with definitions, examples & keywords'},
+                          ]
+                        : [
                 {'icon': Icons.account_tree_rounded, 'title': 'eCTD 5 Modules', 'desc': 'Complete ICH M4 dossier architecture explained'},
                 {'icon': Icons.gavel_rounded, 'title': 'Global Regulations', 'desc': 'USFDA 21 CFR, EMA Centralised & CDSCO Sugam'},
                 {'icon': Icons.folder_special_rounded, 'title': 'DMF & ANDA Filings', 'desc': 'Bioequivalence criteria, SUPAC & stability'},
@@ -786,7 +1019,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
             ? _croPreviews
             : _isInterview
                 ? _interviewPreviews
-                : _raPreviews;
+                : _isCdm
+                    ? _cdmPreviews
+                    : _isQa
+                        ? _qaPreviews
+                        : _raPreviews;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -794,32 +1031,38 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Inside the PDF · Verified Samples',
-                    style: GoogleFonts.dmSans(
-                      color: AppTheme.primaryNavy,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.3,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Inside the PDF · Verified Samples',
+                      style: GoogleFonts.dmSans(
+                        color: AppTheme.primaryNavy,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.3,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Tap any sample to zoom & preview high-res pages',
-                    style: GoogleFonts.dmSans(
-                      color: AppTheme.textMuted,
-                      fontSize: 11,
+                    const SizedBox(height: 2),
+                    Text(
+                      'Tap any sample to zoom & preview high-res pages',
+                      style: GoogleFonts.dmSans(
+                        color: AppTheme.textMuted,
+                        fontSize: 11,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
                 decoration: BoxDecoration(
                   color: primaryColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(6),
@@ -1053,7 +1296,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     ? 'Unlock Guide · ₹49'
                     : (_isInterview
                         ? 'Unlock Kit · ₹149'
-                        : 'Unlock Guide · ₹99'))),
+                        : (_isCdm
+                            ? 'Unlock Manual · ₹149'
+                            : (_isQa
+                                ? 'Unlock Kit · ₹199'
+                                : 'Unlock Guide · ₹99'))))),
       ),
     );
   }
@@ -1132,13 +1379,54 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       {'ch': '11', 'title': 'Extra Practice Zone', 'desc': '30-question self-test, mock interview sheet, 7-day study plan, glossary, rapid-fire Q&A.'},
     ];
 
+    final cdmChapters = [
+      {'ch': '01', 'title': 'Foundations of CDM', 'desc': 'Definition, why data quality is a regulatory requirement, and the end-to-end trial lifecycle.'},
+      {'ch': '02', 'title': 'The Data Management Plan (DMP)', 'desc': 'Purpose, core sections, and study-level vs program-level governance.'},
+      {'ch': '03', 'title': 'CRF & eCRF Design', 'desc': 'From clinical protocol to case report forms, design principles & database validation.'},
+      {'ch': '04', 'title': 'Clinical Data Standards (CDISC)', 'desc': 'CDASH acquisition, SDTM tabulation, ADaM analysis models & Define-XML metadata.'},
+      {'ch': '05', 'title': 'Validation & Edit Checks', 'desc': 'Edit check categories, logic specifications, lifecycle & manual listing review.'},
+      {'ch': '06', 'title': 'Query Management', 'desc': 'Query lifecycle, issue prioritisation, SLA resolution & study oversight metrics.'},
+      {'ch': '07', 'title': 'SAE Reconciliation', 'desc': 'Safety database vs clinical database divergence, reconciliation matrix & discrepancy handling.'},
+      {'ch': '08', 'title': 'Medical Coding', 'desc': 'MedDRA hierarchy, WHO Drug Dictionary (WHO-DD), coding workflow & quality control.'},
+      {'ch': '09', 'title': 'External Data Management', 'desc': 'Central labs, eCOA, ePRO, imaging, ECG & wearables integration via DTA.'},
+      {'ch': '10', 'title': 'Risk-Based Quality Management (RBQM)', 'desc': 'Critical-to-Quality (CtQ) factors, Quality Tolerance Limits (QTLs) & centralised monitoring.'},
+      {'ch': '11', 'title': 'Database Lock & Unlock (DBL)', 'desc': 'Lock readiness checklist, soft vs hard lock, blind breaking & controlled unlock procedures.'},
+      {'ch': '12', 'title': 'The CDM Technology Stack', 'desc': 'EDC, CTMS, RTSM/IWRS, safety databases & seamless systems interoperability.'},
+      {'ch': '13', 'title': 'Quality, Audits & Inspections', 'desc': 'CDM Quality Management System (QMS), sponsor audits & recurring regulatory findings.'},
+      {'ch': 'A', 'title': 'Appendix A: CDM RACI Matrix', 'desc': 'Role responsibilities across Data Associate, Lead DM, Biostat, Safety, CRA & PI.'},
+      {'ch': 'B', 'title': 'Appendix B: Glossary of Terms', 'desc': 'Plain-English alphabetical definitions of 40+ clinical data management terms.'},
+      {'ch': 'C', 'title': 'Appendix C: Sample DMP Template', 'desc': 'Illustrative Data Management Plan table of contents for trial kickoff.'},
+      {'ch': 'D', 'title': 'Appendix D: Quality Metrics Dashboard', 'desc': 'Key performance indicators reviewed at monthly study oversight meetings.'},
+    ];
+
+    final qaChapters = [
+      {'ch': '01', 'title': 'QA vs QC vs Production', 'desc': 'Three plant departments, responsibilities, reporting hierarchy & independent QA authority.'},
+      {'ch': '02', 'title': 'GMP, cGMP & Revised Schedule M', 'desc': 'Good manufacturing practice, legal requirements, Schedule M 2023/2024 & WHO/FDA comparison.'},
+      {'ch': '03', 'title': 'Pharmaceutical Quality System (QMS)', 'desc': 'ICH Q10 lifecycle model, management responsibility, CAPA system & continuous quality improvement.'},
+      {'ch': '04', 'title': 'Deviations & Incidents', 'desc': 'Detection, Minor/Major/Critical classification, 24h reporting, 30-day closure & deviation report form.'},
+      {'ch': '05', 'title': 'CAPA & Root Cause Analysis (RCA)', 'desc': 'Corrective vs Preventive Action, Fishbone 6M, 5-Why methodology & sample CAPA record form.'},
+      {'ch': '06', 'title': 'Change Control Management', 'desc': 'Formal change triggers, Minor vs Major changes, risk assessment & sample Change Control Request form.'},
+      {'ch': '07', 'title': 'OOS, OOT & OOC Investigation', 'desc': 'US FDA May 2022 guidance, Phase I Lab Investigation, Phase II Manufacturing Investigation & Master Decision Tree.'},
+      {'ch': '08', 'title': 'Data Integrity, ALCOA+ & 21 CFR Part 11', 'desc': 'Attributable, Legible, Contemporaneous, Original, Accurate + Complete, audit trails & electronic signatures.'},
+      {'ch': '09', 'title': 'IPQA in Action — Shop Floor Mastery', 'desc': 'Line clearance (A/B/C), environmental monitoring, AQL sampling, in-process testing & shop floor checklist.'},
+      {'ch': '10', 'title': 'Validation & Qualification', 'desc': 'URS, DQ, IQ, OQ, PQ (V-Model), Process Validation (Stages 1-3), Cleaning Validation & MAC calculation.'},
+      {'ch': '11', 'title': 'Market Complaints & Product Recall', 'desc': 'Complaint triage, retain sample testing, Class I, II, III recall criteria under CDSCO & mock recalls.'},
+      {'ch': '12', 'title': 'Audit Facing & US FDA Form 483', 'desc': 'Front room / back room inspection strategy, Form 483 15-day response roadmap, Warning Letters & Import Alerts.'},
+      {'ch': '13', 'title': 'Top 30 Technical QA/QC Interview Q&A', 'desc': 'High-frequency industrial questions with 4-part model: Definition, Plant Explanation, Example & Keywords.'},
+      {'ch': '14', 'title': 'One-Page Industrial Cheat Sheet', 'desc': 'Last-minute revision covering core terms, timelines, formulas, investigation steps & audit rules.'},
+    ];
+
     final chapters = _isPv
         ? pvChapters
         : _isCro
             ? croChapters
             : _isInterview
                 ? interviewSections
-                : raSections;
+                : _isCdm
+                    ? cdmChapters
+                    : _isQa
+                        ? qaChapters
+                        : raSections;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1146,29 +1434,45 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                _isPv
-                    ? '15-Chapter Curriculum'
-                    : _isCro
-                        ? '15-Chapter Curriculum'
-                        : _isInterview
-                            ? '11-Section Curriculum'
-                            : '20-Section Curriculum',
-                style: GoogleFonts.dmSans(
-                  color: AppTheme.primaryNavy,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.3,
+              Expanded(
+                child: Text(
+                  _isPv
+                      ? '15-Chapter Curriculum'
+                      : _isCro
+                          ? '15-Chapter Curriculum'
+                          : _isInterview
+                              ? '11-Section Curriculum'
+                              : _isCdm
+                                  ? '13 Chapters & 4 Appendices'
+                                  : _isQa
+                                      ? '14-Chapter Industrial Playbook'
+                                      : '20-Section Curriculum',
+                  style: GoogleFonts.dmSans(
+                    color: AppTheme.primaryNavy,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.3,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Text(
-                'Complete PDF',
-                style: GoogleFonts.dmSans(
-                  color: primaryColor,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+                decoration: BoxDecoration(
+                  color: primaryColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  'Complete PDF',
+                  style: GoogleFonts.dmSans(
+                    color: primaryColor,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ],
@@ -1254,7 +1558,7 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
           'At least one Suspect Drug: Specific medicinal product name suspected of causing the adverse reaction.',
           'At least one Adverse Event: Verifiable sign, symptom, disease, or unexpected medical outcome.',
         ],
-        'note': '⚠️ Critical Rule: If ANY of these 4 criteria is missing, the case is considered non-valid and cannot be expedited until necessary follow-up queries are answered.',
+        'note': 'Critical Rule: If ANY of these 4 criteria is missing, the case is considered non-valid and cannot be expedited until necessary follow-up queries are answered.',
       },
       {
         'q': 'What is the difference between an Adverse Event (AE) and an Adverse Drug Reaction (ADR)?',
@@ -1457,13 +1761,189 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       },
     ];
 
+    final cdmQuestions = [
+      {
+        'q': 'What is Clinical Data Management (CDM) and what is its role in a clinical trial?',
+        'lead': 'Clinical Data Management (CDM) turns raw clinical trial observations into clean, analysis-ready datasets that regulators can trust:',
+        'bullets': [
+          {
+            'label': 'Ecosystem Position',
+            'desc': 'CDM sits directly between Clinical Operations (site monitoring) and Biostatistics (statistical analysis).',
+          },
+          {
+            'label': 'End-to-End Ownership',
+            'desc': 'Owns the data journey: CRF design, database build, edit checks, query management, medical coding, external data reconciliation, and database lock.',
+          },
+        ],
+        'note': 'Core regulatory principle: If clinical data is not verifiable, contemporaneous and complete per ALCOA+, the trial cannot support drug approval.',
+      },
+      {
+        'q': 'What is the difference between CDASH, SDTM, and ADaM in CDISC standards?',
+        'lead': 'CDISC standards define the lifecycle stages of clinical trial data from capture to statistical modeling:',
+        'bullets': [
+          {
+            'label': 'CDASH (Data Acquisition)',
+            'desc': 'Standardizes data entry fields on Case Report Forms (eCRF) at sites, ensuring uniform questions, naming conventions, and prompts.',
+          },
+          {
+            'label': 'SDTM (Data Tabulation)',
+            'desc': 'Standardizes data tabulation structure into regulatory submission domains (e.g., DM, AE, LB, CM) submitted in eCTD Module 5 to FDA/EMA.',
+          },
+          {
+            'label': 'ADaM (Analysis Data Model)',
+            'desc': 'Standardizes datasets derived directly from SDTM for statistical tables, listings, and figures (TLFs) specified in the Statistical Analysis Plan (SAP).',
+          },
+        ],
+        'note': 'Submission rule: FDA requires data to be submitted in CDISC SDTM and ADaM formats alongside Define-XML metadata.',
+      },
+      {
+        'q': 'Explain the clinical query lifecycle from generation to resolution.',
+        'lead': 'A query represents a formal data discrepancy flag raised against questionable or missing CRF data:',
+        'bullets': [
+          {
+            'label': '1. Generation',
+            'desc': 'Automatically fired by EDC edit checks or manually logged during CDM listing review / CRA source data verification.',
+          },
+          {
+            'label': '2. Review & Resolution',
+            'desc': 'Sent to the investigative site. The Clinical Research Coordinator (CRC) or Principal Investigator (PI) answers or corrects the data point.',
+          },
+          {
+            'label': '3. Verification & Closure',
+            'desc': 'CDM reviews the site response. If acceptable and audit trail is clear, the query is closed; if ambiguous, it is re-issued.',
+          },
+        ],
+        'note': 'Best practice: Query resolution SLAs must be maintained so no open queries remain at database lock.',
+      },
+      {
+        'q': 'What is SAE Reconciliation and why do the clinical and safety databases diverge?',
+        'lead': 'SAE Reconciliation is the systematic comparison between the clinical EDC database and the pharmacovigilance safety database (e.g. Argus):',
+        'bullets': [
+          {
+            'label': 'Why Databases Diverge',
+            'desc': 'Different reporting timelines (safety has 24-hr expedited clock vs routine CRF batch entry), different personnel, and different coding dictionary versions.',
+          },
+          {
+            'label': 'Critical Variables Reconciled',
+            'desc': 'Subject ID, onset date, resolution date, seriousness criteria, causality assessment, severity, event term (PT), and drug relation.',
+          },
+        ],
+        'note': 'Regulatory compliance: Zero unreconciled SAE discrepancies are permitted at final database lock.',
+      },
+      {
+        'q': 'What conditions must be satisfied before executing a Database Lock (DBL)?',
+        'lead': 'Database Lock (DBL) certifies that all study data is clean, complete, and unchangeable. The mandatory readiness checklist requires:',
+        'bullets': [
+          {
+            'label': '100% Query Closure',
+            'desc': 'All system-generated and manual discrepancies must be formally closed or answered.',
+          },
+          {
+            'label': 'Complete Medical Coding',
+            'desc': 'All Adverse Events and Concomitant Medications fully coded up to MedDRA and WHO-DD final versions.',
+          },
+          {
+            'label': 'External Data Reconciled & Sign-offs',
+            'desc': 'Central lab, ePRO/eCOA, and safety SAE reconciliation complete with formal PI e-signatures in place.',
+          },
+        ],
+        'note': 'Governance rule: Unlocking a locked database requires strict executive and Quality Assurance change control approval.',
+      },
+    ];
+
+    final qaQuestions = [
+      {
+        'q': 'What is the difference between an Incident and a Deviation?',
+        'lead': 'In industrial pharmaceutical manufacturing, terminology follows strict site Quality Management System (QMS) classifications:',
+        'bullets': [
+          {
+            'label': 'Incident',
+            'desc': 'An unexpected event that occurs on the shop floor or in the laboratory which needs documented assessment under the site reporting system (e.g. unexpected power dip, utility fluctuation, glass breakage in warehouse).',
+          },
+          {
+            'label': 'Deviation',
+            'desc': 'A confirmed departure from an approved instruction, SOP, Batch Manufacturing Record (BMR), or established regulatory requirement (e.g. continuing tableting during power outage, temperature outside validated limits).',
+          },
+        ],
+        'note': 'Interview Golden Tip: An incident triggers an assessment; if it causes non-compliance with an approved requirement, it is escalated to a formal Deviation.',
+      },
+      {
+        'q': 'What is CAPA and what is the difference between Correction and Corrective Action?',
+        'lead': 'CAPA (Corrective and Preventive Action) is a core requirement under US FDA 21 CFR 211, ICH Q10, and Revised Schedule M:',
+        'bullets': [
+          {
+            'label': 'Correction (Immediate Containment)',
+            'desc': 'Action taken immediately to fix a detected problem (e.g. stopping the line, quarantining mislabelled blister strips, re-cleaning a dirty punch).',
+          },
+          {
+            'label': 'Corrective Action (CA)',
+            'desc': 'Action taken to eliminate the root cause of an existing non-conformity to prevent its recurrence (e.g. modifying the vision system sensor calibration and retraining operators).',
+          },
+          {
+            'label': 'Preventive Action (PA)',
+            'desc': 'Proactive action taken to eliminate the potential cause of non-conformities in similar processes, equipment, or lines before an error occurs.',
+          },
+        ],
+        'note': 'Mandatory Rule: Root Cause Analysis (Fishbone 6M & 5-Why) must be completed before closing a CAPA plan.',
+      },
+      {
+        'q': 'What is the step-by-step investigation workflow for an Out of Specification (OOS) result?',
+        'lead': 'Per US FDA Guidance for Industry (May 2022), OOS investigations are executed in two distinct, non-negotiable phases:',
+        'bullets': [
+          {
+            'label': 'Phase I: Laboratory Investigation',
+            'desc': 'Immediate preservation of sample preparations. QC analyst and supervisor check math calculations, instrument calibration, system suitability, standard purity, column integrity, and technique. Identify or rule out laboratory error.',
+          },
+          {
+            'label': 'Phase II: Manufacturing Investigation',
+            'desc': 'If no clear lab error is identified, QA triggers Phase II: comprehensive cross-functional review of BMR, equipment logs, HVAC data, raw material lots, utility deviations, and related batches across the plant.',
+          },
+        ],
+        'note': 'Critical Rule: "Testing into compliance" without documented assignable cause is a severe US FDA Form 483 violation.',
+      },
+      {
+        'q': 'What is ALCOA+ in Data Integrity and 21 CFR Part 11 compliance?',
+        'lead': 'ALCOA+ represents the 9 non-negotiable data integrity principles enforced by global health regulators (FDA, WHO, PIC/S):',
+        'numbered': [
+          'Attributable: Traces who recorded the data, on what instrument, with time-stamped individual user credentials.',
+          'Legible & Contemporaneous: Readable throughout record lifecycle and recorded at the exact moment of execution.',
+          'Original & Accurate: Primary source record preserved without unverified transcription; accurate truth without manipulation.',
+          'Complete, Consistent, Enduring & Available: Full audit trails, timestamp sequencing, durable storage, and ready for auditor inspection.',
+        ],
+        'note': '21 CFR Part 11 Rule: Shared passwords and disabled audit trails represent immediate regulatory citations and Warning Letters.',
+      },
+      {
+        'q': 'What is Line Clearance and what are the three distinct stages checked by IPQA?',
+        'lead': 'Line clearance is the documented verification that equipment and packaging lines are completely free from previous product, packaging, and labels before new batch startup:',
+        'bullets': [
+          {
+            'label': 'Stage 1: Clearing Previous Batch',
+            'desc': 'Verification that all leftover tablets, foils, cartons, labels, rejected blisters, and paperwork from the previous lot have been removed and quarantined.',
+          },
+          {
+            'label': 'Stage 2: Cleaning & Status Labeling',
+            'desc': 'Inspection of equipment cleanliness, swab/rinse limits, "CLEANED" status tags with valid validity dates, and area housekeeping.',
+          },
+          {
+            'label': 'Stage 3: Readiness Verification',
+            'desc': 'Verification of correct target BMR/BPR, approved stereo/embossing details, correct packaging materials, and active environmental monitoring parameters before giving formal written clearance.',
+          },
+        ],
+        'note': 'Shop Floor Reality: IPQA possesses independent authority to refuse line clearance and halt line startup if any extraneous material is discovered.',
+      },
+    ];
+
     final questions = _isPv
         ? pvQuestions
         : _isCro
             ? croQuestions
             : _isInterview
                 ? interviewQuestions
-                : raQuestions;
+                : _isCdm
+                    ? cdmQuestions
+                    : _isQa
+                        ? qaQuestions
+                        : raQuestions;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1474,13 +1954,17 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
             children: [
               const Icon(Icons.help_outline_rounded, size: 18, color: Color(0xFFD97706)),
               const SizedBox(width: 8),
-              Text(
-                'Sample Solved Interview Questions',
-                style: GoogleFonts.dmSans(
-                  color: AppTheme.primaryNavy,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.3,
+              Expanded(
+                child: Text(
+                  'Sample Solved Interview Questions',
+                  style: GoogleFonts.dmSans(
+                    color: AppTheme.primaryNavy,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.3,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
@@ -1918,7 +2402,13 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                       Row(
                         children: [
                           Text(
-                            _isPv ? '₹49' : (_isInterview ? '₹149' : '₹99'),
+                            _isPv
+                                ? '₹49'
+                                : (_isInterview || _isCdm
+                                    ? '₹149'
+                                    : (_isQa
+                                        ? '₹199'
+                                        : '₹99')),
                             style: GoogleFonts.dmSans(
                               color: primaryColor,
                               fontWeight: FontWeight.w900,
@@ -1928,7 +2418,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            _isPv ? '₹499' : (_isInterview ? '₹999' : '₹699'),
+                            _isPv
+                                ? '₹499'
+                                : (_isInterview || _isCdm || _isQa
+                                    ? '₹999'
+                                    : '₹699'),
                             style: GoogleFonts.dmSans(
                               color: const Color(0xFF94A3B8),
                               decoration: TextDecoration.lineThrough,
@@ -1970,7 +2464,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                                 ? 'Unlock Guide · ₹49'
                                 : (_isInterview
                                     ? 'Unlock Kit · ₹149'
-                                    : 'Unlock Guide · ₹99')),
+                                    : (_isCdm
+                                        ? 'Unlock Manual · ₹149'
+                                        : (_isQa
+                                            ? 'Unlock Kit · ₹199'
+                                            : 'Unlock Guide · ₹99')))),
                         style: GoogleFonts.dmSans(
                           fontWeight: FontWeight.w900,
                           fontSize: 14,
@@ -2168,7 +2666,7 @@ class _SampleLightboxDialogState extends State<_SampleLightboxDialog> {
                 itemCount: widget.items.length,
                 physics: _isZoomed
                     ? const NeverScrollableScrollPhysics()
-                    : const BouncingScrollPhysics(),
+                    : kSmoothInnerScrollPhysics,
                 onPageChanged: (idx) {
                   setState(() {
                     _currentIndex = idx;
@@ -2309,7 +2807,11 @@ class _ZoomablePageViewItemState extends State<_ZoomablePageViewItem>
     _animController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 260),
-    );
+    )..addListener(() {
+        if (mounted && _zoomAnimation != null) {
+          _transformController.value = _zoomAnimation!.value;
+        }
+      });
     _transformController.addListener(_onScaleChanged);
   }
 
@@ -2347,11 +2849,9 @@ class _ZoomablePageViewItemState extends State<_ZoomablePageViewItem>
     ).animate(CurvedAnimation(parent: _animController, curve: Curves.easeOutCubic));
 
     _animController.forward(from: 0).then((_) {
-      _transformController.value = endMatrix;
-    });
-
-    _zoomAnimation!.addListener(() {
-      _transformController.value = _zoomAnimation!.value;
+      if (mounted) {
+        _transformController.value = endMatrix;
+      }
     });
   }
 
