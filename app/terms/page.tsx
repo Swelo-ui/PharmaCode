@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { CopyEmailBox } from "@/components/CopyEmailBox";
-import { FileText, AlertTriangle, BookOpen, Bot, ShieldAlert, Scale, Mail } from "lucide-react";
+import { FileText, AlertTriangle, BookOpen, Bot, ShieldAlert, Scale, Mail, Landmark, ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = {
     title: "Terms of Service & Academic Disclaimer",
@@ -43,6 +43,46 @@ export default function TermsPage() {
                         <p className="font-sans text-[11.5px] sm:text-[12px] text-[#9CA3AF]">
                             Effective Date: September 2026 | Application: PharmaCode (com.pharmacode.bpharm) | Google Play 2026 Compliant
                         </p>
+                    </div>
+                </div>
+
+                {/* NON-GOVERNMENT AFFILIATION & OFFICIAL SOURCES BANNER */}
+                <div className="rounded-[16px] bg-[#EFF6FF] border border-[#BFDBFE] p-4.5 sm:p-6 mb-6">
+                    <div className="flex items-start gap-3">
+                        <Landmark className="text-[#1D4ED8] shrink-0 mt-0.5" size={20} />
+                        <div>
+                            <h2 className="font-display text-[15px] sm:text-[16px] font-black text-[#1E3A8A] mb-1.5 uppercase tracking-wide">
+                                Non-Affiliation &amp; Official Government Sources
+                            </h2>
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#1E40AF] leading-relaxed mb-2.5">
+                                <strong>PharmaCode is an independent educational study platform. This app and website do not represent a government entity</strong> and are not affiliated with, endorsed by, or authorized by the Pharmacy Council of India (PCI), any government body, or any university.
+                            </p>
+                            <p className="font-sans text-[12px] sm:text-[12.5px] text-[#1E3A8A] font-semibold mb-1.5">
+                                All curriculum outlines and exam references are compiled from publicly available official government portals:
+                            </p>
+                            <ul className="space-y-1 font-sans text-[12px] sm:text-[12.5px] text-[#1D4ED8]">
+                                <li>
+                                    <a href="https://pci.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline font-semibold hover:text-[#1E3A8A]">
+                                        Pharmacy Council of India (PCI) — pci.gov.in <ExternalLink size={12} />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.education.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline font-semibold hover:text-[#1E3A8A]">
+                                        Ministry of Education (NEP 2020) — education.gov.in <ExternalLink size={12} />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.pharma-dept.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline font-semibold hover:text-[#1E3A8A]">
+                                        Department of Pharmaceuticals (Govt. of India) — pharma-dept.gov.in <ExternalLink size={12} />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://niper.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline font-semibold hover:text-[#1E3A8A]">
+                                        National Institutes of Pharmaceutical Education &amp; Research (NIPER) — niper.gov.in <ExternalLink size={12} />
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 

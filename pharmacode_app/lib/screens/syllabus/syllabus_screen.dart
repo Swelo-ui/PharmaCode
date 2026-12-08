@@ -11,6 +11,7 @@ import '../../core/widgets/shimmer_skeleton.dart';
 import '../../features/syllabus/presentation/syllabus_controller.dart';
 import '../../features/syllabus/presentation/widgets/subject_card.dart';
 import '../../models/syllabus_models.dart';
+import '../../widgets/official_sources_disclaimer.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 class SyllabusScreen extends ConsumerStatefulWidget {
@@ -296,6 +297,12 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen>
               },
             ),
           ),
+        const SliverPadding(
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 32),
+          sliver: SliverToBoxAdapter(
+            child: OfficialSourcesBanner(),
+          ),
+        ),
       ],
     );
   }

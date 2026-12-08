@@ -532,7 +532,7 @@ export default function SubjectPage({
                         <strong>{subject.code} — {subject.name}</strong> is a{" "}
                         <strong>{subject.credits}-credit {tm.label.toLowerCase()}</strong> course in{" "}
                         <strong>B.Pharm Semester {sem.num}</strong> ({sem.label}) under the{" "}
-                        <a href="https://www.pci.nic.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#4C6EF5] underline">
+                        <a href="https://pci.gov.in/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#4C6EF5] underline">
                             <cite className="not-italic">PCI NEP 2020</cite>
                         </a>{" "}
                         framework

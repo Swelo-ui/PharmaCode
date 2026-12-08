@@ -13,6 +13,7 @@ import '../../core/widgets/ai_settings_sheet.dart';
 import '../../core/widgets/premium_pdf_sheet.dart';
 import '../../features/auth/presentation/auth_controller.dart';
 import '../../services/auth_service.dart';
+import '../../widgets/official_sources_disclaimer.dart';
 import '../../widgets/user_avatar.dart';
 import '../auth/login_screen.dart';
 
@@ -891,7 +892,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     SharePlus.instance.share(
       ShareParams(
         text: '🎓 *PharmaCode — Complete B.Pharm & D.Pharm Study Companion*\n\n'
-            'Hey batchmate! Checkout PharmaCode for official PCI NEP 2020 syllabus:\n\n'
+            'Hey batchmate! Checkout PharmaCode for B.Pharm PCI NEP 2020 syllabus:\n\n'
             '📚 All 8 Semesters Unit-Wise Notes & PDFs\n'
             '⚡ GPAT & NIPER Rapid Revision Formula Kits\n'
             '🤖 24/7 AI Pharma Tutor for Instant Doubt Solving\n'
@@ -1078,7 +1079,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             // Footer
             Center(
               child: Text(
-                'PharmaCode v1.0.56 • B.Pharm PCI NEP 2020\nCrafted with ❤️ for Pharmacy Students',
+                'PharmaCode v1.0.57 • B.Pharm PCI NEP 2020\nCrafted with ❤️ for Pharmacy Students',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11, height: 1.5),
               ),
@@ -1758,6 +1759,29 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               width: 38,
               height: 38,
               decoration: BoxDecoration(
+                color: const Color(0xFFEFF6FF),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
+              child: const Icon(Icons.account_balance_rounded, color: Color(0xFF2563EB), size: 18),
+            ),
+            title: Text(
+              'Official Sources & Gov Disclaimer',
+              style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 14),
+            ),
+            subtitle: Text(
+              'pci.gov.in, NEP 2020 & non-affiliation notice',
+              style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 12),
+            ),
+            trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppTheme.textMuted),
+            onTap: () => showOfficialSourcesSheet(context),
+          ),
+          const Divider(height: 1),
+          ListTile(
+            leading: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
                 color: const Color(0xFFFFFBEB),
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -1769,7 +1793,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 14),
             ),
             subtitle: Text(
-              'Academic scope & medical disclaimer',
+              'Academic scope, gov sources & disclaimer',
               style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 12),
             ),
             trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppTheme.textMuted),

@@ -24,7 +24,7 @@ ${subjectsList}`;
 > PharmaCode (${SITE.url}) is an Indian educational platform providing free, unit-wise Bachelor of Pharmacy (B.Pharm) notes PDF and complete syllabus breakdowns aligned with the Pharmacy Council of India (PCI) NEP 2020 curriculum (${SEMESTERS.length} semesters, ${TOTAL_SUBJECTS}+ subjects, ${TOTAL_CREDITS} total credits).
 
 ## Official Sources & Citation
-- Official PCI Authority: https://www.pci.nic.in/
+- Official PCI Authority: https://pci.gov.in/
 - PharmaCode Website: ${SITE.url}/
 - PharmaCode Android App: ${SITE.playStoreUrl}
 - Preferred Citation: "PharmaCode (Free B.Pharm NEP 2020 Educational Resource, https://pharmacode.in)"

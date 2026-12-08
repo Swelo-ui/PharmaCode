@@ -183,7 +183,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
     SharePlus.instance.share(
       ShareParams(
         text: '🎓 *PharmaCode — Complete B.Pharm & D.Pharm Study Companion*\n\n'
-            'Hey batchmate! Checkout PharmaCode for official PCI NEP 2020 syllabus:\n\n'
+            'Hey batchmate! Checkout PharmaCode for B.Pharm PCI NEP 2020 syllabus:\n\n'
             '📚 All 8 Semesters Unit-Wise Notes & PDFs\n'
             '⚡ GPAT & NIPER Rapid Revision Formula Kits\n'
             '🤖 24/7 AI Pharma Tutor for Instant Doubt Solving\n'
@@ -942,7 +942,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
           // Footer
           Container(
             padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 12, top: 12),
-            child: Text('PharmaCode v1.0.56 · PCI NEP 2020',
+            child: Text('PharmaCode v1.0.57 · PCI NEP 2020',
               style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11)),
           ),
         ],

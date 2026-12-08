@@ -15,6 +15,7 @@ import '../../services/pdf_service.dart';
 import '../ai/pharma_helper_screen.dart';
 import '../notes/offline_downloads_screen.dart';
 import '../notes/secure_pdf_reader_screen.dart';
+import '../../widgets/official_sources_disclaimer.dart';
 import '../../widgets/pharma_mascot_widget.dart';
 
 class SubjectDetailScreen extends ConsumerStatefulWidget {
@@ -902,6 +903,8 @@ class _SubjectDetailScreenState extends ConsumerState<SubjectDetailScreen> {
                 ),
               ),
             ],
+            const SizedBox(height: 24),
+            const OfficialSourcesBanner(),
           ],
         ),
       ),

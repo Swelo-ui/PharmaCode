@@ -365,7 +365,7 @@ export default function HomePage() {
                     <p className="answer-block mb-4 font-sans text-[14px] sm:text-[15px] leading-[1.7] text-[#334155]">
                         The B.Pharm PCI NEP 2020 syllabus is the updated 8-semester undergraduate pharmacy curriculum regulated by the{" "}
                         <a
-                            href="https://www.pci.nic.in/"
+                            href="https://pci.gov.in/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="font-semibold text-[#4C6EF5] underline hover:text-primary"
