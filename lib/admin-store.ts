@@ -168,45 +168,8 @@ function ensureDataDir() {
   }
 }
 
-// Baseline Initial Data
-const BASELINE_NOTIFICATIONS: AdminNotification[] = [
-  {
-    id: 'notif-1',
-    title: '🎓 GPAT 2027 Rapid Revision Strategy',
-    body: 'Master high-yield SAR shortcuts and key mechanisms in Pharmacology. Boost your preparation now!',
-    category: 'exam',
-    topic: 'all_students',
-    deepLink: '/notes/',
-    priority: 'urgent',
-    timestamp: 'Just now',
-    sentAt: Date.now() - 3600000,
-    deliveryStatus: 'Delivered',
-  },
-  {
-    id: 'notif-2',
-    title: '📚 New Semester 6 Notes Added: BP604T',
-    body: 'AI Applications in Pharmaceutical Sciences unit-wise notes & diagrams are now live for free download.',
-    category: 'notes',
-    topic: 'all_students',
-    deepLink: '/syllabus/semester-6/bp604t-ai-applications-in-pharmaceutical-sciences/',
-    priority: 'high',
-    timestamp: 'Today',
-    sentAt: Date.now() - 86400000,
-    deliveryStatus: 'Delivered',
-  },
-  {
-    id: 'notif-3',
-    title: '💡 Daily PCI Study Tip',
-    body: 'Environmental Sciences & Ethics are credit-bearing theory subjects under NEP 2020. Read Unit 1 notes today.',
-    category: 'tips',
-    topic: 'all_students',
-    deepLink: '/syllabus/',
-    priority: 'normal',
-    timestamp: 'Yesterday',
-    sentAt: Date.now() - 172800000,
-    deliveryStatus: 'Delivered',
-  },
-];
+// Baseline Initial Data (kept empty so only live admin broadcasts appear)
+const BASELINE_NOTIFICATIONS: AdminNotification[] = [];
 
 const BASELINE_PDFS: AdminPdf[] = [
   {

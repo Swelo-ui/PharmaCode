@@ -373,7 +373,7 @@ class PdfService {
       final uri = Uri.parse('${ApiConstants.pdfsUrl}?t=${DateTime.now().millisecondsSinceEpoch}');
       final res = await http.get(uri).timeout(const Duration(seconds: 6));
       if (res.statusCode == 200) {
-        final Map<String, dynamic> data = jsonDecode(res.body);
+        final Map<String, dynamic> data = jsonDecode(utf8.decode(res.bodyBytes));
         final List<dynamic> rawList = data['pdfs'] ?? [];
         final filteredList = rawList.where((e) {
           final id = e['id']?.toString() ?? '';

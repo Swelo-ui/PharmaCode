@@ -1078,7 +1078,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             // Footer
             Center(
               child: Text(
-                'PharmaCode v1.0.55 • B.Pharm PCI NEP 2020\nCrafted with ❤️ for Pharmacy Students',
+                'PharmaCode v1.0.56 • B.Pharm PCI NEP 2020\nCrafted with ❤️ for Pharmacy Students',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11, height: 1.5),
               ),

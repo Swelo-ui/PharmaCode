@@ -2,16 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/animations.dart';
+import '../../core/notification_service.dart';
 import '../../core/theme.dart';
 import '../../core/in_app_browser.dart';
 import '../../core/widgets/empty_state_view.dart';
 import '../../features/notifications/presentation/notification_controller.dart';
 
-class NotificationsScreen extends ConsumerWidget {
+class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NotificationsScreen> createState() => _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await NotificationService().reloadNotifications();
+      if (mounted) {
+        await ref.read(notificationsListProvider.notifier).sync();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final list = ref.watch(notificationsListProvider);
 
     return Scaffold(

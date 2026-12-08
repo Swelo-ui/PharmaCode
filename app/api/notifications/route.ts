@@ -13,7 +13,8 @@ export async function GET() {
     updatedAt: new Date().toISOString(),
   });
 
-  // Enable CORS so Flutter app and external clients can fetch directly
+  // Enable CORS + explicit UTF-8 charset so emojis render properly on all mobile clients
+  res.headers.set('Content-Type', 'application/json; charset=utf-8');
   res.headers.set('Access-Control-Allow-Origin', '*');
   res.headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, Pragma, Cache-Control');

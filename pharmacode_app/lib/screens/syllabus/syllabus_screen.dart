@@ -176,113 +176,127 @@ class _SyllabusScreenState extends ConsumerState<SyllabusScreen>
                 s.units.any((u) => u.title.toLowerCase().contains(q));
           }).toList();
 
-    return SingleChildScrollView(
+    return CustomScrollView(
       physics: kSmoothScrollPhysics,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Semester Info Card
-          Container(
-            padding: AppSpacing.paddingMd,
-            decoration: BoxDecoration(
-              color: bg,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: color.withValues(alpha: 0.3)),
-            ),
-            child: Row(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Semester Info Card
                 Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-                  alignment: Alignment.center,
-                  child: Text(
-                    '${sem.num}',
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 20),
+                  padding: AppSpacing.paddingMd,
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: color.withValues(alpha: 0.3)),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
                     children: [
-                      Text(
-                        'Semester ${sem.num}',
-                        style: GoogleFonts.dmSans(color: color, fontWeight: FontWeight.w900, fontSize: 16),
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
+                        alignment: Alignment.center,
+                        child: Text(
+                          '${sem.num}',
+                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 20),
+                        ),
                       ),
-                      Text(
-                        '${sem.subjects.length} Subjects · ${sem.credits} Total Credits · PCI NEP 2020',
-                        style: GoogleFonts.dmSans(color: AppTheme.textBody, fontSize: 11.5, fontWeight: FontWeight.w500),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Semester ${sem.num}',
+                              style: GoogleFonts.dmSans(color: color, fontWeight: FontWeight.w900, fontSize: 16),
+                            ),
+                            Text(
+                              '${sem.subjects.length} Subjects · ${sem.credits} Total Credits · PCI NEP 2020',
+                              style: GoogleFonts.dmSans(color: AppTheme.textBody, fontSize: 11.5, fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
                 ),
+
+                const SizedBox(height: AppSpacing.md),
+
+                // Search Field
+                TextField(
+                  controller: _searchCtrl,
+                  onChanged: (val) => setState(() => _searchQuery = val.trim()),
+                  decoration: InputDecoration(
+                    hintText: 'Search semester ${sem.num} subjects or units...',
+                    prefixIcon: const Icon(Icons.search_rounded, size: 20, color: AppTheme.textMuted),
+                    suffixIcon: _searchQuery.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.clear_rounded, size: 18),
+                            onPressed: () {
+                              _searchCtrl.clear();
+                              setState(() => _searchQuery = '');
+                            },
+                          )
+                        : null,
+                  ),
+                ),
+
+                const SizedBox(height: AppSpacing.md),
               ],
             ),
           ),
-
-          const SizedBox(height: AppSpacing.md),
-
-          // Search Field
-          TextField(
-            controller: _searchCtrl,
-            onChanged: (val) => setState(() => _searchQuery = val.trim()),
-            decoration: InputDecoration(
-              hintText: 'Search semester ${sem.num} subjects or units...',
-              prefixIcon: const Icon(Icons.search_rounded, size: 20, color: AppTheme.textMuted),
-              suffixIcon: _searchQuery.isNotEmpty
-                  ? IconButton(
-                      icon: const Icon(Icons.clear_rounded, size: 18),
-                      onPressed: () {
-                        _searchCtrl.clear();
-                        setState(() => _searchQuery = '');
-                      },
-                    )
-                  : null,
-            ),
-          ),
-
-          const SizedBox(height: AppSpacing.md),
-
-          // Subject Cards
-          if (filteredSubjects.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(top: 32),
+        ),
+        if (filteredSubjects.isEmpty)
+          const SliverPadding(
+            padding: EdgeInsets.fromLTRB(16, 32, 16, 32),
+            sliver: SliverToBoxAdapter(
               child: EmptyStateView(
                 icon: Icons.search_off_rounded,
                 title: 'No Matching Subjects',
                 message: 'Try searching with a different subject code or topic keyword.',
               ),
-            )
-          else
-            ...List.generate(filteredSubjects.length, (idx) {
-              final sub = filteredSubjects[idx];
-              final isExp = _expandedSubject == idx;
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+            sliver: SliverList.builder(
+              itemCount: filteredSubjects.length,
+              itemBuilder: (context, idx) {
+                final sub = filteredSubjects[idx];
+                final isExp = _expandedSubject == idx;
 
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SubjectCard(
-                    subject: sub,
-                    semesterNum: sem.num,
-                    isExpanded: isExp,
-                    onToggleExpand: () {
-                      setState(() {
-                        _expandedSubject = isExp ? -1 : idx;
-                      });
-                    },
+                return RepaintBoundary(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SubjectCard(
+                        subject: sub,
+                        semesterNum: sem.num,
+                        isExpanded: isExp,
+                        onToggleExpand: () {
+                          setState(() {
+                            _expandedSubject = isExp ? -1 : idx;
+                          });
+                        },
+                      ),
+                      if ((idx + 1) % 3 == 0 && idx != filteredSubjects.length - 1)
+                        const AdNativeCard(
+                          templateType: TemplateType.small,
+                          margin: EdgeInsets.only(bottom: 12),
+                        ),
+                    ],
                   ),
-                  if ((idx + 1) % 3 == 0 && idx != filteredSubjects.length - 1)
-                    const AdNativeCard(
-                      templateType: TemplateType.small,
-                      margin: EdgeInsets.only(bottom: 12),
-                    ),
-                ],
-              );
-            }),
-        ],
-      ),
+                );
+              },
+            ),
+          ),
+      ],
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -298,20 +299,85 @@ class NotificationService {
     }
   }
 
-  /// Automatically schedules high-yield PCI exam & study alerts using Android native AlarmManager.
-  /// Works reliably even when the app is completely closed / killed.
+  static const List<Map<String, String>> _studyNotificationPool = [
+    {
+      'title': '📚 Sem 1 Complete Notes are 100% FREE!',
+      'body': 'All 6 Semester 1 subjects (30 unit-wise PDFs) including Python BP101T & Anatomy are unlocked free. Revise now!',
+      'deepLink': '/notes/',
+    },
+    {
+      'title': '🎯 GPAT Rapid Revision: High-Yield SAR',
+      'body': 'Free time? Revise Pharmacology MOA & Medicinal Chemistry SAR shortcuts in 10 mins to stay ahead for GPAT.',
+      'deepLink': '/syllabus/',
+    },
+    {
+      'title': '🤖 Stuck on a 5-Mark B.Pharm Answer?',
+      'body': 'Ask PharmaHelper AI Tutor in Hinglish or English — get instant exam-ready answers & diagrams 24/7.',
+      'deepLink': '/notes/',
+    },
+    {
+      'title': '💼 Free CRO Operations Career Manual',
+      'body': 'Explore Clinical Research & ICH E6(R3) trial workflows in your free Career Guide — 100% free inside PharmaCode.',
+      'deepLink': '/career/',
+    },
+    {
+      'title': '⚡ Quick 10-Min Unit Revision Break',
+      'body': 'Open your saved Offline Notes Vault to revise Unit I–V anytime — works even without internet!',
+      'deepLink': '/notes/',
+    },
+    {
+      'title': '🧬 GPAT & NIPER Formula Check',
+      'body': 'Brush up Bioavailability, Half-life & Dosage calculation formulas during your evening study slot.',
+      'deepLink': '/syllabus/',
+    },
+    {
+      'title': '📖 PCI NEP 2020 Unit-Wise Checklist',
+      'body': 'Track your syllabus credits and bookmark important subjects before sessional & university exams.',
+      'deepLink': '/syllabus/',
+    },
+    {
+      'title': '🛡️ Pharmacovigilance & QA Career Prep',
+      'body': 'Preparing for pharma MNC interviews? Check ICSR, MedDRA, ALCOA+ & QMS study guides inside Career tab.',
+      'deepLink': '/career/',
+    },
+  ];
+
+  bool _isLegacyOrCorrupt(String id, String title) {
+    if (id == 'notif-1' || id == 'notif-2' || id == 'notif-3') return true;
+    final trimmed = title.trimLeft();
+    if (trimmed.startsWith('??')) return true;
+    if (title.contains('BP604T')) return true;
+    return false;
+  }
+
+  String _formatRelativeTime(int epochMs) {
+    final diff = DateTime.now().millisecondsSinceEpoch - epochMs;
+    if (diff < 60 * 1000) return 'Just now';
+    if (diff < 60 * 60 * 1000) return '${(diff ~/ 60000)}m ago';
+    if (diff < 24 * 60 * 60 * 1000) return '${(diff ~/ 3600000)}h ago';
+    if (diff < 48 * 60 * 60 * 1000) return 'Yesterday';
+    return 'Recent';
+  }
+
+  /// Automatically schedules randomized free-time B.Pharm & GPAT study alerts using Android AlarmManager.
+  /// Fires reliably at varied times per user even when app is offline, closed, or force-stopped.
   Future<void> scheduleRecurringStudyNotifications() async {
     try {
       final enabled = await areNotificationsEnabled();
       if (!enabled) return;
 
       tz.initializeTimeZones();
-      final now = tz.TZDateTime.now(tz.local);
+      try {
+        tz.setLocalLocation(tz.getLocation('Asia/Kolkata'));
+      } catch (_) {}
 
-      // Study Reminder 1: Scheduled for next morning 10:00 AM
-      var nextTipTime = tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, 10, 0);
-      if (nextTipTime.isBefore(now)) {
-        nextTipTime = nextTipTime.add(const Duration(days: 1));
+      final prefs = await SharedPreferences.getInstance();
+      final lastScheduledAt = prefs.getInt('last_free_time_schedule_at') ?? 0;
+      final nowMs = DateTime.now().millisecondsSinceEpoch;
+
+      // Re-schedule a fresh 3-day randomized batch once every 24 hours
+      if (nowMs - lastScheduledAt < const Duration(hours: 20).inMilliseconds) {
+        return;
       }
 
       const AndroidNotificationDetails studyDetails = AndroidNotificationDetails(
@@ -328,27 +394,77 @@ class NotificationService {
         visibility: NotificationVisibility.public,
       );
 
-      await _notificationsPlugin.zonedSchedule(
-        id: 9101,
-        title: '🎓 GPAT 2027 Rapid Study Tip',
-        body: 'Master unit headings first — over 60% of exam questions are framed directly from standard PCI syllabus topics!',
-        scheduledDate: nextTipTime,
-        notificationDetails: const NotificationDetails(android: studyDetails),
-        payload: '/notes',
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      );
+      final rng = Random();
+      final pool = List<Map<String, String>>.from(_studyNotificationPool)..shuffle(rng);
 
-      // Study Reminder 2: Scheduled for 2 days later at 6:30 PM
-      var nextRevTime = tz.TZDateTime(tz.local, now.year, now.month, now.day + 2, 18, 30);
-      await _notificationsPlugin.zonedSchedule(
-        id: 9102,
-        title: '📚 B.Pharm Rapid Revision Alert',
-        body: 'Check out newly uploaded verified Unit Notes and Formula Kits in your PharmaCode offline library.',
-        scheduledDate: nextRevTime,
-        notificationDetails: const NotificationDetails(android: studyDetails),
-        payload: '/notes',
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      );
+      // Free-time windows (IST): Morning (08:15-09:15), Afternoon break (13:20-14:25),
+      // Evening free (17:45-19:00), Night revision (21:00-22:15)
+      const windows = [
+        [8, 15, 60],
+        [13, 20, 65],
+        [17, 45, 75],
+        [21, 0, 75],
+      ];
+
+      final nowTz = tz.TZDateTime.now(tz.local);
+      final existingRaw = prefs.getString('scheduled_notification_records');
+      final List<dynamic> records = existingRaw != null ? jsonDecode(existingRaw) : [];
+
+      // Keep only already-fired records (last 14 days) so history stays clean
+      records.removeWhere((r) {
+        if (r is! Map) return true;
+        final fireAt = (r['fireAtMs'] as num?)?.toInt() ?? 0;
+        return fireAt > nowMs || (nowMs - fireAt) > const Duration(days: 14).inMilliseconds;
+      });
+
+      int scheduledCount = 0;
+      for (int dayOffset = 0; dayOffset <= 2 && scheduledCount < 6; dayOffset++) {
+        // Pick 2 distinct free-time windows per day
+        final dayWindows = List<List<int>>.from(windows)..shuffle(rng);
+        for (int w = 0; w < 2 && scheduledCount < 6; w++) {
+          final win = dayWindows[w];
+          final randomOffsetMins = rng.nextInt(win[2]);
+          final candidate = tz.TZDateTime(
+            tz.local,
+            nowTz.year,
+            nowTz.month,
+            nowTz.day + dayOffset,
+            win[0],
+            win[1],
+          ).add(Duration(minutes: randomOffsetMins));
+
+          if (!candidate.isAfter(nowTz.add(const Duration(minutes: 15)))) {
+            continue;
+          }
+
+          final item = pool[scheduledCount % pool.length];
+          final notifId = 9101 + scheduledCount;
+          final recordId = 'sched_${candidate.millisecondsSinceEpoch}_$notifId';
+
+          await _notificationsPlugin.zonedSchedule(
+            id: notifId,
+            title: item['title']!,
+            body: item['body']!,
+            scheduledDate: candidate,
+            notificationDetails: const NotificationDetails(android: studyDetails),
+            payload: item['deepLink'],
+            androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          );
+
+          records.add({
+            'id': recordId,
+            'title': item['title']!,
+            'body': item['body']!,
+            'deepLink': item['deepLink'],
+            'fireAtMs': candidate.millisecondsSinceEpoch,
+          });
+          scheduledCount++;
+        }
+      }
+
+      await prefs.setString('scheduled_notification_records', jsonEncode(records));
+      await prefs.setInt('last_free_time_schedule_at', nowMs);
+      debugPrint('[NotificationService] Scheduled $scheduledCount randomized free-time study alerts.');
     } catch (e) {
       debugPrint('Error scheduling study reminders: $e');
     }
@@ -406,7 +522,7 @@ class NotificationService {
       final feedUri = Uri.parse('${ApiConstants.notificationsUrl}?t=${now.millisecondsSinceEpoch}');
       final res = await http.get(feedUri).timeout(const Duration(seconds: 6));
       if (res.statusCode == 200) {
-        final Map<String, dynamic> data = jsonDecode(res.body);
+        final Map<String, dynamic> data = jsonDecode(utf8.decode(res.bodyBytes));
         final List<dynamic> remoteList = data['notifications'] ?? [];
 
         bool updated = false;
@@ -421,7 +537,7 @@ class NotificationService {
           final deepLink = item['deepLink']?.toString();
           final timestamp = item['timestamp']?.toString() ?? 'Recent';
 
-          if (id.isEmpty) continue;
+          if (id.isEmpty || _isLegacyOrCorrupt(id, title)) continue;
 
           // ❌ If the user swiped away/deleted this notification, NEVER bring it back!
           if (_deletedNotifIds.contains(id)) continue;
@@ -601,17 +717,53 @@ class NotificationService {
 
       final storedJson = prefs.getString('saved_notifications');
       _notificationsHistory.clear();
+      final existingIds = <String>{};
       if (storedJson != null) {
         final List<dynamic> list = jsonDecode(storedJson);
         for (final item in list) {
           final n = AppNotification.fromMap(item as Map<String, dynamic>);
-          // Never reload a notification that was swiped/deleted by user
-          if (_deletedNotifIds.contains(n.id)) continue;
+          // Purge legacy/corrupt ?? notifications and user-deleted notifications
+          if (_deletedNotifIds.contains(n.id) || _isLegacyOrCorrupt(n.id, n.title)) {
+            continue;
+          }
           // If user marked as read, guarantee isRead = true
           if (_readNotifIds.contains(n.id)) {
             n.isRead = true;
           }
           _notificationsHistory.add(n);
+          existingIds.add(n.id);
+        }
+      }
+
+      // Promote any scheduled offline notifications whose fire time has already passed
+      final schedRaw = prefs.getString('scheduled_notification_records');
+      if (schedRaw != null) {
+        final nowMs = DateTime.now().millisecondsSinceEpoch;
+        final List<dynamic> schedList = jsonDecode(schedRaw);
+        bool promoted = false;
+        for (final r in schedList) {
+          if (r is! Map) continue;
+          final id = r['id']?.toString() ?? '';
+          final fireAtMs = (r['fireAtMs'] as num?)?.toInt() ?? 0;
+          if (id.isEmpty || fireAtMs == 0 || fireAtMs > nowMs) continue;
+          if (_deletedNotifIds.contains(id) || existingIds.contains(id)) continue;
+
+          _notificationsHistory.insert(
+            0,
+            AppNotification(
+              id: id,
+              title: r['title']?.toString() ?? 'PharmaCode Study Alert',
+              body: r['body']?.toString() ?? '',
+              timestamp: _formatRelativeTime(fireAtMs),
+              deepLink: r['deepLink']?.toString(),
+              isRead: _readNotifIds.contains(id),
+            ),
+          );
+          existingIds.add(id);
+          promoted = true;
+        }
+        if (promoted) {
+          await _persistNotifications();
         }
       }
     } catch (e) {

@@ -66,15 +66,8 @@ class SubjectCard extends ConsumerWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isExpanded ? color.withValues(alpha: 0.5) : AppTheme.borderSoft,
-          width: isExpanded ? 1.8 : 1.5,
+          width: isExpanded ? 1.6 : 1.2,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: isExpanded ? color.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.02),
-            blurRadius: isExpanded ? 12 : 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Material(
         color: Colors.transparent,

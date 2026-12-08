@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Fast, crisp 120Hz PhysicsWallah-style scroll physics across the entire app
-const ScrollPhysics kSmoothScrollPhysics = BouncingScrollPhysics(
-  decelerationRate: ScrollDecelerationRate.fast,
+/// Crisp native Android PhysicsWallah-style scroll physics across the entire app
+const ScrollPhysics kSmoothScrollPhysics = ClampingScrollPhysics(
   parent: AlwaysScrollableScrollPhysics(),
 );
 
-const ScrollPhysics kSmoothInnerScrollPhysics = BouncingScrollPhysics(
-  decelerationRate: ScrollDecelerationRate.fast,
-);
+const ScrollPhysics kSmoothInnerScrollPhysics = ClampingScrollPhysics();
 
 /// Centralized Haptic Touch Feedback Manager (Synchronized with App Settings)
 class AppHaptics {
@@ -145,10 +142,9 @@ class _BouncingCardState extends State<BouncingCard>
 
 /// ─────────────────────────────────────────────────────────────────────────────
 /// StaggeredSlideFade
-/// Inspired by OCNYang/Android-Animation-Set & compose-animation-examples.
-/// Cards glide into view sequentially on load with smooth slide + fade.
+/// Lightweight wrapper (zero per-item AnimationController overhead during scroll).
 /// ─────────────────────────────────────────────────────────────────────────────
-class StaggeredSlideFade extends StatefulWidget {
+class StaggeredSlideFade extends StatelessWidget {
   final Widget child;
   final int index;
   final Duration duration;
@@ -163,59 +159,14 @@ class StaggeredSlideFade extends StatefulWidget {
   });
 
   @override
-  State<StaggeredSlideFade> createState() => _StaggeredSlideFadeState();
-}
-
-class _StaggeredSlideFadeState extends State<StaggeredSlideFade>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _fadeAnimation;
-  late Animation<Offset> _slideAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(vsync: this, duration: widget.duration);
-
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-    );
-
-    _slideAnimation = Tween<Offset>(
-      begin: Offset(0, widget.verticalOffset / 100),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
-
-    // Stagger based on item index (capped at 8 items for speed)
-    final delayMs = (widget.index.clamp(0, 8) * 45);
-    Future.delayed(Duration(milliseconds: delayMs), () {
-      if (mounted) _controller.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _fadeAnimation,
-      child: SlideTransition(
-        position: _slideAnimation,
-        child: widget.child,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => child;
 }
 
 /// ─────────────────────────────────────────────────────────────────────────────
 /// PulsingLiveDot
-/// Inspired by OCNYang Animated-Vector & live status indicators.
+/// Lightweight static live indicator dot (avoids continuous 60/120fps GPU repaints).
 /// ─────────────────────────────────────────────────────────────────────────────
-class PulsingLiveDot extends StatefulWidget {
+class PulsingLiveDot extends StatelessWidget {
   final Color color;
   final double size;
 
@@ -226,62 +177,13 @@ class PulsingLiveDot extends StatefulWidget {
   });
 
   @override
-  State<PulsingLiveDot> createState() => _PulsingLiveDotState();
-}
-
-class _PulsingLiveDotState extends State<PulsingLiveDot>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _scaleAnimation;
-  late Animation<double> _opacityAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    )..repeat(reverse: true);
-
-    _scaleAnimation = Tween<double>(begin: 0.85, end: 1.25).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-
-    _opacityAnimation = Tween<double>(begin: 0.45, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) => Opacity(
-        opacity: _opacityAnimation.value,
-        child: Transform.scale(
-          scale: _scaleAnimation.value,
-          child: Container(
-            width: widget.size,
-            height: widget.size,
-            decoration: BoxDecoration(
-              color: widget.color,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: widget.color.withValues(alpha: 0.5),
-                  blurRadius: 4,
-                  spreadRadius: 1,
-                ),
-              ],
-            ),
-          ),
-        ),
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
       ),
     );
   }

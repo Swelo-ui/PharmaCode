@@ -197,7 +197,7 @@ class AiBookmarkService {
       }).timeout(const Duration(seconds: 8));
 
       if (res.statusCode == 200) {
-        final data = jsonDecode(res.body);
+        final data = jsonDecode(utf8.decode(res.bodyBytes));
         final documents = data['documents'] as List?;
         if (documents != null) {
           final cloudBookmarks = <AiBookmark>[];

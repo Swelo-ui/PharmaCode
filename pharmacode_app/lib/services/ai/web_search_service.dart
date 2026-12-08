@@ -174,7 +174,7 @@ class WebSearchService {
       }).timeout(const Duration(seconds: 6));
 
       if (res.statusCode == 200) {
-        final data = jsonDecode(res.body);
+        final data = jsonDecode(utf8.decode(res.bodyBytes));
         final heading = data['Heading'] as String? ?? '';
         final abstractText = data['AbstractText'] as String? ?? '';
         final abstractUrl = data['AbstractURL'] as String? ?? '';

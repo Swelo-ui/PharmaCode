@@ -93,7 +93,7 @@ class BookmarksRepository {
       bool needCloudPush = false;
 
       if (res.statusCode == 200) {
-        final data = jsonDecode(res.body);
+        final data = jsonDecode(utf8.decode(res.bodyBytes));
         final fields = data['fields'] as Map<String, dynamic>?;
         final rawValues = fields?['codes']?['arrayValue']?['values'] as List?;
 

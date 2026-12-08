@@ -783,64 +783,84 @@ class _NotesScreenState extends State<NotesScreen> {
         ),
         const Divider(height: 1, color: AppTheme.borderSoft),
 
-        // ── Scrollable Body: Banners + Full-Height Notes List ─────────
+        // ── Lazy Scrollable Body: Banners + Notes List (Zero-jank SliverList) ─
         Expanded(
-          child: ListView(
+          child: CustomScrollView(
             physics: kSmoothScrollPhysics,
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-            children: [
-              // 1. Pre-Booking VIP Study Material Pass Banner
-              _buildPreBookBanner(),
-              const SizedBox(height: 14),
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // 1. Pre-Booking VIP Study Material Pass Banner
+                      RepaintBoundary(child: _buildPreBookBanner()),
+                      const SizedBox(height: 14),
 
-              // 2. Verified Study Guides & Kits (In-app reader & VIP guides)
-              _buildFeaturedStudyGuides(),
+                      // 2. Verified Study Guides & Kits (In-app reader & VIP guides)
+                      RepaintBoundary(child: _buildFeaturedStudyGuides()),
 
-              // 3. Notes Section Header with Count
-              Row(
-                children: [
-                  Text(
-                    _selectedSemester == 0 ? 'All PCI Study Notes' : 'Semester $_selectedSemester Notes',
-                    style: GoogleFonts.dmSans(
-                      color: AppTheme.primaryNavy,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.2,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      '${notesList.length} Notes',
-                      style: GoogleFonts.dmSans(
-                        color: const Color(0xFF2563EB),
-                        fontWeight: FontWeight.w800,
-                        fontSize: 11,
+                      // 3. Notes Section Header with Count
+                      Row(
+                        children: [
+                          Text(
+                            _selectedSemester == 0 ? 'All PCI Study Notes' : 'Semester $_selectedSemester Notes',
+                            style: GoogleFonts.dmSans(
+                              color: AppTheme.primaryNavy,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -0.2,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEFF6FF),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              '${notesList.length} Notes',
+                              style: GoogleFonts.dmSans(
+                                color: const Color(0xFF2563EB),
+                                fontWeight: FontWeight.w800,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                      const SizedBox(height: 12),
+                    ],
                   ),
-                ],
+                ),
               ),
-              const SizedBox(height: 12),
-
-              // 4. Notes Cards
               if (notesList.isEmpty)
-                Padding(
+                SliverPadding(
                   padding: const EdgeInsets.all(40),
-                  child: Center(
-                    child: Text(
-                      'No study notes available for this semester.',
-                      style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 13),
+                  sliver: SliverToBoxAdapter(
+                    child: Center(
+                      child: Text(
+                        'No study notes available for this semester.',
+                        style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 13),
+                      ),
                     ),
                   ),
                 )
               else
-                ...notesList.map((item) => _buildNoteCard(item.value, item.key)),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  sliver: SliverList.builder(
+                    itemCount: notesList.length,
+                    itemBuilder: (context, index) {
+                      final item = notesList[index];
+                      return RepaintBoundary(
+                        child: _buildNoteCard(item.value, item.key),
+                      );
+                    },
+                  ),
+                ),
             ],
           ),
         ),
