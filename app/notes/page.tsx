@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
-import { Download, FileText, Star, BookOpen, CheckCircle2 } from "lucide-react";
+import { Download, FileText, Star, BookOpen, CheckCircle2, Send } from "lucide-react";
 import { getStoredPdfsAsync, type AdminPdf } from "@/lib/admin-store";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
@@ -88,8 +88,34 @@ export default async function NotesPage() {
             </p>
 
             {/* Primary Sem 1 Play Store Banner */}
-            <div className="mb-9">
+            <div className="mb-6">
                 <PlayStoreBanner variant="sem1" />
+            </div>
+
+            {/* Telegram Channel CTA */}
+            <div className="mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[16px] border border-[#BAE6FD] bg-[#F0F9FF] px-5 py-4">
+                <div className="flex items-start sm:items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#0369A1] text-white shadow-sm">
+                        <Send size={18} strokeWidth={2.3} />
+                    </span>
+                    <div>
+                        <p className="font-display text-[15px] font-extrabold text-[#0F1D5C]">
+                            Get B.Pharm Notes &amp; Subject-Wise PDFs on Telegram
+                        </p>
+                        <p className="font-sans text-[12.5px] text-[#475569]">
+                            Daily Sem 1–8 study material, PCI syllabus updates, important questions &amp; PYQs.
+                        </p>
+                    </div>
+                </div>
+                <a
+                    href={SITE.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-press shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#0369A1] px-5 py-2.5 font-sans text-[13px] font-bold text-white shadow-sm transition-all hover:bg-[#075985] active:scale-95"
+                >
+                    <Send size={14} strokeWidth={2.5} />
+                    Join Telegram Channel
+                </a>
             </div>
 
             {/* Direct Admin Verified PDFs Section */}

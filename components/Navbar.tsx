@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { clsx } from "@/lib/format";
 import { SITE } from "@/lib/site";
-import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu } from "lucide-react";
+import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu, Send } from "lucide-react";
 
 const NAV_ITEMS = [
     { href: "/", label: "Home", icon: Home },
@@ -229,6 +229,16 @@ export function Navbar() {
                             <Download size={16} strokeWidth={2.5} />
                             Browse Free Notes
                         </Link>
+                        <a
+                            href={SITE.telegramUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMenuOpen(false)}
+                            className="btn-press flex min-h-[44px] items-center justify-center gap-2 px-4 py-3 rounded-[12px] bg-[#0369A1] text-white text-[14px] font-bold font-sans shadow-sm active:scale-[0.97] transition-transform duration-150"
+                        >
+                            <Send size={16} strokeWidth={2.5} />
+                            Join Telegram Channel
+                        </a>
                     </div>
                 </div>
             </div>

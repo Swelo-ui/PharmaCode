@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Smartphone } from "lucide-react";
+import { Smartphone, Send } from "lucide-react";
 import { SEMESTERS } from "@/lib/syllabus";
 import { SITE } from "@/lib/site";
 
@@ -68,19 +68,30 @@ export function Footer() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                    <p className="font-sans text-[13px] text-[#B4C4E8] leading-[1.6] max-w-[520px]">
+                    <p className="font-sans text-[13px] text-[#B4C4E8] leading-[1.6] max-w-[460px]">
                         India&apos;s first B.Pharm NEP 2020 syllabus platform — unit-wise notes,
                         AI subjects, and free Sem 1 PDF resources for pharmacy students.
                     </p>
-                    <a
-                        href={SITE.playStoreUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#0F1D5C] shadow-md transition-all hover:bg-[#EEF2FF] active:scale-95"
-                    >
-                        <Smartphone size={15} strokeWidth={2.5} />
-                        Download App on Google Play
-                    </a>
+                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <a
+                            href={SITE.telegramUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#0369A1] px-4 py-2.5 font-sans text-[13px] font-bold text-white shadow-md transition-all hover:bg-[#075985] active:scale-95"
+                        >
+                            <Send size={15} strokeWidth={2.5} />
+                            Join Telegram Channel
+                        </a>
+                        <a
+                            href={SITE.playStoreUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#0F1D5C] shadow-md transition-all hover:bg-[#EEF2FF] active:scale-95"
+                        >
+                            <Smartphone size={15} strokeWidth={2.5} />
+                            Download App on Google Play
+                        </a>
+                    </div>
                 </div>
 
                 {/* ── Links grid ───────────────────────────────── */}

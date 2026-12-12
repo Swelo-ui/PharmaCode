@@ -12,6 +12,7 @@ export const SITE = {
     ogImage: "/og-image.png",
     locale: "en_IN",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm",
+    telegramUrl: "https://t.me/BpharmNotesPharmaCode",
 } as const;
 
 export function absUrl(path: string): string {
