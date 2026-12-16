@@ -129,6 +129,24 @@ const staticRoutes: MetadataRoute.Sitemap = [
     changeFrequency: "weekly",
     priority: 0.9,
   },
+  {
+    url: `${BASE_URL}/blog/free-clinical-research-courses-with-certificate/`,
+    lastModified: new Date("2026-12-17"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/gpat-2027-syllabus-subject-wise-weightage-books/`,
+    lastModified: new Date("2026-12-17"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/bpharm-1st-semester-nep-2020-notes-study-plan/`,
+    lastModified: new Date("2026-12-17"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
 ];
 
 // ─── 2. SEMESTER LANDING PAGES ───────────────────────────────

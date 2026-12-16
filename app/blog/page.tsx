@@ -43,6 +43,33 @@ const POSTS: {
     isNew?: boolean;
 }[] = [
     {
+        tag: "🎓 Free Clinical Research",
+        title: "Free Clinical Research & ICH-GCP Courses with Certificates (NIDA & Global Health Network)",
+        date: "Dec 2026",
+        color: "#059669",
+        bg: "linear-gradient(135deg, #ECFDF5, #D1FAE5, #F0FDFA)",
+        href: "/blog/free-clinical-research-courses-with-certificate/",
+        isNew: true,
+    },
+    {
+        tag: "📊 GPAT 2027 Guide",
+        title: "GPAT 2027 Syllabus, Subject-Wise Weightage & Standard Books (NBEMS Blueprint)",
+        date: "Dec 2026",
+        color: "#4338CA",
+        bg: "linear-gradient(135deg, #EEF2FF, #E0E7FF, #F5F3FF)",
+        href: "/blog/gpat-2027-syllabus-subject-wise-weightage-books/",
+        isNew: true,
+    },
+    {
+        tag: "📘 BPharm Sem 1",
+        title: "BPharm 1st Semester NEP 2020: Subjects, 21 Credits & Free Notes PDF",
+        date: "Dec 2026",
+        color: "#4C6EF5",
+        bg: "linear-gradient(135deg, #EFF6FF, #DBEAFE, #EEF2FF)",
+        href: "/blog/bpharm-1st-semester-nep-2020-notes-study-plan/",
+        isNew: true,
+    },
+    {
         tag: "🔬 BP701T · Spectroscopy Kit",
         title: "UV-Visible-IR Spectroscopy: Practical Training Manual (51 Pages)",
         date: "Dec 2026",

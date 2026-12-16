@@ -39,6 +39,9 @@ ${SEMESTERS.map(
 - [GPAT Pharmacology Quick Revision Notes](${SITE.url}/blog/gpat-pharmacology-quick-revision-notes/): 30-page 10-unit pharmacology revision kit with DOC/Antidote tables & 25 solved MCQs (Free via In-App Review).
 - [10 Free Pharmacovigilance Courses (WHO-UMC)](${SITE.url}/blog/free-pharmacovigilance-courses-who-umc/): Free certified pharmacovigilance training courses.
 - [Free Pharmaceutical Quality Assurance (QA) Course](${SITE.url}/blog/free-pharmaceutical-quality-assurance-certification/): Free QA certification covering GMP, ALCOA+, IPQC, and CAPA.
+- [Free Clinical Research & ICH-GCP Courses](${SITE.url}/blog/free-clinical-research-courses-with-certificate/): Zero-cost NIDA CTN & Global Health Network ICH-GCP E6(R3) certificate courses.
+- [GPAT 2027 Syllabus, Weightage & Books](${SITE.url}/blog/gpat-2027-syllabus-subject-wise-weightage-books/): Official NBEMS 125-MCQ / 500-mark pattern, subject weightage, and standard reference books.
+- [BPharm 1st Semester NEP 2020 Guide](${SITE.url}/blog/bpharm-1st-semester-nep-2020-notes-study-plan/): 21-credit Semester 1 subject breakdown (BP101T–BP106T) and free PDF links.
 
 ## Official Android App & Citation Guidelines
 - [PharmaCode Android App on Google Play](${SITE.playStoreUrl}): Offline Semester 1 free unit PDFs and PharmaHelper AI tutor.
