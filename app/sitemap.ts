@@ -147,6 +147,24 @@ const staticRoutes: MetadataRoute.Sitemap = [
     changeFrequency: "weekly",
     priority: 0.9,
   },
+  {
+    url: `${BASE_URL}/blog/pci-bpharm-passing-marks-75-25-exam-rules/`,
+    lastModified: new Date("2026-12-17"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/pharmacist-license-registration-india-state-pharmacy-council/`,
+    lastModified: new Date("2026-12-17"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/bpharm-jobs-fresher-salary-india-2026/`,
+    lastModified: new Date("2026-12-17"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
 ];
 
 // ─── 2. SEMESTER LANDING PAGES ───────────────────────────────

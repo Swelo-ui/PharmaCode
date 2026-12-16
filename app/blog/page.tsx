@@ -43,6 +43,33 @@ const POSTS: {
     isNew?: boolean;
 }[] = [
     {
+        tag: "📝 PCI Exam Rules",
+        title: "PCI B.Pharm Passing Marks & Exam Rules (75 External + 25 Internal)",
+        date: "Dec 2026",
+        color: "#2563EB",
+        bg: "linear-gradient(135deg, #EFF6FF, #DBEAFE, #EEF2FF)",
+        href: "/blog/pci-bpharm-passing-marks-75-25-exam-rules/",
+        isNew: true,
+    },
+    {
+        tag: "🪪 Pharmacist License",
+        title: "How to Register as a Pharmacist in India After B.Pharm (State Council & DigiPharmed)",
+        date: "Dec 2026",
+        color: "#059669",
+        bg: "linear-gradient(135deg, #ECFDF5, #D1FAE5, #F0FDFA)",
+        href: "/blog/pharmacist-license-registration-india-state-pharmacy-council/",
+        isNew: true,
+    },
+    {
+        tag: "💼 Career & Salary 2026",
+        title: "Jobs & Fresher Salary After B.Pharm in India (PV, QA, QC & Medical Coding)",
+        date: "Dec 2026",
+        color: "#EA580C",
+        bg: "linear-gradient(135deg, #FFF7ED, #FFEDD5, #FEF3C7)",
+        href: "/blog/bpharm-jobs-fresher-salary-india-2026/",
+        isNew: true,
+    },
+    {
         tag: "🎓 Free Clinical Research",
         title: "Free Clinical Research & ICH-GCP Courses with Certificates (NIDA & Global Health Network)",
         date: "Dec 2026",
