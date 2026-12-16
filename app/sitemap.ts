@@ -93,6 +93,42 @@ const staticRoutes: MetadataRoute.Sitemap = [
     changeFrequency: "monthly",
     priority: 0.85,
   },
+  {
+    url: `${BASE_URL}/blog/uv-visible-ir-spectroscopy-practical-manual/`,
+    lastModified: new Date("2026-12-16"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/gpat-pharmacology-quick-revision-notes/`,
+    lastModified: new Date("2026-12-16"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/qa-qms-mastery-kit/`,
+    lastModified: new Date("2026-12-16"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/clinical-data-management-guide/`,
+    lastModified: new Date("2026-12-16"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/pharma-interview-preparation-kit/`,
+    lastModified: new Date("2026-12-16"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/cro-operations-manual/`,
+    lastModified: new Date("2026-12-16"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
 ];
 
 // ─── 2. SEMESTER LANDING PAGES ───────────────────────────────

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pharmacode_app/core/security/secure_doc_resolver.dart';
 import 'package:pharmacode_app/data/sem1_notes_data.dart';
+import 'package:pharmacode_app/data/sem2_notes_data.dart';
 import 'package:pharmacode_app/services/pdf_service.dart';
 
 void main() {
@@ -57,6 +58,29 @@ void main() {
       expect(encrypted, isNot(equals(sample)));
       final decrypted = SecureDocResolver.transformBytes(encrypted);
       expect(decrypted, equals(sample));
+    });
+
+    test('all 16 Sem 2 PDFs exist without plaintext URLs and resolve via SecureDocResolver', () {
+      expect(Sem2NotesData.items.length, 16);
+
+      for (final item in Sem2NotesData.items) {
+        expect(item.url, isEmpty, reason: '${item.id} must not store cleartext URL');
+        expect(item.semester, 2);
+        expect(item.allowOfflineSave, isTrue);
+        expect(item.isSyllabusNote, isTrue);
+
+        final resolved = SecureDocResolver.resolveSecureUrl(item.id);
+        expect(
+          resolved.startsWith('https://drive.google.com/uc?export=download&id='),
+          isTrue,
+          reason: '${item.id} failed to decrypt to Drive download URL: $resolved',
+        );
+      }
+
+      expect(PdfService.instance.getUnitPdfsForSubject('BP202T').length, 1);
+      expect(PdfService.instance.getUnitPdfsForSubject('BP203T').map((e) => e.unitOrder).toList(), [1, 2, 3, 4, 5]);
+      expect(PdfService.instance.getUnitPdfsForSubject('BP205T').map((e) => e.unitOrder).toList(), [1, 2, 3, 4, 5]);
+      expect(PdfService.instance.getUnitPdfsForSubject('BP206T').map((e) => e.unitOrder).toList(), [1, 2, 3, 4, 5]);
     });
   });
 }

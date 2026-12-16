@@ -81,6 +81,37 @@ class SecureDocResolver {
     'note-bp106t-unit-3': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxEiAnKx80FBUsXBxoZDdSGgkPFS1RJgQtD2cFXWVzE1Y=',
     'note-bp106t-unit-4': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxE04GFwFBBgMtGEFVIS0jGScNNVg2OgEQDF5fQ3ULBDI=',
     'note-bp106t-unit-5': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxA1oONQI/FCIBKTtmZ14KFF8AKkJRDicAImpDV0dtCiw=',
+
+    // ── Semester 2 Unit-wise Notes (Encrypted in-memory Drive URLs) ────────────
+    // BP202T: Biochemistry
+    'note-bp202t-unit-1': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxPlcINycbZiUzG01uAwVYKgQZFAsCUCddB151U0IsCjw=',
+
+    // BP203T: Human Anatomy, Physiology and Pathophysiology II
+    'note-bp203t-unit-1': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxNg8udhsIDlM2BTIZD1kpBA8lNT4LKDEoBFZdV3h3MRc=',
+    'note-bp203t-unit-2': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxNy0lLkZAPy8dGht1NlA3Hj4vd1cFEz0MAkR4c3wOYSo=',
+    'note-bp203t-unit-3': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxBzIZECdGFQQ5XxdFFD0UNAgCDC08IwYpAQpyH04EZDM=',
+    'note-bp203t-unit-4': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxZAtQFi8ZIA4GPThXIgADIzUqDTsLIRZRAmFAYANwFCU=',
+    'note-bp203t-unit-5': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxGCZZFhcXYxJCByVoZ1lUEQQgEipdEjAXOkRddwAyAhA=',
+
+    // BP205T: Pharmacognosy and Phytochemistry
+    'note-bp205t-unit-1': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxG1tcMwkdBRQBFT5sCQkPCgMwGycUAgYLL3dpZXktHxM=',
+    'note-bp205t-unit-2': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxOSIjDhkEI1NBFBtVYjA0FxUABDAvUzsLKEdlC10MNVQ=',
+    'note-bp205t-unit-3': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxFiksLCFCECw9DztEYEURAhsFGwoCUxEWImcFd1lxIBU=',
+    'note-bp205t-unit-4': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxBTRZMDhHJDEHCh17JF8UIRorKxwiL34UFFx0R2UaMVM=',
+    'note-bp205t-unit-5': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxBC8LMD0SIlARKi4MH181Gl4oOUJJVR4VBXNgfngpIgA=',
+
+    // BP206T: Physical Pharmaceutics
+    'note-bp206t-unit-1': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxJzArF0khDDYRNRxCCB4YLQhQCwgWUjkDUWdaBgN5CDU=',
+    'note-bp206t-unit-2': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxHhoGdgFCF1ZDPTttGxIpPCcFcgMtASEEW2hxWQMuJFs=',
+    'note-bp206t-unit-3': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxYToLOCAULz5CXAV7ABoANRcYOzUNJzQJOlUFc2k2ESY=',
+    'note-bp206t-unit-4': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxBwkFLQA+ICs+VRARAgwwBSZYAVs9LDkSMHVaA0EqHAY=',
+    'note-bp206t-unit-5': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxYi1eNUU1GVJGXzB4FgQkG104HAweNgE1GwpXCgYjHSk=',
+
+    // ── Career Kits & Pro Guides (UV Spectroscopy ₹89 + GPAT Pharmacology) ───
+    'pdf-uv-spectroscopy-kit': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxHBBEdCZdYzhAVBJpFCkGJBhTESlQEx8DC3p2WgR2Ngc=',
+    'guide_uv_spectroscopy_89': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxHBBEdCZdYzhAVBJpFCkGJBhTESlQEx8DC3p2WgR2Ngc=',
+    'pdf-gpat-pharmacology-kit': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxISsgdUcbODglFD4VNyYORxUpewsmSDsRBlx4RnwFAk4=',
+    'guide_gpat_pharmacology_review': 'OBwVAh5bbEAAFzoTBhxXXVknPAZHIh8deRQWUxFZIAcTBlAFLBgKCTwEBxRZVgtxISsgdUcbODglFD4VNyYORxUpewsmSDsRBlx4RnwFAk4=',
   };
 
   /// Decrypts the obfuscated token into the memory-only streaming URL

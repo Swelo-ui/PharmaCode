@@ -35,6 +35,8 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
   String? _localFilePath;
   bool _isLoading = true;
   String _loadingMessage = 'Securing document and preparing high-res pages...';
+  int _receivedBytes = 0;
+  int? _totalBytes;
   String? _errorMessage;
 
   int _currentPage = 0;
@@ -117,8 +119,10 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
       setState(() {
         _localFilePath = null;
         _isLoading = true;
+        _receivedBytes = 0;
+        _totalBytes = null;
         _errorMessage = null;
-        _loadingMessage = 'Securing document and preparing high-res pages...';
+        _loadingMessage = 'Downloading study notes...';
       });
 
       // 1. Check if document exists in Offline Storage (O(1) lookup)
@@ -146,8 +150,21 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
       }
 
       // 2. Not in offline storage: Fetch via Secure Resolver + Drive/PDF validation
-      final pdfBytes = await OfflineStorageService.instance.fetchPdfBytes(widget.pdfItem);
+      final pdfBytes = await OfflineStorageService.instance.fetchPdfBytes(
+        widget.pdfItem,
+        onProgress: (received, total) {
+          if (!mounted) return;
+          setState(() {
+            _receivedBytes = received;
+            _totalBytes = total;
+            _loadingMessage = total != null && total > 0
+                ? 'Downloading study notes... ${((received / total) * 100).clamp(0, 100).toStringAsFixed(0)}%'
+                : 'Downloading study notes... ${(received / (1024 * 1024)).toStringAsFixed(1)} MB';
+          });
+        },
+      );
       if (!mounted) return;
+      setState(() => _loadingMessage = 'Opening secure reader...');
 
       // Store in private app support directory (Inaccessible by external file explorers)
       final dir = await getApplicationSupportDirectory();
@@ -538,47 +555,92 @@ class _SecurePdfReaderScreenState extends State<SecurePdfReaderScreen> with Widg
 
   Widget _buildPdfContent() {
     if (_isLoading) {
+      final hasTotal = _totalBytes != null && _totalBytes! > 0;
+      final progress = hasTotal ? (_receivedBytes / _totalBytes!).clamp(0.0, 1.0) : null;
+      final receivedMb = (_receivedBytes / (1024 * 1024)).toStringAsFixed(1);
+      final totalMb = hasTotal ? (_totalBytes! / (1024 * 1024)).toStringAsFixed(1) : null;
+
       return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(
-              width: 44,
-              height: 44,
-              child: CircularProgressIndicator(
-                strokeWidth: 3,
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1E3A8A)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 64,
+                height: 64,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox(
+                      width: 64,
+                      height: 64,
+                      child: CircularProgressIndicator(
+                        value: progress,
+                        strokeWidth: 4,
+                        backgroundColor: const Color(0xFFE2E8F0),
+                        valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF1E3A8A)),
+                      ),
+                    ),
+                    if (progress != null)
+                      Text(
+                        '${(progress * 100).round()}%',
+                        style: TextStyle(
+                          fontFamily: 'Nunito',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
+                          color: _nightMode ? Colors.white : const Color(0xFF1E3A8A),
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 18),
-            Text(
-              _loadingMessage,
-              style: TextStyle(
-                fontFamily: 'Nunito',
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: _nightMode ? Colors.white70 : const Color(0xFF475569),
+              const SizedBox(height: 16),
+              Text(
+                _loadingMessage,
+                style: TextStyle(
+                  fontFamily: 'Nunito',
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: _nightMode ? Colors.white70 : const Color(0xFF334155),
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.security_rounded, size: 14, color: Color(0xFF059669)),
-                const SizedBox(width: 4),
+              if (_receivedBytes > 0) ...[
+                const SizedBox(height: 6),
                 Text(
-                  'Encrypted Sandbox & Screen Protection Active',
+                  totalMb != null
+                      ? '$receivedMb MB / $totalMb MB downloaded'
+                      : widget.pdfItem.fileSize.isNotEmpty
+                          ? '$receivedMb MB downloaded (Est. ${widget.pdfItem.fileSize})'
+                          : '$receivedMb MB downloaded',
                   style: TextStyle(
                     fontFamily: 'Nunito',
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF059669),
+                    color: _nightMode ? Colors.white54 : const Color(0xFF64748B),
                   ),
                 ),
               ],
-            ),
-          ],
+              const SizedBox(height: 10),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.security_rounded, size: 14, color: Color(0xFF059669)),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Encrypted Sandbox & Screen Protection Active',
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: _nightMode ? Colors.white54 : const Color(0xFF059669),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       );
     }

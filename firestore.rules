@@ -1,0 +1,193 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Project: PharmaCode (pharmacode-f95c9)
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: app_comments
+// Document ID: auto-generated {commentId}
+// Fields:
+//   - name: string (required, 2..60 chars) - Author display name
+//   - role: string (required, 0..80 chars) - Author role/semester/institution
+//   - category: string (required, enum: 'Notes' | 'App Experience' | 'Feature Request')
+//   - rating: int (required, 1..5) - Star rating
+//   - comment: string (required, 5..600 chars) - Feedback body
+//   - approved: bool (required, must be false on create) - Moderation approval flag
+//   - status: string (required, must be 'pending' on create) - Moderation workflow status
+//   - createdAt: timestamp | string (required, ISO-8601 string <= 40 chars or Firestore timestamp)
+//
+// Subcollection: users/{userId}/ai_bookmarks
+// Document ID: {bookmarkId} (matches bookmark.id)
+// Fields:
+//   - id: string (required, immutable, 1..128 chars, must equal bookmarkId)
+//   - userId: string (required, immutable, must equal userId or 'guest' for migrated local bookmarks)
+//   - question: string (required, 0..10000 chars) - Prompt/question text
+//   - answer: string (required, 0..100000 chars) - AI-generated response text
+//   - subjectCode: string (optional, 0..32 chars) - e.g., BP101T
+//   - subjectName: string (optional, 0..150 chars) - Subject title
+//   - mode: string (required, 1..50 chars) - e.g., tutorHinglish
+//   - providerUsed: string (optional, 0..80 chars) - AI provider identifier
+//   - timestamp: timestamp (required) - Bookmark creation/update time
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if authenticated user owns the path resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only allowed fields (no schema pollution)
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate string length bounds
+    function validStringLength(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // Validate optional string field (if present, must be string within bounds)
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        validStringLength(request.resource.data[field], minLen, maxLen);
+    }
+
+    // Validate ISO-8601 date string format (bounded to prevent DoS)
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() >= 10 &&
+        dateStr.size() <= 40 &&
+        dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidAppComment(data) {
+      let requiredFields = [
+        'name',
+        'role',
+        'category',
+        'rating',
+        'comment',
+        'approved',
+        'status',
+        'createdAt'
+      ];
+      let validCategories = ['Notes', 'App Experience', 'Feature Request'];
+
+      return hasRequiredFields(requiredFields) &&
+        hasOnlyAllowedFields(requiredFields) &&
+        validStringLength(data.name, 2, 60) &&
+        validStringLength(data.role, 0, 80) &&
+        data.category is string &&
+        data.category in validCategories &&
+        data.rating is int &&
+        data.rating >= 1 &&
+        data.rating <= 5 &&
+        validStringLength(data.comment, 5, 600) &&
+        data.approved is bool &&
+        data.approved == false &&
+        data.status is string &&
+        data.status == 'pending' &&
+        (data.createdAt is timestamp || isValidDateString(data.createdAt));
+    }
+
+    function isValidAiBookmark(data, userId, bookmarkId) {
+      let requiredFields = [
+        'id',
+        'userId',
+        'question',
+        'answer',
+        'mode',
+        'timestamp'
+      ];
+      let allowedFields = [
+        'id',
+        'userId',
+        'question',
+        'answer',
+        'subjectCode',
+        'subjectName',
+        'mode',
+        'providerUsed',
+        'timestamp'
+      ];
+
+      return hasRequiredFields(requiredFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        validStringLength(data.id, 1, 128) &&
+        data.id == bookmarkId &&
+        data.userId is string &&
+        (data.userId == userId || data.userId == 'guest') &&
+        validStringLength(data.question, 0, 10000) &&
+        validStringLength(data.answer, 0, 100000) &&
+        isValidOptionalString('subjectCode', 0, 32) &&
+        isValidOptionalString('subjectName', 0, 150) &&
+        validStringLength(data.mode, 1, 50) &&
+        isValidOptionalString('providerUsed', 0, 80) &&
+        data.timestamp is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public community comments & feature requests (moderated)
+    match /app_comments/{commentId} {
+      // Only approved comments are publicly readable (prevents leaking pending/unapproved submissions)
+      allow get, list: if resource.data.approved == true;
+
+      // Authenticated or guest users may submit a new comment strictly in pending/unapproved state
+      allow create: if isValidAppComment(request.resource.data);
+
+      // Client-side updates and deletions are disabled; moderation happens via Admin SDK / Console
+      allow update, delete: if false;
+    }
+
+    // Private per-user AI Tutor bookmarks
+    match /users/{userId}/ai_bookmarks/{bookmarkId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidAiBookmark(request.resource.data, userId, bookmarkId);
+      allow update: if isOwner(userId) &&
+        isValidAiBookmark(request.resource.data, userId, bookmarkId) &&
+        areImmutableFieldsUnchanged(['id', 'userId']);
+      allow delete: if isOwner(userId);
+    }
+
+    // ===============================================================
+    // Default Deny-All Fallback
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

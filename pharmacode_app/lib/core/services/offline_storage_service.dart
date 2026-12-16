@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
@@ -128,8 +129,11 @@ class OfflineStorageService {
     }
   }
 
-  /// Fetches raw PDF bytes from the secure resolved URL (supports Google Drive direct + virus-scan confirm fallback)
-  Future<Uint8List> fetchPdfBytes(AdminPdfItem item) async {
+  /// Fetches raw PDF bytes from the secure resolved URL with real streaming progress
+  Future<Uint8List> fetchPdfBytes(
+    AdminPdfItem item, {
+    void Function(int receivedBytes, int? totalBytes)? onProgress,
+  }) async {
     final url = SecureDocResolver.resolveSecureUrl(
       item.id,
       fallbackUrl: item.url.isNotEmpty
@@ -138,30 +142,55 @@ class OfflineStorageService {
     );
 
     final uri = Uri.parse(url);
-    final response = await http.get(uri).timeout(const Duration(seconds: 90));
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception('Server returned status code: ${response.statusCode}');
+    final first = await _streamGet(uri, onProgress: onProgress);
+    if (_isPdfBytes(first.bytes)) {
+      return first.bytes;
     }
 
-    Uint8List bytes = response.bodyBytes;
-    if (_isPdfBytes(bytes)) {
-      return bytes;
-    }
-
-    // Handle Google Drive large-file confirmation HTML page (inspect final redirected URI too)
-    final effectiveUri = response.request?.url ?? uri;
+    // Handle Google Drive large-file confirmation HTML page
+    final effectiveUri = first.finalUri ?? uri;
     if (effectiveUri.host.contains('drive.google.com') || effectiveUri.host.contains('docs.google.com')) {
-      final html = utf8.decode(bytes, allowMalformed: true);
+      final html = utf8.decode(first.bytes, allowMalformed: true);
       final retryUri = _extractDriveConfirmUri(html, effectiveUri);
       if (retryUri != null) {
-        final confirmRes = await http.get(retryUri).timeout(const Duration(seconds: 90));
-        if (confirmRes.statusCode >= 200 && confirmRes.statusCode < 300 && _isPdfBytes(confirmRes.bodyBytes)) {
-          return confirmRes.bodyBytes;
+        final confirmRes = await _streamGet(retryUri, onProgress: onProgress);
+        if (_isPdfBytes(confirmRes.bytes)) {
+          return confirmRes.bytes;
         }
       }
     }
 
     throw Exception('Invalid PDF payload received from server.');
+  }
+
+  Future<({Uint8List bytes, Uri? finalUri})> _streamGet(
+    Uri uri, {
+    void Function(int receivedBytes, int? totalBytes)? onProgress,
+  }) async {
+    final client = http.Client();
+    try {
+      final request = http.Request('GET', uri);
+      final response = await client.send(request).timeout(const Duration(seconds: 90));
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        throw Exception('Server returned status code: ${response.statusCode}');
+      }
+
+      final total = (response.contentLength != null && response.contentLength! > 0)
+          ? response.contentLength
+          : null;
+      final builder = BytesBuilder(copy: false);
+      int received = 0;
+
+      await for (final chunk in response.stream.timeout(const Duration(seconds: 90))) {
+        builder.add(chunk);
+        received += chunk.length;
+        onProgress?.call(received, total);
+      }
+
+      return (bytes: builder.takeBytes(), finalUri: response.request?.url);
+    } finally {
+      client.close();
+    }
   }
 
   bool _isPdfBytes(Uint8List bytes) {

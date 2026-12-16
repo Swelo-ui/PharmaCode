@@ -11,7 +11,8 @@ class TickerItem {
 }
 
 const List<TickerItem> tickerItems = [
-  TickerItem(tag: "FREE LIMITED", text: "Semester 1 Complete Unit-Wise Notes FREE for Limited Time — All 6 Subjects (30/30 PDFs) Live!", colorHex: "#F59E0B"),
+  TickerItem(tag: "SEM 1 & 2 FREE", text: "Semester 1 (30/30 PDFs) & Semester 2 (BP202T, BP203T, BP205T, BP206T) Unit-Wise Notes LIVE!", colorHex: "#F59E0B"),
+  TickerItem(tag: "SEM 2 LIVE", text: "Semester 2 Notes Added: Biochemistry (Unit 1), HAP II (5/5), Pharmacognosy (5/5) & Physical Pharmaceutics (5/5)", colorHex: "#10B981"),
   TickerItem(tag: "Interview Kit", text: "Pharma Interview Prep Kit: 200+ QA, QC & Production Q&A, 15+ flow diagrams & 65+ full forms", colorHex: "#7C3AED"),
   TickerItem(tag: "NEP 2020", text: "B.Pharm syllabus now integrates Python, ML and AI from Semester 1 onwards", colorHex: "#3B82F6"),
   TickerItem(tag: "PV Master Guide", text: "Pharmacovigilance Interview Kit: ICSR case processing, MedDRA coding & Argus Safety workflows", colorHex: "#DC2626"),

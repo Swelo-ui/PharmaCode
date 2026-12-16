@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../core/notification_service.dart';
+import '../core/services/app_share_service.dart';
 import '../core/services/offline_storage_service.dart';
 import '../core/animations.dart';
 import '../core/constants/api_constants.dart';
@@ -23,6 +24,7 @@ import 'syllabus/syllabus_screen.dart';
 import 'notes/notes_screen.dart';
 import 'notes/offline_downloads_screen.dart';
 import 'blogs/blogs_screen.dart';
+import 'blogs/guide_detail_screen.dart';
 import 'bookmarks/bookmarks_screen.dart';
 import 'notifications/notifications_screen.dart';
 import 'search/global_search_delegate.dart';
@@ -45,6 +47,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
   final GlobalKey _keySyllabusTab = GlobalKey();
   final GlobalKey _keySearchAction = GlobalKey();
   final GlobalKey _keyDrawerMenu = GlobalKey();
+  final GlobalKey _reviewsSectionKey = GlobalKey();
 
   bool _isTourActive = false;
 
@@ -52,6 +55,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    NotificationService().pendingDeepLinkNotifier.addListener(_onPendingDeepLink);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       try {
         final prefs = await SharedPreferences.getInstance();
@@ -63,11 +67,68 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
       _checkAndLaunchGuidedTour();
       NotificationService().syncRemoteNotifications();
       OfflineStorageService.instance.init();
+      _onPendingDeepLink();
     });
+  }
+
+  void _onPendingDeepLink() {
+    final raw = NotificationService().pendingDeepLinkNotifier.value;
+    if (raw == null || raw.isEmpty || !mounted) return;
+    NotificationService().consumePendingDeepLink();
+    final link = raw.toLowerCase();
+
+    if (link.contains('sem2')) {
+      _navigateToSemester(2);
+    } else if (link.contains('sem1')) {
+      _navigateToSemester(1);
+    } else if (link.contains('rate') || link.contains('play_store')) {
+      final uri = Uri.parse(
+        'https://play.google.com/store/apps/details?id=com.pharmacode.bpharm&pcampaignid=web_share',
+      );
+      canLaunchUrl(uri).then((ok) {
+        if (ok) launchUrl(uri, mode: LaunchMode.externalApplication);
+      });
+    } else if (link.contains('review') || link.contains('comment')) {
+      setState(() => _currentIndex = 0);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final ctx = _reviewsSectionKey.currentContext;
+        if (ctx != null) {
+          Scrollable.ensureVisible(
+            ctx,
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeOutCubic,
+          );
+        }
+      });
+    } else if (link.contains('/guide/uv')) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'uv')),
+      );
+    } else if (link.contains('/guide/gpat')) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const GuideDetailScreen(guideType: 'gpat')),
+      );
+    } else if (link.contains('/ai')) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const PharmaHelperScreen()),
+      );
+    } else if (link.contains('career')) {
+      setState(() => _currentIndex = 3);
+    } else if (link.contains('syllabus')) {
+      setState(() => _currentIndex = 1);
+    } else if (link.contains('notes')) {
+      setState(() => _currentIndex = 2);
+    } else if (link.contains('saved') || link.contains('bookmark')) {
+      setState(() => _currentIndex = 4);
+    }
   }
 
   @override
   void dispose() {
+    NotificationService().pendingDeepLinkNotifier.removeListener(_onPendingDeepLink);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -180,21 +241,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
   }
 
   void _shareApp() {
-    SharePlus.instance.share(
-      ShareParams(
-        text: '🎓 *PharmaCode — Complete B.Pharm & D.Pharm Study Companion*\n\n'
-            'Hey batchmate! Checkout PharmaCode for B.Pharm PCI NEP 2020 syllabus:\n\n'
-            '📚 All 8 Semesters Unit-Wise Notes & PDFs\n'
-            '⚡ GPAT & NIPER Rapid Revision Formula Kits\n'
-            '🤖 24/7 AI Pharma Tutor for Instant Doubt Solving\n'
-            '📝 Solved Model Papers & Previous Year Questions\n\n'
-            '📲 *Download Android App on Google Play Store:*\n'
-            'https://play.google.com/store/apps/details?id=com.pharmacode.bpharm\n\n'
-            '🌐 *Visit Official Website & Web Portal:*\n'
-            '${ApiConstants.baseUrl}',
-        subject: 'PharmaCode — Complete B.Pharm Study Companion',
-      ),
-    );
+    AppShareService.shareApp();
   }
 
   void _onProfileButtonTapped() {
@@ -233,6 +280,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
         onNavigateToSemester: _navigateToSemester,
         onNavigateToNotes: () => setState(() => _currentIndex = 2),
         onNavigateToBlogs: () => setState(() => _currentIndex = 3),
+        reviewsKey: _reviewsSectionKey,
       ),
       SyllabusScreen(initialSemester: _targetSemester),
       const NotesScreen(),

@@ -12,6 +12,7 @@ import '../../features/career/presentation/widgets/career_domain_card.dart';
 import '../../features/career/presentation/widgets/career_hero_banner.dart';
 import '../../features/career/presentation/widgets/community_roadmap_card.dart';
 import '../../features/career/presentation/widgets/study_guides_list.dart';
+import '../../services/app_comments_service.dart';
 import '../../services/pdf_service.dart';
 import 'guide_detail_screen.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -359,15 +360,67 @@ class BlogsScreen extends ConsumerWidget {
       ),
     );
 
-    return ValueListenableBuilder<Set<String>>(
-      valueListenable: InAppPurchaseService.instance.unlockedNotifier,
-      builder: (context, _, _) {
+    final uvPdf = allPdfs.firstWhere(
+      (p) =>
+          p.id == 'pdf-uv-spectroscopy-kit' ||
+          p.playProductId == PlayProducts.guideUvSpectroscopy89 ||
+          p.playProductId == PlayProducts.guideUvSpectroscopy89Alias,
+      orElse: () => AdminPdfItem(
+        id: 'pdf-uv-spectroscopy-kit',
+        title: 'UV-Visible-IR Spectroscopy: A Practical Training Manual (2026 Edition)',
+        subjectCode: 'BP701T',
+        subjectName: 'Instrumental Methods of Analysis',
+        semester: 7,
+        unit: '4 Chapters · Quick Revision Sheet · 51 Pages',
+        category: 'Career Kit',
+        url: SecureDocResolver.resolveSecureUrl('pdf-uv-spectroscopy-kit'),
+        fileSize: '2.8 MB',
+        pages: 51,
+        downloadsCount: 165,
+        isPremium: true,
+        playProductId: PlayProducts.guideUvSpectroscopy89,
+        priceRupees: 89,
+        description: 'Beer-Lambert Law, Woodward-Fieser Rules & IR Group Frequencies with Solved GPAT Numericals (Included in ₹499 VIP Pass)',
+      ),
+    );
+
+    final gpatPdf = allPdfs.firstWhere(
+      (p) =>
+          p.id == 'pdf-gpat-pharmacology-kit' ||
+          p.playProductId == PlayProducts.guideGpatPharmacologyReview,
+      orElse: () => AdminPdfItem(
+        id: 'pdf-gpat-pharmacology-kit',
+        title: 'GPAT Pharmacology Quick Revision Notes (2026 Edition)',
+        subjectCode: 'GPAT-PHARM',
+        subjectName: 'GPAT Pharmacology & Clinical Revision',
+        semester: 6,
+        unit: '10 High-Yield Units · 25 MCQs · 30 Pages',
+        category: 'Career Kit',
+        url: SecureDocResolver.resolveSecureUrl('pdf-gpat-pharmacology-kit'),
+        fileSize: '1.9 MB',
+        pages: 30,
+        downloadsCount: 240,
+        isPremium: true,
+        playProductId: PlayProducts.guideGpatPharmacologyReview,
+        priceRupees: 0,
+        description: 'Complete 10-Unit GPAT Pharmacology Rapid Revision + Master Tables & 25 Solved MCQs — Free Unlock via In-App Review!',
+      ),
+    );
+
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        InAppPurchaseService.instance.unlockedNotifier,
+        AppCommentsService.instance.hasSubmittedReviewNotifier,
+      ]),
+      builder: (context, _) {
         final billing = InAppPurchaseService.instance;
         final isPvUnlocked = billing.isUnlocked(PlayProducts.guidePvInterview);
         final isRaUnlocked = billing.isUnlocked(PlayProducts.guideRaDossier);
         final isInterviewUnlocked = billing.isUnlocked(PlayProducts.guidePharmaInterview);
         final isCdmUnlocked = billing.isUnlocked(PlayProducts.guideCdmManual);
         final isQaUnlocked = billing.isUnlocked(PlayProducts.guideQaQmsMastery);
+        final isUvUnlocked = billing.isUnlocked(PlayProducts.guideUvSpectroscopy89);
+        final isGpatUnlocked = billing.isUnlocked(PlayProducts.guideGpatPharmacologyReview);
 
         return Padding(
       padding: AppSpacing.horizontalMd,
@@ -1074,6 +1127,238 @@ class BlogsScreen extends ConsumerWidget {
                       Icon(
                         isQaUnlocked ? Icons.lock_open_rounded : Icons.arrow_forward_ios_rounded,
                         color: isQaUnlocked ? const Color(0xFFC2410C) : const Color(0xFFEA580C),
+                        size: 16,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // 7. UV-Visible-IR Spectroscopy Manual (₹89)
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isUvUnlocked ? const Color(0xFFA7F3D0) : const Color(0xFFC7D2FE),
+                width: 1.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => GuideDetailScreen(guideType: 'uv', pdfItem: uvPdf),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEEF2FF),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(Icons.waves_rounded, color: Color(0xFF4F46E5), size: 24),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: isUvUnlocked ? const Color(0xFFECFDF5) : const Color(0xFFEEF2FF),
+                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(
+                                      color: isUvUnlocked ? const Color(0xFFA7F3D0) : const Color(0xFFC7D2FE),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    isUvUnlocked ? 'UNLOCKED' : '₹89 · 51 PAGES',
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 9.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: isUvUnlocked ? const Color(0xFF059669) : const Color(0xFF4338CA),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                const Text(
+                                  'BP701T · GPAT',
+                                  style: TextStyle(
+                                    fontFamily: 'Nunito',
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFF64748B),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            const Text(
+                              'UV-Visible-IR Spectroscopy Manual (2026)',
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.primaryNavy,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            const Text(
+                              'Beer-Lambert Numericals, Woodward-Fieser Rules & IR Group Frequencies',
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 11,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        isUvUnlocked ? Icons.lock_open_rounded : Icons.arrow_forward_ios_rounded,
+                        color: isUvUnlocked ? const Color(0xFF059669) : const Color(0xFF4F46E5),
+                        size: 16,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // 8. GPAT Pharmacology Quick Revision (Free via Review)
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isGpatUnlocked ? const Color(0xFFA7F3D0) : const Color(0xFF99F6E4),
+                width: 1.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => GuideDetailScreen(guideType: 'gpat', pdfItem: gpatPdf),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFECFDF5),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(Icons.medication_rounded, color: Color(0xFF0F766E), size: 24),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: isGpatUnlocked ? const Color(0xFFECFDF5) : const Color(0xFFF0FDFA),
+                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(
+                                      color: isGpatUnlocked ? const Color(0xFFA7F3D0) : const Color(0xFF99F6E4),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    isGpatUnlocked ? 'UNLOCKED' : 'FREE VIA REVIEW',
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 9.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: isGpatUnlocked ? const Color(0xFF059669) : const Color(0xFF0F766E),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                const Text(
+                                  '10 UNITS · 25 MCQS',
+                                  style: TextStyle(
+                                    fontFamily: 'Nunito',
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFF64748B),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            const Text(
+                              'GPAT Pharmacology Quick Revision Notes',
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.primaryNavy,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            const Text(
+                              '10 High-Yield Units, Mnemonics, DOC & Antidote Tables + 25 Solved MCQs',
+                              style: TextStyle(
+                                fontFamily: 'Nunito',
+                                fontSize: 11,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        isGpatUnlocked ? Icons.lock_open_rounded : Icons.rate_review_rounded,
+                        color: isGpatUnlocked ? const Color(0xFF059669) : const Color(0xFF0F766E),
                         size: 16,
                       ),
                     ],

@@ -8,8 +8,10 @@ import '../../core/billing/in_app_purchase_service.dart';
 import '../../core/security/secure_doc_resolver.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/prebook_vip_sheet.dart';
+import '../../services/app_comments_service.dart';
 import '../../services/auth_service.dart';
 import '../../services/pdf_service.dart';
+import '../../widgets/student_reviews_section.dart';
 import '../notes/secure_pdf_reader_screen.dart';
 
 /// Production Guide Detail & In-App Purchase Screen
@@ -50,6 +52,14 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       widget.guideType.toLowerCase() == 'qms' ||
       widget.guideType.toLowerCase() == 'qa_qms' ||
       widget.guideType.toLowerCase() == 'quality_assurance';
+  bool get _isUv =>
+      widget.guideType.toLowerCase() == 'uv' ||
+      widget.guideType.toLowerCase() == 'uv_spectroscopy' ||
+      widget.guideType.toLowerCase() == 'spectroscopy';
+  bool get _isGpat =>
+      widget.guideType.toLowerCase() == 'gpat' ||
+      widget.guideType.toLowerCase() == 'gpat_pharmacology' ||
+      widget.guideType.toLowerCase() == 'pharmacology';
 
   String get _productId {
     if (_isPv) return PlayProducts.guidePvInterview;
@@ -57,6 +67,8 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
     if (_isInterview) return PlayProducts.guidePharmaInterview;
     if (_isCdm) return PlayProducts.guideCdmManual;
     if (_isQa) return PlayProducts.guideQaQmsMastery;
+    if (_isUv) return PlayProducts.guideUvSpectroscopy89;
+    if (_isGpat) return PlayProducts.guideGpatPharmacologyReview;
     return PlayProducts.guideRaDossier;
   }
 
@@ -101,6 +113,25 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
             p.id == 'pdf-qa-qms-guide' ||
             p.id == 'pdf-qa-qms-mastery-kit',
         orElse: () => _defaultQaItem,
+      );
+    }
+
+    if (_isUv) {
+      return all.firstWhere(
+        (p) =>
+            p.playProductId == _productId ||
+            p.playProductId == PlayProducts.guideUvSpectroscopy89Alias ||
+            p.id == 'pdf-uv-spectroscopy-kit',
+        orElse: () => _defaultUvItem,
+      );
+    }
+
+    if (_isGpat) {
+      return all.firstWhere(
+        (p) =>
+            p.playProductId == _productId ||
+            p.id == 'pdf-gpat-pharmacology-kit',
+        orElse: () => _defaultGpatItem,
       );
     }
 
@@ -511,6 +542,150 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
     },
   ];
 
+  static final AdminPdfItem _defaultUvItem = AdminPdfItem(
+    id: 'pdf-uv-spectroscopy-kit',
+    title: 'UV-Visible-IR Spectroscopy: A Practical Training Manual (2026 Edition)',
+    subjectCode: 'BP701T',
+    subjectName: 'Instrumental Methods of Analysis',
+    semester: 7,
+    unit: '4 Chapters · Quick Revision Sheet · 51 Pages',
+    category: 'Career Kit',
+    url: SecureDocResolver.resolveSecureUrl('pdf-uv-spectroscopy-kit'),
+    fileSize: '2.8 MB',
+    pages: 51,
+    downloadsCount: 165,
+    isPremium: true,
+    playProductId: PlayProducts.guideUvSpectroscopy89,
+    priceRupees: 89,
+    previewPages: 7,
+    description:
+        'Master EMR, Beer-Lambert Law with solved GPAT numericals, Woodward-Fieser Rules for dienes & enones, and IR Group Frequencies with KBr/Nujol instrumentation.',
+  );
+
+  static final List<Map<String, String>> _uvPreviews = [
+    {
+      'title': 'Official Cover — Practical Training Manual',
+      'tag': 'Cover · Page 1',
+      'desc': 'UV-Visible-IR Spectroscopy: 2026 Edition covering EMR, Colorimetry, UV & IR.',
+      'asset': 'assets/images/uv_preview/page_01.png',
+      'url': '',
+    },
+    {
+      'title': 'Contents & 4-Chapter Roadmap',
+      'tag': 'Page 3',
+      'desc': 'Structured chapter layout from EMR fundamentals to IR group frequencies.',
+      'asset': 'assets/images/uv_preview/page_03.png',
+      'url': '',
+    },
+    {
+      'title': 'Ch 1: EMR, Wave Mechanics & Units',
+      'tag': 'Page 6',
+      'desc': 'Planck equation E = hν = hc/λ, Kayser (cm⁻¹), Fresnel & EM spectrum.',
+      'asset': 'assets/images/uv_preview/page_06.png',
+      'url': '',
+    },
+    {
+      'title': 'Ch 2: Beer-Lambert Law & Assay Numericals',
+      'tag': 'Page 13',
+      'desc': 'A = εcl = A(1%,1cm)·l·c with solved Methyl Testosterone & Paracetamol problems.',
+      'asset': 'assets/images/uv_preview/page_13.png',
+      'url': '',
+    },
+    {
+      'title': 'Ch 3: Electronic Transitions & Shifts',
+      'tag': 'Page 23',
+      'desc': 'σ→σ*, n→σ*, π→π*, n→π* energy order, K/R/B/E bands & bathochromic shifts.',
+      'asset': 'assets/images/uv_preview/page_23.png',
+      'url': '',
+    },
+    {
+      'title': 'Ch 3: Woodward-Fieser Rules & Examples',
+      'tag': 'Page 30',
+      'desc': 'Base values (217, 253, 215 nm) + increments with step-by-step λmax calculations.',
+      'asset': 'assets/images/uv_preview/page_30.png',
+      'url': '',
+    },
+    {
+      'title': 'One-Page Quick Revision Sheet',
+      'tag': 'Page 50',
+      'desc': 'Last-minute GPAT/semester formula sheet for UV-Vis & IR instrumentation.',
+      'asset': 'assets/images/uv_preview/page_50.png',
+      'url': '',
+    },
+  ];
+
+  static final AdminPdfItem _defaultGpatItem = AdminPdfItem(
+    id: 'pdf-gpat-pharmacology-kit',
+    title: 'GPAT Pharmacology Quick Revision Notes (2026 Edition)',
+    subjectCode: 'GPAT-PHARM',
+    subjectName: 'GPAT Pharmacology & Clinical Revision',
+    semester: 6,
+    unit: '10 High-Yield Units · 25 MCQs · 30 Pages',
+    category: 'Career Kit',
+    url: SecureDocResolver.resolveSecureUrl('pdf-gpat-pharmacology-kit'),
+    fileSize: '1.9 MB',
+    pages: 30,
+    downloadsCount: 240,
+    isPremium: true,
+    playProductId: PlayProducts.guideGpatPharmacologyReview,
+    priceRupees: 0,
+    previewPages: 7,
+    description:
+        'Complete 10-unit GPAT Pharmacology rapid revision with mnemonics, Drug-of-Choice & Antidote master tables, PK formulas, and 25 solved GPAT-level MCQs.',
+  );
+
+  static final List<Map<String, String>> _gpatPreviews = [
+    {
+      'title': 'Official Cover — GPAT Pharmacology',
+      'tag': 'Cover · Page 1',
+      'desc': 'GPAT 2027 · 2026 Edition — 30-page high-yield Pharmacology quick revision.',
+      'asset': 'assets/images/gpat_preview/page_01.png',
+      'url': '',
+    },
+    {
+      'title': 'Unit 1: General Pharmacology & PK',
+      'tag': 'Page 2',
+      'desc': 'ADME, ion trapping, first-pass "VP SINGH" mnemonic, CYP inducers & inhibitors.',
+      'asset': 'assets/images/gpat_preview/page_02.png',
+      'url': '',
+    },
+    {
+      'title': 'Unit 1: Receptors, ADRs & Tachyphylaxis',
+      'tag': 'Page 3',
+      'desc': 'Receptor response times, Type A–D ADRs, tolerance vs tachyphylaxis.',
+      'asset': 'assets/images/gpat_preview/page_03.png',
+      'url': '',
+    },
+    {
+      'title': 'Unit 2: ANS & Adrenergic Master Table',
+      'tag': 'Page 6',
+      'desc': 'DUMBELS, Physostigmine vs Neostigmine, Propranolol "ABCDE" & BEAST β-blockers.',
+      'asset': 'assets/images/gpat_preview/page_06.png',
+      'url': '',
+    },
+    {
+      'title': 'Unit 6: CVS, Diuretics & Antiarrhythmics',
+      'tag': 'Page 17',
+      'desc': 'Vaughan Williams Class I–IV, ACEi prodrugs, Digitalis & Nephron diuretics.',
+      'asset': 'assets/images/gpat_preview/page_17.png',
+      'url': '',
+    },
+    {
+      'title': 'Unit 8: DOC, Antidotes & Teratogens',
+      'tag': 'Page 22',
+      'desc': 'Master high-yield tables: Drug of Choice, Poisoning Antidotes & Teratogens.',
+      'asset': 'assets/images/gpat_preview/page_22.png',
+      'url': '',
+    },
+    {
+      'title': 'Unit 10: 25 Solved GPAT Practice MCQs',
+      'tag': 'Page 27',
+      'desc': 'Exam-grade pharmacology MCQs with crisp one-line explanations & trap alerts.',
+      'asset': 'assets/images/gpat_preview/page_27.png',
+      'url': '',
+    },
+  ];
+
   void _handlePrimaryAction(bool isUnlocked) async {
     AppHaptics.selectionClick();
 
@@ -536,6 +711,18 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
           builder: (_) => SecurePdfReaderScreen(pdfItem: _resolvedItem),
         ),
       );
+      return;
+    }
+
+    if (_isGpat) {
+      final unlocked = await StudentReviewsSection.showSubmitReviewSheet(
+        context,
+        unlockBannerText:
+            'Submit a quick honest review below to unlock the GPAT Pharmacology Quick Revision Kit (30 Pages) immediately!',
+      );
+      if (unlocked && mounted) {
+        setState(() {});
+      }
       return;
     }
 
@@ -570,7 +757,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     ? 'https://pharmacode.in/blog/clinical-data-management-guide/'
                     : _isQa
                         ? 'https://pharmacode.in/blog/qa-qms-mastery-kit/'
-                        : 'https://pharmacode.in/blog/regulatory-affairs-complete-guide/';
+                        : _isUv
+                            ? 'https://pharmacode.in/blog/uv-visible-ir-spectroscopy-practical-manual/'
+                            : _isGpat
+                                ? 'https://pharmacode.in/blog/gpat-pharmacology-quick-revision-notes/'
+                                : 'https://pharmacode.in/blog/regulatory-affairs-complete-guide/';
     final title = _isPv
         ? 'Pharmacovigilance Complete Guide & Interview Preparation Kit'
         : _isCro
@@ -581,7 +772,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     ? 'Clinical Data Management (CDM) Training Manual (2026 Edition)'
                     : _isQa
                         ? 'Pharma Quality Assurance & QMS Mastery Kit (Industrial QA, IPQA & QMS Playbook)'
-                        : 'Regulatory Affairs (RA) Complete Guide — From Dossier to Drug Approval';
+                        : _isUv
+                            ? 'UV-Visible-IR Spectroscopy: A Practical Training Manual (2026 Edition)'
+                            : _isGpat
+                                ? 'GPAT Pharmacology Quick Revision Notes (2026 Edition)'
+                                : 'Regulatory Affairs (RA) Complete Guide — From Dossier to Drug Approval';
 
     SharePlus.instance.share(
       ShareParams(
@@ -594,7 +789,10 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<Set<String>>(
+    return ValueListenableBuilder<bool>(
+      valueListenable: AppCommentsService.instance.hasSubmittedReviewNotifier,
+      builder: (context, _, _) {
+        return ValueListenableBuilder<Set<String>>(
       valueListenable: _billing.unlockedNotifier,
       builder: (context, unlockedSet, _) {
         final isUnlocked = _isCro ? true : _billing.isUnlocked(_productId);
@@ -608,7 +806,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                         ? const Color(0xFF0D9488)
                         : _isQa
                             ? const Color(0xFFEA580C)
-                            : const Color(0xFF2563EB);
+                            : _isUv
+                                ? const Color(0xFF4338CA)
+                                : _isGpat
+                                    ? const Color(0xFF0F766E)
+                                    : const Color(0xFF2563EB);
         final gradientColors = _isPv
             ? [const Color(0xFF991B1B), const Color(0xFFDC2626)]
             : _isCro
@@ -619,7 +821,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                         ? [const Color(0xFF042F2E), const Color(0xFF0F766E), const Color(0xFF0D9488)]
                         : _isQa
                             ? [const Color(0xFF7C2D12), const Color(0xFFC2410C), const Color(0xFFEA580C)]
-                            : [const Color(0xFF1E3A8A), const Color(0xFF2563EB)];
+                            : _isUv
+                                ? [const Color(0xFF1E1B4B), const Color(0xFF3730A3), const Color(0xFF4F46E5)]
+                                : _isGpat
+                                    ? [const Color(0xFF064E3B), const Color(0xFF0F766E), const Color(0xFF10B981)]
+                                    : [const Color(0xFF1E3A8A), const Color(0xFF2563EB)];
 
         return Scaffold(
           backgroundColor: AppTheme.background,
@@ -635,7 +841,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                               ? 'CDM Training Manual'
                               : _isQa
                                   ? 'QA & QMS Mastery Kit'
-                                  : 'RA Complete Guide',
+                                  : _isUv
+                                      ? 'UV-Vis-IR Spectroscopy'
+                                      : _isGpat
+                                          ? 'GPAT Pharmacology Kit'
+                                          : 'RA Complete Guide',
               style: GoogleFonts.dmSans(
                 color: AppTheme.primaryNavy,
                 fontWeight: FontWeight.w900,
@@ -692,6 +902,8 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
         );
       },
     );
+      },
+    );
   }
 
   Widget _buildHeroBanner(List<Color> gradientColors, bool isUnlocked) {
@@ -738,7 +950,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                                     ? 'CDM TRAINING MANUAL & WORKFLOW'
                                     : _isQa
                                         ? 'INDUSTRIAL QA, IPQA & QMS PLAYBOOK'
-                                        : 'COMPLETE DOSSIER & REGULATORY KIT',
+                                        : _isUv
+                                            ? 'PRACTICAL SPECTROSCOPY TRAINING MANUAL'
+                                            : _isGpat
+                                                ? 'GPAT 2027 · HIGH-YIELD REVISION KIT'
+                                                : 'COMPLETE DOSSIER & REGULATORY KIT',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.dmSans(
@@ -788,7 +1004,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                             ? 'Clinical Data Management (CDM) Training Manual'
                             : _isQa
                                 ? 'Pharma Quality Assurance & QMS Mastery Kit'
-                                : 'Regulatory Affairs (RA) Complete eCTD Guide',
+                                : _isUv
+                                    ? 'UV-Visible-IR Spectroscopy: Practical Training Manual'
+                                    : _isGpat
+                                        ? 'GPAT Pharmacology Quick Revision Notes'
+                                        : 'Regulatory Affairs (RA) Complete eCTD Guide',
             style: GoogleFonts.dmSans(
               color: Colors.white,
               fontSize: 21,
@@ -809,7 +1029,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     ? 'A practitioner-to-leadership guide covering DMP, eCRF design, CDISC standards (CDASH/SDTM/ADaM), edit checks, query lifecycle, SAE reconciliation, MedDRA/WHO-DD coding, and database lock.'
                     : _isQa
                         ? 'The complete industrial playbook covering Deviations, CAPA, OOS/OOT Decision Trees, ALCOA+ Data Integrity, Revised Schedule M, and Top 30 Technical Interview Q&As.'
-                        : 'The complete eCTD handbook covering Modules 1-5, USFDA 21 CFR, DMF, ANDA filing pathways, CDSCO regulations, and MNC interview Q&As.',
+                        : _isUv
+                            ? 'Complete 51-page practical manual covering EMR, Beer-Lambert Law with solved GPAT numericals, Woodward-Fieser Rules (dienes & enones), and IR Group Frequencies.'
+                            : _isGpat
+                                ? 'Complete 30-page GPAT Pharmacology rapid revision covering 10 high-yield units, mnemonics, DOC & Antidote master tables, PK formulas, and 25 solved MCQs.'
+                                : 'The complete eCTD handbook covering Modules 1-5, USFDA 21 CFR, DMF, ANDA filing pathways, CDSCO regulations, and MNC interview Q&As.',
             style: GoogleFonts.dmSans(
               color: Colors.white.withValues(alpha: 0.9),
               fontSize: 12,
@@ -831,7 +1055,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                               ? 'CDM Manual'
                               : _isQa
                                   ? 'QA & QMS Kit'
-                                  : 'eCTD Dossier'),
+                                  : _isUv
+                                      ? 'BP701T · Spectroscopy'
+                                      : _isGpat
+                                          ? 'GPAT Pharmacology'
+                                          : 'eCTD Dossier'),
               _buildWhiteTag(_isPv
                   ? '15 Chapters'
                   : _isCro
@@ -842,7 +1070,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                               ? '13 Chapters'
                               : _isQa
                                   ? '14 Chapters'
-                                  : '20 Sections'),
+                                  : _isUv
+                                      ? '4 Chapters + Sheet'
+                                      : _isGpat
+                                          ? '10 Units + 25 MCQs'
+                                          : '20 Sections'),
               _buildWhiteTag(_isPv
                   ? 'Argus & MedDRA'
                   : _isCro
@@ -853,7 +1085,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                               ? 'CDISC Standards'
                               : _isQa
                                   ? '8 Tech Visuals'
-                                  : 'Modules 1-5 eCTD'),
+                                  : _isUv
+                                      ? 'Woodward-Fieser & IR'
+                                      : _isGpat
+                                          ? 'Master Tables'
+                                          : 'Modules 1-5 eCTD'),
               _buildWhiteTag(_isPv
                   ? 'Offline Reading Enabled'
                   : _isCro
@@ -864,8 +1100,12 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                               ? '36 Pages'
                               : _isQa
                                   ? '55 Pages'
-                                  : 'Offline Reading Enabled'),
-              if (_isInterview || _isCdm || _isQa) _buildWhiteTag('Offline Reading Enabled'),
+                                  : _isUv
+                                      ? '51 Pages'
+                                      : _isGpat
+                                          ? '30 Pages'
+                                          : 'Offline Reading Enabled'),
+              if (_isInterview || _isCdm || _isQa || _isUv || _isGpat) _buildWhiteTag('Offline Reading Enabled'),
             ],
           ),
         ],
@@ -927,7 +1167,21 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                             {'icon': Icons.rule_folder_rounded, 'title': 'Revised Schedule M', 'desc': '2023/2024 compliance, WHO & US FDA 21 CFR 211 cross-mapped'},
                             {'icon': Icons.forum_rounded, 'title': 'Top 30 Technical Q&A', 'desc': '4-part structured interview answers with definitions, examples & keywords'},
                           ]
-                        : [
+                        : _isUv
+                            ? [
+                                {'icon': Icons.calculate_rounded, 'title': 'Beer-Lambert Numericals', 'desc': 'Solved Methyl Testosterone, Paracetamol & two-component assay problems'},
+                                {'icon': Icons.auto_graph_rounded, 'title': 'Woodward-Fieser Rules', 'desc': 'Base values (217/253/215/202 nm) + step-by-step λmax calculations'},
+                                {'icon': Icons.sensors_rounded, 'title': 'IR Group Frequencies', 'desc': 'Hooke\'s Law, Fermi resonance, KBr pellet & 4000–650 cm⁻¹ master table'},
+                                {'icon': Icons.bolt_rounded, 'title': 'One-Page Revision Sheet', 'desc': 'Dedicated page-50 formula sheet for GPAT & B.Pharm Sem 7 exams'},
+                              ]
+                            : _isGpat
+                                ? [
+                                    {'icon': Icons.menu_book_rounded, 'title': '10 High-Yield Units', 'desc': 'General PK, ANS, Autacoids, Endocrine, CNS, CVS, Chemo & Master Tables'},
+                                    {'icon': Icons.psychology_rounded, 'title': 'Exam Mnemonics', 'desc': 'VP SINGH, DUMBELS, ABCDE, BEAST, PERIS, DISCO & trap alerts'},
+                                    {'icon': Icons.table_chart_rounded, 'title': 'DOC & Antidote Tables', 'desc': 'Instant lookup for Drug of Choice, Poisoning Antidotes & Teratogens'},
+                                    {'icon': Icons.quiz_rounded, 'title': '25 Solved GPAT MCQs', 'desc': 'Exam-standard MCQs with crisp one-line reasoning & formula book'},
+                                  ]
+                                : [
                 {'icon': Icons.account_tree_rounded, 'title': 'eCTD 5 Modules', 'desc': 'Complete ICH M4 dossier architecture explained'},
                 {'icon': Icons.gavel_rounded, 'title': 'Global Regulations', 'desc': 'USFDA 21 CFR, EMA Centralised & CDSCO Sugam'},
                 {'icon': Icons.folder_special_rounded, 'title': 'DMF & ANDA Filings', 'desc': 'Bioequivalence criteria, SUPAC & stability'},
@@ -1023,7 +1277,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     ? _cdmPreviews
                     : _isQa
                         ? _qaPreviews
-                        : _raPreviews;
+                        : _isUv
+                            ? _uvPreviews
+                            : _isGpat
+                                ? _gpatPreviews
+                                : _raPreviews;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1300,7 +1558,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                             ? 'Unlock Manual · ₹149'
                             : (_isQa
                                 ? 'Unlock Kit · ₹199'
-                                : 'Unlock Guide · ₹99'))))),
+                                : (_isUv
+                                    ? 'Unlock Manual · ₹89'
+                                    : (_isGpat
+                                        ? 'Unlock Free via Review'
+                                        : 'Unlock Guide · ₹99'))))))),
       ),
     );
   }
@@ -1416,6 +1678,27 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       {'ch': '14', 'title': 'One-Page Industrial Cheat Sheet', 'desc': 'Last-minute revision covering core terms, timelines, formulas, investigation steps & audit rules.'},
     ];
 
+    final uvChapters = [
+      {'ch': '01', 'title': 'Introduction to Spectroscopy (pp. 4–11)', 'desc': 'EMR wave mechanics, Planck equation (E = hν = hc/λ), Kayser & Fresnel units, dispersion & EM spectrum.'},
+      {'ch': '02', 'title': 'Visible Spectroscopy & Colorimetry (pp. 12–21)', 'desc': '400–800 nm, Beer-Lambert Law (A = εcl = A¹%·l·c), solved GPAT/GATE assay numericals & complementary filters.'},
+      {'ch': '03', 'title': 'UV Spectroscopy & Woodward-Fieser (pp. 22–35)', 'desc': 'Electronic transitions (σ→σ*, n→σ*, π→π*, n→π*), K/R/B/E bands, spectral shifts, diene/enone rules & D₂ lamps.'},
+      {'ch': '04', 'title': 'Infrared (IR) Spectroscopy (pp. 36–49)', 'desc': '4000–650 cm⁻¹ functional/fingerprint regions, dipole rule, Hooke\'s law, DOF (3n−5 / 3n−6), KBr pellet & detectors.'},
+      {'ch': '05', 'title': 'One-Page Quick Revision Sheet (p. 50)', 'desc': 'High-speed exam cheat sheet of all formulas, lamps, cuvettes, base values & IR frequencies.'},
+    ];
+
+    final gpatUnits = [
+      {'ch': '01', 'title': 'General Pharmacology (PK & PD)', 'desc': 'ADME, ion trapping, first-pass "VP SINGH", CYP inducers/inhibitors, receptor response times & Type A–D ADRs.'},
+      {'ch': '02', 'title': 'Autonomic Nervous System (ANS)', 'desc': 'DUMBELS, Physostigmine vs Neostigmine, Atropine, Propranolol "ABCDE", BEAST β-blockers & receptor table.'},
+      {'ch': '03', 'title': 'Autacoids & Respiratory', 'desc': 'Histamine H₁–H₃, triptans, COX-1/2 NSAIDs, Paracetamol NAPQI + N-acetylcysteine, Gout & Asthma.'},
+      {'ch': '04', 'title': 'Endocrine Pharmacology', 'desc': 'Antithyroid "PCM", Insulin 51 aa, OHA (SU, Metformin, DPP-4, SGLT-2), Corticosteroids & SERMs.'},
+      {'ch': '05', 'title': 'CNS & Muscle Relaxants', 'desc': 'NMJ blockers, Guedel stages, N₂O diffusion hypoxia, Halothane MH, BZDs, Antiepileptics "BD Hisab", Opioids.'},
+      {'ch': '06', 'title': 'CVS, Diuretics, Blood & GIT', 'desc': 'ACEi prodrugs "Captain Lassi", Digitalis, Vaughan Williams Class I–IV, Nephron diuretics & H. pylori "COMT".'},
+      {'ch': '07', 'title': 'Chemotherapy & Anticancer', 'desc': 'β-lactams, Cotrimoxazole 1:5/1:20, Anti-TB "PERIS", Leprosy MDT, Doxorubicin/Dexrazoxane & Cyclophosphamide/Mesna.'},
+      {'ch': '08', 'title': 'Master Tables (DOC, Antidotes, Teratogens)', 'desc': 'Drug of Choice, Poisoning Antidotes, ADRs "DISCO", Teratogens (Lithium = Ebstein\'s anomaly) & mAbs.'},
+      {'ch': '09', 'title': 'PK Formulas & 13 MCQ Trap Alerts', 'desc': 'Vd, Cl, t½, loading/maintenance dose, injection angles & common GPAT exam traps.'},
+      {'ch': '10', 'title': '25 Solved GPAT Practice MCQs', 'desc': 'High-yield exam questions with one-line explanations for final self-testing.'},
+    ];
+
     final chapters = _isPv
         ? pvChapters
         : _isCro
@@ -1426,7 +1709,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     ? cdmChapters
                     : _isQa
                         ? qaChapters
-                        : raSections;
+                        : _isUv
+                            ? uvChapters
+                            : _isGpat
+                                ? gpatUnits
+                                : raSections;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1448,7 +1735,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                                   ? '13 Chapters & 4 Appendices'
                                   : _isQa
                                       ? '14-Chapter Industrial Playbook'
-                                      : '20-Section Curriculum',
+                                      : _isUv
+                                          ? '4 Chapters + Revision Sheet'
+                                          : _isGpat
+                                              ? '10 Units + 25 Solved MCQs'
+                                              : '20-Section Curriculum',
                   style: GoogleFonts.dmSans(
                     color: AppTheme.primaryNavy,
                     fontSize: 16,
@@ -1933,6 +2224,42 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
       },
     ];
 
+    final uvQuestions = [
+      {
+        'tag': 'Ch 2 · Beer-Lambert Numerical',
+        'q': 'Paracetamol 10 mg/L gives absorbance A = 0.715 at 257 nm in 1 cm cuvette. What is A(1%, 1 cm)?',
+        'a': 'Convert concentration: 10 mg/L = 0.001 g/100 mL = 0.001% w/v. Using A = A(1%, 1 cm) × c × l → A(1%, 1 cm) = 0.715 / (0.001 × 1) = 715.',
+      },
+      {
+        'tag': 'Ch 3 · Woodward-Fieser Rule',
+        'q': 'Why does a homoannular conjugated diene absorb at higher λmax (253 nm) than a heteroannular diene (215 nm)?',
+        'a': 'Homoannular dienes are locked in an s-cis conformation inside the same ring, giving shorter end-to-end distance and lower HOMO–LUMO energy gap, shifting λmax to 253 nm.',
+      },
+      {
+        'tag': 'Ch 4 · IR Selection Rule',
+        'q': 'Why is the symmetric stretch of CO₂ IR-inactive while its asymmetric stretch at 2349 cm⁻¹ is IR-active?',
+        'a': 'IR absorption requires a change in net dipole moment during vibration. CO₂ symmetric stretching keeps net dipole moment zero (inactive), whereas asymmetric stretching creates a changing dipole (active).',
+      },
+    ];
+
+    final gpatQuestions = [
+      {
+        'tag': 'Unit 2 · ANS Pharmacology',
+        'q': 'Why is Physostigmine preferred over Neostigmine in Atropine (belladonna) poisoning?',
+        'a': 'Physostigmine is a tertiary amine that crosses the blood-brain barrier (BBB) to reverse both central and peripheral anticholinergic toxicity; Neostigmine is quaternary and cannot enter the CNS.',
+      },
+      {
+        'tag': 'Unit 3 · Toxicology & Antidotes',
+        'q': 'How does N-acetylcysteine (NAC) prevent hepatotoxicity in Paracetamol overdose?',
+        'a': 'Paracetamol forms toxic metabolite NAPQI via CYP2E1. NAC replenishes hepatic glutathione (GSH) stores and acts as a direct sulfhydryl donor to detoxify NAPQI into non-toxic mercapturic acid.',
+      },
+      {
+        'tag': 'Unit 6 · Cardiovascular',
+        'q': 'Which ACE inhibitors are active drugs themselves rather than prodrugs?',
+        'a': 'Captopril and Lisinopril ("Captain Lassi" mnemonic) are active as administered; all other ACE inhibitors (Enalapril, Ramipril, Perindopril) are ester prodrugs requiring hepatic activation.',
+      },
+    ];
+
     final questions = _isPv
         ? pvQuestions
         : _isCro
@@ -1943,7 +2270,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                     ? cdmQuestions
                     : _isQa
                         ? qaQuestions
-                        : raQuestions;
+                        : _isUv
+                            ? uvQuestions
+                            : _isGpat
+                                ? gpatQuestions
+                                : raQuestions;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -2408,7 +2739,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                                     ? '₹149'
                                     : (_isQa
                                         ? '₹199'
-                                        : '₹99')),
+                                        : (_isUv
+                                            ? '₹89'
+                                            : (_isGpat
+                                                ? 'FREE'
+                                                : '₹99')))),
                             style: GoogleFonts.dmSans(
                               color: primaryColor,
                               fontWeight: FontWeight.w900,
@@ -2422,7 +2757,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                                 ? '₹499'
                                 : (_isInterview || _isCdm || _isQa
                                     ? '₹999'
-                                    : '₹699'),
+                                    : (_isUv
+                                        ? '₹499'
+                                        : (_isGpat
+                                            ? '₹299'
+                                            : '₹699'))),
                             style: GoogleFonts.dmSans(
                               color: const Color(0xFF94A3B8),
                               decoration: TextDecoration.lineThrough,
@@ -2437,7 +2776,9 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                             ? 'Lifetime In-App Access'
                             : _isCro
                                 ? '100% Free · Lifetime Access'
-                                : 'Lifetime In-App Access',
+                                : _isGpat
+                                    ? 'Unlock via 1 Quick In-App Review'
+                                    : 'Lifetime In-App Access',
                         style: GoogleFonts.dmSans(
                           color: const Color(0xFF64748B),
                           fontSize: 10.5,
@@ -2468,7 +2809,11 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                                         ? 'Unlock Manual · ₹149'
                                         : (_isQa
                                             ? 'Unlock Kit · ₹199'
-                                            : 'Unlock Guide · ₹99')))),
+                                            : (_isUv
+                                                ? 'Unlock Manual · ₹89'
+                                                : (_isGpat
+                                                    ? 'Unlock Free via Review'
+                                                    : 'Unlock Guide · ₹99')))))),
                         style: GoogleFonts.dmSans(
                           fontWeight: FontWeight.w900,
                           fontSize: 14,

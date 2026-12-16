@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import '../../services/pdf_service.dart';
+import '../../widgets/student_reviews_section.dart';
 import '../billing/in_app_purchase_service.dart';
 import '../../screens/notes/secure_pdf_reader_screen.dart';
 import 'prebook_vip_sheet.dart';
@@ -15,7 +16,16 @@ class GuidePurchaseSheet extends StatefulWidget {
     required this.pdfItem,
   });
 
-  static Future<void> show(BuildContext context, AdminPdfItem pdfItem) {
+  static Future<void> show(BuildContext context, AdminPdfItem pdfItem) async {
+    if (pdfItem.playProductId == PlayProducts.guideGpatPharmacologyReview ||
+        pdfItem.id == 'pdf-gpat-pharmacology-kit') {
+      await StudentReviewsSection.showSubmitReviewSheet(
+        context,
+        unlockBannerText:
+            'Submit a quick honest review below to unlock the GPAT Pharmacology Quick Revision Kit (30 Pages) immediately!',
+      );
+      return;
+    }
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,

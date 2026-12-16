@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/billing/in_app_purchase_service.dart';
 import '../core/constants/api_constants.dart';
 import '../data/sem1_notes_data.dart';
+import '../data/sem2_notes_data.dart';
 
 class AdminPdfItem {
   final String id;
@@ -299,10 +300,45 @@ class PdfService {
       priceRupees: 199,
       description: 'Industrial QA, IPQA & QMS Playbook (Included in ₹499 VIP Pass)',
     ),
+    AdminPdfItem(
+      id: 'pdf-uv-spectroscopy-kit',
+      title: 'UV-Visible-IR Spectroscopy: A Practical Training Manual (2026 Edition)',
+      subjectCode: 'BP701T',
+      subjectName: 'Instrumental Methods of Analysis',
+      semester: 7,
+      unit: '4 Chapters · Quick Revision Sheet · 51 Pages',
+      category: 'Career Kit',
+      url: '',
+      fileSize: '2.8 MB',
+      pages: 51,
+      downloadsCount: 165,
+      isPremium: true,
+      playProductId: PlayProducts.guideUvSpectroscopy89,
+      priceRupees: 89,
+      description: 'Beer-Lambert Law, Woodward-Fieser Rules & IR Group Frequencies with Solved GPAT Numericals (Included in ₹499 VIP Pass)',
+    ),
+    AdminPdfItem(
+      id: 'pdf-gpat-pharmacology-kit',
+      title: 'GPAT Pharmacology Quick Revision Notes (2026 Edition)',
+      subjectCode: 'GPAT-PHARM',
+      subjectName: 'GPAT Pharmacology & Clinical Revision',
+      semester: 6,
+      unit: '10 High-Yield Units · 25 MCQs · 30 Pages',
+      category: 'Career Kit',
+      url: '',
+      fileSize: '1.9 MB',
+      pages: 30,
+      downloadsCount: 240,
+      isPremium: true,
+      playProductId: PlayProducts.guideGpatPharmacologyReview,
+      priceRupees: 0,
+      description: 'Complete 10-Unit GPAT Pharmacology Rapid Revision + Master Tables & 25 Solved MCQs — Free Unlock via In-App Review!',
+    ),
   ];
 
   List<AdminPdfItem> _cachedPdfs = [
     ...Sem1NotesData.items,
+    ...Sem2NotesData.items,
     ..._builtInCareerGuides,
   ];
   bool _isLoaded = true;
@@ -336,6 +372,9 @@ class PdfService {
   List<AdminPdfItem> _mergeWithBuiltInNotes(List<AdminPdfItem> remoteItems) {
     final byId = <String, AdminPdfItem>{};
     for (final item in Sem1NotesData.items) {
+      byId[item.id] = item;
+    }
+    for (final item in Sem2NotesData.items) {
       byId[item.id] = item;
     }
     for (final guide in _builtInCareerGuides) {

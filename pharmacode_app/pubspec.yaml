@@ -47,4 +47,6 @@ flutter:
     - assets/images/interview_prep_preview/
     - assets/images/cdm_preview/
     - assets/images/qa_preview/
+    - assets/images/uv_preview/
+    - assets/images/gpat_preview/
     - assets/data/

@@ -197,6 +197,17 @@ class NotificationService {
   final ValueNotifier<int> unreadCountNotifier = ValueNotifier<int>(0);
   final ValueNotifier<List<AppNotification>> notificationsNotifier =
       ValueNotifier<List<AppNotification>>([]);
+  final ValueNotifier<String?> pendingDeepLinkNotifier = ValueNotifier<String?>(null);
+
+  void dispatchDeepLink(String? raw) {
+    final clean = raw?.trim();
+    if (clean == null || clean.isEmpty) return;
+    pendingDeepLinkNotifier.value = clean;
+  }
+
+  void consumePendingDeepLink() {
+    pendingDeepLinkNotifier.value = null;
+  }
 
   List<AppNotification> get history => List.unmodifiable(_notificationsHistory);
   int get unreadCount => _notificationsHistory.where((n) => !n.isRead).length;
@@ -245,10 +256,18 @@ class NotificationService {
         settings: initSettings,
         onDidReceiveNotificationResponse: (NotificationResponse details) {
           debugPrint('Notification tapped: ${details.payload}');
+          dispatchDeepLink(details.payload);
         },
         onDidReceiveBackgroundNotificationResponse:
             _onBackgroundNotificationTapped,
       );
+
+      // Handle cold-start tap when app was completely closed
+      final launchDetails =
+          await _notificationsPlugin.getNotificationAppLaunchDetails();
+      if (launchDetails?.didNotificationLaunchApp == true) {
+        dispatchDeepLink(launchDetails?.notificationResponse?.payload);
+      }
 
       // Create the custom notification channel (idempotent — safe to call multiple times)
       final androidPlugin = _notificationsPlugin
@@ -303,7 +322,22 @@ class NotificationService {
     {
       'title': '📚 Sem 1 Complete Notes are 100% FREE!',
       'body': 'All 6 Semester 1 subjects (30 unit-wise PDFs) including Python BP101T & Anatomy are unlocked free. Revise now!',
-      'deepLink': '/notes/',
+      'deepLink': '/sem1',
+    },
+    {
+      'title': '🆕 Semester 2 Unit-Wise Notes Now Live!',
+      'body': 'BP202T Biochemistry, BP203T HAP II, BP205T Pharmacognosy & BP206T Physical Pharmaceutics PDFs are ready!',
+      'deepLink': '/sem2',
+    },
+    {
+      'title': '⭐ Loving PharmaCode? Rate Us 5★!',
+      'body': 'Tap to leave a quick rating & review on Google Play Store — your support helps fellow B.Pharm students!',
+      'deepLink': '/rate',
+    },
+    {
+      'title': '💬 Share Your Feedback or Feature Idea!',
+      'body': 'Tell us which subject notes or features you want next in the Student Reviews & Comments section.',
+      'deepLink': '/reviews',
     },
     {
       'title': '🎯 GPAT Rapid Revision: High-Yield SAR',
@@ -313,7 +347,7 @@ class NotificationService {
     {
       'title': '🤖 Stuck on a 5-Mark B.Pharm Answer?',
       'body': 'Ask PharmaHelper AI Tutor in Hinglish or English — get instant exam-ready answers & diagrams 24/7.',
-      'deepLink': '/notes/',
+      'deepLink': '/ai',
     },
     {
       'title': '💼 Free CRO Operations Career Manual',
@@ -339,6 +373,16 @@ class NotificationService {
       'title': '🛡️ Pharmacovigilance & QA Career Prep',
       'body': 'Preparing for pharma MNC interviews? Check ICSR, MedDRA, ALCOA+ & QMS study guides inside Career tab.',
       'deepLink': '/career/',
+    },
+    {
+      'title': '🔬 UV-Visible-IR Spectroscopy Manual (51 Pages)',
+      'body': 'Master Beer-Lambert numericals, Woodward-Fieser Rules & IR Group Frequencies for BP701T & GPAT — just ₹89!',
+      'deepLink': '/guide/uv',
+    },
+    {
+      'title': '💊 GPAT Pharmacology Kit — Unlock FREE!',
+      'body': '10 High-Yield Units, DOC & Antidote Tables + 25 Solved MCQs. Submit 1 quick in-app review to unlock free!',
+      'deepLink': '/guide/gpat',
     },
   ];
 
@@ -683,12 +727,18 @@ class NotificationService {
       // Background notification tap handler
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
         debugPrint('FCM message opened app: ${message.data}');
+        dispatchDeepLink(
+          message.data['deepLink']?.toString() ?? message.data['route']?.toString(),
+        );
       });
 
       // Terminated / Killed app notification tap handler
       final initialMessage = await messaging.getInitialMessage();
       if (initialMessage != null) {
         debugPrint('FCM App opened from terminated state: ${initialMessage.data}');
+        dispatchDeepLink(
+          initialMessage.data['deepLink']?.toString() ?? initialMessage.data['route']?.toString(),
+        );
       }
     } catch (e) {
       debugPrint('FCM Setup info (offline/unsupported platform): $e');

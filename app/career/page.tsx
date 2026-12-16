@@ -188,6 +188,90 @@ export default function CareerPage() {
                 </div>
             </div>
 
+            {/* ── FEATURED STUDY MANUALS & GPAT KITS ── */}
+            <div className="mb-10 sm:mb-12">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 sm:mb-6">
+                    <div>
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4338CA] text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                            2026 Edition · In-App Kits
+                        </span>
+                        <h2 className="font-display text-[20px] xs:text-[22px] sm:text-[28px] font-black text-[#1A2B6B]">
+                            Exam &amp; Practical Training Manuals
+                        </h2>
+                    </div>
+                    <p className="font-sans text-[12px] sm:text-[13px] text-[#6B7FA3]">
+                        Full 51-page &amp; 30-page PDFs with real solved examples &amp; sample previews
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                    <div className="rounded-[18px] border border-[#C7D2FE] bg-gradient-to-br from-[#EEF2FF] via-white to-[#F5F3FF] p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div className="flex items-center justify-between gap-2 mb-3">
+                                <span className="px-2.5 py-1 rounded-full bg-[#4338CA] text-white text-[10px] font-bold uppercase tracking-wider">
+                                    BP701T · ₹89 on App
+                                </span>
+                                <span className="text-[11px] font-bold text-[#4338CA]">51 Pages · 4 Chapters</span>
+                            </div>
+                            <h3 className="font-display text-[17px] sm:text-[20px] font-black text-[#1A2B6B] mb-2 leading-snug">
+                                UV-Visible-IR Spectroscopy: A Practical Training Manual
+                            </h3>
+                            <p className="font-sans text-[12.5px] sm:text-[13.5px] text-[#4B5563] leading-relaxed mb-4">
+                                Master EMR wave mechanics, Beer-Lambert Law with solved GPAT numericals, Woodward-Fieser Rules (dienes &amp; enones), and IR Group Frequencies with a Page-50 Quick Revision Sheet.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                            <Link
+                                href="/blog/uv-visible-ir-spectroscopy-practical-manual/"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4338CA] text-white text-[12.5px] font-bold hover:bg-[#3730A3] transition-colors"
+                            >
+                                Read Guide &amp; Samples <ArrowRight size={14} />
+                            </Link>
+                            <a
+                                href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#4338CA] hover:underline"
+                            >
+                                Unlock for ₹89 in App
+                            </a>
+                        </div>
+                    </div>
+
+                    <div className="rounded-[18px] border border-[#99F6E4] bg-gradient-to-br from-[#F0FDFA] via-white to-[#ECFDF5] p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div className="flex items-center justify-between gap-2 mb-3">
+                                <span className="px-2.5 py-1 rounded-full bg-[#0F766E] text-white text-[10px] font-bold uppercase tracking-wider">
+                                    GPAT 2027 · Free via Review
+                                </span>
+                                <span className="text-[11px] font-bold text-[#0F766E]">30 Pages · 10 Units + 25 MCQs</span>
+                            </div>
+                            <h3 className="font-display text-[17px] sm:text-[20px] font-black text-[#1A2B6B] mb-2 leading-snug">
+                                GPAT Pharmacology Quick Revision Notes (2026 Edition)
+                            </h3>
+                            <p className="font-sans text-[12.5px] sm:text-[13.5px] text-[#4B5563] leading-relaxed mb-4">
+                                Complete 10-unit Pharmacology rapid revision with memory mnemonics (VP SINGH, DUMBELS, ABCDE, PERIS), Drug-of-Choice &amp; Antidote master tables, PK formulas, and 25 solved GPAT MCQs.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                            <Link
+                                href="/blog/gpat-pharmacology-quick-revision-notes/"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F766E] text-white text-[12.5px] font-bold hover:bg-[#115E59] transition-colors"
+                            >
+                                Read Guide &amp; Samples <ArrowRight size={14} />
+                            </Link>
+                            <a
+                                href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0F766E] hover:underline"
+                            >
+                                Unlock Free via In-App Review
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             {/* ── POSTER VISUAL & COMMUNITY SECTION (PIC2 SHOWCASE) ── */}
             <div className="rounded-[20px] sm:rounded-[24px] bg-[#F8FAFF] border border-[#E0E8FF] p-5 sm:p-10 mb-8 sm:mb-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">

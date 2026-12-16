@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { HomepageFaqs } from "@/components/HomepageFaqs";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { StudentReviewsMarquee } from "@/components/StudentReviewsMarquee";
 
 export const metadata: Metadata = {
     title: {
@@ -446,6 +447,9 @@ export default function HomePage() {
                     </div>
                 </div>
             </section>
+
+            {/* ── STUDENT REVIEWS MARQUEE ──────────────────────── */}
+            <StudentReviewsMarquee />
 
             {/* ── FAQ SECTION (SEO & User) ─────────────────────── */}
             <JsonLd data={webPageSpeakableSchema("/")} />

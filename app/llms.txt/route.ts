@@ -31,6 +31,12 @@ ${SEMESTERS.map(
 ## Pharmacovigilance (PV), QA & Regulatory Affairs (RA) Guides
 - [Regulatory Affairs (RA) Complete Guide](${SITE.url}/blog/regulatory-affairs-complete-guide/): 20-section guide covering CDSCO, CTD, eCTD, NDA, ANDA, and RA interviews.
 - [Pharmacovigilance Interview Preparation Kit](${SITE.url}/blog/pharmacovigilance-interview-preparation-kit/): 44-page guide covering ICSR, MedDRA, WHO-UMC causality, and PV Q&A.
+- [Pharma QA & QMS Mastery Kit](${SITE.url}/blog/qa-qms-mastery-kit/): 55-page industrial QA, IPQA & QMS playbook covering Deviations, CAPA, OOS/OOT, ALCOA+, Revised Schedule M & 30 Q&As (₹199 on App).
+- [Clinical Data Management (CDM) Manual](${SITE.url}/blog/clinical-data-management-guide/): 36-page manual covering DMP, eCRF, CDISC (CDASH/SDTM/ADaM), MedDRA coding & Database Lock (₹149 on App).
+- [Pharma Interview Complete Preparation Kit](${SITE.url}/blog/pharma-interview-preparation-kit/): 58-page QA, QC, Production & HR interview handbook with 200+ Q&As and 65+ full forms (₹149 on App).
+- [CRO Operations Manual](${SITE.url}/blog/cro-operations-manual/): 100% free 15-chapter Clinical Research & ICH-GCP monitoring manual with 50+ CRA/CRC Q&As.
+- [UV-Visible-IR Spectroscopy Practical Manual](${SITE.url}/blog/uv-visible-ir-spectroscopy-practical-manual/): 51-page BP701T & GPAT manual covering Beer-Lambert Law, Woodward-Fieser Rules & IR Group Frequencies (₹89 on App).
+- [GPAT Pharmacology Quick Revision Notes](${SITE.url}/blog/gpat-pharmacology-quick-revision-notes/): 30-page 10-unit pharmacology revision kit with DOC/Antidote tables & 25 solved MCQs (Free via In-App Review).
 - [10 Free Pharmacovigilance Courses (WHO-UMC)](${SITE.url}/blog/free-pharmacovigilance-courses-who-umc/): Free certified pharmacovigilance training courses.
 - [Free Pharmaceutical Quality Assurance (QA) Course](${SITE.url}/blog/free-pharmaceutical-quality-assurance-certification/): Free QA certification covering GMP, ALCOA+, IPQC, and CAPA.
 

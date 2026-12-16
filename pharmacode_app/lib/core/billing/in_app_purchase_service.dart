@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../constants/api_constants.dart';
+import '../../services/app_comments_service.dart';
 import '../../services/auth_service.dart';
 
 /// Predefined Google Play One-Time Product IDs for PharmaCode Pre-Booking & VIP Access
@@ -29,6 +30,11 @@ class PlayProducts {
   static const String guideCdmManualAlias = 'cdm_training_manual_149';
   static const String guideQaQmsMastery = 'guide_qa_qms_199';
   static const String guideQaQmsMasteryAlias = 'qa_qms_mastery_199';
+  static const String guideUvSpectroscopy89 = 'guide_uv_spectroscopy_89';
+  static const String guideUvSpectroscopy89Alias = 'uv_spectroscopy_manual_89';
+
+  /// Review-Unlocked Community Guide (not a Play IAP SKU)
+  static const String guideGpatPharmacologyReview = 'guide_gpat_pharmacology_review';
 
   static const Set<String> defaultProducts = {
     vipPreBook499,
@@ -44,6 +50,8 @@ class PlayProducts {
     guideCdmManualAlias,
     guideQaQmsMastery,
     guideQaQmsMasteryAlias,
+    guideUvSpectroscopy89,
+    guideUvSpectroscopy89Alias,
   };
 }
 
@@ -148,6 +156,7 @@ class InAppPurchaseService {
 
   Future<void> _performInit() async {
     await _loadPersistedPurchases();
+    await AppCommentsService.instance.loadReviewUnlockStatus();
 
     // Isolated per-user entitlement lifecycle (PhysicsWallah / Classplus multi-account standard)
     _authSubscription?.cancel();
@@ -239,6 +248,14 @@ class InAppPurchaseService {
       PlayProducts.guideQaQmsMastery,
       PlayProducts.guideQaQmsMasteryAlias,
     },
+    PlayProducts.guideUvSpectroscopy89: {
+      PlayProducts.guideUvSpectroscopy89,
+      PlayProducts.guideUvSpectroscopy89Alias,
+    },
+    PlayProducts.guideUvSpectroscopy89Alias: {
+      PlayProducts.guideUvSpectroscopy89,
+      PlayProducts.guideUvSpectroscopy89Alias,
+    },
   };
 
   /// Check whether a given product or guide is unlocked (resolving aliases)
@@ -246,6 +263,11 @@ class InAppPurchaseService {
     if (isVipUnlocked) return true;
     if (productId == null || productId.trim().isEmpty) return false;
     final cleanId = productId.trim();
+    if (cleanId == PlayProducts.guideGpatPharmacologyReview ||
+        cleanId == 'pdf-gpat-pharmacology-kit') {
+      return AppCommentsService.instance.hasSubmittedReview ||
+          unlockedProducts.contains(cleanId);
+    }
     if (unlockedProducts.contains(cleanId)) return true;
     final aliases = _productAliases[cleanId];
     if (aliases != null && aliases.any(unlockedProducts.contains)) {
@@ -266,6 +288,8 @@ class InAppPurchaseService {
     if (productId == PlayProducts.guidePharmaInterview || productId == PlayProducts.guidePharmaInterviewAlias) return '₹149';
     if (productId == PlayProducts.guideCdmManual || productId == PlayProducts.guideCdmManualAlias) return '₹149';
     if (productId == PlayProducts.guideQaQmsMastery || productId == PlayProducts.guideQaQmsMasteryAlias) return '₹199';
+    if (productId == PlayProducts.guideUvSpectroscopy89 || productId == PlayProducts.guideUvSpectroscopy89Alias) return '₹89';
+    if (productId == PlayProducts.guideGpatPharmacologyReview) return 'FREE (Review)';
     return '₹499';
   }
 

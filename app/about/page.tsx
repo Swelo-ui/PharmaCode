@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { StudentReviewsMarquee } from "@/components/StudentReviewsMarquee";
 import { breadcrumbSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import {
@@ -342,6 +343,11 @@ export default function AboutPage() {
                         </div>
                     ))}
                 </div>
+            </div>
+
+            {/* ── STUDENT REVIEWS MARQUEE (PharmaLens-style) ── */}
+            <div className="-mx-3.5 xs:-mx-5 sm:-mx-8 mb-10 sm:mb-14">
+                <StudentReviewsMarquee />
             </div>
 
             {/* ── PLAY STORE & RESOURCE HUB CTA ── */}

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/animations.dart';
 import '../../core/billing/in_app_purchase_service.dart';
 import '../../core/in_app_browser.dart';
+import '../../core/services/app_share_service.dart';
 import '../../core/notification_service.dart';
 import '../../core/theme.dart';
 import '../../core/tour/guided_tour_service.dart';
@@ -889,25 +890,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   void _shareApp() {
-    SharePlus.instance.share(
-      ShareParams(
-        text: '🎓 *PharmaCode — Complete B.Pharm & D.Pharm Study Companion*\n\n'
-            'Hey batchmate! Checkout PharmaCode for B.Pharm PCI NEP 2020 syllabus:\n\n'
-            '📚 All 8 Semesters Unit-Wise Notes & PDFs\n'
-            '⚡ GPAT & NIPER Rapid Revision Formula Kits\n'
-            '🤖 24/7 AI Pharma Tutor for Instant Doubt Solving\n'
-            '📝 Solved Model Papers & Previous Year Questions\n\n'
-            '📲 *Download Android App on Google Play Store:*\n'
-            'https://play.google.com/store/apps/details?id=com.pharmacode.bpharm\n\n'
-            '🌐 *Visit Official Website & Web Portal:*\n'
-            'https://pharmacode.in',
-        subject: 'PharmaCode — Complete B.Pharm Study Companion',
-      ),
-    );
+    AppShareService.shareApp();
   }
 
   void _openWebsite() {
     openInAppUrl(context, 'https://pharmacode.in');
+  }
+
+  Future<void> _openPlayStoreReview() async {
+    final uri = Uri.parse(
+      'https://play.google.com/store/apps/details?id=com.pharmacode.bpharm&pcampaignid=web_share',
+    );
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
   }
 
   void _openPrivacyPolicy() {
@@ -1706,6 +1702,29 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
             trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppTheme.textMuted),
             onTap: _openWebsite,
+          ),
+          const Divider(height: 1),
+          ListTile(
+            leading: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFBEB),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
+              child: const Icon(Icons.star_rate_rounded, color: Color(0xFFD97706), size: 20),
+            ),
+            title: Text(
+              'Rate & Review on Play Store',
+              style: GoogleFonts.dmSans(fontWeight: FontWeight.w800, fontSize: 14),
+            ),
+            subtitle: Text(
+              'Share your 5★ review to support PharmaCode',
+              style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 12),
+            ),
+            trailing: const Icon(Icons.open_in_new_rounded, size: 15, color: AppTheme.textMuted),
+            onTap: _openPlayStoreReview,
           ),
           const Divider(height: 1),
           ListTile(

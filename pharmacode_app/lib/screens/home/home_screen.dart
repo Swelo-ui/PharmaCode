@@ -9,18 +9,21 @@ import '../../core/widgets/prebook_vip_sheet.dart';
 import '../../core/widgets/ad_native_card.dart';
 import '../../data/ticker_data.dart';
 import '../../data/faqs_data.dart';
+import '../../services/app_comments_service.dart';
 import '../../services/pdf_service.dart';
 import '../../services/syllabus_service.dart';
 import '../syllabus/subject_detail_screen.dart';
 import '../ai/pharma_helper_screen.dart';
 import '../blogs/guide_detail_screen.dart';
 import '../../widgets/pharma_mascot_widget.dart';
+import '../../widgets/student_reviews_section.dart';
 
 class HomeScreen extends StatefulWidget {
   final bool isActive;
   final Function(int) onNavigateToSemester;
   final VoidCallback onNavigateToNotes;
   final VoidCallback onNavigateToBlogs;
+  final GlobalKey? reviewsKey;
 
   const HomeScreen({
     super.key,
@@ -28,6 +31,7 @@ class HomeScreen extends StatefulWidget {
     required this.onNavigateToSemester,
     required this.onNavigateToNotes,
     required this.onNavigateToBlogs,
+    this.reviewsKey,
   });
 
   @override
@@ -51,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen>
     WidgetsBinding.instance.addObserver(this);
     _tickerCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
     _tickerFade = CurvedAnimation(parent: _tickerCtrl, curve: Curves.easeInOut);
-    _guidePageCtrl = PageController(initialPage: 4200);
+    _guidePageCtrl = PageController(initialPage: 4500);
     _tickerCtrl.forward();
     if (widget.isActive) {
       _startTicker();
@@ -109,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   void _goToGuidePage(int targetIndex, int totalItems) {
     if (!_guidePageCtrl.hasClients) return;
-    final currentPage = _guidePageCtrl.page?.round() ?? 4200;
+    final currentPage = _guidePageCtrl.page?.round() ?? 4500;
     final currentMod = currentPage % totalItems;
     final diff = targetIndex - currentMod;
     final targetPage = currentPage + diff;
@@ -156,10 +160,11 @@ class _HomeScreenState extends State<HomeScreen>
     return ListView(
       physics: kSmoothScrollPhysics,
       children: [
-        // ─── 1. SEM 1 LIMITED-TIME FREE MARQUEE BANNER ───────────────────
+        // ─── 1. SEM 1 & SEM 2 LIVE NOTES MARQUEE BANNER ──────────────────
         _Sem1MarqueeBanner(
           isActive: widget.isActive,
           onTap: () => widget.onNavigateToSemester(1),
+          onTapSemester: widget.onNavigateToSemester,
         ),
 
         // ─── 2. HERO ──────────────────────────────────────────────────────
@@ -196,6 +201,14 @@ class _HomeScreenState extends State<HomeScreen>
 
         // ─── 9. WHY PHARMACODE ────────────────────────────────────────────
         RepaintBoundary(child: _buildWhySection(context)),
+
+        // ─── 9B. STUDENT REVIEWS, FIREBASE COMMENTS & PLAY STORE CTA ──────
+        RepaintBoundary(
+          child: StudentReviewsSection(
+            key: widget.reviewsKey,
+            isActive: widget.isActive,
+          ),
+        ),
 
         // ─── 10. FAQ ───────────────────────────────────────────────────────
         _buildSectionHeader(context, 'Frequently Asked', Icons.help_outline_rounded, AppTheme.brandTeal),
@@ -1151,6 +1164,42 @@ class _HomeScreenState extends State<HomeScreen>
     description: 'Industrial QA, IPQA & QMS Playbook: Deviations, CAPA, OOS/OOT, Change Control, ALCOA+, Revised Schedule M & Top 30 Technical Interview Q&A (Included in ₹499 VIP Pass)',
   );
 
+  static final AdminPdfItem _defaultUvGuide = AdminPdfItem(
+    id: 'pdf-uv-spectroscopy-kit',
+    title: 'UV-Visible-IR Spectroscopy: A Practical Training Manual (2026 Edition)',
+    subjectCode: 'BP701T',
+    subjectName: 'Instrumental Methods of Analysis',
+    semester: 7,
+    unit: '4 Chapters · Quick Revision Sheet · 51 Pages',
+    category: 'Career Kit',
+    url: SecureDocResolver.resolveSecureUrl('pdf-uv-spectroscopy-kit'),
+    fileSize: '2.8 MB',
+    pages: 51,
+    downloadsCount: 165,
+    isPremium: true,
+    playProductId: PlayProducts.guideUvSpectroscopy89,
+    priceRupees: 89,
+    description: 'Beer-Lambert Law, Woodward-Fieser Rules & IR Group Frequencies with Solved GPAT Numericals (Included in ₹499 VIP Pass)',
+  );
+
+  static final AdminPdfItem _defaultGpatGuide = AdminPdfItem(
+    id: 'pdf-gpat-pharmacology-kit',
+    title: 'GPAT Pharmacology Quick Revision Notes (2026 Edition)',
+    subjectCode: 'GPAT-PHARM',
+    subjectName: 'GPAT Pharmacology & Clinical Revision',
+    semester: 6,
+    unit: '10 High-Yield Units · 25 MCQs · 30 Pages',
+    category: 'Career Kit',
+    url: SecureDocResolver.resolveSecureUrl('pdf-gpat-pharmacology-kit'),
+    fileSize: '1.9 MB',
+    pages: 30,
+    downloadsCount: 240,
+    isPremium: true,
+    playProductId: PlayProducts.guideGpatPharmacologyReview,
+    priceRupees: 0,
+    description: 'Complete 10-Unit GPAT Pharmacology Rapid Revision + Master Tables & 25 Solved MCQs — Free Unlock via In-App Review!',
+  );
+
   // ─── CAREER KITS & PRO GUIDES SPOTLIGHT ─────────────────────────────
   Widget _buildCareerKitsHeader(BuildContext context) {
     return Padding(
@@ -1499,9 +1548,27 @@ class _HomeScreenState extends State<HomeScreen>
       orElse: () => _defaultQaGuide,
     );
 
-    return ValueListenableBuilder<Set<String>>(
-      valueListenable: InAppPurchaseService.instance.unlockedNotifier,
-      builder: (context, unlockedSet, _) {
+    final uvPdf = allPdfs.firstWhere(
+      (p) =>
+          p.id == 'pdf-uv-spectroscopy-kit' ||
+          p.playProductId == PlayProducts.guideUvSpectroscopy89 ||
+          p.playProductId == PlayProducts.guideUvSpectroscopy89Alias,
+      orElse: () => _defaultUvGuide,
+    );
+
+    final gpatPdf = allPdfs.firstWhere(
+      (p) =>
+          p.id == 'pdf-gpat-pharmacology-kit' ||
+          p.playProductId == PlayProducts.guideGpatPharmacologyReview,
+      orElse: () => _defaultGpatGuide,
+    );
+
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        InAppPurchaseService.instance.unlockedNotifier,
+        AppCommentsService.instance.hasSubmittedReviewNotifier,
+      ]),
+      builder: (context, _) {
         final billing = InAppPurchaseService.instance;
         final isVip = billing.isVipUnlocked;
         final isPvUnlocked = billing.isUnlocked(PlayProducts.guidePvInterview);
@@ -1509,6 +1576,8 @@ class _HomeScreenState extends State<HomeScreen>
         final isInterviewUnlocked = billing.isUnlocked(PlayProducts.guidePharmaInterview);
         final isCdmUnlocked = billing.isUnlocked(PlayProducts.guideCdmManual);
         final isQaUnlocked = billing.isUnlocked(PlayProducts.guideQaQmsMastery);
+        final isUvUnlocked = billing.isUnlocked(PlayProducts.guideUvSpectroscopy89);
+        final isGpatUnlocked = billing.isUnlocked(PlayProducts.guideGpatPharmacologyReview);
 
         final items = [
           // 1. PV Guide
@@ -1625,14 +1694,52 @@ class _HomeScreenState extends State<HomeScreen>
               );
             },
           ),
-          // 7. All-Access VIP Pass Banner
+          // 7. UV-Visible-IR Spectroscopy Manual (₹89)
+          _HomeGuideCardData(
+            domainTag: 'BP701T · SPECTROSCOPY',
+            domainIcon: Icons.waves_rounded,
+            accentColor: const Color(0xFF818CF8),
+            gradientColors: const [Color(0xFF1E1B4B), Color(0xFF3730A3), Color(0xFF4F46E5)],
+            title: 'UV-Vis-IR Spectroscopy Manual',
+            subtitle: 'Beer-Lambert · Woodward-Fieser · IR Frequencies',
+            metaText: '51 Pages · 7 Previews',
+            priceText: isUvUnlocked ? 'UNLOCKED' : '₹89',
+            actionText: isUvUnlocked ? 'Read Kit' : 'Explore',
+            isUnlocked: isUvUnlocked,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => GuideDetailScreen(guideType: 'uv', pdfItem: uvPdf)),
+              );
+            },
+          ),
+          // 8. GPAT Pharmacology Quick Revision (Free via Review)
+          _HomeGuideCardData(
+            domainTag: 'GPAT 2027 · PHARMACOLOGY',
+            domainIcon: Icons.medication_rounded,
+            accentColor: const Color(0xFF34D399),
+            gradientColors: const [Color(0xFF064E3B), Color(0xFF0F766E), Color(0xFF10B981)],
+            title: 'GPAT Pharmacology Revision',
+            subtitle: '10 Units · Mnemonics · Master Tables · 25 MCQs',
+            metaText: '30 Pages · 7 Previews',
+            priceText: isGpatUnlocked ? 'UNLOCKED' : 'REVIEW FREE',
+            actionText: isGpatUnlocked ? 'Read Kit' : 'Unlock Free',
+            isUnlocked: isGpatUnlocked,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => GuideDetailScreen(guideType: 'gpat', pdfItem: gpatPdf)),
+              );
+            },
+          ),
+          // 9. All-Access VIP Pass Banner
           _HomeGuideCardData(
             domainTag: 'ALL-ACCESS VIP PASS',
             domainIcon: Icons.stars_rounded,
             accentColor: const Color(0xFFFCD34D),
             gradientColors: const [Color(0xFF3B1502), Color(0xFF78350F), Color(0xFFD97706)],
             title: 'PharmaCode VIP Study Pass',
-            subtitle: 'Unlocks All 6 Guides + All Notes 100% Ad-Free',
+            subtitle: 'Unlocks All Guides + All Notes 100% Ad-Free',
             metaText: 'Lifetime All-Access',
             priceText: isVip ? 'ACTIVE' : '₹499',
             actionText: isVip ? 'VIP Active' : 'Get Pass',
@@ -1858,11 +1965,30 @@ class _HomeGuideCardData {
   });
 }
 
+class _BannerSlide {
+  final int semester;
+  final String badge;
+  final Color badgeColor;
+  final String text;
+
+  const _BannerSlide({
+    required this.semester,
+    required this.badge,
+    required this.badgeColor,
+    required this.text,
+  });
+}
+
 class _Sem1MarqueeBanner extends StatefulWidget {
   final VoidCallback onTap;
+  final Function(int)? onTapSemester;
   final bool isActive;
 
-  const _Sem1MarqueeBanner({required this.onTap, this.isActive = true});
+  const _Sem1MarqueeBanner({
+    required this.onTap,
+    this.onTapSemester,
+    this.isActive = true,
+  });
 
   @override
   State<_Sem1MarqueeBanner> createState() => _Sem1MarqueeBannerState();
@@ -1873,9 +1999,61 @@ class _Sem1MarqueeBannerState extends State<_Sem1MarqueeBanner>
   late final AnimationController _ctrl;
   final GlobalKey _textKey = GlobalKey();
   double _itemWidth = 0;
+  Timer? _rotateTimer;
+  int _slideIdx = 0;
 
-  static const String _marqueeText =
-      'Semester 1 Complete Unit-Wise Notes FREE for Limited Time  •  All 6 Subjects (30/30 PDFs) Live in Secure Viewer  •  BP101T Python Programming  •  BP102T General Pharmacy  •  BP103T Healthcare Psychology  •  BP104T Human Anatomy & Physiology I  •  BP105T Pharmacognosy  •  BP106T Pharmaceutical Inorganic & Analytical Chemistry  •  Tap to Explore Subjects   ★   ';
+  List<_BannerSlide> _buildSlides() {
+    final all = PdfService().allPdfs.where((p) => p.id.startsWith('note-')).toList();
+    final slides = <_BannerSlide>[];
+
+    for (final sem in [1, 2]) {
+      final semNotes = all.where((p) => p.semester == sem).toList();
+      if (semNotes.isEmpty) continue;
+
+      final bySubject = <String, int>{};
+      final subjectLabels = <String, String>{};
+      for (final n in semNotes) {
+        final code = n.subjectCode.toUpperCase().trim();
+        bySubject[code] = (bySubject[code] ?? 0) + 1;
+        subjectLabels.putIfAbsent(code, () {
+          final shortName = n.subjectName.split(' for ').first.split(',').first.trim();
+          return '$code $shortName';
+        });
+      }
+
+      final subjectSummary = bySubject.entries
+          .map((e) => '${subjectLabels[e.key]} (${e.value} ${e.value == 1 ? 'Unit' : 'Units'})')
+          .join('  •  ');
+
+      if (sem == 1) {
+        slides.add(_BannerSlide(
+          semester: 1,
+          badge: 'SEM 1 FREE',
+          badgeColor: const Color(0xFFF59E0B),
+          text:
+              'Semester 1 Complete Unit-Wise Notes FREE for Limited Time  •  All ${bySubject.length} Subjects (${semNotes.length}/30 PDFs) Live  •  $subjectSummary  •  Tap to Explore   ★   ',
+        ));
+      } else {
+        slides.add(_BannerSlide(
+          semester: 2,
+          badge: 'SEM 2 LIVE',
+          badgeColor: const Color(0xFF10B981),
+          text:
+              'Semester 2 Unit-Wise Notes Now Available!  •  ${bySubject.length} Subjects (${semNotes.length} PDFs) Live  •  $subjectSummary  •  Tap to Explore   ★   ',
+        ));
+      }
+    }
+
+    if (slides.isEmpty) {
+      slides.add(const _BannerSlide(
+        semester: 1,
+        badge: 'SEM 1 FREE',
+        badgeColor: Color(0xFFF59E0B),
+        text: 'Semester 1 Complete Unit-Wise Notes FREE for Limited Time  •  Tap to Explore Subjects   ★   ',
+      ));
+    }
+    return slides;
+  }
 
   @override
   void initState() {
@@ -1884,17 +2062,41 @@ class _Sem1MarqueeBannerState extends State<_Sem1MarqueeBanner>
       vsync: this,
       duration: const Duration(seconds: 26),
     );
+    PdfService().versionNotifier.addListener(_onPdfsUpdated);
     WidgetsBinding.instance.addPostFrameCallback((_) => _measureAndStart());
+    _startRotateTimer();
+  }
+
+  void _onPdfsUpdated() {
+    if (!mounted) return;
+    setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) => _measureAndStart());
+  }
+
+  void _startRotateTimer() {
+    _rotateTimer?.cancel();
+    if (!widget.isActive) return;
+    _rotateTimer = Timer.periodic(const Duration(seconds: 7), (_) {
+      if (!mounted) return;
+      final slides = _buildSlides();
+      if (slides.length <= 1) return;
+      setState(() {
+        _slideIdx = (_slideIdx + 1) % slides.length;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) => _measureAndStart());
+    });
   }
 
   @override
   void didUpdateWidget(covariant _Sem1MarqueeBanner oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isActive != oldWidget.isActive && _itemWidth > 0) {
+    if (widget.isActive != oldWidget.isActive) {
       if (widget.isActive) {
-        if (!_ctrl.isAnimating) _ctrl.repeat();
+        if (_itemWidth > 0 && !_ctrl.isAnimating) _ctrl.repeat();
+        _startRotateTimer();
       } else {
         _ctrl.stop();
+        _rotateTimer?.cancel();
       }
     }
   }
@@ -1908,6 +2110,7 @@ class _Sem1MarqueeBannerState extends State<_Sem1MarqueeBanner>
         final durationMs = ((width / 42.0) * 1000).round().clamp(4000, 60000);
         _ctrl.duration = Duration(milliseconds: durationMs);
         if (widget.isActive) {
+          _ctrl.forward(from: 0);
           _ctrl.repeat();
         }
       }
@@ -1916,12 +2119,17 @@ class _Sem1MarqueeBannerState extends State<_Sem1MarqueeBanner>
 
   @override
   void dispose() {
+    _rotateTimer?.cancel();
+    PdfService().versionNotifier.removeListener(_onPdfsUpdated);
     _ctrl.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final slides = _buildSlides();
+    final current = slides[_slideIdx % slides.length];
+
     final textStyle = GoogleFonts.dmSans(
       color: Colors.white,
       fontSize: 11.5,
@@ -1931,8 +2139,8 @@ class _Sem1MarqueeBannerState extends State<_Sem1MarqueeBanner>
     final marqueeRow = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(_marqueeText, key: _textKey, style: textStyle),
-        Text(_marqueeText, style: textStyle),
+        Text(current.text, key: _textKey, style: textStyle),
+        Text(current.text, style: textStyle),
       ],
     );
 
@@ -1955,34 +2163,44 @@ class _Sem1MarqueeBannerState extends State<_Sem1MarqueeBanner>
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           child: InkWell(
-            onTap: widget.onTap,
+            onTap: () {
+              if (widget.onTapSemester != null) {
+                widget.onTapSemester!(current.semester);
+              } else {
+                widget.onTap();
+              }
+            },
             borderRadius: BorderRadius.circular(12),
             child: SizedBox(
               height: 40,
               child: Row(
                 children: [
                   const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF59E0B),
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.campaign_rounded, size: 13, color: Color(0xFF0F172A)),
-                        const SizedBox(width: 4),
-                        Text(
-                          'SEM 1 FREE',
-                          style: GoogleFonts.dmSans(
-                            color: const Color(0xFF0F172A),
-                            fontWeight: FontWeight.w900,
-                            fontSize: 9.5,
-                            letterSpacing: 0.3,
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    child: Container(
+                      key: ValueKey(current.badge),
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: current.badgeColor,
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.campaign_rounded, size: 13, color: Color(0xFF0F172A)),
+                          const SizedBox(width: 4),
+                          Text(
+                            current.badge,
+                            style: GoogleFonts.dmSans(
+                              color: const Color(0xFF0F172A),
+                              fontWeight: FontWeight.w900,
+                              fontSize: 9.5,
+                              letterSpacing: 0.3,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
