@@ -1206,13 +1206,17 @@ class BlogsScreen extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 6),
-                                const Text(
-                                  'BP701T · GPAT',
-                                  style: TextStyle(
-                                    fontFamily: 'Nunito',
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF64748B),
+                                const Expanded(
+                                  child: Text(
+                                    'BP701T · GPAT',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      color: Color(0xFF64748B),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -1322,13 +1326,17 @@ class BlogsScreen extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 6),
-                                const Text(
-                                  '10 UNITS · 25 MCQS',
-                                  style: TextStyle(
-                                    fontFamily: 'Nunito',
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF64748B),
+                                const Expanded(
+                                  child: Text(
+                                    '10 UNITS · 25 MCQS',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      color: Color(0xFF64748B),
+                                    ),
                                   ),
                                 ),
                               ],
