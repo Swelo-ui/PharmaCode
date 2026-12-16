@@ -81,11 +81,22 @@ export default async function NotesPage() {
 
             <h1 className="fade-up mb-2 font-display text-[26px] sm:text-[32px] font-black text-primary leading-tight flex items-center gap-3">
                 <Download size={28} strokeWidth={2.5} className="text-secondary shrink-0" />
-                B.Pharm Notes PDF — Free Download
+                B.Pharm &amp; BPharm Notes PDF — Free Download
             </h1>
-            <p className="fade-up fade-up-1 mb-7 font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
-                Latest PCI Syllabus · 1st to 8th Semester · Unit-Wise PDF Notes &amp; Study Material
+            <p className="fade-up fade-up-1 mb-4 font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
+                Latest PCI NEP 2020 Syllabus · 1st to 8th Semester B.Pharmacy Unit-Wise PDF Notes &amp; Study Material
             </p>
+            <div className="mb-7 flex flex-wrap gap-2">
+                {SEMESTERS.map((sem) => (
+                    <Link
+                        key={sem.num}
+                        href={`/syllabus/semester-${sem.num}/`}
+                        className="rounded-lg border border-[#DBEAFE] bg-[#F8FAFF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] hover:bg-[#EEF2FF] transition-colors"
+                    >
+                        BPharm Sem {sem.num} Notes
+                    </Link>
+                ))}
+            </div>
 
             {/* Primary Sem 1 Play Store Banner */}
             <div className="mb-6">

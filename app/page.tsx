@@ -168,7 +168,7 @@ export default function HomePage() {
                     </h1>
 
                     <p className="mb-2 font-sans text-[13.5px] sm:text-[16px] text-[#C7D2FE] leading-relaxed px-1 sm:px-0">
-                        All 8 semesters unit-wise PDF notes · New 2026 curriculum (Python &amp; AI) · 100% Free
+                        Free BPharm &amp; B.Pharmacy unit-wise PDF notes for all 8 semesters · New PCI NEP 2020 curriculum (Python &amp; AI) · 100% Free
                     </p>
 
                     {/* Code · Cure · Care */}
