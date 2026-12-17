@@ -186,6 +186,7 @@ class AuthService {
       await prefs.remove('user_semester');
 
       if (user != null) {
+        InAppPurchaseService.instance.onUserLoggedOut();
         await user.delete();
       }
       await _googleSignIn.signOut();

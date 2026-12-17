@@ -93,6 +93,8 @@ class InAppPurchaseService {
   bool _isAvailable = false;
   bool get isAvailable => _isAvailable;
   Future<void>? _initFuture;
+  int _activeStreamVerifications = 0;
+  bool _sawStreamPurchaseInRestore = false;
 
   final Map<String, ProductDetails> _products = {};
   Map<String, ProductDetails> get products => _products;
@@ -323,7 +325,11 @@ class InAppPurchaseService {
 
     try {
       final PurchaseParam purchaseParam = PurchaseParam(productDetails: target);
-      return await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+      final started = await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+      if (!started) {
+        isPurchasingNotifier.value = false;
+      }
+      return started;
     } catch (e) {
       isPurchasingNotifier.value = false;
       purchaseStatusMessage.value = 'Failed to initiate Google Play checkout: $e';
@@ -333,6 +339,8 @@ class InAppPurchaseService {
 
   /// Restore previous purchases (Google Play policy requirement)
   Future<void> restorePurchases() async {
+    final beforeCount = unlockedNotifier.value.length;
+    _sawStreamPurchaseInRestore = false;
     try {
       isPurchasingNotifier.value = true;
       purchaseStatusMessage.value = 'Restoring previous purchases from Google Play...';
@@ -342,6 +350,15 @@ class InAppPurchaseService {
       if (currentUser != null) {
         await syncUserEntitlements(currentUser.uid, email: currentUser.email);
       }
+
+      if (_activeStreamVerifications == 0) {
+        isPurchasingNotifier.value = false;
+        if (!_sawStreamPurchaseInRestore) {
+          purchaseStatusMessage.value = unlockedNotifier.value.length > beforeCount
+              ? 'Purchases restored from your account!'
+              : 'No active purchases found on this Google Play account. Please check that Play Store is signed in with the purchasing Gmail.';
+        }
+      }
     } catch (e) {
       isPurchasingNotifier.value = false;
       purchaseStatusMessage.value = 'Failed to restore purchases: $e';
@@ -350,6 +367,9 @@ class InAppPurchaseService {
 
   /// Handle incoming purchase stream updates
   Future<void> _onPurchaseUpdate(List<PurchaseDetails> purchaseDetailsList) async {
+    if (purchaseDetailsList.isNotEmpty) {
+      _sawStreamPurchaseInRestore = true;
+    }
     for (final purchase in purchaseDetailsList) {
       debugPrint('[InAppPurchaseService] Purchase update: ${purchase.productID} -> ${purchase.status}');
 
@@ -361,24 +381,30 @@ class InAppPurchaseService {
 
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
+          _activeStreamVerifications++;
           isPurchasingNotifier.value = true;
           purchaseStatusMessage.value = 'Verifying purchase security with server...';
-
-          final verified = await _verifyPurchaseWithBackend(purchase);
-          if (verified) {
-            await _deliverProduct(purchase.productID);
-            purchaseStatusMessage.value = purchase.status == PurchaseStatus.restored
-                ? 'VIP Purchase restored & verified successfully!'
-                : 'Payment verified! Premium access unlocked!';
-            if (purchase.pendingCompletePurchase) {
-              await _iap.completePurchase(purchase);
+          try {
+            final verified = await _verifyPurchaseWithBackend(purchase);
+            if (verified) {
+              await _deliverProduct(purchase.productID);
+              purchaseStatusMessage.value = purchase.status == PurchaseStatus.restored
+                  ? 'VIP Purchase restored & verified successfully!'
+                  : 'Payment verified! Premium access unlocked!';
+              if (purchase.pendingCompletePurchase) {
+                await _iap.completePurchase(purchase);
+              }
+            } else {
+              // Anti-Theft & Refund Protection:
+              // DO NOT deliver or acknowledge on Google Play when verification fails.
+              debugPrint('[InAppPurchaseService] Purchase delivery BLOCKED: verification failed or token claimed by another account.');
             }
-          } else {
-            // Anti-Theft & Refund Protection:
-            // DO NOT deliver or acknowledge on Google Play when verification fails.
-            debugPrint('[InAppPurchaseService] Purchase delivery BLOCKED: verification failed or token claimed by another account.');
+          } finally {
+            _activeStreamVerifications--;
+            if (_activeStreamVerifications == 0) {
+              isPurchasingNotifier.value = false;
+            }
           }
-          isPurchasingNotifier.value = false;
           break;
 
         case PurchaseStatus.error:

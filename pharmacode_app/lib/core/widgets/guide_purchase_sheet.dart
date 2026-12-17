@@ -51,6 +51,29 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
     if (widget.pdfItem.playProductId.isNotEmpty) {
       _billing.registerProductIds([widget.pdfItem.playProductId]);
     }
+    _billing.purchaseStatusMessage.addListener(_onBillingStatusMessage);
+  }
+
+  @override
+  void dispose() {
+    _billing.purchaseStatusMessage.removeListener(_onBillingStatusMessage);
+    super.dispose();
+  }
+
+  void _onBillingStatusMessage() {
+    final msg = _billing.purchaseStatusMessage.value;
+    if (msg != null && mounted) {
+      final isSuccess = msg.contains('successful') ||
+          msg.contains('restored') ||
+          msg.contains('unlocked');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(msg, style: const TextStyle(fontFamily: 'Nunito', fontWeight: FontWeight.w700)),
+          backgroundColor: isSuccess ? const Color(0xFF059669) : const Color(0xFF1E293B),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   void _onBuyPressed() async {
@@ -74,7 +97,10 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
       final cred = await _auth.signInWithGoogle();
       if (cred != null && mounted) {
         // Sync entitlements for the new login
-        await _billing.syncUserEntitlements(cred.user?.uid ?? '');
+        await _billing.syncUserEntitlements(
+          cred.user?.uid ?? '',
+          email: cred.user?.email,
+        );
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -113,10 +139,13 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
         ? widget.pdfItem.playProductId
         : 'guide_vip_${widget.pdfItem.id}';
 
-    final isUnlocked = _billing.isUnlocked(productId);
     final priceStr = _billing.getProductPrice(productId, fallback: '₹${widget.pdfItem.priceRupees}');
 
-    return Container(
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: _billing.unlockedNotifier,
+      builder: (context, _, _) {
+        final isUnlocked = _billing.isUnlocked(productId);
+        return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
@@ -135,7 +164,7 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
           maxHeight: MediaQuery.of(context).size.height * 0.88,
         ),
         child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
+          physics: const ClampingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -473,17 +502,22 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
 
           // Restore Purchases (Official Google Play Requirement)
           Center(
-            child: TextButton(
-              onPressed: () => _billing.restorePurchases(),
-              child: const Text(
-                'Restore Purchases',
-                style: TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF64748B),
-                ),
-              ),
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _billing.isPurchasingNotifier,
+              builder: (context, isPurchasing, _) {
+                return TextButton(
+                  onPressed: isPurchasing ? null : () => _billing.restorePurchases(),
+                  child: Text(
+                    isPurchasing ? 'Checking Google Play...' : 'Restore Purchases',
+                    style: const TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF64748B),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -491,6 +525,8 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
     ),
   ),
 );
+      },
+    );
   }
 
   Widget _buildCurriculumBreakdown() {
@@ -643,7 +679,7 @@ class _GuidePurchaseSheetState extends State<GuidePurchaseSheet> {
             constraints: const BoxConstraints(maxHeight: 140),
             child: ListView.separated(
               shrinkWrap: true,
-              physics: const BouncingScrollPhysics(),
+              physics: const ClampingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               itemCount: items.length,
               separatorBuilder: (ctx, idx) => const SizedBox(height: 4),
               itemBuilder: (ctx, i) {

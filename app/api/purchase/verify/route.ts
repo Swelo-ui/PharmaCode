@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAndRecordPurchase, isProductEntitledAsync } from '@/lib/admin-store';
 
@@ -10,6 +11,103 @@ function withNoStoreHeaders(res: NextResponse): NextResponse {
   res.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   return res;
+}
+
+function base64UrlEncode(input: Buffer | string): string {
+  const buf = typeof input === 'string' ? Buffer.from(input, 'utf8') : input;
+  return buf.toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+}
+
+async function verifyWithGooglePlayApi(params: {
+  serviceAccountJson: string;
+  packageName: string;
+  productId: string;
+  purchaseToken: string;
+}): Promise<{ valid: boolean; hardReject: boolean; error?: string }> {
+  const creds = JSON.parse(params.serviceAccountJson);
+  const clientEmail = creds.client_email as string | undefined;
+  const privateKey = creds.private_key as string | undefined;
+  const tokenUri = (creds.token_uri as string | undefined) || 'https://oauth2.googleapis.com/token';
+
+  if (!clientEmail || !privateKey) {
+    return { valid: false, hardReject: false, error: 'Incomplete service account credentials' };
+  }
+
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64UrlEncode(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const claim = base64UrlEncode(
+    JSON.stringify({
+      iss: clientEmail,
+      scope: 'https://www.googleapis.com/auth/androidpublisher',
+      aud: tokenUri,
+      iat: now,
+      exp: now + 3600,
+    })
+  );
+  const unsigned = `${header}.${claim}`;
+  const signer = crypto.createSign('RSA-SHA256');
+  signer.update(unsigned);
+  const signature = base64UrlEncode(signer.sign(privateKey));
+  const assertion = `${unsigned}.${signature}`;
+
+  const tokenRes = await fetch(tokenUri, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    }),
+  });
+
+  if (!tokenRes.ok) {
+    return { valid: false, hardReject: false, error: `OAuth token error (${tokenRes.status})` };
+  }
+  const tokenData = await tokenRes.json();
+  const accessToken = tokenData.access_token as string | undefined;
+  if (!accessToken) {
+    return { valid: false, hardReject: false, error: 'Missing OAuth access_token' };
+  }
+
+  const apiUrl =
+    `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/` +
+    `${encodeURIComponent(params.packageName)}/purchases/products/` +
+    `${encodeURIComponent(params.productId)}/tokens/${encodeURIComponent(params.purchaseToken)}`;
+
+  const playRes = await fetch(apiUrl, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+
+  if (playRes.status === 400 || playRes.status === 404) {
+    return {
+      valid: false,
+      hardReject: true,
+      error: 'Invalid or unrecognized Google Play purchase token.',
+    };
+  }
+
+  if (!playRes.ok) {
+    // 401/403 can happen during Play Console permission propagation; do not hard-block legitimate buyers
+    return {
+      valid: false,
+      hardReject: false,
+      error: `Google Play API returned ${playRes.status}`,
+    };
+  }
+
+  const playData = await playRes.json();
+  // purchaseState: 0 = Purchased, 1 = Canceled, 2 = Pending
+  if (playData.purchaseState !== 0) {
+    return {
+      valid: false,
+      hardReject: true,
+      error:
+        playData.purchaseState === 1
+          ? 'This Google Play purchase was cancelled or refunded.'
+          : 'Google Play payment is still pending.',
+    };
+  }
+
+  return { valid: true, hardReject: false };
 }
 
 /**
@@ -47,9 +145,21 @@ export async function POST(req: NextRequest) {
     const serviceAccountJson = process.env.GOOGLE_PLAY_SERVICE_ACCOUNT;
     if (serviceAccountJson) {
       try {
-        // When Google Play API credentials are provided in Vercel environment:
-        // Verification with androidpublisher.purchases.products.get
-        // e.g., verifying purchaseState === 0
+        const playCheck = await verifyWithGooglePlayApi({
+          serviceAccountJson,
+          packageName: packageName || 'com.pharmacode.bpharm',
+          productId: productId.trim(),
+          purchaseToken: purchaseToken.trim(),
+        });
+        if (!playCheck.valid) {
+          if (playCheck.hardReject) {
+            return NextResponse.json(
+              { success: false, error: playCheck.error || 'Purchase rejected by Google Play.' },
+              { status: 400 }
+            );
+          }
+          console.warn('[Google Play Verification Soft Warning]', playCheck.error);
+        }
       } catch (err: any) {
         console.error('[Google Play Verification Error]', err);
       }

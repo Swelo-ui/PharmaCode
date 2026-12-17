@@ -37,6 +37,35 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
   final InAppPurchaseService _billing = InAppPurchaseService.instance;
   final Set<int> _expandedQuestions = {}; // All questions collapsed by default; tap to open/close
 
+  @override
+  void initState() {
+    super.initState();
+    _billing.purchaseStatusMessage.addListener(_onBillingStatusMessage);
+  }
+
+  @override
+  void dispose() {
+    _billing.purchaseStatusMessage.removeListener(_onBillingStatusMessage);
+    super.dispose();
+  }
+
+  void _onBillingStatusMessage() {
+    final msg = _billing.purchaseStatusMessage.value;
+    if (msg != null && mounted) {
+      final isSuccess = msg.contains('successful') ||
+          msg.contains('restored') ||
+          msg.contains('unlocked');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(msg, style: GoogleFonts.dmSans(fontWeight: FontWeight.w600)),
+          backgroundColor: isSuccess ? const Color(0xFF059669) : const Color(0xFF1E293B),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+      );
+    }
+  }
+
   bool get _isPv => widget.guideType.toLowerCase() == 'pv';
   bool get _isCro => widget.guideType.toLowerCase() == 'cro';
   bool get _isInterview =>
@@ -730,8 +759,20 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
     if (user == null) {
       final cred = await AuthService().signInWithGoogle();
       if (cred != null && mounted) {
-        await _billing.syncUserEntitlements(cred.user?.uid ?? '');
+        await _billing.syncUserEntitlements(
+          cred.user?.uid ?? '',
+          email: cred.user?.email,
+        );
         if (!mounted) return;
+        if (_billing.isUnlocked(_productId)) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => SecurePdfReaderScreen(pdfItem: _resolvedItem),
+            ),
+          );
+          return;
+        }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Logged in as ${AuthService().displayName}. Ready to purchase guide!'),
@@ -1342,7 +1383,7 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
             height: 245,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
+              physics: const ClampingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               itemCount: items.length,
               itemBuilder: (context, i) {
                 final item = items[i];

@@ -343,9 +343,17 @@ async function fetchCloudStore(): Promise<{
             if (res.statusCode >= 200 && res.statusCode < 300) {
               const json = JSON.parse(body);
               const content = JSON.parse(json.files['pharmacode_store.json'].content);
-              if (!content.entitlements || content.entitlements.length === 0) {
-                const rtdb = await fetchFirebaseRTDB();
-                if (rtdb) content.entitlements = rtdb;
+              const rtdb = await fetchFirebaseRTDB();
+              if (rtdb && rtdb.length > 0) {
+                const existing = Array.isArray(content.entitlements) ? content.entitlements : [];
+                const seenTokens = new Set(existing.map((e: any) => e.purchaseToken));
+                for (const item of rtdb) {
+                  if (item && !seenTokens.has(item.purchaseToken)) {
+                    existing.push(item);
+                    seenTokens.add(item.purchaseToken);
+                  }
+                }
+                content.entitlements = existing;
               }
               resolve(content);
             } else {
@@ -364,11 +372,19 @@ async function fetchCloudStore(): Promise<{
                       if (pubRes.statusCode >= 200 && pubRes.statusCode < 300) {
                         const pj = JSON.parse(pubBody);
                         const c = JSON.parse(pj.files['pharmacode_store.json'].content);
-                        if (!c.entitlements || c.entitlements.length === 0) {
-                          const rtdb = await fetchFirebaseRTDB();
-                          if (rtdb) c.entitlements = rtdb;
+                      const rtdb = await fetchFirebaseRTDB();
+                      if (rtdb && rtdb.length > 0) {
+                        const existing = Array.isArray(c.entitlements) ? c.entitlements : [];
+                        const seenTokens = new Set(existing.map((e: any) => e.purchaseToken));
+                        for (const item of rtdb) {
+                          if (item && !seenTokens.has(item.purchaseToken)) {
+                            existing.push(item);
+                            seenTokens.add(item.purchaseToken);
+                          }
                         }
-                        resolve(c);
+                        c.entitlements = existing;
+                      }
+                      resolve(c);
                       } else {
                         const rtdb = await fetchFirebaseRTDB();
                         resolve(rtdb ? { entitlements: rtdb } : null);
@@ -414,7 +430,7 @@ async function pushCloudStore(data: {
   };
 
   if (payloadData.entitlements && Array.isArray(payloadData.entitlements)) {
-    syncFirebaseRTDB(payloadData.entitlements);
+    await syncFirebaseRTDB(payloadData.entitlements);
   }
   if (!GITHUB_TOKEN) {
     // Cloud sync requires GITHUB_TOKEN environment variable
