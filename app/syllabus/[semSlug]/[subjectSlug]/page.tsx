@@ -345,7 +345,7 @@ export default function SubjectPage({
         ? {
               "@context": "https://schema.org",
               "@type": "ItemList",
-              name: `${subject.code} ${subject.name} — Sample Notes Preview Pages`,
+              name: `${subject.code} ${subject.name} Sample Notes Preview Pages`,
               itemListElement: sem1Preview.pages.map((p, idx) => ({
                   "@type": "ListItem",
                   position: idx + 1,
@@ -353,9 +353,9 @@ export default function SubjectPage({
                       "@type": "ImageObject",
                       contentUrl: absUrl(p.imageUrl),
                       url: `${canonical}#notes-preview`,
-                      name: `${subject.code} ${sem1Preview.unitLabel} — ${p.topic}`,
+                      name: `${subject.code} ${sem1Preview.unitLabel}: ${p.topic}`,
                       caption: `${subject.code} ${subject.name} (${sem1Preview.unitLabel}) sample notes: ${p.topic}`,
-                      description: `Watermarked B.Pharm Semester 1 study notes preview for ${subject.code} ${subject.name} covering ${p.topic}.`,
+                      description: `B.Pharm Semester 1 ${subject.code} (${subject.name}) Unit I sample notes showing ${p.topic}.`,
                       encodingFormat: "image/webp",
                       width: 1200,
                       height: 1697,

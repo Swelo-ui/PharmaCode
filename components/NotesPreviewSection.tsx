@@ -60,7 +60,7 @@ export function NotesPreviewSection({
                             </span>
                         </div>
                         <h2 className="font-display font-extrabold text-[17px] sm:text-[19px] text-[#1A2B6B] leading-snug break-words">
-                            {preview.subjectCode} {preview.unitLabel} Notes Preview — {subjectName}
+                            {preview.subjectCode} {preview.unitLabel} Notes Preview: {subjectName}
                         </h2>
                     </div>
                 </div>
@@ -106,8 +106,8 @@ export function NotesPreviewSection({
                         <Image
                             key={currentPage.imageUrl}
                             src={currentPage.imageUrl}
-                            alt={`${preview.subjectCode} ${subjectName} — ${currentPage.topic} (B.Pharm Sem 1 Notes Preview Page ${currentPage.pdfPageNumber})`}
-                            title={`${preview.subjectCode} ${currentPage.topic} — PharmaCode Notes`}
+                            alt={`${preview.subjectCode} ${subjectName} ${currentPage.topic} (B.Pharm Sem 1 Notes Preview Page ${currentPage.pdfPageNumber})`}
+                            title={`${preview.subjectCode}: ${currentPage.topic}`}
                             width={1200}
                             height={1697}
                             sizes="(max-width: 768px) 95vw, 740px"
@@ -175,7 +175,7 @@ export function NotesPreviewSection({
                 {/* All 5 Preview Pages Thumbnail Strip (all 5 images stay in DOM for Google Image indexing + quick tap) */}
                 <div className="mx-auto max-w-[740px] mt-4">
                     <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#6B7FA3] mb-2">
-                        Quick Jump — Sample Diagram &amp; Theory Pages
+                        Jump to a Sample Page
                     </p>
                     <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                         {preview.pages.map((p, idx) => {
@@ -226,9 +226,9 @@ export function NotesPreviewSection({
                     What is included in {preview.subjectCode} {preview.unitLabel} sample notes?
                 </h3>
                 <p className="answer-block font-sans text-[12px] sm:text-[12.5px] text-[#475569] leading-[1.6]">
-                    These {totalPreview} watermarked preview pages from {preview.subjectCode} ({subjectName}) cover{" "}
-                    {preview.pages.map((p) => p.topic).join(", ")}. The complete {preview.totalSubjectPages}+ page
-                    PCI NEP 2020 study pack with all 5 units is free inside the PharmaCode Android app.
+                    These {totalPreview} sample pages from {preview.subjectCode} ({subjectName}) show{" "}
+                    {preview.pages.map((p) => p.topic).join(", ")}. You can read all {preview.totalSubjectPages}+
+                    pages across Units 1 to 5 of the PCI NEP 2020 syllabus free in the PharmaCode Android app.
                 </p>
             </div>
 
@@ -240,10 +240,10 @@ export function NotesPreviewSection({
                     </div>
                     <div className="min-w-0">
                         <p className="font-display font-extrabold text-[14px] sm:text-[15px] leading-snug">
-                            Want all {preview.totalSubjectPages}+ pages (Units I–V) of {preview.subjectCode}?
+                            Read all {preview.totalSubjectPages}+ pages of {preview.subjectCode} (Units I to V)
                         </p>
                         <p className="font-sans text-[12px] text-[#CBD5E1] mt-0.5">
-                            Read all 5 unit-wise PDFs 100% free &amp; offline inside the official PharmaCode Android App.
+                            Get all 5 unit PDFs free and offline in the PharmaCode Android app.
                         </p>
                     </div>
                 </div>

@@ -14,6 +14,7 @@ import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { HomepageFaqs } from "@/components/HomepageFaqs";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { StudentReviewsMarquee } from "@/components/StudentReviewsMarquee";
+import { NotesPreviewMarquee } from "@/components/NotesPreviewMarquee";
 
 export const metadata: Metadata = {
     title: {
@@ -274,6 +275,9 @@ export default function HomePage() {
                     </div>
                 </div>
             </div>
+
+            {/* ── SEM 1 NOTES SLIDING PREVIEW BELT ─────────────── */}
+            <NotesPreviewMarquee />
 
             {/* ── SEMESTER GRID ────────────────────────────────── */}
             <section className="mx-auto w-full max-w-[1080px] px-5 sm:px-8 py-10 sm:py-12">
