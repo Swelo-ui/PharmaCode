@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SITE, absUrl } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { Analytics } from "@vercel/analytics/react";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 const nunito = Nunito({
     subsets: ["latin"],
@@ -182,6 +183,7 @@ export default function RootLayout({
                 <main className="w-full mx-auto overflow-x-hidden">{children}</main>
                 <Footer />
                 <Analytics />
+                <GoogleAnalytics />
             </body>
         </html>
     );
