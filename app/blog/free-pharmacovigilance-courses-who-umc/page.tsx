@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "10 Free Pharmacovigilance Courses with Certificates — WHO-UMC Platform",
+    title: "10 Free Pharmacovigilance Courses (WHO-UMC)",
     description:
-        "Access 10 free Pharmacovigilance & Drug Safety courses with certificates from Uppsala Monitoring Centre (WHO-UMC). Perfect for B.Pharm, M.Pharm students, freshers & PV job seekers.",
+        "Get 10 free WHO-UMC Pharmacovigilance & Drug Safety courses with certificates. Step-by-step enrollment guide for B.Pharm, M.Pharm students & freshers.",
     alternates: { canonical: absUrl("/blog/free-pharmacovigilance-courses-who-umc/") },
     keywords: [
         "free pharmacovigilance courses",
