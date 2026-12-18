@@ -237,18 +237,37 @@ export function GpatCbtEngine() {
         });
     }, []);
 
+    const exitToLauncher = useCallback(() => {
+        if (document.fullscreenElement) {
+            document.exitFullscreen?.().catch(() => {});
+        }
+        setSession((prev) => {
+            if (prev && !prev.submitted) {
+                setSavedSession(prev);
+            }
+            return null;
+        });
+    }, []);
+
     const submitTest = useCallback(() => {
         setSubmitConfirmOpen(false);
+        if (document.fullscreenElement) {
+            document.exitFullscreen?.().catch(() => {});
+        }
         setSession((prev) => (prev ? { ...prev, submitted: true } : prev));
+    }, []);
+
+    useEffect(() => {
+        const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+        document.addEventListener("fullscreenchange", onFsChange);
+        return () => document.removeEventListener("fullscreenchange", onFsChange);
     }, []);
 
     const toggleFullscreen = () => {
         if (!document.fullscreenElement) {
             workspaceRef.current?.requestFullscreen?.().catch(() => {});
-            setIsFullscreen(true);
         } else {
             document.exitFullscreen?.().catch(() => {});
-            setIsFullscreen(false);
         }
     };
 
@@ -499,7 +518,7 @@ export function GpatCbtEngine() {
                 <div className="flex items-center gap-2 min-w-0">
                     <button
                         type="button"
-                        onClick={() => setSession(null)}
+                        onClick={exitToLauncher}
                         aria-label="Exit test to launcher"
                         className="min-h-[36px] px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold shrink-0"
                     >
@@ -813,16 +832,28 @@ export function GpatCbtEngine() {
             {mobilePaletteOpen && (
                 <div className="fixed inset-0 z-[100] bg-black/50 flex justify-end lg:hidden">
                     <div className="w-[88%] max-w-[340px] bg-white h-full flex flex-col">
-                        <div className="px-4 py-3 bg-primary text-white flex items-center justify-between shrink-0">
+                        <div className="px-4 py-3 bg-primary text-white flex items-center justify-between gap-2 shrink-0">
                             <span className="font-bold text-sm">Question Palette</span>
-                            <button
-                                type="button"
-                                onClick={() => setMobilePaletteOpen(false)}
-                                aria-label="Close palette"
-                                className="p-2 -mr-1"
-                            >
-                                <X size={18} />
-                            </button>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setMobilePaletteOpen(false);
+                                        setPaperModalOpen(true);
+                                    }}
+                                    className="px-2.5 py-1.5 rounded-lg bg-white/15 text-[11px] font-bold inline-flex items-center gap-1"
+                                >
+                                    <FileText size={12} /> Paper
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setMobilePaletteOpen(false)}
+                                    aria-label="Close palette"
+                                    className="p-2 -mr-1"
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
                         </div>
                         <div className="flex-1 min-h-0 overflow-hidden">
                             <GpatQuestionPalette
