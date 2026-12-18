@@ -84,9 +84,9 @@ class AppRemoteConfigService {
   AppRemoteConfigService._();
   static final AppRemoteConfigService instance = AppRemoteConfigService._();
 
-  /// Must match `version:` in pubspec.yaml (`1.0.64+67`)
-  static const int currentVersionCode = 67;
-  static const String currentVersionName = '1.0.64';
+  /// Must match `version:` in pubspec.yaml (`1.0.65+68`)
+  static const int currentVersionCode = 68;
+  static const String currentVersionName = '1.0.65';
 
   static const String _cacheKey = 'cached_app_remote_config_v1';
   static const String _snoozePrefix = 'snoozed_update_version_';
