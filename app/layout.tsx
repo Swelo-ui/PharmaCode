@@ -7,6 +7,7 @@ import { SITE, absUrl } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { GoogleAdSense } from "@/components/GoogleAdSense";
 
 const nunito = Nunito({
     subsets: ["latin"],
@@ -184,6 +185,7 @@ export default function RootLayout({
                 <Footer />
                 <Analytics />
                 <GoogleAnalytics />
+                <GoogleAdSense />
             </body>
         </html>
     );

@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { CopyEmailBox } from "@/components/CopyEmailBox";
-import { ShieldCheck, Lock, EyeOff, FileText, Smartphone, Trash2, Mail } from "lucide-react";
+import { ShieldCheck, Lock, EyeOff, FileText, Smartphone, Trash2, Mail, Globe } from "lucide-react";
 
 export const metadata: Metadata = {
     title: "Privacy Policy",
@@ -173,14 +173,54 @@ export default function PrivacyPolicyPage() {
                         </div>
                     </section>
 
-                    {/* Section 6 */}
+                    {/* Section 6: Advertising & Cookies (Google AdSense) */}
+                    <section className="flex items-start gap-3 sm:gap-4">
+                        <div className="p-2 sm:p-2.5 rounded-[10px] bg-[#EEF2FF] text-[#4C6EF5] shrink-0 mt-0.5">
+                            <Globe size={18} />
+                        </div>
+                        <div>
+                            <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
+                                6. Advertising, Cookies &amp; Analytics (Google AdSense)
+                            </h2>
+                            <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-2">
+                                To keep PharmaCode&apos;s B.Pharm syllabus, notes, and GPAT mock tests free for students, we may display advertisements served by <strong>Google AdSense</strong> and use privacy-conscious analytics (Google Analytics &amp; Vercel Analytics).
+                            </p>
+                            <ul className="list-disc pl-5 font-sans text-[12px] sm:text-[12.5px] text-[#6B7FA3] space-y-1">
+                                <li>Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.</li>
+                                <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to PharmaCode and/or other sites on the Internet.</li>
+                                <li>
+                                    Users may opt out of personalized advertising at any time by visiting{" "}
+                                    <a
+                                        href="https://adssettings.google.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-[#2563EB] underline font-semibold"
+                                    >
+                                        Google Ads Settings
+                                    </a>{" "}
+                                    or{" "}
+                                    <a
+                                        href="https://www.aboutads.info/choices/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-[#2563EB] underline font-semibold"
+                                    >
+                                        aboutads.info
+                                    </a>
+                                    .
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    {/* Section 7 */}
                     <section className="flex items-start gap-3 sm:gap-4">
                         <div className="p-2 sm:p-2.5 rounded-[10px] bg-[#FFFBEB] text-[#92400E] shrink-0 mt-0.5">
                             <Mail size={18} />
                         </div>
                         <div className="w-full">
                             <h2 className="font-display text-[15px] sm:text-[16px] font-bold text-[#1A2B6B] mb-1">
-                                6. Developer Contact &amp; Grievance Officer
+                                7. Developer Contact &amp; Grievance Officer
                             </h2>
                             <p className="font-sans text-[12.5px] sm:text-[13px] text-[#6B7FA3] leading-relaxed mb-3">
                                 For any questions regarding this Privacy Policy or Google Play compliance, reach out directly:<br />

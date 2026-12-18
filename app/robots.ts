@@ -32,6 +32,10 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: DISALLOW_PATHS,
       },
+      {
+        userAgent: "Mediapartners-Google",
+        allow: "/",
+      },
       ...AI_CRAWLERS.map((agent) => ({
         userAgent: agent,
         allow: "/",
