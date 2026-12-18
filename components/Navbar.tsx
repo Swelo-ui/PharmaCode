@@ -6,12 +6,13 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { clsx } from "@/lib/format";
 import { SITE } from "@/lib/site";
-import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu, Send } from "lucide-react";
+import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu, Send, Award } from "lucide-react";
 
 const NAV_ITEMS = [
     { href: "/", label: "Home", icon: Home },
     { href: "/syllabus/", label: "Syllabus", icon: BookOpen },
     { href: "/notes/", label: "Notes", icon: FileText },
+    { href: "/gpat-mock/", label: "GPAT Mock", icon: Award },
     { href: "/blog/", label: "Blog", icon: PenLine },
 ];
 
@@ -101,13 +102,18 @@ export function Navbar() {
                                 key={href}
                                 href={href}
                                 className={clsx(
-                                    "rounded-[9px] px-[13px] py-2 text-[13px] transition-all duration-200",
+                                    "rounded-[9px] px-[13px] py-2 text-[13px] transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap",
                                     active
                                         ? "bg-[#EEF2FF] font-bold text-secondary"
                                         : "font-semibold text-[#475569] hover:bg-[#F4F6FF] hover:text-primary",
                                 )}
                             >
                                 {label}
+                                {href === "/gpat-mock/" && (
+                                    <span className="rounded-full bg-[#10B981]/15 text-[#047857] px-1.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wide leading-none">
+                                        CBT
+                                    </span>
+                                )}
                             </Link>
                         );
                     })}
@@ -203,6 +209,11 @@ export function Navbar() {
                                 <Icon size={16} strokeWidth={2} />
                             </span>
                             {label}
+                            {href === "/gpat-mock/" && (
+                                <span className="rounded-full bg-[#10B981]/15 text-[#047857] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">
+                                    CBT
+                                </span>
+                            )}
                             {isActive(href) && (
                                 <span className="ml-auto w-1.5 h-1.5 rounded-full bg-secondary" />
                             )}

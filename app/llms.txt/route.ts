@@ -10,6 +10,7 @@ export async function GET() {
 - [PharmaCode Home](${SITE.url}/): Complete B.Pharm NEP 2020 syllabus overview, Semester 1 free notes app access, and FAQs.
 - [B.Pharm Complete Syllabus Hub](${SITE.url}/syllabus/): Directory of all 8 semesters, 88 subjects, and 193 credits under PCI NEP 2020.
 - [B.Pharm Free Notes PDF Hub](${SITE.url}/notes/): Unit-wise free B.Pharm notes and study kits across all semesters.
+- [GPAT Mock Test & 200 PYQs (TCS iON CBT)](${SITE.url}/gpat-mock/): Authentic TCS iON CBT simulator for NBEMS GPAT with 5-state question palette, 180-min timer, +4/-1 marking, and 200 solved PYQs.
 - [PharmaCode Blog & Career Guides](${SITE.url}/blog/): Study strategies, GPAT preparation, Pharmacovigilance, QA, and Regulatory Affairs guides.
 - [B.Pharm Career Guidance](${SITE.url}/career/): Career roadmaps for PV, RA, QA/QC, and Clinical Research freshers.
 - [About PharmaCode](${SITE.url}/about/): Mission, academic verification standards, and student platform overview.

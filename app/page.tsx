@@ -226,8 +226,53 @@ export default function HomePage() {
             </section>
 
             {/* ── PLAY STORE SEM 1 FREE NOTES BANNER ──────────── */}
-            <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-8 pt-10 sm:pt-12">
+            <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-8 pt-10 sm:pt-12 space-y-6">
                 <PlayStoreBanner variant="sem1" />
+
+                {/* ── GPAT TCS iON CBT & 200 PYQs SHOWCASE ─────────── */}
+                <div className="rounded-[24px] bg-gradient-to-br from-[#1A2B6B] via-[#22388A] to-[#4C6EF5] p-6 sm:p-8 text-white shadow-xl border border-[#4C6EF5]/40">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div className="space-y-3 max-w-[640px]">
+                            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#C7D2FE]">
+                                <Target size={13} className="text-[#6EE7B7]" />
+                                Real TCS iON CBT Interface · 200 Solved PYQs
+                            </div>
+                            <h2 className="font-display text-[22px] sm:text-[28px] font-black leading-tight text-white">
+                                GPAT 2027 Mock Test &amp; 200 PYQ Simulator
+                            </h2>
+                            <p className="font-sans text-[13.5px] sm:text-[15px] text-[#E0E7FF] leading-relaxed">
+                                Practice the exact NBEMS GPAT pattern (125 MCQs · 500 Marks · +4/-1) or all 200 Previous Year Questions with a 5-state Question Palette, 180-min timer, and textbook explanations.
+                            </p>
+                            <div className="flex flex-wrap gap-2 pt-1 text-[11.5px] font-bold">
+                                <span className="px-2.5 py-1 rounded-lg bg-[#10B981]/20 border border-[#10B981]/40 text-[#A7F3D0]">
+                                    5-State Palette
+                                </span>
+                                <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-white">
+                                    180-Min Countdown
+                                </span>
+                                <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-white">
+                                    Subject-Wise Practice
+                                </span>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                            <Link
+                                href="/gpat-mock/"
+                                className="btn-press flex min-h-[48px] items-center justify-center gap-2 px-6 py-3 rounded-[14px] bg-white text-primary text-[14px] sm:text-[15px] font-extrabold shadow-lg hover:bg-[#EEF2FF] transition-colors"
+                            >
+                                <Target size={17} strokeWidth={2.5} className="text-secondary" />
+                                Start GPAT CBT Mock →
+                            </Link>
+                            <Link
+                                href="/blog/gpat-2027-syllabus-subject-wise-weightage-books/"
+                                className="flex min-h-[44px] items-center justify-center px-5 py-2.5 rounded-[14px] bg-white/10 border border-white/25 text-white text-[13px] font-bold hover:bg-white/20 transition-colors"
+                            >
+                                GPAT 2027 Weightage &amp; Books
+                            </Link>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             {/* ── SEMESTER GRID ────────────────────────────────── */}

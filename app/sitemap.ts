@@ -34,6 +34,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.9,
   },
   {
+    url: `${BASE_URL}/gpat-mock/`,
+    lastModified: new Date("2026-12-18"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
     url: `${BASE_URL}/blog/`,
     lastModified: buildDate,
     changeFrequency: "weekly",

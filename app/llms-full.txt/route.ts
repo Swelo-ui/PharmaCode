@@ -33,6 +33,7 @@ ${subjectsList}`;
 - Home: ${SITE.url}/
 - Syllabus Hub: ${SITE.url}/syllabus/
 - Free Notes PDF Hub: ${SITE.url}/notes/
+- GPAT Mock Test & 200 PYQs (TCS iON CBT): ${SITE.url}/gpat-mock/
 - Career Guidance: ${SITE.url}/career/
 - Blog & Certification Guides: ${SITE.url}/blog/
 - About & Academic Standards: ${SITE.url}/about/
