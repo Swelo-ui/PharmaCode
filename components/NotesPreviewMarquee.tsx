@@ -162,7 +162,7 @@ export function NotesPreviewMarquee() {
 
             <div className="mx-auto max-w-[1080px] px-4 sm:px-8 mt-5 flex items-center justify-center gap-2 text-[11.5px] sm:text-[12px] font-semibold text-[#64748B] font-sans">
                 <ShieldCheck size={14} className="text-[#10B981] shrink-0" />
-                <span>Watermarked sample previews · Hover to pause · Full offline PDFs on Google Play</span>
+                <span>Diagram-rich Sem 1 sample notes · Hover to pause · Full offline PDFs on Google Play</span>
             </div>
         </section>
     );

@@ -138,7 +138,7 @@ export function NotesPreviewSection({
                             Topic: {currentPage.topic}
                         </span>
                         <span className="font-mono text-[10px] sm:text-[11px] text-[#6B7FA3] shrink-0">
-                            Watermarked Read-Only Preview
+                            PCI NEP 2020 Study Notes
                         </span>
                     </figcaption>
                 </figure>
