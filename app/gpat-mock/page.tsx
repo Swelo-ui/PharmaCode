@@ -16,22 +16,22 @@ import { Calendar, CheckCircle2, ShieldCheck } from "lucide-react";
 const PAGE_PATH = "/gpat-mock/";
 
 export const metadata: Metadata = {
-    title: "GPAT Mock Test & 200 PYQs — TCS iON CBT Simulator | PharmaCode",
+    title: "GPAT Mock Test & 200 Solved PYQs (TCS iON CBT) | PharmaCode",
     description:
-        "Free NBEMS GPAT mock test simulator with authentic TCS iON CBT interface, 5-state question palette, 180-min timer, +4/-1 negative marking, and 200 solved GPAT previous year questions (PYQs).",
+        "Free GPAT mock test in a TCS iON style CBT interface. Practise the 125-MCQ NBEMS pattern with +4/-1 negative marking, 180-minute timer, and 200 solved GPAT previous year questions.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "GPAT mock test free",
-        "GPAT TCS iON CBT simulator",
+        "GPAT TCS iON CBT",
         "GPAT 200 PYQs solved",
         "GPAT previous year question papers",
-        "NBEMS GPAT online test series",
+        "NBEMS GPAT mock test",
         "BPharm GPAT MCQ practice",
     ],
     ...buildSocialMetadata({
-        title: "GPAT Mock Test & 200 PYQs — TCS iON CBT Simulator",
+        title: "GPAT Mock Test & 200 Solved PYQs (TCS iON CBT)",
         description:
-            "Practice 200 GPAT PYQs and full 125-MCQ NBEMS mock tests in a real TCS iON computer-based test (CBT) interface with instant +4/-1 scorecards.",
+            "Practise 200 GPAT previous year questions and full 125-MCQ NBEMS mock papers in a TCS iON style test screen with +4/-1 scoring.",
         path: PAGE_PATH,
         imageAlt: "PharmaCode GPAT TCS iON CBT Mock Test Simulator",
         type: "article",
@@ -48,20 +48,20 @@ const GPAT_PATTERN_ROWS = [
 
 const FAQS = [
     {
-        q: "How does the PharmaCode GPAT TCS iON CBT simulator work?",
-        a: "PharmaCode's GPAT CBT simulator replicates the official NBEMS and TCS iON exam interface with a 5-state color-coded question palette, 180-minute countdown timer, Save & Next, Mark for Review, and automated +4/-1 negative marking evaluation.",
+        q: "How does the PharmaCode GPAT CBT mock test work?",
+        a: "The test screen follows the NBEMS and TCS iON layout: a 5-state colour-coded question palette on the right, a 180-minute countdown timer at the top, Save & Next, Mark for Review, and automatic +4/-1 scoring when you submit.",
     },
     {
         q: "What is the official NBEMS GPAT exam pattern and marking scheme?",
-        a: "NBEMS conducts GPAT as a 3-hour computer-based test comprising 125 multiple-choice questions for 500 total marks. Each correct answer awards +4 marks, each incorrect response deducts 1 mark (-1), and unattempted questions carry zero marks.",
+        a: "NBEMS conducts GPAT as a 3-hour computer-based test with 125 multiple-choice questions for 500 marks. You get +4 marks for each right answer, -1 mark for each wrong answer, and 0 for questions left blank.",
     },
     {
         q: "Are questions marked as Answered & Marked for Review evaluated in GPAT?",
-        a: "Yes. Following official TCS iON and NBEMS CBT evaluation rules, any question where you select an option and click Mark for Review & Next (purple icon with green indicator) is counted for final scoring.",
+        a: "Yes. Under TCS iON and NBEMS rules, if you pick an option and click Mark for Review & Next (purple circle with a green dot), that answer is counted in your final score.",
     },
     {
-        q: "How many GPAT Previous Year Questions (PYQs) are included here?",
-        a: "This simulator includes 200 high-yield GPAT PYQs distributed across Pharmaceutical Chemistry (60), Pharmaceutics (60), Pharmacology (45), Pharmacognosy (18), and Allied Subjects like Jurisprudence, Microbiology, and Biotechnology (17), each with textbook-verified explanations.",
+        q: "How many GPAT Previous Year Questions (PYQs) are in this test bank?",
+        a: "You can practise 200 GPAT previous year questions across Pharmaceutical Chemistry (60), Pharmaceutics (60), Pharmacology (45), Pharmacognosy (18), and Allied Subjects such as Jurisprudence, Microbiology, and Biotechnology (17), each with a clear explanation.",
     },
 ];
 
@@ -112,15 +112,14 @@ export default function GpatMockPage() {
                 </div>
 
                 <h1 className="font-display text-3xl sm:text-4xl font-black text-primary tracking-tight">
-                    GPAT Mock Test &amp; 200 PYQ Practice — TCS iON CBT Simulator
+                    GPAT Mock Test &amp; 200 PYQs (TCS iON CBT)
                 </h1>
 
                 <p className="answer-block text-sm sm:text-base text-[#334155] leading-relaxed bg-white border border-[#DDE6FF] rounded-2xl p-4 sm:p-5">
-                    PharmaCode&apos;s free GPAT Mock Test simulator replicates the official{" "}
-                    <strong>NBEMS / TCS iON</strong> computer-based test (CBT) environment with a
-                    5-state question palette, 180-minute timer, and +4/-1 negative marking. Practice a
-                    full 125-MCQ NBEMS mock paper or all 200 solved GPAT previous year questions
-                    (PYQs) with textbook-verified explanations.
+                    Practise the 125-question <strong>NBEMS GPAT</strong> paper or work through all
+                    200 solved previous year questions in a timed test screen modelled on the TCS
+                    iON exam centre layout. Every test uses +4/-1 marking, a 5-state question
+                    palette, and subject-wise scorecards.
                 </p>
             </header>
 
@@ -179,10 +178,10 @@ export default function GpatMockPage() {
                         What Does the 200 GPAT PYQ Bank Cover?
                     </h2>
                     <p className="answer-block text-sm text-[#334155] leading-relaxed">
-                        Our 200-question GPAT bank is structured around PCI B.Pharm NEP 2020 core
-                        subjects and high-frequency GPAT topics. Every question includes a concise
-                        explanation grounded in standard references including K.D. Tripathi,
-                        Lachman &amp; Lieberman, Wilson &amp; Gisvold, Pavia, and C.K. Kokate.
+                        These 200 questions follow the PCI B.Pharm NEP 2020 syllabus and common GPAT
+                        exam topics. Each answer includes a short explanation checked against standard
+                        textbooks: K.D. Tripathi, Lachman &amp; Lieberman, Wilson &amp; Gisvold, Pavia,
+                        and C.K. Kokate.
                     </p>
                     <ul className="space-y-2.5 text-sm text-[#334155]">
                         {GPAT_SECTIONS.map((sec) => {
@@ -281,7 +280,7 @@ export default function GpatMockPage() {
                             Central Drugs Standard Control Organization (CDSCO)
                         </a>
                     </cite>
-                    . Educational practice content only — not clinical or medical advice.
+                    . Educational practice content only (not clinical or medical advice).
                 </p>
             </footer>
         </div>

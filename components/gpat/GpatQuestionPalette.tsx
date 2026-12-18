@@ -56,6 +56,26 @@ export function GpatQuestionPalette({
 
     return (
         <div className="flex flex-col h-full bg-[#F8FAFF] border-l border-[#DDE6FF]">
+            {/* TCS iON Candidate Strip */}
+            <div className="px-3.5 py-2.5 bg-[#1A2B6B]/[0.04] border-b border-[#DDE6FF] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white text-[11px] font-bold">
+                        PC
+                    </span>
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-bold text-primary truncate">
+                            B.Pharm Aspirant
+                        </p>
+                        <p className="text-[10px] text-muted leading-none">
+                            GPAT CBT Session
+                        </p>
+                    </div>
+                </div>
+                <span className="font-mono text-[11px] font-bold text-secondary shrink-0">
+                    {counts.answered + counts["answered-marked"]}/{items.length} Done
+                </span>
+            </div>
+
             {/* 5-State TCS iON Legend */}
             <div className="p-3.5 border-b border-[#DDE6FF] bg-white">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-muted mb-2.5">

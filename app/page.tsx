@@ -238,10 +238,10 @@ export default function HomePage() {
                                 Real TCS iON CBT Interface · 200 Solved PYQs
                             </div>
                             <h2 className="font-display text-[22px] sm:text-[28px] font-black leading-tight text-white">
-                                GPAT 2027 Mock Test &amp; 200 PYQ Simulator
+                                GPAT 2027 Mock Test &amp; 200 Solved PYQs
                             </h2>
                             <p className="font-sans text-[13.5px] sm:text-[15px] text-[#E0E7FF] leading-relaxed">
-                                Practice the exact NBEMS GPAT pattern (125 MCQs · 500 Marks · +4/-1) or all 200 Previous Year Questions with a 5-state Question Palette, 180-min timer, and textbook explanations.
+                                Take a full 3-hour NBEMS mock test (125 MCQs, +4/-1 marking) or practise 200 GPAT previous year questions in a TCS iON style test screen.
                             </p>
                             <div className="flex flex-wrap gap-2 pt-1 text-[11.5px] font-bold">
                                 <span className="px-2.5 py-1 rounded-lg bg-[#10B981]/20 border border-[#10B981]/40 text-[#A7F3D0]">

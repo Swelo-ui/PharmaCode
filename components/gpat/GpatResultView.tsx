@@ -76,6 +76,11 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                             {result.totalScore}
                             <span className="text-sm font-bold text-muted"> / {result.maxScore}</span>
                         </div>
+                        <div className="text-[11px] font-semibold text-secondary mt-0.5">
+                            {result.maxScore > 0
+                                ? `${Math.round((result.totalScore / result.maxScore) * 1000) / 10}% overall`
+                                : "0% overall"}
+                        </div>
                     </div>
                     <div className="rounded-2xl bg-[#ECFDF5] p-4 border border-[#A7F3D0]">
                         <div className="flex items-center gap-1.5 text-xs font-bold text-[#047857] uppercase">

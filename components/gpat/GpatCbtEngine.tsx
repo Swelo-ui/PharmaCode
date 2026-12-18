@@ -347,25 +347,40 @@ export function GpatCbtEngine() {
                     </div>
                 </div>
 
+                {/* Marking & Exam Rules Quick Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {[
+                        ["+4 Marks", "Correct Answer", "text-[#047857] bg-[#ECFDF5] border-[#A7F3D0]"],
+                        ["-1 Mark", "Wrong Answer", "text-[#BE123C] bg-[#FFF1F2] border-[#FECDD3]"],
+                        ["0 Marks", "Left Blank", "text-[#475569] bg-[#F8FAFC] border-[#E2E8F0]"],
+                        ["5 States", "TCS iON Palette", "text-secondary bg-[#EEF2FF] border-[#C7D2FE]"],
+                    ].map(([val, lbl, cls]) => (
+                        <div key={lbl} className={`rounded-2xl border px-4 py-3 ${cls}`}>
+                            <div className="font-display text-base sm:text-lg font-black">{val}</div>
+                            <div className="text-[11px] font-semibold opacity-85">{lbl}</div>
+                        </div>
+                    ))}
+                </div>
+
                 {/* Primary Mock Test Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div className="rounded-3xl bg-white border-2 border-[#4C6EF5]/30 shadow-card p-6 flex flex-col justify-between">
                         <div>
                             <div className="flex items-center justify-between gap-2 mb-3">
                                 <span className="px-3 py-1 rounded-full bg-[#EEF2FF] text-secondary text-[11px] font-bold uppercase tracking-wider">
-                                    Official NBEMS Pattern
+                                    NBEMS Pattern
                                 </span>
                                 <span className="font-mono text-xs font-bold text-muted">
                                     125 MCQs · 500 Marks
                                 </span>
                             </div>
                             <h3 className="font-display text-xl font-black text-primary">
-                                Full GPAT Mock Test (TCS iON CBT)
+                                Full GPAT Mock Test (3 Hours)
                             </h3>
                             <p className="text-sm text-[#475569] mt-2 leading-relaxed">
-                                Exact NBEMS GPAT distribution: 38 Pharm. Chemistry, 38 Pharmaceutics, 28
-                                Pharmacology, 10 Pharmacognosy &amp; 11 Allied. 3 hours countdown with +4 /
-                                -1 negative marking.
+                                Follows the official NBEMS split: 38 Pharm. Chemistry, 38 Pharmaceutics,
+                                28 Pharmacology, 10 Pharmacognosy, and 11 Allied. Includes +4/-1 scoring
+                                and a 180-minute countdown.
                             </p>
                         </div>
                         <button
@@ -382,19 +397,18 @@ export function GpatCbtEngine() {
                         <div>
                             <div className="flex items-center justify-between gap-2 mb-3">
                                 <span className="px-3 py-1 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold uppercase tracking-wider">
-                                    Complete PYQ Bank
+                                    Full PYQ Bank
                                 </span>
                                 <span className="font-mono text-xs font-bold text-muted">
                                     {GPAT_QUESTIONS.length} PYQs · 800 Marks
                                 </span>
                             </div>
                             <h3 className="font-display text-xl font-black text-primary">
-                                200 GPAT PYQ Marathon CBT
+                                All 200 GPAT PYQs (Marathon)
                             </h3>
                             <p className="text-sm text-[#475569] mt-2 leading-relaxed">
-                                Practice all 200 previous year high-yield GPAT questions across all 5
-                                pharmacy subjects in a single TCS iON CBT interface with textbook
-                                explanations.
+                                Work through all 200 GPAT previous year questions across every pharmacy
+                                subject in one timed CBT session, with explanations for each answer.
                             </p>
                         </div>
                         <button
@@ -693,6 +707,9 @@ export function GpatCbtEngine() {
                         </div>
 
                         <div className="flex items-center gap-2">
+                            <span className="hidden md:inline text-[11px] font-mono text-muted mr-1">
+                                Keys: 1–4 select · ←/→ move
+                            </span>
                             <button
                                 type="button"
                                 disabled={session.currentIndex === 0}
