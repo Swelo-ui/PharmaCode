@@ -365,6 +365,29 @@ class InAppPurchaseService {
     }
   }
 
+  String _formatBillingError(IAPError? error) {
+    final raw = (error?.message ?? '').toLowerCase();
+    if (raw.contains('itemalreadyowned') || raw.contains('already owned')) {
+      return 'You already own this item on Google Play! Tap "Restore Purchases" to unlock it.';
+    }
+    if (raw.contains('usercanceled') || raw.contains('cancel')) {
+      return 'Payment cancelled.';
+    }
+    if (raw.contains('developererror')) {
+      return 'Google Play Billing is unavailable for this app build. Please install or update from Google Play Store.';
+    }
+    if (raw.contains('serviceunavailable') || raw.contains('network')) {
+      return 'Google Play Store is temporarily unavailable. Please check your internet and try again.';
+    }
+    if (raw.contains('itemunavailable')) {
+      return 'This item is currently unavailable on Google Play Store.';
+    }
+    if (error?.message != null && error!.message.trim().isNotEmpty && !raw.startsWith('billingresponse.')) {
+      return error.message;
+    }
+    return 'Payment could not be completed. Please try again.';
+  }
+
   /// Handle incoming purchase stream updates
   Future<void> _onPurchaseUpdate(List<PurchaseDetails> purchaseDetailsList) async {
     if (purchaseDetailsList.isNotEmpty) {
@@ -409,7 +432,7 @@ class InAppPurchaseService {
 
         case PurchaseStatus.error:
           isPurchasingNotifier.value = false;
-          purchaseStatusMessage.value = purchase.error?.message ?? 'Payment was cancelled or failed.';
+          purchaseStatusMessage.value = _formatBillingError(purchase.error);
           if (purchase.pendingCompletePurchase) {
             await _iap.completePurchase(purchase);
           }
