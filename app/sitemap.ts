@@ -8,6 +8,7 @@
 import { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { SEMESTERS } from "@/lib/syllabus";
+import { SEM1_PREVIEWS } from "@/lib/sem1-previews";
 
 const BASE_URL = SITE.url;
 
@@ -185,12 +186,15 @@ const semesterRoutes: MetadataRoute.Sitemap = SEMESTERS.map((sem) => ({
 const subjectRoutes: MetadataRoute.Sitemap = SEMESTERS.flatMap((sem) =>
   sem.subjects
     .filter((s) => s.type === "T" || s.units.length > 0)
-    .map((sub) => ({
-      url: `${BASE_URL}/syllabus/semester-${sem.num}/${sub.slug}/`,
-      lastModified: buildDate,
-      changeFrequency: "monthly" as const,
-      priority: 0.80,
-    }))
+    .map((sub) => {
+      const preview = sem.num === 1 ? SEM1_PREVIEWS[sub.code] : undefined;
+      return {
+        url: `${BASE_URL}/syllabus/semester-${sem.num}/${sub.slug}/`,
+        lastModified: preview ? new Date("2026-12-18") : buildDate,
+        changeFrequency: "monthly" as const,
+        priority: 0.80,
+      };
+    })
 );
 
 // ─── 4. EXPORT: merge all routes ─────────────────────────────

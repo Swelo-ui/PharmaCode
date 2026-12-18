@@ -10,10 +10,11 @@ import {
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { NotesPreviewSection } from "@/components/NotesPreviewSection";
+import { SEM1_PREVIEWS } from "@/lib/sem1-previews";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import {
-    Download,
     ArrowLeft,
     ChevronLeft,
     ChevronRight,
@@ -85,6 +86,13 @@ export async function generateMetadata({
         semSuffix,
         subject.credits
     );
+    const sem1Preview = sem.num === 1 ? SEM1_PREVIEWS[subject.code] : undefined;
+    const socialMeta = buildSocialMetadata({
+        title: `${seoTitle} | PharmaCode`,
+        description: seoDesc,
+        path: `/syllabus/semester-${sem.num}/${subject.slug}/`,
+        imageAlt: `${subject.code} ${subject.name} Notes PDF`,
+    });
     return {
         title: seoTitle,
         description: seoDesc,
@@ -99,14 +107,31 @@ export async function generateMetadata({
             `${subject.code} unit wise notes`,
             `B.Pharm semester ${sem.num} ${subject.name.split(" ")[0].toLowerCase()} syllabus`,
             `PCI NEP 2020 ${subject.name}`,
+            ...(sem1Preview
+                ? [
+                      `${subject.code} handwritten notes`,
+                      `${subject.code} diagrams`,
+                      `${subject.code} unit 1 notes preview`,
+                  ]
+                : []),
         ],
         alternates: { canonical },
-        ...buildSocialMetadata({
-            title: `${seoTitle} | PharmaCode`,
-            description: seoDesc,
-            path: `/syllabus/semester-${sem.num}/${subject.slug}/`,
-            imageAlt: `${subject.code} ${subject.name} Notes PDF`,
-        }),
+        ...socialMeta,
+        ...(sem1Preview
+            ? {
+                  openGraph: {
+                      ...socialMeta.openGraph,
+                      images: [
+                          ...sem1Preview.pages.map((p) => ({
+                              url: absUrl(p.imageUrl),
+                              width: 1200,
+                              height: 1697,
+                              alt: `${subject.code} ${subject.name} — ${p.topic}`,
+                          })),
+                      ],
+                  },
+              }
+            : {}),
     };
 }
 
@@ -238,6 +263,7 @@ export default function SubjectPage({
 
     const tm = TYPE_META[subject.type] ?? TYPE_META.T;
     const canonical = absUrl(`/syllabus/semester-${sem.num}/${subject.slug}/`);
+    const sem1Preview = sem.num === 1 ? SEM1_PREVIEWS[subject.code] : undefined;
 
     /* Total lecture hours from units */
     const totalHours = subject.units
@@ -314,6 +340,37 @@ export default function SubjectPage({
     ];
     const subjectFaqs = faqSchema(faqItems);
 
+    /* ImageObject JSON-LD for Google Images, AEO & GEO */
+    const previewImagesLd = sem1Preview
+        ? {
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              name: `${subject.code} ${subject.name} — Sample Notes Preview Pages`,
+              itemListElement: sem1Preview.pages.map((p, idx) => ({
+                  "@type": "ListItem",
+                  position: idx + 1,
+                  item: {
+                      "@type": "ImageObject",
+                      contentUrl: absUrl(p.imageUrl),
+                      url: `${canonical}#notes-preview`,
+                      name: `${subject.code} ${sem1Preview.unitLabel} — ${p.topic}`,
+                      caption: `${subject.code} ${subject.name} (${sem1Preview.unitLabel}) sample notes: ${p.topic}`,
+                      description: `Watermarked B.Pharm Semester 1 study notes preview for ${subject.code} ${subject.name} covering ${p.topic}.`,
+                      encodingFormat: "image/webp",
+                      width: 1200,
+                      height: 1697,
+                      representativeOfPage: idx === 0,
+                      acquireLicensePage: SITE.playStoreUrl,
+                      creator: {
+                          "@type": "Organization",
+                          name: "PharmaCode",
+                          url: absUrl("/"),
+                      },
+                  },
+              })),
+          }
+        : null;
+
 
     return (
         <>
@@ -321,6 +378,7 @@ export default function SubjectPage({
             <JsonLd data={webPageSpeakableSchema(`/syllabus/semester-${sem.num}/${subject.slug}/`, [".answer-block", ".faq-answer"])} />
             <JsonLd data={breadcrumbLd} />
             <JsonLd data={subjectFaqs} />
+            {previewImagesLd && <JsonLd data={previewImagesLd} />}
             <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
                 {/* Breadcrumb */}
                 <Breadcrumb
@@ -398,12 +456,12 @@ export default function SubjectPage({
                             : `Download ${subject.code} Notes on Play Store App`}
                     </a>
                     <a
-                        href="#units"
+                        href={sem1Preview ? "#notes-preview" : "#units"}
                         className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-sans bg-white transition-all duration-150 hover:shadow-sm"
                         style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                     >
-                        <Download size={15} />
-                        View Units
+                        <BookOpen size={15} />
+                        {sem1Preview ? "Preview Notes" : "View Units"}
                     </a>
                     <Link
                         href={`/syllabus/semester-${sem.num}/`}
@@ -444,6 +502,16 @@ export default function SubjectPage({
                             ))}
                         </ul>
                     </div>
+                )}
+
+                {/* ── Sample Notes Preview (Sem 1 Theory Subjects) ── */}
+                {sem1Preview && (
+                    <NotesPreviewSection
+                        preview={sem1Preview}
+                        subjectName={subject.name}
+                        semColor={sem.color}
+                        semBg={sem.bg}
+                    />
                 )}
 
                 {/* ── Unit-wise Detailed Syllabus ───────────────── */}

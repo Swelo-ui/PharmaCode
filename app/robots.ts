@@ -42,7 +42,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: DISALLOW_PATHS,
       })),
     ],
-    sitemap: `${SITE.url}/sitemap.xml`,
+    sitemap: [`${SITE.url}/sitemap.xml`, `${SITE.url}/image-sitemap.xml`],
     host: SITE.url,
   };
 }
