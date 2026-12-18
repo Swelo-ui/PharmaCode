@@ -79,6 +79,25 @@ export function GpatCbtEngine() {
 
     /* Countdown timer */
     const isTimerActive = Boolean(session && !session.submitted);
+
+    /* Lock background page scroll while CBT workspace is open */
+    useEffect(() => {
+        if (!isTimerActive) return;
+        const prevHtmlOverflow = document.documentElement.style.overflow;
+        const prevBodyOverflow = document.body.style.overflow;
+        const prevBodyOverscroll = document.body.style.overscrollBehavior;
+
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+        document.body.style.overscrollBehavior = "none";
+
+        return () => {
+            document.documentElement.style.overflow = prevHtmlOverflow;
+            document.body.style.overflow = prevBodyOverflow;
+            document.body.style.overscrollBehavior = prevBodyOverscroll;
+        };
+    }, [isTimerActive]);
+
     useEffect(() => {
         if (!isTimerActive) return;
         const timer = setInterval(() => {
@@ -473,7 +492,7 @@ export function GpatCbtEngine() {
     const cbtWorkspace = (
         <div
             ref={workspaceRef}
-            className="fixed inset-0 z-[80] bg-white flex flex-col overflow-hidden"
+            className="fixed inset-0 h-[100dvh] z-[80] bg-white flex flex-col overflow-hidden overscroll-none"
         >
             {/* TCS iON Top Header Bar */}
             <div className="bg-[#1A2B6B] text-white px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
