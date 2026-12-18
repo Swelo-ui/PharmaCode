@@ -7,7 +7,6 @@ import { SITE, absUrl } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
-import { GoogleAdSense } from "@/components/GoogleAdSense";
 
 const nunito = Nunito({
     subsets: ["latin"],
@@ -166,6 +165,12 @@ export default function RootLayout({
     return (
         <html lang="en-IN" className={`${nunito.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
             <head>
+                <meta name="google-adsense-account" content="ca-pub-4586974769522828" />
+                <script
+                    async
+                    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4586974769522828"
+                    crossOrigin="anonymous"
+                />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
@@ -185,7 +190,6 @@ export default function RootLayout({
                 <Footer />
                 <Analytics />
                 <GoogleAnalytics />
-                <GoogleAdSense />
             </body>
         </html>
     );
