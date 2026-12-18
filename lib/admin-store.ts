@@ -151,8 +151,8 @@ const BASELINE_CONFIG: WebsiteConfig = {
   adInterstitialUrl: '',
   syllabusSubjectLinks: {},
   mobileApp: {
-    latestVersionCode: 68,
-    latestVersionName: '1.0.65',
+    latestVersionCode: 69,
+    latestVersionName: '1.0.66',
     minSupportedVersionCode: 1,
     updateTitle: 'New PharmaCode Update Available!',
     updateMessage: 'Update to the latest version from Google Play Store for smoother performance, faster notes loading, and billing improvements.',
