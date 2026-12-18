@@ -10,6 +10,7 @@ class ApiConstants {
   static const String pdfsUrl = '$baseUrl/api/pdfs/';
   static const String purchaseVerifyUrl = '$baseUrl/api/purchase/verify/';
   static const String purchaseEntitlementsUrl = '$baseUrl/api/purchase/entitlements/';
+  static const String websiteConfigUrl = '$baseUrl/api/website/config/';
 
   static String pdfDownloadUrl(String id) =>
       '$baseUrl/api/pdfs/download/?id=${Uri.encodeComponent(id)}';

@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/notification_service.dart';
 import '../core/services/app_share_service.dart';
 import '../core/services/offline_storage_service.dart';
+import '../core/services/remote_config_service.dart';
+import '../core/widgets/app_update_dialog.dart';
 import '../core/animations.dart';
 import '../core/constants/api_constants.dart';
 import '../core/in_app_browser.dart';
@@ -67,6 +69,13 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
       _checkAndLaunchGuidedTour();
       NotificationService().syncRemoteNotifications();
       OfflineStorageService.instance.init();
+      AppRemoteConfigService.instance.init().then((_) {
+        Future.delayed(const Duration(milliseconds: 1200), () {
+          if (mounted) {
+            AppUpdateDialog.showIfAvailable(context);
+          }
+        });
+      });
       _onPendingDeepLink();
     });
   }
@@ -888,7 +897,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
           // Navigation Items
           Expanded(
             child: ListView(
-              physics: const BouncingScrollPhysics(),
+              physics: const ClampingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               padding: const EdgeInsets.symmetric(vertical: 8),
               children: [
                 _drawerItem(Icons.home_rounded, 'Home', 0),
@@ -990,7 +999,7 @@ class _MainNavigationScreenState extends ConsumerState<MainNavigationScreen>
           // Footer
           Container(
             padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 12, top: 12),
-            child: Text('PharmaCode v1.0.57 · PCI NEP 2020',
+            child: Text('PharmaCode v1.0.61 · PCI NEP 2020',
               style: GoogleFonts.dmSans(color: AppTheme.textMuted, fontSize: 11)),
           ),
         ],

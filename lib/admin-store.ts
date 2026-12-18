@@ -103,6 +103,17 @@ export interface WebsiteConfig {
   downloadMode: 'direct' | 'ad_interstitial' | 'notes_page';
   adInterstitialUrl?: string;
   syllabusSubjectLinks: Record<string, string>; // Maps subjectCode (e.g. "BP101T") or unit (e.g. "BP101T_unit_1") to custom URL
+  mobileApp?: {
+    latestVersionCode: number;
+    latestVersionName: string;
+    minSupportedVersionCode: number;
+    updateTitle: string;
+    updateMessage: string;
+    releaseHighlights: string[];
+    playStoreUrl: string;
+    reduceAnimations: boolean;
+    enableRemoteBanner: boolean;
+  };
   updatedAt: string;
 }
 
@@ -139,6 +150,21 @@ const BASELINE_CONFIG: WebsiteConfig = {
   downloadMode: 'direct',
   adInterstitialUrl: '',
   syllabusSubjectLinks: {},
+  mobileApp: {
+    latestVersionCode: 67,
+    latestVersionName: '1.0.64',
+    minSupportedVersionCode: 1,
+    updateTitle: 'New PharmaCode Update Available!',
+    updateMessage: 'Update to the latest version from Google Play Store for smoother performance, faster notes loading, and billing improvements.',
+    releaseHighlights: [
+      'Improved Google Play purchase & restore reliability',
+      'Smoother scrolling and faster PDF loading',
+      'Latest B.Pharm NEP 2020 notes & career kits',
+    ],
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.pharmacode.bpharm',
+    reduceAnimations: false,
+    enableRemoteBanner: true,
+  },
   updatedAt: new Date().toISOString(),
 };
 

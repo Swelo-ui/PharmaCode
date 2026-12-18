@@ -18,6 +18,7 @@ export async function GET() {
       vipPassPrice: config.vipPassPrice,
       vipPassOriginalPrice: config.vipPassOriginalPrice,
       discountPercentage: config.discountPercentage,
+      mobileApp: config.mobileApp,
       updatedAt: config.updatedAt,
     },
   });
