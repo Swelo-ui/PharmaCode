@@ -122,7 +122,46 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                     <h3 className="font-display text-base font-extrabold text-primary mb-3">
                         Subject-Wise Performance Breakdown
                     </h3>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF]">
+
+                    {/* Mobile Cards (< 640px) */}
+                    <div className="space-y-2.5 sm:hidden">
+                        {result.sectionStats.map((sec) => (
+                            <div
+                                key={sec.id}
+                                className="rounded-2xl border border-[#DDE6FF] bg-[#FAFBFD] p-3.5 space-y-2"
+                            >
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="font-bold text-sm text-primary">
+                                        {sec.label}
+                                    </span>
+                                    <span className="font-mono text-xs font-bold text-secondary">
+                                        {sec.accuracy}% Acc
+                                    </span>
+                                </div>
+                                <div className="grid grid-cols-4 gap-2 text-center text-xs">
+                                    <div className="rounded-lg bg-white p-1.5 border border-[#EEF2FF]">
+                                        <div className="text-[10px] text-muted">Qs</div>
+                                        <div className="font-mono font-bold text-primary">{sec.total}</div>
+                                    </div>
+                                    <div className="rounded-lg bg-[#ECFDF5] p-1.5">
+                                        <div className="text-[10px] text-[#047857]">Right</div>
+                                        <div className="font-mono font-bold text-[#047857]">{sec.correct}</div>
+                                    </div>
+                                    <div className="rounded-lg bg-[#FFF1F2] p-1.5">
+                                        <div className="text-[10px] text-[#BE123C]">Wrong</div>
+                                        <div className="font-mono font-bold text-[#BE123C]">{sec.wrong}</div>
+                                    </div>
+                                    <div className="rounded-lg bg-[#EEF2FF] p-1.5">
+                                        <div className="text-[10px] text-secondary">Score</div>
+                                        <div className="font-mono font-bold text-primary">{sec.score}/{sec.maxScore}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Desktop Table (>= 640px) */}
+                    <div className="hidden sm:block overflow-x-auto rounded-2xl border border-[#DDE6FF]">
                         <table className="w-full text-left text-sm">
                             <thead className="bg-[#F0F4FF] text-primary text-xs uppercase font-bold">
                                 <tr>
@@ -235,7 +274,7 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                                     )}
                                 </div>
 
-                                <p className="text-sm sm:text-base font-semibold text-primary mb-3">
+                                <p className="text-sm sm:text-base font-semibold text-primary mb-3 text-left">
                                     {q.question}
                                 </p>
 

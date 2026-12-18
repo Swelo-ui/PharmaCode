@@ -115,7 +115,7 @@ export default function GpatMockPage() {
                     GPAT Mock Test &amp; 200 PYQs (TCS iON CBT)
                 </h1>
 
-                <p className="answer-block text-sm sm:text-base text-[#334155] leading-relaxed bg-white border border-[#DDE6FF] rounded-2xl p-4 sm:p-5">
+                <p className="answer-block text-left text-sm sm:text-base text-[#334155] leading-relaxed bg-white border border-[#DDE6FF] rounded-2xl p-4 sm:p-5">
                     Practise the 125-question <strong>NBEMS GPAT</strong> paper or work through all
                     200 solved previous year questions in a timed test screen modelled on the TCS
                     iON exam centre layout. Every test uses +4/-1 marking, a 5-state question
@@ -134,14 +134,32 @@ export default function GpatMockPage() {
                     <h2 className="font-display text-xl font-black text-primary">
                         What is the Official NBEMS GPAT Exam Pattern and Weightage?
                     </h2>
-                    <p className="answer-block text-sm text-[#334155] leading-relaxed">
+                    <p className="answer-block text-left text-sm text-[#334155] leading-relaxed">
                         The National Board of Examinations in Medical Sciences (NBEMS) conducts GPAT as
                         a 3-hour (180-minute) single-shift computer-based test with 125 MCQs totaling
                         500 marks. Pharmaceutical Chemistry and Pharmaceutics contribute 38 questions
                         each (60.8% combined), followed by Pharmacology (28), Allied Subjects (11), and
                         Pharmacognosy (10).
                     </p>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF]">
+                    {/* Mobile Pattern Cards (< 640px) */}
+                    <div className="space-y-2 sm:hidden">
+                        {GPAT_PATTERN_ROWS.map((row) => (
+                            <div
+                                key={row.subject}
+                                className="rounded-xl border border-[#DDE6FF] bg-[#F8FAFF] px-3.5 py-2.5 flex items-center justify-between gap-2"
+                            >
+                                <span className="text-xs font-bold text-primary leading-snug">
+                                    {row.subject}
+                                </span>
+                                <span className="font-mono text-[11px] font-bold text-secondary shrink-0">
+                                    {row.mcqs} Qs · {row.marks}M ({row.weight})
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Desktop Pattern Table (>= 640px) */}
+                    <div className="hidden sm:block overflow-x-auto rounded-2xl border border-[#DDE6FF]">
                         <table className="w-full text-left text-xs sm:text-sm">
                             <thead className="bg-[#F0F4FF] text-primary font-bold">
                                 <tr>
@@ -177,7 +195,7 @@ export default function GpatMockPage() {
                     <h2 className="font-display text-xl font-black text-primary">
                         What Does the 200 GPAT PYQ Bank Cover?
                     </h2>
-                    <p className="answer-block text-sm text-[#334155] leading-relaxed">
+                    <p className="answer-block text-left text-sm text-[#334155] leading-relaxed">
                         These 200 questions follow the PCI B.Pharm NEP 2020 syllabus and common GPAT
                         exam topics. Each answer includes a short explanation checked against standard
                         textbooks: K.D. Tripathi, Lachman &amp; Lieberman, Wilson &amp; Gisvold, Pavia,

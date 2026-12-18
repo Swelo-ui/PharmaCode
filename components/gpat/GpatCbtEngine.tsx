@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { createPortal } from "react-dom";
 import {
     GPAT_QUESTIONS,
     GPAT_SECTIONS,
@@ -308,41 +309,41 @@ export function GpatCbtEngine() {
                 )}
 
                 {/* Practice vs Exam Mode Toggle */}
-                <div className="rounded-2xl bg-white border border-[#DDE6FF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="rounded-2xl bg-white border border-[#DDE6FF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
                     <div>
-                        <p className="text-sm font-extrabold text-primary flex items-center gap-2">
-                            <Sparkles size={16} className="text-secondary" />
+                        <p className="text-sm font-extrabold text-primary flex items-center gap-2 text-left">
+                            <Sparkles size={16} className="text-secondary shrink-0" />
                             Choose Simulator Mode
                         </p>
-                        <p className="text-xs text-muted mt-0.5">
-                            <strong>Exam Mode</strong> hides answers until final submit (real TCS iON).{" "}
+                        <p className="text-xs text-muted mt-0.5 text-left">
+                            <strong>Exam Mode</strong> hides answers until final submit.{" "}
                             <strong>Practice Mode</strong> lets you reveal explanations immediately.
                         </p>
                     </div>
-                    <div className="inline-flex rounded-xl bg-[#F0F4FF] p-1 border border-[#DDE6FF] self-start sm:self-auto">
+                    <div className="grid grid-cols-2 sm:inline-flex rounded-xl bg-[#F0F4FF] p-1 border border-[#DDE6FF] w-full sm:w-auto shrink-0">
                         <button
                             type="button"
                             onClick={() => setPracticeMode(false)}
                             className={clsx(
-                                "min-h-[40px] px-4 rounded-lg text-xs font-bold transition-colors",
+                                "min-h-[40px] px-3 sm:px-4 rounded-lg text-xs font-bold transition-colors",
                                 !practiceMode
                                     ? "bg-primary text-white shadow-sm"
                                     : "text-[#475569] hover:text-primary"
                             )}
                         >
-                            TCS iON Exam Mode
+                            Exam Mode
                         </button>
                         <button
                             type="button"
                             onClick={() => setPracticeMode(true)}
                             className={clsx(
-                                "min-h-[40px] px-4 rounded-lg text-xs font-bold transition-colors",
+                                "min-h-[40px] px-3 sm:px-4 rounded-lg text-xs font-bold transition-colors",
                                 practiceMode
                                     ? "bg-secondary text-white shadow-sm"
                                     : "text-[#475569] hover:text-primary"
                             )}
                         >
-                            Study / Practice Mode
+                            Practice Mode
                         </button>
                     </div>
                 </div>
@@ -469,41 +470,49 @@ export function GpatCbtEngine() {
     const chosenOption = session.answers[currentQ.id];
     const isTimeLow = session.remainingSeconds <= 15 * 60;
 
-    return (
+    const cbtWorkspace = (
         <div
             ref={workspaceRef}
-            className="rounded-2xl border border-[#CBD5E1] bg-white shadow-xl overflow-hidden flex flex-col min-h-[680px]"
+            className="fixed inset-0 z-[80] bg-white flex flex-col overflow-hidden"
         >
             {/* TCS iON Top Header Bar */}
-            <div className="bg-[#1A2B6B] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-display font-black text-sm sm:text-base truncate">
-                        GPAT CBT Simulator — PharmaCode
+            <div className="bg-[#1A2B6B] text-white px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                    <button
+                        type="button"
+                        onClick={() => setSession(null)}
+                        aria-label="Exit test to launcher"
+                        className="min-h-[36px] px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold shrink-0"
+                    >
+                        ← Exit
+                    </button>
+                    <span className="font-display font-black text-xs sm:text-base truncate">
+                        GPAT CBT
                     </span>
                     {session.practiceMode && (
-                        <span className="px-2 py-0.5 rounded bg-[#4C6EF5] text-[10px] font-bold uppercase">
-                            Practice Mode
+                        <span className="hidden xs:inline-block px-2 py-0.5 rounded bg-[#4C6EF5] text-[10px] font-bold uppercase shrink-0">
+                            Practice
                         </span>
                     )}
                 </div>
 
-                <div className="flex items-center gap-2 sm:gap-3">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                     <div
                         className={clsx(
-                            "flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-sm font-bold",
+                            "flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-mono text-xs sm:text-sm font-bold",
                             isTimeLow
                                 ? "bg-[#EF4444] text-white animate-pulse"
                                 : "bg-white/15 text-white"
                         )}
                     >
-                        <Clock size={15} />
+                        <Clock size={14} />
                         <span>{formatTimer(session.remainingSeconds)}</span>
                     </div>
 
                     <button
                         type="button"
                         onClick={() => setPaperModalOpen(true)}
-                        className="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold"
+                        className="hidden sm:inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold"
                     >
                         <FileText size={14} /> Question Paper
                     </button>
@@ -512,9 +521,9 @@ export function GpatCbtEngine() {
                         type="button"
                         onClick={() => setInstructionsOpen(true)}
                         aria-label="Exam Instructions"
-                        className="inline-flex items-center gap-1 min-h-[38px] px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold"
+                        className="inline-flex items-center justify-center gap-1 min-h-[36px] min-w-[36px] px-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold"
                     >
-                        <Info size={14} />
+                        <Info size={15} />
                         <span className="hidden sm:inline">Instructions</span>
                     </button>
 
@@ -522,7 +531,7 @@ export function GpatCbtEngine() {
                         type="button"
                         onClick={toggleFullscreen}
                         aria-label="Toggle Fullscreen"
-                        className="hidden md:inline-flex items-center justify-center min-h-[38px] min-w-[38px] rounded-lg bg-white/10 hover:bg-white/20"
+                        className="hidden md:inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-lg bg-white/10 hover:bg-white/20"
                     >
                         {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
                     </button>
@@ -530,7 +539,7 @@ export function GpatCbtEngine() {
                     <button
                         type="button"
                         onClick={() => setSubmitConfirmOpen(true)}
-                        className="min-h-[38px] px-3.5 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-xs font-extrabold"
+                        className="min-h-[36px] px-3 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white text-xs font-extrabold"
                     >
                         Submit
                     </button>
@@ -538,8 +547,8 @@ export function GpatCbtEngine() {
             </div>
 
             {/* Section Tabs Bar */}
-            <div className="bg-[#EEF2FF] border-b border-[#DDE6FF] px-3 py-2 flex items-center justify-between gap-2 overflow-x-auto">
-                <div className="flex items-center gap-1.5">
+            <div className="bg-[#EEF2FF] border-b border-[#DDE6FF] px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                     {activeSections.map((sec) => {
                         const isActive = sec.id === currentSection.id;
                         const answeredCount = sec.items.filter(
@@ -552,7 +561,7 @@ export function GpatCbtEngine() {
                                 type="button"
                                 onClick={() => goToQuestion(sec.items[0].globalIndex)}
                                 className={clsx(
-                                    "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5",
+                                    "min-h-[36px] px-2.5 sm:px-3 py-1 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 shrink-0",
                                     isActive
                                         ? "bg-secondary text-white shadow-sm"
                                         : "bg-white text-[#475569] border border-[#DDE6FF] hover:text-primary"
@@ -578,35 +587,35 @@ export function GpatCbtEngine() {
                 <button
                     type="button"
                     onClick={() => setMobilePaletteOpen(true)}
-                    className="lg:hidden inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-lg bg-primary text-white text-xs font-bold shrink-0"
+                    className="lg:hidden inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-lg bg-primary text-white text-xs font-bold shrink-0"
                 >
                     <Grid size={14} /> Palette
                 </button>
             </div>
 
             {/* Main Split Workspace: Question (Left) + Palette (Right) */}
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_300px]">
+            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[1fr_300px]">
                 {/* Left Question Area */}
-                <div className="flex flex-col justify-between bg-white">
-                    <div className="p-4 sm:p-6 space-y-5">
+                <div className="flex flex-col min-h-0 bg-white">
+                    <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
                         {/* Question Meta Bar */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EEF2FF]">
-                            <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#EEF2FF]">
+                            <div className="flex flex-wrap items-center gap-2">
                                 <span className="font-mono text-sm font-black text-primary">
                                     Question No. {session.currentIndex + 1}
                                 </span>
-                                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F0F4FF] text-secondary">
+                                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F0F4FF] text-secondary">
                                     {currentQ.topic} · GPAT {currentQ.year}
                                 </span>
                             </div>
                             <span className="font-mono text-xs font-bold text-[#475569]">
-                                Marks: <span className="text-[#047857]">+4</span> |{" "}
+                                <span className="text-[#047857]">+4</span> /{" "}
                                 <span className="text-[#BE123C]">-1</span>
                             </span>
                         </div>
 
                         {/* Question Stem */}
-                        <p className="text-base sm:text-[17px] font-semibold text-[#0F172A] leading-relaxed">
+                        <p className="text-[15px] sm:text-[17px] font-semibold text-[#0F172A] leading-relaxed text-left">
                             {currentQ.question}
                         </p>
 
@@ -631,7 +640,7 @@ export function GpatCbtEngine() {
                                         type="button"
                                         onClick={() => selectOption(idx)}
                                         className={clsx(
-                                            "w-full min-h-[48px] text-left px-4 py-3 rounded-xl border transition-all flex items-start gap-3",
+                                            "w-full min-h-[48px] text-left px-3.5 sm:px-4 py-3 rounded-xl border transition-all flex items-start gap-3",
                                             revealCorrect
                                                 ? "bg-[#ECFDF5] border-[#10B981] text-[#065F46] font-bold"
                                                 : revealWrong
@@ -651,7 +660,7 @@ export function GpatCbtEngine() {
                                         >
                                             {letter}
                                         </span>
-                                        <span className="text-sm sm:text-[15px] leading-snug">
+                                        <span className="text-sm sm:text-[15px] leading-snug text-left">
                                             {opt}
                                         </span>
                                     </button>
@@ -661,7 +670,7 @@ export function GpatCbtEngine() {
 
                         {/* Practice Mode Instant Explanation */}
                         {session.practiceMode && (
-                            <div className="pt-2">
+                            <div className="pt-1">
                                 <button
                                     type="button"
                                     onClick={() => setShowExplanation((v) => !v)}
@@ -673,64 +682,102 @@ export function GpatCbtEngine() {
                                         : "Check Answer & Explanation"}
                                 </button>
                                 {showExplanation && (
-                                    <div className="mt-3 rounded-xl bg-[#F0F4FF] border border-[#C7D2FE] p-4 text-xs sm:text-sm text-[#1E293B]">
-                                        <p className="font-bold text-[#047857] mb-1">
+                                    <div className="mt-3 rounded-xl bg-[#F0F4FF] border border-[#C7D2FE] p-3.5 text-xs sm:text-sm text-[#1E293B] text-left">
+                                        <p className="font-bold text-[#047857] mb-1 text-left">
                                             Correct Answer: Option{" "}
                                             {String.fromCharCode(65 + currentQ.correctIndex)}
                                         </p>
-                                        <p>{currentQ.explanation}</p>
+                                        <p className="text-left leading-relaxed">{currentQ.explanation}</p>
                                     </div>
                                 )}
                             </div>
                         )}
                     </div>
 
-                    {/* TCS iON Bottom Action Bar */}
-                    <div className="px-4 sm:px-6 py-3.5 bg-[#F8FAFF] border-t border-[#DDE6FF] flex flex-wrap items-center justify-between gap-2.5">
-                        <div className="flex flex-wrap items-center gap-2">
+                    {/* TCS iON Pinned Bottom Action Bar */}
+                    <div className="px-3 sm:px-6 py-2.5 sm:py-3.5 bg-[#F8FAFF] border-t border-[#DDE6FF] shrink-0">
+                        {/* Mobile 2x2 Grid */}
+                        <div className="grid grid-cols-2 gap-2 sm:hidden">
                             <button
                                 type="button"
                                 onClick={markForReviewAndNext}
-                                className="min-h-[44px] px-3.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                                className="min-h-[42px] px-3 rounded-xl bg-[#7C3AED] active:bg-[#6D28D9] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
                             >
-                                <Bookmark size={14} />
-                                Mark for Review &amp; Next
+                                <Bookmark size={13} />
+                                Mark &amp; Next
                             </button>
                             <button
                                 type="button"
                                 onClick={clearResponse}
-                                className="min-h-[44px] px-3.5 rounded-xl bg-white border border-[#CBD5E1] hover:bg-slate-50 text-[#334155] text-xs font-bold inline-flex items-center gap-1.5"
+                                className="min-h-[42px] px-3 rounded-xl bg-white border border-[#CBD5E1] active:bg-slate-50 text-[#334155] text-xs font-bold inline-flex items-center justify-center gap-1.5"
                             >
-                                <Eraser size={14} />
-                                Clear Response
+                                <Eraser size={13} />
+                                Clear
                             </button>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                            <span className="hidden md:inline text-[11px] font-mono text-muted mr-1">
-                                Keys: 1–4 select · ←/→ move
-                            </span>
                             <button
                                 type="button"
                                 disabled={session.currentIndex === 0}
                                 onClick={() => goToQuestion(session.currentIndex - 1)}
-                                className="min-h-[44px] px-3.5 rounded-xl bg-white border border-[#CBD5E1] hover:bg-slate-50 disabled:opacity-40 text-[#334155] text-xs font-bold inline-flex items-center gap-1"
+                                className="min-h-[44px] px-3 rounded-xl bg-white border border-[#CBD5E1] active:bg-slate-50 disabled:opacity-40 text-[#334155] text-xs font-bold inline-flex items-center justify-center gap-1"
                             >
                                 <ChevronLeft size={15} /> Previous
                             </button>
                             <button
                                 type="button"
                                 onClick={saveAndNext}
-                                className="min-h-[44px] px-4 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-xs font-extrabold inline-flex items-center gap-1"
+                                className="min-h-[44px] px-3 rounded-xl bg-[#10B981] active:bg-[#059669] text-white text-xs font-extrabold inline-flex items-center justify-center gap-1"
                             >
                                 Save &amp; Next <ChevronRight size={15} />
                             </button>
+                        </div>
+
+                        {/* Desktop Horizontal Bar */}
+                        <div className="hidden sm:flex flex-wrap items-center justify-between gap-2.5">
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={markForReviewAndNext}
+                                    className="min-h-[44px] px-3.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                                >
+                                    <Bookmark size={14} />
+                                    Mark for Review &amp; Next
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={clearResponse}
+                                    className="min-h-[44px] px-3.5 rounded-xl bg-white border border-[#CBD5E1] hover:bg-slate-50 text-[#334155] text-xs font-bold inline-flex items-center gap-1.5"
+                                >
+                                    <Eraser size={14} />
+                                    Clear Response
+                                </button>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                                <span className="hidden md:inline text-[11px] font-mono text-muted mr-1">
+                                    Keys: 1–4 select · ←/→ move
+                                </span>
+                                <button
+                                    type="button"
+                                    disabled={session.currentIndex === 0}
+                                    onClick={() => goToQuestion(session.currentIndex - 1)}
+                                    className="min-h-[44px] px-3.5 rounded-xl bg-white border border-[#CBD5E1] hover:bg-slate-50 disabled:opacity-40 text-[#334155] text-xs font-bold inline-flex items-center gap-1"
+                                >
+                                    <ChevronLeft size={15} /> Previous
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={saveAndNext}
+                                    className="min-h-[44px] px-4 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-xs font-extrabold inline-flex items-center gap-1"
+                                >
+                                    Save &amp; Next <ChevronRight size={15} />
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 {/* Desktop Right-Hand Question Palette */}
-                <div className="hidden lg:block h-full max-h-[680px]">
+                <div className="hidden lg:block min-h-0 overflow-hidden">
                     <GpatQuestionPalette
                         items={currentSection.items}
                         currentGlobalIndex={session.currentIndex}
@@ -745,20 +792,20 @@ export function GpatCbtEngine() {
 
             {/* Mobile Palette Drawer */}
             {mobilePaletteOpen && (
-                <div className="fixed inset-0 z-50 bg-black/50 flex justify-end lg:hidden">
-                    <div className="w-[85%] max-w-[340px] bg-white h-full flex flex-col">
-                        <div className="px-4 py-3 bg-primary text-white flex items-center justify-between">
+                <div className="fixed inset-0 z-[100] bg-black/50 flex justify-end lg:hidden">
+                    <div className="w-[88%] max-w-[340px] bg-white h-full flex flex-col">
+                        <div className="px-4 py-3 bg-primary text-white flex items-center justify-between shrink-0">
                             <span className="font-bold text-sm">Question Palette</span>
                             <button
                                 type="button"
                                 onClick={() => setMobilePaletteOpen(false)}
                                 aria-label="Close palette"
-                                className="p-1.5"
+                                className="p-2 -mr-1"
                             >
                                 <X size={18} />
                             </button>
                         </div>
-                        <div className="flex-1 overflow-hidden">
+                        <div className="flex-1 min-h-0 overflow-hidden">
                             <GpatQuestionPalette
                                 items={currentSection.items}
                                 currentGlobalIndex={session.currentIndex}
@@ -775,7 +822,7 @@ export function GpatCbtEngine() {
 
             {/* Instructions Modal */}
             {instructionsOpen && (
-                <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
                     <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
                         <div className="flex items-center justify-between">
                             <h3 className="font-display text-lg font-black text-primary">
@@ -820,7 +867,7 @@ export function GpatCbtEngine() {
 
             {/* Question Paper Modal */}
             {paperModalOpen && (
-                <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
                     <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
                         <div className="px-6 py-4 border-b border-[#DDE6FF] flex items-center justify-between">
                             <h3 className="font-display text-lg font-black text-primary">
@@ -871,7 +918,7 @@ export function GpatCbtEngine() {
 
             {/* Submit Confirmation Modal */}
             {submitConfirmOpen && (
-                <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
                     <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
                         <div className="flex items-center gap-2.5 text-primary">
                             <AlertTriangle className="text-[#F59E0B]" size={22} />
@@ -879,7 +926,7 @@ export function GpatCbtEngine() {
                                 Submit GPAT Mock Test?
                             </h3>
                         </div>
-                        <p className="text-sm text-[#475569]">
+                        <p className="text-sm text-[#475569] text-left">
                             You have answered{" "}
                             <strong>
                                 {
@@ -912,4 +959,7 @@ export function GpatCbtEngine() {
             )}
         </div>
     );
+
+    if (typeof document === "undefined") return null;
+    return createPortal(cbtWorkspace, document.body);
 }
