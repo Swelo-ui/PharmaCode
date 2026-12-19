@@ -34,7 +34,7 @@ export function CopyEmailBox({
     return (
         <div className="rounded-[16px] bg-white border border-[#E0E8FF] p-4 sm:p-5 mb-4 shadow-sm text-center flex flex-col items-center justify-center gap-2.5">
             {label && (
-                <span className="font-sans text-[10px] sm:text-[11px] font-extrabold text-[#9CA3AF] uppercase tracking-wider">
+                <span className="font-sans text-[10px] sm:text-[11px] font-extrabold text-[#50658A] uppercase tracking-wider">
                     {label}
                 </span>
             )}
@@ -55,8 +55,8 @@ export function CopyEmailBox({
             >
                 {copied ? (
                     <>
-                        <Check size={15} className="text-[#10B981] shrink-0" />
-                        <span className="text-[#10B981]">Copied to Clipboard!</span>
+                        <Check size={15} className="text-[#047857] shrink-0" />
+                        <span className="text-[#047857]">Copied to Clipboard!</span>
                     </>
                 ) : (
                     <>

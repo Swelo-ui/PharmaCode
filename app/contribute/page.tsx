@@ -53,15 +53,15 @@ export default function ContributePage() {
             {/* ── CONTENT GRID ── */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8">
                 {/* Left Card */}
-                <div className="rounded-[16px] border border-[#E8EDFF] bg-white p-4.5 sm:p-6 shadow-sm flex flex-col justify-between">
+                <div className="rounded-[16px] border border-[#E8EDFF] bg-white p-5 sm:p-6 shadow-sm flex flex-col justify-between">
                     <div>
-                        <div className="w-10 h-10 rounded-[12px] bg-[#EEF2FF] flex items-center justify-center text-[#4C6EF5] mb-3.5">
+                        <div className="w-10 h-10 rounded-[12px] bg-[#EEF2FF] flex items-center justify-center text-[#3B5BDB] mb-3.5">
                             <FileUp size={20} />
                         </div>
                         <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#1A2B6B] mb-2 leading-tight">
                             Share Notes &amp; Unit PDF Summaries
                         </h2>
-                        <p className="font-sans text-[12.5px] sm:text-[13.5px] text-[#6B7FA3] leading-relaxed mb-4">
+                        <p className="font-sans text-[13px] sm:text-[13.5px] text-[#50658A] leading-relaxed mb-4">
                             Have well-structured unit notes, handwritten revision charts, or GPAT study formulas? Share them with thousands of pharmacy peers.
                         </p>
                         <ul className="space-y-2 mb-6">
@@ -88,29 +88,29 @@ export default function ContributePage() {
                 </div>
 
                 {/* Right Card - Submission Details */}
-                <div className="rounded-[16px] border border-[#E8EDFF] bg-[#F8FAFF] p-4.5 sm:p-6 shadow-sm flex flex-col justify-between">
+                <div className="rounded-[16px] border border-[#E8EDFF] bg-[#F8FAFF] p-5 sm:p-6 shadow-sm flex flex-col justify-between">
                     <div>
-                        <div className="w-10 h-10 rounded-[12px] bg-[#EEF2FF] flex items-center justify-center text-[#4C6EF5] mb-3.5">
+                        <div className="w-10 h-10 rounded-[12px] bg-[#EEF2FF] flex items-center justify-center text-[#3B5BDB] mb-3.5">
                             <Mail size={20} />
                         </div>
                         <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#1A2B6B] mb-2 leading-tight">
                             How to submit your notes
                         </h2>
-                        <p className="font-sans text-[12.5px] sm:text-[13.5px] text-[#6B7FA3] leading-relaxed mb-4">
+                        <p className="font-sans text-[13px] sm:text-[13.5px] text-[#50658A] leading-relaxed mb-4">
                             You can reach out directly via email or our community channel to submit notes or report typos in syllabus listings.
                         </p>
 
                         {/* Copyable Email Box with Copy Button */}
                         <CopyEmailBox email="pharmacode.connect@gmail.com" label="OFFICIAL CONTACT EMAIL" />
 
-                        <p className="font-sans text-[11.5px] sm:text-[12px] text-[#9CA3AF] leading-normal">
+                        <p className="font-sans text-[12px] text-[#50658A] leading-normal">
                             All submissions are reviewed for PCI NEP 2020 syllabus alignment before publishing. Credit will be given to contributors.
                         </p>
                     </div>
 
                     <Link
                         href="/syllabus/"
-                        className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[12px] border border-[#4C6EF5] text-[#4C6EF5] font-sans font-bold text-[13px] hover:bg-[#EEF2FF] transition-colors bg-white"
+                        className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[12px] border border-[#3B5BDB] text-[#3B5BDB] font-sans font-bold text-[13px] hover:bg-[#EEF2FF] transition-colors bg-white"
                     >
                         Explore Syllabus Hub
                     </Link>
