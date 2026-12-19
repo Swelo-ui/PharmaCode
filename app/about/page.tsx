@@ -286,11 +286,11 @@ export default function AboutPage() {
 
             {/* ── SMART PREPARATION KNOWLEDGE HUB ── */}
             <div className="rounded-[20px] sm:rounded-[24px] bg-[#F8FAFF] border border-[#E0E8FF] p-5 sm:p-10 mb-10 sm:mb-14">
-                <div className="max-w-[700px] mb-6 sm:mb-8">
+                <div className="max-w-[700px] mx-auto text-center mb-6 sm:mb-8">
                     <span className="text-[11px] sm:text-[12px] font-bold text-[#4C6EF5] uppercase tracking-wider font-sans block mb-1">
                         Smart Preparation. Strong Knowledge. Successful Interview.
                     </span>
-                    <h2 className="font-display text-[20px] sm:text-[30px] font-black text-[#1A2B6B]">
+                    <h2 className="font-display text-[22px] sm:text-[30px] font-black text-[#1A2B6B]">
                         PharmaCode Knowledge &amp; Resource Hub
                     </h2>
                 </div>

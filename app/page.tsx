@@ -407,7 +407,7 @@ export default function HomePage() {
                 className="mx-auto w-full max-w-[1080px] px-4 sm:px-8 py-10 sm:py-12"
             >
                 <div className="sm:rounded-[20px] sm:border sm:border-[#DDE8FF] sm:bg-white sm:p-8 sm:shadow-sm">
-                    <h2 className="mb-3 font-display text-[22px] sm:text-[26px] font-black text-primary tracking-tight">
+                    <h2 className="mb-3 text-center font-display text-[22px] sm:text-[26px] font-black text-primary tracking-tight">
                         What is the B.Pharm PCI NEP 2020 Syllabus?
                     </h2>
                     <p className="answer-block mb-4 font-sans text-[14px] sm:text-[15px] leading-[1.7] text-[#334155]">

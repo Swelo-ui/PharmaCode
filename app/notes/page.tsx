@@ -132,16 +132,16 @@ export default async function NotesPage() {
             {/* Direct Admin Verified PDFs Section */}
             {adminPdfs && adminPdfs.length > 0 && (
                 <div className="mb-10">
-                    <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-2">
+                    <div className="flex flex-col items-center text-center gap-2 mb-5">
+                        <div className="flex items-center justify-center gap-2">
                             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700">
                                 <BookOpen size={14} />
                             </span>
-                            <h2 className="font-display text-[18px] sm:text-[20px] font-bold text-primary">
+                            <h2 className="font-display text-[19px] sm:text-[22px] font-black text-primary">
                                 Verified Direct Study PDF Downloads
                             </h2>
                         </div>
-                        <span className="text-[12px] font-medium text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5">
+                        <span className="text-[12px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-0.5">
                             {adminPdfs.length} Verified Kits Live
                         </span>
                     </div>
@@ -202,8 +202,8 @@ export default async function NotesPage() {
                 </div>
             )}
 
-            <h2 className="font-display text-[18px] sm:text-[20px] font-bold text-primary mb-4 flex items-center gap-2">
-                <FileText size={18} className="text-secondary" />
+            <h2 className="font-display text-[19px] sm:text-[22px] font-black text-primary mb-5 flex items-center justify-center gap-2 text-center">
+                <FileText size={18} className="text-secondary shrink-0" />
                 All Semester Theory Subjects Notes &amp; Syllabus
             </h2>
 

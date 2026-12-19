@@ -124,12 +124,14 @@ export default function SyllabusPage() {
 
             {/* Complete Subject Index (1-click crawl depth to all 88 subjects) */}
             <section className="rounded-[20px] border border-[#E8EDFF] bg-white p-5 sm:p-7 shadow-sm">
-                <h2 className="font-display text-[20px] sm:text-[24px] font-black text-primary mb-1.5">
-                    Complete B.Pharm Subject Directory (All {TOTAL_SUBJECTS} Subjects)
-                </h2>
-                <p className="font-sans text-[13px] text-[#6B7FA3] mb-6">
-                    Direct links to every theory, practical, elective, internship, and research syllabus page across Semesters 1 to 8.
-                </p>
+                <div className="text-center mb-6">
+                    <h2 className="font-display text-[20px] sm:text-[24px] font-black text-primary mb-1.5">
+                        Complete B.Pharm Subject Directory (All {TOTAL_SUBJECTS} Subjects)
+                    </h2>
+                    <p className="font-sans text-[13px] text-[#6B7FA3] max-w-[600px] mx-auto">
+                        Direct links to every theory, practical, elective, internship, and research syllabus page across Semesters 1 to 8.
+                    </p>
+                </div>
 
                 <div className="space-y-6">
                     {SEMESTERS.map((sem) => (
@@ -174,7 +176,7 @@ export default function SyllabusPage() {
 
             {/* Visible FAQs matching FAQPage JSON-LD for AEO/GEO parity */}
             <section className="mt-10 rounded-[18px] border border-[#E8EDFF] bg-white p-6">
-                <h2 className="mb-4 font-display text-[19px] font-black text-primary">
+                <h2 className="mb-4 text-center font-display text-[19px] sm:text-[22px] font-black text-primary">
                     B.Pharm NEP 2020 Syllabus — Frequently Asked Questions
                 </h2>
                 <div className="space-y-4">

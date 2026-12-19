@@ -190,16 +190,14 @@ export default function CareerPage() {
 
             {/* ── FEATURED STUDY MANUALS & GPAT KITS ── */}
             <div className="mb-10 sm:mb-12">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 sm:mb-6">
-                    <div>
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4338CA] text-[10px] font-bold uppercase tracking-wider mb-1.5">
-                            2026 Edition · In-App Kits
-                        </span>
-                        <h2 className="font-display text-[20px] xs:text-[22px] sm:text-[28px] font-black text-[#1A2B6B]">
-                            Exam &amp; Practical Training Manuals
-                        </h2>
-                    </div>
-                    <p className="font-sans text-[12px] sm:text-[13px] text-[#6B7FA3]">
+                <div className="text-center flex flex-col items-center gap-2 mb-6 sm:mb-8">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4338CA] text-[10px] font-bold uppercase tracking-wider">
+                        2026 Edition · In-App Kits
+                    </span>
+                    <h2 className="font-display text-[22px] sm:text-[30px] font-black text-[#1A2B6B]">
+                        Exam &amp; Practical Training Manuals
+                    </h2>
+                    <p className="font-sans text-[12.5px] sm:text-[13.5px] text-[#6B7FA3] max-w-[560px] mx-auto">
                         Full 51-page &amp; 30-page PDFs with real solved examples &amp; sample previews
                     </p>
                 </div>
