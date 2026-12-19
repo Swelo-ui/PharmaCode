@@ -313,32 +313,7 @@ const BASELINE_PDFS: AdminPdf[] = [
   },
 ];
 
-async function syncFirebaseRTDB(entitlements: UserEntitlement[]): Promise<boolean> {
-  try {
-    const res = await fetch('https://pharmacode-f95c9-default-rtdb.asia-southeast1.firebasedatabase.app/entitlements.json', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(entitlements),
-    });
-    return res.ok;
-  } catch (_) {
-    return false;
-  }
-}
-
-async function fetchFirebaseRTDB(): Promise<UserEntitlement[] | null> {
-  try {
-    const res = await fetch('https://pharmacode-f95c9-default-rtdb.asia-southeast1.firebasedatabase.app/entitlements.json');
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data)) return data;
-      if (data && typeof data === 'object') return Object.values(data);
-    }
-  } catch (_) {}
-  return null;
-}
-
-// ─── CLOUD GIST & FIREBASE STORAGE (GUARANTEES 100% PERSISTENCE ACROSS ALL LAMBDAS) ──────
+// ─── CLOUD GIST STORAGE (GUARANTEES PERSISTENCE ACROSS ALL LAMBDAS) ──────
 async function fetchCloudStore(): Promise<{
   pdfs?: AdminPdf[];
   notifications?: AdminNotification[];
@@ -364,64 +339,38 @@ async function fetchCloudStore(): Promise<{
       const req = https.get(options, (res: any) => {
         let body = '';
         res.on('data', (chunk: any) => (body += chunk));
-        res.on('end', async () => {
+        res.on('end', () => {
           try {
             if (res.statusCode >= 200 && res.statusCode < 300) {
               const json = JSON.parse(body);
               const content = JSON.parse(json.files['pharmacode_store.json'].content);
-              const rtdb = await fetchFirebaseRTDB();
-              if (rtdb && rtdb.length > 0) {
-                const existing = Array.isArray(content.entitlements) ? content.entitlements : [];
-                const seenTokens = new Set(existing.map((e: any) => e.purchaseToken));
-                for (const item of rtdb) {
-                  if (item && !seenTokens.has(item.purchaseToken)) {
-                    existing.push(item);
-                    seenTokens.add(item.purchaseToken);
-                  }
-                }
-                content.entitlements = existing;
-              }
               resolve(content);
-            } else {
+            } else if (res.statusCode === 401 && GITHUB_TOKEN) {
               // Fallback to fetch without auth token if Gist is public
-              if (res.statusCode === 401 && GITHUB_TOKEN) {
-                https.get({
-                  hostname: 'api.github.com',
-                  path: `/gists/${GIST_ID}`,
-                  headers: { 'User-Agent': 'PharmaCode-App' },
-                  timeout: 3000,
-                }, (pubRes: any) => {
-                  let pubBody = '';
-                  pubRes.on('data', (c: any) => (pubBody += c));
-                  pubRes.on('end', async () => {
-                    try {
-                      if (pubRes.statusCode >= 200 && pubRes.statusCode < 300) {
-                        const pj = JSON.parse(pubBody);
-                        const c = JSON.parse(pj.files['pharmacode_store.json'].content);
-                      const rtdb = await fetchFirebaseRTDB();
-                      if (rtdb && rtdb.length > 0) {
-                        const existing = Array.isArray(c.entitlements) ? c.entitlements : [];
-                        const seenTokens = new Set(existing.map((e: any) => e.purchaseToken));
-                        for (const item of rtdb) {
-                          if (item && !seenTokens.has(item.purchaseToken)) {
-                            existing.push(item);
-                            seenTokens.add(item.purchaseToken);
-                          }
-                        }
-                        c.entitlements = existing;
-                      }
+              https.get({
+                hostname: 'api.github.com',
+                path: `/gists/${GIST_ID}`,
+                headers: { 'User-Agent': 'PharmaCode-App' },
+                timeout: 3000,
+              }, (pubRes: any) => {
+                let pubBody = '';
+                pubRes.on('data', (c: any) => (pubBody += c));
+                pubRes.on('end', () => {
+                  try {
+                    if (pubRes.statusCode >= 200 && pubRes.statusCode < 300) {
+                      const pj = JSON.parse(pubBody);
+                      const c = JSON.parse(pj.files['pharmacode_store.json'].content);
                       resolve(c);
-                      } else {
-                        const rtdb = await fetchFirebaseRTDB();
-                        resolve(rtdb ? { entitlements: rtdb } : null);
-                      }
-                    } catch (_) { resolve(null); }
-                  });
-                }).on('error', () => resolve(null));
-                return;
-              }
-              const rtdb = await fetchFirebaseRTDB();
-              resolve(rtdb ? { entitlements: rtdb } : null);
+                    } else {
+                      resolve(null);
+                    }
+                  } catch (_) {
+                    resolve(null);
+                  }
+                });
+              }).on('error', () => resolve(null));
+            } else {
+              resolve(null);
             }
           } catch (_) {
             resolve(null);
@@ -455,9 +404,6 @@ async function pushCloudStore(data: {
     entitlements: data.entitlements ?? store.entitlements,
   };
 
-  if (payloadData.entitlements && Array.isArray(payloadData.entitlements)) {
-    await syncFirebaseRTDB(payloadData.entitlements);
-  }
   if (!GITHUB_TOKEN) {
     // Cloud sync requires GITHUB_TOKEN environment variable
     return Promise.resolve(false);

@@ -1,8 +1,40 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getStoredPdfsAsync, getWebsiteConfigAsync, incrementPdfDownload } from '@/lib/admin-store';
+import {
+  getStoredPdfsAsync,
+  getUserEntitlements,
+  getWebsiteConfigAsync,
+  incrementPdfDownload,
+  type AdminPdf,
+} from '@/lib/admin-store';
+import { verifyFirebaseRequest } from '@/lib/firebase-auth';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+const VIP_PRODUCT_IDS = new Set([
+  'pharmacode_prebook_vip_499',
+  'vip_prebook_499',
+  'pharmacode_prebook_vip_199',
+  'vip_prebook_199',
+  'pdf_vip_all_access',
+]);
+
+function withCorsHeaders(res: NextResponse): NextResponse {
+  res.headers.set('Access-Control-Allow-Origin', '*');
+  res.headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.headers.set('Cache-Control', 'no-store, private');
+  return res;
+}
+
+function userOwnsPdf(entitledProductIds: Set<string>, pdf: AdminPdf): boolean {
+  for (const vipId of Array.from(VIP_PRODUCT_IDS)) {
+    if (entitledProductIds.has(vipId)) return true;
+  }
+  if (entitledProductIds.has(pdf.id)) return true;
+  if (pdf.playProductId && entitledProductIds.has(pdf.playProductId)) return true;
+  return false;
+}
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -21,6 +53,7 @@ export async function GET(req: NextRequest) {
 
   let targetUrl: string | null = null;
   let targetId: string | null = null;
+  let targetPdf: AdminPdf | null = null;
 
   // 1. Direct PDF Kit by ID (from /notes/ verified cards or Play Product ID)
   if (id) {
@@ -28,6 +61,7 @@ export async function GET(req: NextRequest) {
     if (target && target.url) {
       targetUrl = target.url;
       targetId = target.id;
+      targetPdf = target;
     }
   }
 
@@ -40,7 +74,7 @@ export async function GET(req: NextRequest) {
     if (unit) {
       const unitNumMatch = unit.match(/\d+/);
       const unitNum = unitNumMatch ? unitNumMatch[0] : '';
-      
+
       const keyVariants = [
         `${cleanCode}_unit_${unitNum}`,
         `${cleanCode}_${unitNum}`,
@@ -64,7 +98,7 @@ export async function GET(req: NextRequest) {
 
     // 3. Fallback to managed PDF kits library
     if (!targetUrl) {
-      let matched = null;
+      let matched: AdminPdf | undefined;
       if (unit) {
         const cleanUnit = unit.toLowerCase();
         matched = pdfs.find(
@@ -79,12 +113,51 @@ export async function GET(req: NextRequest) {
       if (matched && matched.url) {
         targetUrl = matched.url;
         targetId = matched.id;
+        targetPdf = matched;
       }
     }
 
     // 4. Fallback to global master notes/drive URL
     if (!targetUrl && config.globalDownloadUrl && config.globalDownloadUrl.trim() !== '') {
       targetUrl = config.globalDownloadUrl.trim();
+    }
+  }
+
+  // Enforce authentication & entitlement check for paid PDFs (prevents direct URL bypass)
+  if (targetPdf && targetPdf.isPremium) {
+    const authResult = await verifyFirebaseRequest(req);
+    if (!authResult.user) {
+      if (isAppClient || req.headers.get('authorization')) {
+        return withCorsHeaders(
+          NextResponse.json(
+            {
+              success: false,
+              error: authResult.provided
+                ? authResult.error || 'Invalid authentication token.'
+                : 'Authentication required to download premium PDFs.',
+            },
+            { status: 401 }
+          )
+        );
+      }
+      return withCorsHeaders(NextResponse.redirect(new URL('/notes/', req.url), 302));
+    }
+
+    const entitlements = await getUserEntitlements(authResult.user.uid, authResult.user.email);
+    const entitledIds = new Set(entitlements.map((e) => e.productId));
+    if (!userOwnsPdf(entitledIds, targetPdf)) {
+      if (isAppClient || req.headers.get('authorization')) {
+        return withCorsHeaders(
+          NextResponse.json(
+            {
+              success: false,
+              error: 'Active purchase or VIP Pass required to access this premium guide.',
+            },
+            { status: 403 }
+          )
+        );
+      }
+      return withCorsHeaders(NextResponse.redirect(new URL('/notes/', req.url), 302));
     }
   }
 
@@ -106,27 +179,20 @@ export async function GET(req: NextRequest) {
       const finalRedirect = adBase.includes('?')
         ? `${adBase}&url=${encodeURIComponent(targetUrl)}`
         : `${adBase}?url=${encodeURIComponent(targetUrl)}`;
-      const res = NextResponse.redirect(finalRedirect, 302);
-      res.headers.set('Access-Control-Allow-Origin', '*');
-      return res;
+      return withCorsHeaders(NextResponse.redirect(finalRedirect, 302));
     }
 
     const finalTarget = targetUrl.startsWith('http')
       ? targetUrl
       : new URL(targetUrl, req.url).toString();
 
-    const response = NextResponse.redirect(finalTarget, 302);
-    response.headers.set('Access-Control-Allow-Origin', '*');
-    return response;
+    return withCorsHeaders(NextResponse.redirect(finalTarget, 302));
   }
 
   if (isAppClient) {
-    const notFoundRes = NextResponse.json(
-      { success: false, error: 'PDF document not found.' },
-      { status: 404 }
+    return withCorsHeaders(
+      NextResponse.json({ success: false, error: 'PDF document not found.' }, { status: 404 })
     );
-    notFoundRes.headers.set('Access-Control-Allow-Origin', '*');
-    return notFoundRes;
   }
 
   // Fallback to website free notes directory
@@ -134,9 +200,5 @@ export async function GET(req: NextRequest) {
 }
 
 export async function OPTIONS() {
-  const res = new NextResponse(null, { status: 204 });
-  res.headers.set('Access-Control-Allow-Origin', '*');
-  res.headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.headers.set('Access-Control-Allow-Headers', 'Content-Type');
-  return res;
+  return withCorsHeaders(new NextResponse(null, { status: 204 }));
 }
