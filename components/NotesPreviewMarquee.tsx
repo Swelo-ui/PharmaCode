@@ -117,29 +117,29 @@ export function NotesPreviewMarquee() {
             onContextMenu={(e) => e.preventDefault()}
             className="py-10 sm:py-14 bg-[#F8FAFF] border-y border-[#E8EDFF] overflow-hidden print:hidden"
         >
-            <div className="mx-auto max-w-[1080px] px-4 sm:px-8 mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
+            <div className="mx-auto max-w-[1080px] px-4 sm:px-8 mb-7 sm:mb-9 text-center flex flex-col items-center gap-3">
+                <div className="flex flex-col items-center">
                     <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold bg-[#EEF2FF] text-[#3B5BDB] border border-[#C7D2FE] mb-2.5 font-sans">
                         <BookOpen size={12} />
                         Semester 1 Notes Preview
                     </div>
                     <h2
                         id="sem1-notes-belt-heading"
-                        className="font-display text-[22px] sm:text-[30px] font-black text-[#1A2B6B] leading-tight"
+                        className="font-display text-[26px] sm:text-[34px] font-black text-[#1A2B6B] leading-tight"
                     >
                         Sample Pages From Sem 1 Notes
                     </h2>
-                    <p className="font-sans text-[13px] sm:text-[14px] text-[#50658A] mt-1 max-w-[600px]">
+                    <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] mt-2 max-w-[600px] mx-auto text-center">
                         Tap any page to preview diagrams and theory from BP101T to BP106T. Full 5-unit PDFs are free in the PharmaCode app.
                     </p>
                 </div>
 
                 <Link
                     href="/syllabus/semester-1/"
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[12px] bg-white border border-[#C7D2FE] px-4 py-2 text-[13px] font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] hover:border-[#4C6EF5] transition-colors shrink-0 font-sans"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[12px] bg-white border border-[#C7D2FE] px-5 py-2.5 text-[13px] font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] hover:border-[#4C6EF5] transition-colors shrink-0 font-sans mt-1"
                 >
                     Browse Sem 1 Subjects
-                    <ArrowRight size={14} className="text-[#4C6EF5]" />
+                    <ArrowRight size={14} className="text-[#3B5BDB]" />
                 </Link>
             </div>
 

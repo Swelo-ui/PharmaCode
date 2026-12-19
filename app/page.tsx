@@ -299,18 +299,16 @@ export default function HomePage() {
 
                 {/* ── FEATURED KEY SUBJECTS (Unboxed on Mobile for Full Width) ── */}
                 <div className="sm:rounded-[20px] sm:bg-white sm:border sm:border-[#E8EDFF] sm:p-8 sm:shadow-sm">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 mb-5 sm:mb-6">
-                        <div>
-                            <h3 className="font-display text-[20px] sm:text-[24px] font-black text-primary">
-                                Featured B.Pharm Subjects &amp; Free Notes
-                            </h3>
-                            <p className="font-sans text-[13px] text-[#50658A]">
-                                Explore unit-wise PCI NEP 2020 syllabus pages for key theory subjects
-                            </p>
-                        </div>
+                    <div className="text-center flex flex-col items-center gap-2 mb-6 sm:mb-8">
+                        <h3 className="font-display text-[24px] sm:text-[30px] font-black text-primary leading-tight">
+                            Featured B.Pharm Subjects &amp; Free Notes
+                        </h3>
+                        <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] max-w-[560px] mx-auto text-center">
+                            Explore unit-wise PCI NEP 2020 syllabus pages for key theory subjects
+                        </p>
                         <Link
                             href="/syllabus/"
-                            className="text-[13px] font-bold text-[#3B5BDB] hover:underline shrink-0"
+                            className="mt-1 text-[13px] font-bold text-[#3B5BDB] hover:underline shrink-0"
                         >
                             View All Subjects →
                         </Link>
