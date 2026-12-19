@@ -39,15 +39,19 @@ a {
   text-decoration: none;
 }
 
-/* ─── CLEAN READABLE TEXT ALIGNMENT (Android + Desktop) ──
- * Avoid global justify across cards/UI/mobile (prevents stretched word gaps).
- * Components control alignment explicitly via Tailwind (text-left / text-center).
- */
+/* ─── GLOBAL JUSTIFY ALIGNMENT (Android + Desktop) ───── */
 .answer-block,
 .article-summary,
-.faq-answer {
-  text-align: left;
-  overflow-wrap: break-word;
+.faq-answer,
+main p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.text-center p,
+main p.text-center,
+main p.text-left {
+  text-align: inherit;
 }
 
 /* ─── FOCUS RINGS ────────────────────────────────────── */
