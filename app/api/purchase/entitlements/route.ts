@@ -1,14 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getUserEntitlements } from '@/lib/admin-store';
+import { verifyFirebaseRequest } from '@/lib/firebase-auth';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-function sanitizeEntitlement(e: any) {
+function sanitizeEntitlement(e: {
+  productId: string;
+  status: string;
+  purchasedAt?: string;
+  orderId?: string;
+}) {
   return {
     productId: e.productId,
     status: e.status,
-    verifiedAt: e.verifiedAt,
+    verifiedAt: e.purchasedAt,
     orderId: e.orderId,
   };
 }
@@ -21,70 +27,95 @@ function withNoStoreHeaders(res: NextResponse): NextResponse {
   return res;
 }
 
+async function handleEntitlementLookup(
+  req: NextRequest,
+  fallbackUserId: string | null,
+  fallbackEmail: string | null
+) {
+  const authResult = await verifyFirebaseRequest(req);
+  const requireAuth = process.env.REQUIRE_AUTH_FOR_PURCHASE === 'true';
+
+  if (authResult.provided && !authResult.user) {
+    return withNoStoreHeaders(
+      NextResponse.json(
+        { success: false, error: authResult.error || 'Unauthorized request.' },
+        { status: 401 }
+      )
+    );
+  }
+
+  if (requireAuth && !authResult.user) {
+    return withNoStoreHeaders(
+      NextResponse.json(
+        { success: false, error: 'Authentication required to fetch entitlements.' },
+        { status: 401 }
+      )
+    );
+  }
+
+  const effectiveUserId = authResult.user
+    ? authResult.user.uid
+    : fallbackUserId?.trim() || '';
+
+  if (!effectiveUserId) {
+    return withNoStoreHeaders(
+      NextResponse.json(
+        { success: false, error: 'User ID is required to fetch entitlements.' },
+        { status: 400 }
+      )
+    );
+  }
+
+  // Only pass verified token email for legacy userId-less lookup.
+  // Never allow unauthenticated email-based enumeration of another student's purchases.
+  const trustedEmail = authResult.user ? authResult.user.email : undefined;
+  const entitlements = await getUserEntitlements(effectiveUserId, trustedEmail);
+  const productIds = entitlements.map((e) => e.productId);
+
+  return withNoStoreHeaders(
+    NextResponse.json({
+      success: true,
+      userId: effectiveUserId,
+      email: trustedEmail || (authResult.user ? null : fallbackEmail),
+      productIds,
+      entitlements: entitlements.map(sanitizeEntitlement),
+      totalUnlocked: productIds.length,
+    })
+  );
+}
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
-    const email = searchParams.get('email');
-
-    if (!userId || typeof userId !== 'string' || userId.trim() === '') {
-      return NextResponse.json(
-        { success: false, error: 'User ID is required to fetch entitlements.' },
-        { status: 400 }
-      );
-    }
-
-    const entitlements = await getUserEntitlements(userId.trim(), email || undefined);
-    const productIds = entitlements.map((e) => e.productId);
-
-    return withNoStoreHeaders(
-      NextResponse.json({
-        success: true,
-        userId: userId.trim(),
-        email: email || null,
-        productIds,
-        entitlements: entitlements.map(sanitizeEntitlement),
-        totalUnlocked: productIds.length,
-      })
+    return await handleEntitlementLookup(
+      req,
+      searchParams.get('userId'),
+      searchParams.get('email')
     );
-  } catch (error: any) {
-    return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to fetch entitlements.' },
-      { status: 500 }
+  } catch {
+    return withNoStoreHeaders(
+      NextResponse.json(
+        { success: false, error: 'Failed to fetch entitlements.' },
+        { status: 500 }
+      )
     );
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const userId = body.userId;
-    const email = body.email;
-
-    if (!userId || typeof userId !== 'string' || userId.trim() === '') {
-      return NextResponse.json(
-        { success: false, error: 'User ID is required.' },
-        { status: 400 }
-      );
-    }
-
-    const entitlements = await getUserEntitlements(userId.trim(), email || undefined);
-    const productIds = entitlements.map((e) => e.productId);
-
-    return withNoStoreHeaders(
-      NextResponse.json({
-        success: true,
-        userId: userId.trim(),
-        email: email || null,
-        productIds,
-        entitlements: entitlements.map(sanitizeEntitlement),
-        totalUnlocked: productIds.length,
-      })
+    const body = (await req.json()) as { userId?: unknown; email?: unknown };
+    return await handleEntitlementLookup(
+      req,
+      typeof body.userId === 'string' ? body.userId : null,
+      typeof body.email === 'string' ? body.email : null
     );
-  } catch (error: any) {
-    return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to fetch entitlements.' },
-      { status: 500 }
+  } catch {
+    return withNoStoreHeaders(
+      NextResponse.json(
+        { success: false, error: 'Failed to fetch entitlements.' },
+        { status: 500 }
+      )
     );
   }
 }

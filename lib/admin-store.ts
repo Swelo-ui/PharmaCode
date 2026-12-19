@@ -1303,8 +1303,11 @@ export async function getUserEntitlements(userId: string, email?: string): Promi
   return store.entitlements.filter((e) => {
     if (e.status !== 'ACTIVE') return false;
     if (e.userId === userId) return true;
-    if (normalizedEmail && e.email && e.email.trim().toLowerCase() === normalizedEmail) return true;
-    if (normalizedEmail && e.deviceInfo && e.deviceInfo.toLowerCase().includes(normalizedEmail)) return true;
+    // Exact email match only for legacy records that lack a userId binding.
+    // Never match via substring (deviceInfo.includes) to prevent cross-account leaks.
+    if (!e.userId && normalizedEmail && e.email && e.email.trim().toLowerCase() === normalizedEmail) {
+      return true;
+    }
     return false;
   });
 }
@@ -1315,7 +1318,9 @@ export function isProductEntitled(userId: string, productId: string, email?: str
   return store.entitlements.some((e) => {
     if (e.productId !== productId || e.status !== 'ACTIVE') return false;
     if (e.userId === userId) return true;
-    if (normalizedEmail && e.email && e.email.trim().toLowerCase() === normalizedEmail) return true;
+    if (!e.userId && normalizedEmail && e.email && e.email.trim().toLowerCase() === normalizedEmail) {
+      return true;
+    }
     return false;
   });
 }
@@ -1334,6 +1339,16 @@ export function isPurchaseTokenUsed(purchaseToken: string): boolean {
   return store.usedTokens.has(purchaseToken);
 }
 
+function maskOwnerEmail(email?: string): string {
+  if (!email) return 'another PharmaCode account';
+  const trimmed = email.trim();
+  const atIdx = trimmed.indexOf('@');
+  if (atIdx <= 0) return 'another PharmaCode account';
+  const domain = trimmed.slice(atIdx + 1);
+  if (!domain) return 'another PharmaCode account';
+  return `${trimmed[0]}***@${domain}`;
+}
+
 export async function verifyAndRecordPurchase(params: {
   userId: string;
   email?: string;
@@ -1342,39 +1357,44 @@ export async function verifyAndRecordPurchase(params: {
   packageName?: string;
   orderId?: string;
   deviceInfo?: string;
-}): Promise<{ success: boolean; entitlement?: UserEntitlement; error?: string }> {
+}): Promise<{
+  success: boolean;
+  entitlement?: UserEntitlement;
+  error?: string;
+  accountConflict?: boolean;
+}> {
   const store = getMemoryStore();
 
   if (!params.userId || !params.productId || !params.purchaseToken) {
     return { success: false, error: 'Missing required purchase verification parameters' };
   }
 
-  if (store.entitlements.length === 0 || Date.now() - store.lastCloudSync > 60000) {
-    const cloud = await fetchCloudStore();
-    if (cloud && Array.isArray(cloud.entitlements)) {
-      store.entitlements = cloud.entitlements;
-      store.usedTokens = new Set<string>(cloud.entitlements.map((e: any) => e.purchaseToken));
-      store.lastCloudSync = Date.now();
-    }
+  // Always refresh cloud store before checking token ownership to minimize
+  // stale cache races across Vercel serverless instances.
+  const cloud = await fetchCloudStore();
+  if (cloud && Array.isArray(cloud.entitlements)) {
+    store.entitlements = cloud.entitlements;
+    store.usedTokens = new Set<string>(cloud.entitlements.map((e: any) => e.purchaseToken));
+    store.lastCloudSync = Date.now();
   }
 
-  const normalizedEmail = params.email ? params.email.trim().toLowerCase() : null;
-
-  // Prevent duplicate token replay / cross-account theft attack
+  // Prevent duplicate token replay / cross-account theft attack.
+  // Strictly bind 1 purchaseToken = 1 Firebase UID (never allow email-only cross-UID takeover).
   const existingWithToken = store.entitlements.find(
     (e) => e.purchaseToken === params.purchaseToken
   );
   if (existingWithToken) {
-    const isSameOwner = existingWithToken.userId === params.userId ||
-      (normalizedEmail && existingWithToken.email && existingWithToken.email.trim().toLowerCase() === normalizedEmail);
+    const isSameOwner = existingWithToken.userId === params.userId;
 
     if (!isSameOwner) {
+      const masked = maskOwnerEmail(existingWithToken.email);
       return {
         success: false,
-        error: `This Google Play purchase is already bound to student account (${existingWithToken.email || existingWithToken.userId.slice(0, 6)}...). It cannot be transferred to a different student account.`,
+        accountConflict: true,
+        error: `This Google Play purchase is already linked to ${masked}. Please sign in with that PharmaCode account to restore your VIP access.`,
       };
     }
-    // Same user restoring purchase
+    // Same user restoring purchase on any of their devices
     return { success: true, entitlement: existingWithToken };
   }
 

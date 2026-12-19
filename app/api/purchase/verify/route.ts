@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAndRecordPurchase, isProductEntitledAsync } from '@/lib/admin-store';
+import { verifyFirebaseRequest, hashAccountId } from '@/lib/firebase-auth';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -18,16 +19,30 @@ function base64UrlEncode(input: Buffer | string): string {
   return buf.toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
 }
 
+interface GooglePlayCheckResult {
+  valid: boolean;
+  hardReject: boolean;
+  error?: string;
+  obfuscatedExternalAccountId?: string;
+  acknowledgementState?: number;
+  purchaseType?: number;
+  orderId?: string;
+}
+
 async function verifyWithGooglePlayApi(params: {
   serviceAccountJson: string;
   packageName: string;
   productId: string;
   purchaseToken: string;
-}): Promise<{ valid: boolean; hardReject: boolean; error?: string }> {
-  const creds = JSON.parse(params.serviceAccountJson);
-  const clientEmail = creds.client_email as string | undefined;
-  const privateKey = creds.private_key as string | undefined;
-  const tokenUri = (creds.token_uri as string | undefined) || 'https://oauth2.googleapis.com/token';
+}): Promise<GooglePlayCheckResult> {
+  const creds = JSON.parse(params.serviceAccountJson) as {
+    client_email?: string;
+    private_key?: string;
+    token_uri?: string;
+  };
+  const clientEmail = creds.client_email;
+  const privateKey = creds.private_key;
+  const tokenUri = creds.token_uri || 'https://oauth2.googleapis.com/token';
 
   if (!clientEmail || !privateKey) {
     return { valid: false, hardReject: false, error: 'Incomplete service account credentials' };
@@ -62,8 +77,8 @@ async function verifyWithGooglePlayApi(params: {
   if (!tokenRes.ok) {
     return { valid: false, hardReject: false, error: `OAuth token error (${tokenRes.status})` };
   }
-  const tokenData = await tokenRes.json();
-  const accessToken = tokenData.access_token as string | undefined;
+  const tokenData = (await tokenRes.json()) as { access_token?: string };
+  const accessToken = tokenData.access_token;
   if (!accessToken) {
     return { valid: false, hardReject: false, error: 'Missing OAuth access_token' };
   }
@@ -94,7 +109,14 @@ async function verifyWithGooglePlayApi(params: {
     };
   }
 
-  const playData = await playRes.json();
+  const playData = (await playRes.json()) as {
+    purchaseState?: number;
+    acknowledgementState?: number;
+    purchaseType?: number;
+    orderId?: string;
+    obfuscatedExternalAccountId?: string;
+  };
+
   // purchaseState: 0 = Purchased, 1 = Canceled, 2 = Pending
   if (playData.purchaseState !== 0) {
     return {
@@ -107,39 +129,112 @@ async function verifyWithGooglePlayApi(params: {
     };
   }
 
-  return { valid: true, hardReject: false };
+  return {
+    valid: true,
+    hardReject: false,
+    obfuscatedExternalAccountId: playData.obfuscatedExternalAccountId,
+    acknowledgementState: playData.acknowledgementState,
+    purchaseType: playData.purchaseType,
+    orderId: playData.orderId,
+  };
+}
+
+function sanitizeEntitlementResponse(e: {
+  id: string;
+  productId: string;
+  orderId?: string;
+  purchasedAt: string;
+  status: string;
+}) {
+  return {
+    id: e.id,
+    productId: e.productId,
+    orderId: e.orderId,
+    purchasedAt: e.purchasedAt,
+    status: e.status,
+  };
 }
 
 /**
- * Production-ready In-App Purchase verification endpoint
- * Accepts: { userId, idToken, productId, purchaseToken, packageName, orderId }
- * Verifies purchase, prevents replay attacks, records user entitlement.
+ * Production In-App Purchase verification endpoint.
+ * Enforces Firebase ID token identity (when provided, or always when REQUIRE_AUTH_FOR_PURCHASE=true),
+ * Google Play receipt verification + obfuscatedExternalAccountId binding, and 1-token = 1-UID uniqueness.
  */
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { userId, email, productId, purchaseToken, packageName, orderId, deviceInfo } = body;
+    const authResult = await verifyFirebaseRequest(req);
+    const requireAuth = process.env.REQUIRE_AUTH_FOR_PURCHASE === 'true';
 
-    if (!userId || typeof userId !== 'string' || userId.trim() === '') {
-      return NextResponse.json(
-        { success: false, error: 'User must be authenticated before purchase can be verified.' },
-        { status: 401 }
+    if (authResult.provided && !authResult.user) {
+      return withNoStoreHeaders(
+        NextResponse.json(
+          { success: false, error: authResult.error || 'Unauthorized request.' },
+          { status: 401 }
+        )
       );
     }
 
-    if (!productId || typeof productId !== 'string' || productId.trim() === '') {
-      return NextResponse.json(
-        { success: false, error: 'Invalid or missing productId.' },
-        { status: 400 }
+    if (requireAuth && !authResult.user) {
+      return withNoStoreHeaders(
+        NextResponse.json(
+          { success: false, error: 'Authentication required to verify purchases.' },
+          { status: 401 }
+        )
       );
     }
 
-    if (!purchaseToken || typeof purchaseToken !== 'string' || purchaseToken.trim() === '') {
-      return NextResponse.json(
-        { success: false, error: 'Missing Google Play purchase token.' },
-        { status: 400 }
+    const body = (await req.json()) as {
+      userId?: unknown;
+      email?: unknown;
+      productId?: unknown;
+      purchaseToken?: unknown;
+      packageName?: unknown;
+      orderId?: unknown;
+      deviceInfo?: unknown;
+    };
+
+    const bodyUserId = typeof body.userId === 'string' ? body.userId.trim() : '';
+    const bodyEmail = typeof body.email === 'string' ? body.email.trim() : undefined;
+
+    // Prefer cryptographically verified Firebase token identity over client-supplied fields
+    const effectiveUserId = authResult.user ? authResult.user.uid : bodyUserId;
+    const effectiveEmail = authResult.user ? authResult.user.email || bodyEmail : bodyEmail;
+
+    if (!effectiveUserId) {
+      return withNoStoreHeaders(
+        NextResponse.json(
+          { success: false, error: 'User must be authenticated before purchase can be verified.' },
+          { status: 401 }
+        )
       );
     }
+
+    const productId = typeof body.productId === 'string' ? body.productId.trim() : '';
+    if (!productId) {
+      return withNoStoreHeaders(
+        NextResponse.json(
+          { success: false, error: 'Invalid or missing productId.' },
+          { status: 400 }
+        )
+      );
+    }
+
+    const purchaseToken = typeof body.purchaseToken === 'string' ? body.purchaseToken.trim() : '';
+    if (!purchaseToken) {
+      return withNoStoreHeaders(
+        NextResponse.json(
+          { success: false, error: 'Missing Google Play purchase token.' },
+          { status: 400 }
+        )
+      );
+    }
+
+    const packageName =
+      typeof body.packageName === 'string' && body.packageName.trim()
+        ? body.packageName.trim()
+        : 'com.pharmacode.bpharm';
+
+    let verifiedOrderId = typeof body.orderId === 'string' ? body.orderId.trim() : undefined;
 
     // Google Play Developer API Verification hook (if Service Account is configured)
     const serviceAccountJson = process.env.GOOGLE_PLAY_SERVICE_ACCOUNT;
@@ -147,39 +242,73 @@ export async function POST(req: NextRequest) {
       try {
         const playCheck = await verifyWithGooglePlayApi({
           serviceAccountJson,
-          packageName: packageName || 'com.pharmacode.bpharm',
-          productId: productId.trim(),
-          purchaseToken: purchaseToken.trim(),
+          packageName,
+          productId,
+          purchaseToken,
         });
         if (!playCheck.valid) {
           if (playCheck.hardReject) {
-            return NextResponse.json(
-              { success: false, error: playCheck.error || 'Purchase rejected by Google Play.' },
-              { status: 400 }
+            return withNoStoreHeaders(
+              NextResponse.json(
+                { success: false, error: playCheck.error || 'Purchase rejected by Google Play.' },
+                { status: 400 }
+              )
             );
           }
           console.warn('[Google Play Verification Soft Warning]', playCheck.error);
+        } else {
+          // Verify Google Play's bound account ID matches this exact Firebase UID (when present)
+          if (playCheck.obfuscatedExternalAccountId) {
+            const expectedHash = hashAccountId(effectiveUserId);
+            if (playCheck.obfuscatedExternalAccountId !== expectedHash) {
+              return withNoStoreHeaders(
+                NextResponse.json(
+                  {
+                    success: false,
+                    error:
+                      'This Google Play purchase belongs to a different PharmaCode account. Please sign in with the account used at checkout.',
+                  },
+                  { status: 403 }
+                )
+              );
+            }
+          }
+          if (playCheck.orderId) {
+            verifiedOrderId = playCheck.orderId;
+          }
+          if (playCheck.purchaseType === 0) {
+            console.info(`[Google Play Verification] Sandbox/License-tester purchase for ${productId}`);
+          }
         }
-      } catch (err: any) {
+      } catch (err) {
         console.error('[Google Play Verification Error]', err);
       }
     }
 
-    // Record verified entitlement in secure backend store
+    if (!authResult.user) {
+      console.warn('[Purchase Verify] Legacy unauthenticated request accepted in grace mode.');
+    }
+
+    // Record verified entitlement in backend store (strict 1 token = 1 UID binding)
     const result = await verifyAndRecordPurchase({
-      userId: userId.trim(),
-      email: typeof email === 'string' && email.trim() !== '' ? email.trim() : undefined,
-      productId: productId.trim(),
-      purchaseToken: purchaseToken.trim(),
-      packageName: packageName || 'com.pharmacode.bpharm',
-      orderId: orderId,
-      deviceInfo: deviceInfo || (email ? `Android ${email}` : undefined),
+      userId: effectiveUserId,
+      email: effectiveEmail,
+      productId,
+      purchaseToken,
+      packageName,
+      orderId: verifiedOrderId,
+      deviceInfo:
+        typeof body.deviceInfo === 'string' && body.deviceInfo.trim()
+          ? body.deviceInfo.trim()
+          : undefined,
     });
 
-    if (!result.success) {
-      return NextResponse.json(
-        { success: false, error: result.error || 'Failed to verify purchase.' },
-        { status: 400 }
+    if (!result.success || !result.entitlement) {
+      return withNoStoreHeaders(
+        NextResponse.json(
+          { success: false, error: result.error || 'Failed to verify purchase.' },
+          { status: result.accountConflict ? 409 : 400 }
+        )
       );
     }
 
@@ -188,37 +317,47 @@ export async function POST(req: NextRequest) {
         {
           success: true,
           message: 'Purchase successfully verified and entitlement unlocked.',
-          entitlement: result.entitlement,
+          entitlement: sanitizeEntitlementResponse(result.entitlement),
         },
         { status: 200 }
       )
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error('Purchase verification endpoint error:', error);
-    return NextResponse.json(
-      { success: false, error: error?.message || 'Internal server error verifying purchase.' },
-      { status: 500 }
+    return withNoStoreHeaders(
+      NextResponse.json(
+        { success: false, error: 'Internal server error verifying purchase.' },
+        { status: 500 }
+      )
     );
   }
 }
 
 export async function GET(req: NextRequest) {
   try {
+    const authResult = await verifyFirebaseRequest(req);
+    if (authResult.provided && !authResult.user) {
+      return withNoStoreHeaders(
+        NextResponse.json({ success: false, error: 'Unauthorized request.' }, { status: 401 })
+      );
+    }
+
     const { searchParams } = new URL(req.url);
-    const userId = searchParams.get('userId');
+    const userId = authResult.user ? authResult.user.uid : searchParams.get('userId');
     const productId = searchParams.get('productId');
 
     if (!userId || !productId) {
-      return NextResponse.json(
-        { success: false, error: 'Missing userId or productId' },
-        { status: 400 }
+      return withNoStoreHeaders(
+        NextResponse.json({ success: false, error: 'Missing userId or productId' }, { status: 400 })
       );
     }
 
     const hasAccess = await isProductEntitledAsync(userId, productId);
     return withNoStoreHeaders(NextResponse.json({ success: true, hasAccess }));
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+  } catch {
+    return withNoStoreHeaders(
+      NextResponse.json({ success: false, error: 'Failed to check entitlement.' }, { status: 500 })
+    );
   }
 }
 
