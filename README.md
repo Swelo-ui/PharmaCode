@@ -25,6 +25,35 @@ PharmaCode is a dual-platform educational ecosystem consisting of a **Next.js 14
 
 ---
 
+## Live Traffic & Growth Dashboard (Web + Android App)
+
+> **Last Updated:** `2026-12-19` (IST) — Real production telemetry from **Vercel Web Analytics** & **Google Play Console (`com.pharmacode.bpharm`)**. Updated weekly.  
+> **Full 9-Chart Report, Daily Raw Tables & Action Plan:** **[docs/TRAFFIC-ANALYTICS.md](docs/TRAFFIC-ANALYTICS.md)**
+
+| Metric | Website (`pharmacode.in`) | Android App (`com.pharmacode.bpharm`) |
+| :--- | :---: | :---: |
+| **Visitors / Acquisitions** | **`1,994`** (30d, **`+70%`**) • `838` (7d) | **`492`** (28d, **`+154%`**) • Peak: `66/day` |
+| **Page Views / Active Base** | **`5,947`** (30d, **`+33%`**) • `2,412` (7d) | **`346`** MAU (`+105%`) • **`413`** Install Base |
+| **Engagement / Conversion** | **`54%`** Bounce (7d, `-2pp`) • `2.98` pv/vis | **`52.6%`** Listing CVR • **`314`** First Opens (`+118%`) |
+| **Quality / Reliability** | **`99.7%`** ISR Cache • **`0%`** Fn Errors | **`5.00★`** Rating • **`0.00%`** Crash & ANR |
+| **AI / GEO & Revenue** | **`31`** AI visits (ChatGPT, Gemini, Perp, Claude) | **`₹58.3`** (28d, `+19%`) • **`16`** 7d Ret (`+433%`) |
+
+### Synchronized Ecosystem Growth (Web vs Android App)
+![Synchronized Dual-Platform Growth Surge](docs/traffic-report/07_web_vs_app_synced_surge.png)
+
+### Play Store Acquisition Funnel & Android Vitals Scorecard
+![Play Store Funnel and Android Vitals Rings](docs/traffic-report/08_playstore_funnel_and_vitals_rings.png)
+
+### 30-Day Website Traffic Spline & Engagement Depth
+![30-Day Real Traffic Spline and P/V Engagement Ribbon](docs/traffic-report/01_daily_traffic_spline_ribbon.png)
+
+### Visitor Flow Architecture (Alluvial / Sankey)
+![Visitor Flow Alluvial Sankey Diagram](docs/traffic-report/03_traffic_flow_sankey_channels.png)
+
+> See all **9 non-bar visualizations** (including Weekly Radar, Referrer AI/GEO Bubble Matrix, 3-Ring Tech Sunburst, OS/App Version Stack, and Vercel Telemetry Gauges) in **[docs/TRAFFIC-ANALYTICS.md](docs/TRAFFIC-ANALYTICS.md)**.
+
+---
+
 ## Repository Structure
 
 ```text
