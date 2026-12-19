@@ -110,12 +110,13 @@ function ReviewCard({ review }: { review: StudentReview }) {
       />
 
       {/* 5-star rating */}
-      <div className="flex gap-1 mb-4" aria-label={`${review.rating} out of 5 stars`}>
+      <div className="flex gap-1 mb-4" role="img" aria-label={`${review.rating} out of 5 stars`}>
         {Array.from({ length: 5 }).map((_, idx) => {
           const filled = idx < review.rating;
           return (
             <Star
               key={idx}
+              aria-hidden="true"
               className={`h-4 w-4 ${
                 filled
                   ? "fill-yellow-400 text-yellow-400"
@@ -159,7 +160,7 @@ export function StudentReviewsMarquee() {
     >
       {/* Top centered header */}
       <div className="mx-auto max-w-[1080px] px-4 sm:px-8 text-center mb-10">
-        <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold bg-[#EEF2FF] text-[#4C6EF5] border border-[#C7D2FE] mb-3 font-sans">
+        <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold bg-[#EEF2FF] text-[#3B5BDB] border border-[#C7D2FE] mb-3 font-sans">
           Student Reviews
         </span>
         <h2
@@ -168,7 +169,7 @@ export function StudentReviewsMarquee() {
         >
           What B.Pharm Students Say
         </h2>
-        <p className="font-sans text-[14px] sm:text-[15px] text-[#6B7FA3] max-w-[600px] mx-auto mb-5">
+        <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] max-w-[600px] mx-auto mb-5">
           Trusted by pharmacy students across India for PCI NEP 2020 unit-wise notes, AI study help, and career kits.
         </p>
         <a
@@ -177,9 +178,9 @@ export function StudentReviewsMarquee() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-white border border-[#C7D2FE] px-4 py-2 text-xs sm:text-sm font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] hover:border-[#4C6EF5] transition-colors shadow-2xs font-sans"
         >
-          <MessageSquarePlus className="h-4 w-4 text-[#4C6EF5]" />
+          <MessageSquarePlus className="h-4 w-4 text-[#3B5BDB]" />
           Rate &amp; Review PharmaCode on Google Play
-          <ExternalLink className="h-3.5 w-3.5 text-[#6B7FA3]" />
+          <ExternalLink className="h-3.5 w-3.5 text-[#50658A]" />
         </a>
       </div>
 

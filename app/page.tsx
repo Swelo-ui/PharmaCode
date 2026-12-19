@@ -205,7 +205,7 @@ export default function HomePage() {
                             href={SITE.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#10B981] text-white text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#059669] active:scale-95"
+                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#047857] text-white text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#065F46] active:scale-95"
                         >
                             <Smartphone size={17} strokeWidth={2.3} />
                             Sem 1 Free Notes App
@@ -285,7 +285,7 @@ export default function HomePage() {
                     <h2 className="mb-2 font-display text-[26px] sm:text-[34px] font-black text-primary">
                         All 8 Semesters
                     </h2>
-                    <p className="font-sans text-[14px] sm:text-[15px] text-[#6B7FA3]">
+                    <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A]">
                         Tap any semester to see full subjects, units and download notes
                     </p>
                 </div>
@@ -304,13 +304,13 @@ export default function HomePage() {
                             <h3 className="font-display text-[20px] sm:text-[24px] font-black text-primary">
                                 Featured B.Pharm Subjects &amp; Free Notes
                             </h3>
-                            <p className="font-sans text-[13px] text-[#6B7FA3]">
+                            <p className="font-sans text-[13px] text-[#50658A]">
                                 Explore unit-wise PCI NEP 2020 syllabus pages for key theory subjects
                             </p>
                         </div>
                         <Link
                             href="/syllabus/"
-                            className="text-[13px] font-bold text-[#4C6EF5] hover:underline shrink-0"
+                            className="text-[13px] font-bold text-[#3B5BDB] hover:underline shrink-0"
                         >
                             View All Subjects →
                         </Link>
@@ -342,7 +342,7 @@ export default function HomePage() {
                                     <div className="font-sans text-[13.5px] sm:text-[13px] font-bold text-primary group-hover:text-[#4C6EF5] leading-snug">
                                         {s.name}
                                     </div>
-                                    <div className="font-sans text-[11px] text-[#6B7FA3]">
+                                    <div className="font-sans text-[11px] text-[#50658A]">
                                         Semester {s.sem} · Free PDF Notes
                                     </div>
                                 </div>
@@ -370,7 +370,7 @@ export default function HomePage() {
                                 <div className="mb-1.5 font-display text-[14px] sm:text-[15px] font-extrabold text-primary">
                                     {t}
                                 </div>
-                                <div className="font-sans text-[12px] sm:text-[13px] leading-[1.6] text-[#6B7FA3]">
+                                <div className="font-sans text-[12px] sm:text-[13px] leading-[1.6] text-[#50658A]">
                                     {d}
                                 </div>
                             </div>
@@ -418,13 +418,13 @@ export default function HomePage() {
                             href="https://pci.gov.in/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-[#4C6EF5] underline hover:text-primary"
+                            className="font-semibold text-[#3B5BDB] underline hover:text-primary"
                         >
                             Pharmacy Council of India (PCI)
                         </a>
                         . It spans 193 credits across 88+ subjects, adding Python programming, Machine Learning, AI in drug discovery, and mandatory internships in Semesters 4 and 6.
                     </p>
-                    <p className="mb-6 font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#6B7FA3]">
+                    <p className="mb-6 font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#50658A]">
                         PharmaCode organizes every theory and practical subject into 5 clear units with free PDF notes, GPAT-aligned key topics, and official <cite className="not-italic font-semibold text-primary">PCI NEP 2020</cite> reference books.
                     </p>
 
@@ -440,15 +440,15 @@ export default function HomePage() {
                                 <div className="font-display font-extrabold text-primary mb-2 text-[13.5px]">{row.f}</div>
                                 <div className="grid grid-cols-2 gap-2 text-[12px]">
                                     <div className="rounded-[8px] bg-[#F8FAFF] p-2">
-                                        <span className="block text-[10px] font-bold uppercase text-[#6B7FA3]">Old PCI</span>
+                                        <span className="block text-[10px] font-bold uppercase text-[#50658A]">Old PCI</span>
                                         <span className="text-[#334155]">{row.old}</span>
                                     </div>
                                     <div className="rounded-[8px] bg-[#EEF2FF] p-2">
-                                        <span className="block text-[10px] font-bold uppercase text-[#4C6EF5]">NEP 2020</span>
+                                        <span className="block text-[10px] font-bold uppercase text-[#3B5BDB]">NEP 2020</span>
                                         <span className="font-semibold text-primary">{row.nep}</span>
                                     </div>
                                 </div>
-                                <div className="mt-2 text-[11.5px] text-[#059669] font-semibold">
+                                <div className="mt-2 text-[11.5px] text-[#047857] font-semibold">
                                     PharmaCode: {row.pc}
                                 </div>
                             </div>

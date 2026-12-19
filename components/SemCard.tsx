@@ -6,12 +6,24 @@ interface SemCardProps {
     sem: Semester;
 }
 
+const SEM_ACCESSIBLE_TEXT: Record<number, string> = {
+    1: "#1E40AF",
+    2: "#065F46",
+    3: "#92400E",
+    4: "#9D174D",
+    5: "#5B21B6",
+    6: "#155E75",
+    7: "#9A3412",
+    8: "#9F1239",
+};
+
 export function SemCard({ sem }: SemCardProps) {
     const tCount = sem.subjects.filter((s) => s.type === "T").length;
     const pCount = sem.subjects.filter((s) => s.type === "P").length;
     const hasI = sem.subjects.some((s) => s.type === "I");
     const hasRP = sem.subjects.some((s) => s.type === "RP");
     const highlights = sem.subjects.filter((s) => s.highlight).slice(0, 2);
+    const accessibleText = SEM_ACCESSIBLE_TEXT[sem.num] ?? sem.color;
 
     return (
         <Link
@@ -35,7 +47,7 @@ export function SemCard({ sem }: SemCardProps) {
                 </span>
                 <span
                     className="rounded-full px-2 sm:px-2.5 py-[3px] font-display text-[10.5px] sm:text-[11px] font-extrabold whitespace-nowrap"
-                    style={{ background: sem.badge, color: sem.color }}
+                    style={{ background: sem.badge, color: accessibleText }}
                 >
                     {sem.credits} Cr
                 </span>
@@ -47,7 +59,7 @@ export function SemCard({ sem }: SemCardProps) {
             </div>
             <div
                 className="mb-2.5 sm:mb-3 text-[11px] font-semibold leading-[1.35]"
-                style={{ color: sem.color }}
+                style={{ color: accessibleText }}
             >
                 {sem.label}
             </div>
@@ -79,8 +91,8 @@ export function SemCard({ sem }: SemCardProps) {
                 {highlights.length > 0 && (
                     <div className="mt-2.5 border-t border-[#E8EDFF] pt-2.5">
                         {highlights.map((s) => (
-                            <div key={s.code} className="mb-0.5 flex items-center gap-1 text-[10px] text-[#6B7FA3]">
-                                <Star size={9} strokeWidth={2.5} className="fill-[#6B7FA3] shrink-0" />
+                            <div key={s.code} className="mb-0.5 flex items-center gap-1 text-[10px] text-[#50658A]">
+                                <Star size={9} strokeWidth={2.5} className="fill-[#50658A] shrink-0" aria-hidden="true" />
                                 {s.code}
                             </div>
                         ))}

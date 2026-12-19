@@ -65,10 +65,11 @@ const BELT_SLIDES: BeltSlide[] = Object.entries(SUBJECT_META).flatMap(([code, me
         }));
 });
 
-function PreviewSlideCard({ slide }: { slide: BeltSlide }) {
+function PreviewSlideCard({ slide, isDuplicate = false }: { slide: BeltSlide; isDuplicate?: boolean }) {
     return (
         <Link
             href={`/syllabus/semester-1/${slide.slug}/#notes-preview`}
+            tabIndex={isDuplicate ? -1 : undefined}
             onContextMenu={(e) => e.preventDefault()}
             onDragStart={(e) => e.preventDefault()}
             style={{ WebkitTouchCallout: "none" }}
@@ -97,10 +98,10 @@ function PreviewSlideCard({ slide }: { slide: BeltSlide }) {
                 <p className="font-display font-bold text-[12px] sm:text-[13px] text-[#1A2B6B] line-clamp-1">
                     {slide.subjectName}
                 </p>
-                <p className="font-sans text-[11px] text-[#6B7FA3] line-clamp-1 mt-0.5">
+                <p className="font-sans text-[11px] text-[#50658A] line-clamp-1 mt-0.5">
                     {slide.topic}
                 </p>
-                <span className="mt-1.5 inline-flex items-center gap-1 font-sans text-[11px] font-bold text-[#4C6EF5] group-hover/card:underline">
+                <span className="mt-1.5 inline-flex items-center gap-1 font-sans text-[11px] font-bold text-[#3B5BDB] group-hover/card:underline">
                     Preview notes
                     <ArrowRight size={12} />
                 </span>
@@ -118,7 +119,7 @@ export function NotesPreviewMarquee() {
         >
             <div className="mx-auto max-w-[1080px] px-4 sm:px-8 mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
-                    <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold bg-[#EEF2FF] text-[#4C6EF5] border border-[#C7D2FE] mb-2.5 font-sans">
+                    <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold bg-[#EEF2FF] text-[#3B5BDB] border border-[#C7D2FE] mb-2.5 font-sans">
                         <BookOpen size={12} />
                         Semester 1 Notes Preview
                     </div>
@@ -128,7 +129,7 @@ export function NotesPreviewMarquee() {
                     >
                         Sample Pages From Sem 1 Notes
                     </h2>
-                    <p className="font-sans text-[13px] sm:text-[14px] text-[#6B7FA3] mt-1 max-w-[600px]">
+                    <p className="font-sans text-[13px] sm:text-[14px] text-[#50658A] mt-1 max-w-[600px]">
                         Tap any page to preview diagrams and theory from BP101T to BP106T. Full 5-unit PDFs are free in the PharmaCode app.
                     </p>
                 </div>
@@ -154,7 +155,7 @@ export function NotesPreviewMarquee() {
                         className="flex shrink-0 gap-4 pr-4 animate-marquee-left group-hover:[animation-play-state:paused]"
                     >
                         {BELT_SLIDES.map((slide) => (
-                            <PreviewSlideCard key={`${pass}-${slide.id}`} slide={slide} />
+                            <PreviewSlideCard key={`${pass}-${slide.id}`} slide={slide} isDuplicate={pass === 1} />
                         ))}
                     </div>
                 ))}

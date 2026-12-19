@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SITE, absUrl } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { Analytics } from "@vercel/analytics/react";
+import Script from "next/script";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 const nunito = Nunito({
@@ -167,11 +168,6 @@ export default function RootLayout({
             <head>
                 <meta name="google-adsense-account" content="ca-pub-4586974769522828" />
                 <script
-                    async
-                    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4586974769522828"
-                    crossOrigin="anonymous"
-                />
-                <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(organizationSchema()),
@@ -190,6 +186,12 @@ export default function RootLayout({
                 <Footer />
                 <Analytics />
                 <GoogleAnalytics />
+                <Script
+                    id="google-adsense"
+                    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4586974769522828"
+                    strategy="lazyOnload"
+                    crossOrigin="anonymous"
+                />
             </body>
         </html>
     );

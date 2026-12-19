@@ -23,14 +23,14 @@ export function HomepageFaqs({ faqs }: HomepageFaqsProps) {
         <section className="mx-auto w-full max-w-[760px] px-4 sm:px-6 py-12 sm:py-16">
             {/* Heading Section */}
             <div className="mb-8 text-center">
-                <div className="inline-flex items-center gap-2 mb-3 bg-[#EEF2FF] text-[#4C6EF5] rounded-full px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 mb-3 bg-[#EEF2FF] text-[#3B5BDB] rounded-full px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wider">
                     <HelpCircle size={14} className="shrink-0" />
                     Help & Support
                 </div>
                 <h2 className="mb-2 font-display text-[26px] sm:text-[34px] font-black text-primary tracking-tight">
                     Frequently Asked Questions
                 </h2>
-                <p className="font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
+                <p className="font-sans text-[13px] sm:text-[14px] text-[#50658A]">
                     Everything you need to know about B.Pharm NEP 2020 and PharmaCode resources
                 </p>
             </div>
@@ -83,7 +83,7 @@ export function HomepageFaqs({ faqs }: HomepageFaqsProps) {
                                 }}
                             >
                                 <div className="px-5 pb-5 pt-1">
-                                    <p className="faq-answer font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#6B7FA3]">
+                                    <p className="faq-answer font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#50658A]">
                                         {faq.a}
                                     </p>
                                 </div>

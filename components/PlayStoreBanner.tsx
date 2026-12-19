@@ -257,7 +257,7 @@ export function PlayStoreBanner({
                                 alt={content.posterAlt}
                                 width={600}
                                 height={400}
-                                sizes="(max-width: 640px) 340px, (max-width: 1024px) 440px, 480px"
+                                sizes="(max-width: 640px) 320px, (max-width: 1024px) 384px, 360px"
                                 loading="lazy"
                                 className="rounded-[12px] sm:rounded-[16px] object-cover w-full h-auto"
                             />

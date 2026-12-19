@@ -77,14 +77,14 @@ export function Navbar() {
                     <div className="flex flex-col justify-center">
                         <span className="font-display text-[17px] sm:text-[22px] font-black leading-none tracking-tight whitespace-nowrap">
                             <span className="text-primary">Pharma</span>
-                            <span className="text-secondary">Code</span>
+                            <span className="text-[#3B5BDB]">Code</span>
                         </span>
                         <div className="flex items-center gap-1.5 sm:gap-2 mt-[3px]">
                             {(["Code", "Cure", "Care"] as const).map((w, i) => (
                                 <span
                                     key={w}
                                     className="font-sans text-[9.5px] sm:text-[11px] font-extrabold leading-none whitespace-nowrap"
-                                    style={{ color: ["#4C6EF5", "#047857", "#E11D48"][i] }}
+                                    style={{ color: ["#3B5BDB", "#047857", "#BE123C"][i] }}
                                 >
                                     • {w}
                                 </span>
@@ -104,7 +104,7 @@ export function Navbar() {
                                 className={clsx(
                                     "rounded-[9px] px-[13px] py-2 text-[13px] transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap",
                                     active
-                                        ? "bg-[#EEF2FF] font-bold text-secondary"
+                                        ? "bg-[#EEF2FF] font-bold text-[#3B5BDB]"
                                         : "font-semibold text-[#475569] hover:bg-[#F4F6FF] hover:text-primary",
                                 )}
                             >
@@ -148,7 +148,7 @@ export function Navbar() {
                     <Link
                         href="/search/"
                         aria-label="Search B.Pharm subjects and notes"
-                        className="flex items-center justify-center w-11 h-11 rounded-[10px] text-[#6B7FA3] hover:bg-[#EEF2FF] hover:text-primary transition-colors"
+                        className="flex items-center justify-center w-11 h-11 rounded-[10px] text-[#50658A] hover:bg-[#EEF2FF] hover:text-primary transition-colors"
                     >
                         <Search size={19} strokeWidth={2.2} />
                     </Link>
@@ -197,7 +197,7 @@ export function Navbar() {
                             className={clsx(
                                 "flex items-center gap-3 px-4 py-3.5 rounded-[12px] text-[15px] font-sans transition-all duration-150 active:scale-[0.98]",
                                 isActive(href)
-                                    ? "font-bold bg-[#EEF2FF] text-secondary"
+                                    ? "font-bold bg-[#EEF2FF] text-[#3B5BDB]"
                                     : "font-medium text-primary active:bg-[#F4F6FF]",
                             )}
                             style={{ transitionDelay: menuOpen ? `${i * 40}ms` : "0ms" }}
