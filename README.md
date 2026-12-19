@@ -18,15 +18,15 @@ Complete <strong>PCI B.Pharm NEP 2020</strong> Study Companion, Unit-Wise Notes,
 
 <!-- Primary Action Links -->
 <p>
-  <a href="https://pharmacode.in"><strong>🌐 Website</strong></a>
-  &nbsp;•&nbsp;
-  <a href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm"><strong>📱 Google Play</strong></a>
-  &nbsp;•&nbsp;
-  <a href="https://t.me/BpharmNotesPharmaCode"><strong>💬 Telegram</strong></a>
-  &nbsp;•&nbsp;
-  <a href="https://www.linkedin.com/company/pharmacode"><strong>💼 LinkedIn</strong></a>
-  &nbsp;•&nbsp;
-  <a href="docs/TRAFFIC-ANALYTICS.md"><strong>📊 Analytics Report</strong></a>
+  <a href="https://pharmacode.in"><img src="docs/assets/icons/globe.svg" width="15" height="15" align="absmiddle" alt="" /> <strong>Website</strong></a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm"><img src="docs/assets/icons/smartphone.svg" width="15" height="15" align="absmiddle" alt="" /> <strong>Google Play</strong></a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="https://t.me/BpharmNotesPharmaCode"><img src="docs/assets/icons/send.svg" width="15" height="15" align="absmiddle" alt="" /> <strong>Telegram</strong></a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/company/pharmacode"><img src="docs/assets/icons/briefcase.svg" width="15" height="15" align="absmiddle" alt="" /> <strong>LinkedIn</strong></a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="docs/TRAFFIC-ANALYTICS.md"><img src="docs/assets/icons/bar-chart-3.svg" width="15" height="15" align="absmiddle" alt="" /> <strong>Analytics Report</strong></a>
 </p>
 
 <!-- Status & Platform Badges -->
@@ -35,7 +35,7 @@ Complete <strong>PCI B.Pharm NEP 2020</strong> Study Companion, Unit-Wise Notes,
     <img src="https://img.shields.io/badge/Website-pharmacode.in-1A2B6B?style=for-the-badge&logo=vercel&logoColor=white" alt="Website pharmacode.in" />
   </a>
   <a href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm">
-    <img src="https://img.shields.io/badge/Google%20Play-5.00%E2%98%85%20Rated-10B981?style=for-the-badge&logo=googleplay&logoColor=white" alt="Google Play 5.00 Rated" />
+    <img src="https://img.shields.io/badge/Google%20Play-5.00%20%2F%205.00%20Rated-10B981?style=for-the-badge&logo=googleplay&logoColor=white" alt="Google Play 5.00 Rated" />
   </a>
   <img src="https://img.shields.io/badge/Android%20App-v1.0.65%2B68-4C6EF5?style=for-the-badge&logo=android&logoColor=white" alt="Android App v1.0.65+68" />
   <img src="https://img.shields.io/badge/PCI%20Syllabus-NEP%202020-8B5CF6?style=for-the-badge" alt="PCI NEP 2020 Syllabus" />
@@ -57,33 +57,33 @@ Complete <strong>PCI B.Pharm NEP 2020</strong> Study Companion, Unit-Wise Notes,
 
 <!-- Navigation Jump Bar -->
 <sub>
-  <a href="#-at-a-glance">Impact</a> &nbsp;|&nbsp;
-  <a href="#-product--study-material-showcase">Showcase</a> &nbsp;|&nbsp;
-  <a href="#-key-features">Features</a> &nbsp;|&nbsp;
-  <a href="#-system-architecture">Architecture</a> &nbsp;|&nbsp;
-  <a href="#-live-traffic--growth-dashboard">Analytics</a> &nbsp;|&nbsp;
-  <a href="#-tech-stack">Tech Stack</a> &nbsp;|&nbsp;
-  <a href="#-getting-started">Setup</a> &nbsp;|&nbsp;
-  <a href="#-security--academic-standards">Security</a>
+  <a href="#at-a-glance">Impact</a> &nbsp;|&nbsp;
+  <a href="#product--study-material-showcase">Showcase</a> &nbsp;|&nbsp;
+  <a href="#key-features">Features</a> &nbsp;|&nbsp;
+  <a href="#system-architecture">Architecture</a> &nbsp;|&nbsp;
+  <a href="#live-traffic--growth-dashboard">Analytics</a> &nbsp;|&nbsp;
+  <a href="#tech-stack">Tech Stack</a> &nbsp;|&nbsp;
+  <a href="#getting-started">Setup</a> &nbsp;|&nbsp;
+  <a href="#security--academic-standards">Security</a>
 </sub>
 
 </div>
 
 ---
 
-## 📊 At a Glance
+## <img src="docs/assets/icons/bar-chart-3.svg" width="20" height="20" align="absmiddle" alt="" /> At a Glance
 
 Production metrics verified from **Vercel Web Analytics** &amp; **Google Play Console** (`com.pharmacode.bpharm`) as of **`2026-12-19`**.
 
-| <div align="center">🌐 Web Visitors (30d)</div> | <div align="center">📄 Page Views (30d)</div> | <div align="center">📱 App Installs (28d)</div> | <div align="center">⭐ Play Store Rating</div> | <div align="center">🛡️ Stability &amp; Cache</div> |
+| <div align="center"><img src="docs/assets/icons/users.svg" width="16" height="16" align="absmiddle" alt="" /> Web Visitors (30d)</div> | <div align="center"><img src="docs/assets/icons/eye.svg" width="16" height="16" align="absmiddle" alt="" /> Page Views (30d)</div> | <div align="center"><img src="docs/assets/icons/download.svg" width="16" height="16" align="absmiddle" alt="" /> App Installs (28d)</div> | <div align="center"><img src="docs/assets/icons/star.svg" width="16" height="16" align="absmiddle" alt="" /> Play Store Rating</div> | <div align="center"><img src="docs/assets/icons/shield-check.svg" width="16" height="16" align="absmiddle" alt="" /> Stability &amp; Cache</div> |
 | :---: | :---: | :---: | :---: | :---: |
-| **`1,994`**<br /><sub>`+70%` growth • `838` in 7d</sub> | **`5,947`**<br /><sub>`+33%` growth • `2.98` pv/vis</sub> | **`492`**<br /><sub>`+154%` growth • Peak `66/day`</sub> | **`5.00★`**<br /><sub>`52.6%` listing CVR</sub> | **`0.00%` Crash / ANR**<br /><sub>`99.7%` ISR cache hit</sub> |
+| **`1,994`**<br /><sub>`+70%` growth • `838` in 7d</sub> | **`5,947`**<br /><sub>`+33%` growth • `2.98` pv/vis</sub> | **`492`**<br /><sub>`+154%` growth • Peak `66/day`</sub> | **`5.00 / 5.00`**<br /><sub>`52.6%` listing CVR</sub> | **`0.00%` Crash / ANR**<br /><sub>`99.7%` ISR cache hit</sub> |
 
 > **Why PharmaCode?** Built as a dual-platform edtech ecosystem, PharmaCode combines a **Next.js 14 (App Router)** SEO/GEO/AEO web platform + API backend with a **Flutter** Android application — serving B.Pharm students across all 8 semesters with verified PCI NEP 2020 syllabus data, free unit-wise notes, career readiness manuals, and an AI pharmacy tutor.
 
 ---
 
-## 🎨 Product & Study Material Showcase
+## <img src="docs/assets/icons/layers.svg" width="20" height="20" align="absmiddle" alt="" /> Product & Study Material Showcase
 
 A glimpse into PharmaCode's professionally designed **Industry Career Kits**, **GPAT Revision Series**, **Technical Training Manuals**, and **Unit-Wise B.Pharm Notes**.
 
@@ -151,27 +151,27 @@ A glimpse into PharmaCode's professionally designed **Industry Career Kits**, **
 
 ---
 
-## ✨ Key Features
+## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" align="absmiddle" alt="" /> Key Features
 
 | Pillar | Capabilities |
 | :--- | :--- |
-| **📚 PCI NEP 2020 Syllabus (Sem 1–8)** | Single-source-of-truth curriculum in `lib/syllabus.ts` and `pharmacode_app/assets/data/syllabus.json` covering every semester, subject, canonical course code (`BP[Sem][Num][Type]`), credit, and 5-unit breakdown. |
-| **🗂️ Unit-Wise Notes &amp; Career Kits** | Free Semester 1 PDFs, CRO Operations Manual, Pharmacovigilance, Regulatory Affairs, Pharma Interview Prep (200+ Q&amp;A), Clinical Data Management, QA &amp; QMS Mastery, UV-Vis-IR Spectroscopy, and GPAT Quick Revision. |
-| **🔒 Secure Offline PDF Vault** | Encrypted in-app sandbox storage (`OfflineStorageService`) with background isolate processing and native `FLAG_SECURE` screenshot/screen-record protection (`SecurePdfReaderScreen`). |
-| **🤖 PharmaHelper AI Tutor** | Multi-provider AI tutor with syllabus RAG context and live pharmaceutical web grounding (`pharmacode_app/lib/services/ai/`). |
-| **🔍 SEO, AEO &amp; GEO Native** | Trailing-slash canonical URLs, dynamic `app/sitemap.ts`, `app/robots.ts`, AI crawler indexes (`app/llms.txt`, `app/llms-full.txt`), and Schema.org JSON-LD (`lib/schema.ts`) — already driving real citations from **ChatGPT, Gemini, Perplexity &amp; Claude**. |
-| **💳 Monetization &amp; Entitlements** | Server-verified Google Play In-App Purchases (`/api/purchase/`), entitlement sync, and AdMob integration (`google_mobile_ads`). |
+| <img src="docs/assets/icons/book-open.svg" width="16" height="16" align="absmiddle" alt="" /> **PCI NEP 2020 Syllabus (Sem 1–8)** | Single-source-of-truth curriculum in `lib/syllabus.ts` and `pharmacode_app/assets/data/syllabus.json` covering every semester, subject, canonical course code (`BP[Sem][Num][Type]`), credit, and 5-unit breakdown. |
+| <img src="docs/assets/icons/layers.svg" width="16" height="16" align="absmiddle" alt="" /> **Unit-Wise Notes &amp; Career Kits** | Free Semester 1 PDFs, CRO Operations Manual, Pharmacovigilance, Regulatory Affairs, Pharma Interview Prep (200+ Q&amp;A), Clinical Data Management, QA &amp; QMS Mastery, UV-Vis-IR Spectroscopy, and GPAT Quick Revision. |
+| <img src="docs/assets/icons/lock.svg" width="16" height="16" align="absmiddle" alt="" /> **Secure Offline PDF Vault** | Encrypted in-app sandbox storage (`OfflineStorageService`) with background isolate processing and native `FLAG_SECURE` screenshot/screen-record protection (`SecurePdfReaderScreen`). |
+| <img src="docs/assets/icons/bot.svg" width="16" height="16" align="absmiddle" alt="" /> **PharmaHelper AI Tutor** | Multi-provider AI tutor with syllabus RAG context and live pharmaceutical web grounding (`pharmacode_app/lib/services/ai/`). |
+| <img src="docs/assets/icons/search.svg" width="16" height="16" align="absmiddle" alt="" /> **SEO, AEO &amp; GEO Native** | Trailing-slash canonical URLs, dynamic `app/sitemap.ts`, `app/robots.ts`, AI crawler indexes (`app/llms.txt`, `app/llms-full.txt`), and Schema.org JSON-LD (`lib/schema.ts`) — already driving real citations from **ChatGPT, Gemini, Perplexity &amp; Claude**. |
+| <img src="docs/assets/icons/credit-card.svg" width="16" height="16" align="absmiddle" alt="" /> **Monetization &amp; Entitlements** | Server-verified Google Play In-App Purchases (`/api/purchase/`), entitlement sync, and AdMob integration (`google_mobile_ads`). |
 
 ---
 
-## 🏗️ System Architecture
+## <img src="docs/assets/icons/network.svg" width="20" height="20" align="absmiddle" alt="" /> System Architecture
 
 ```mermaid
 flowchart LR
     subgraph Clients["Users & Clients"]
-        WEB["🌐 Web Browser<br/>pharmacode.in"]
-        APP["📱 Flutter Android App<br/>com.pharmacode.bpharm (v1.0.65)"]
-        BOT["🤖 AI & Search Crawlers<br/>Google • ChatGPT • Perplexity"]
+        WEB["Web Browser<br/>pharmacode.in"]
+        APP["Flutter Android App<br/>com.pharmacode.bpharm (v1.0.65)"]
+        BOT["AI & Search Crawlers<br/>Google • ChatGPT • Perplexity"]
     end
 
     subgraph Edge["Vercel (bom1 — Mumbai)"]
@@ -205,7 +205,7 @@ flowchart LR
 
 ---
 
-## 📈 Live Traffic & Growth Dashboard
+## <img src="docs/assets/icons/trending-up.svg" width="20" height="20" align="absmiddle" alt="" /> Live Traffic & Growth Dashboard
 
 > **Last Updated:** `2026-12-19` (IST) — Real production telemetry from **Vercel Web Analytics** &amp; **Google Play Console (`com.pharmacode.bpharm`)**.  
 > **Full 9-Chart Report, Daily Raw Tables &amp; Action Plan:** **[docs/TRAFFIC-ANALYTICS.md](docs/TRAFFIC-ANALYTICS.md)**
@@ -215,7 +215,7 @@ flowchart LR
 | **Visitors / Acquisitions** | **`1,994`** (30d, **`+70%`**) • `838` (7d) | **`492`** (28d, **`+154%`**) • Peak: `66/day` |
 | **Page Views / Active Base** | **`5,947`** (30d, **`+33%`**) • `2,412` (7d) | **`346`** MAU (`+105%`) • **`413`** Install Base |
 | **Engagement / Conversion** | **`54%`** Bounce (7d, `-2pp`) • `2.98` pv/vis | **`52.6%`** Listing CVR • **`314`** First Opens (`+118%`) |
-| **Quality / Reliability** | **`99.7%`** ISR Cache • **`0%`** Fn Errors | **`5.00★`** Rating • **`0.00%`** Crash &amp; ANR |
+| **Quality / Reliability** | **`99.7%`** ISR Cache • **`0%`** Fn Errors | **`5.00 / 5.00`** Rating • **`0.00%`** Crash &amp; ANR |
 | **AI / GEO &amp; Revenue** | **`31`** AI visits (ChatGPT, Gemini, Perplexity, Claude) | **`₹58.3`** (28d, `+19%`) • **`16`** 7d Ret (`+433%`) |
 
 ### Synchronized Dual-Platform Growth (Web vs Android App)
@@ -225,7 +225,7 @@ flowchart LR
 ![Play Store Funnel and Android Vitals Rings](docs/traffic-report/08_playstore_funnel_and_vitals_rings.png)
 
 <details>
-<summary><strong>📊 Expand More Production Charts (Website Traffic Spline, Sankey Flow, Referrers &amp; App Stack)</strong></summary>
+<summary><img src="docs/assets/icons/bar-chart-3.svg" width="15" height="15" align="absmiddle" alt="" /> <strong>Expand More Production Charts (Website Traffic Spline, Sankey Flow, Referrers &amp; App Stack)</strong></summary>
 
 <br />
 
@@ -247,7 +247,7 @@ flowchart LR
 
 ---
 
-## 🛠️ Tech Stack
+## <img src="docs/assets/icons/wrench.svg" width="20" height="20" align="absmiddle" alt="" /> Tech Stack
 
 <table>
   <tr>
@@ -278,7 +278,7 @@ flowchart LR
 
 ---
 
-## 📂 Repository Structure
+## <img src="docs/assets/icons/folder-tree.svg" width="20" height="20" align="absmiddle" alt="" /> Repository Structure
 
 ```text
 PharmaCode/
@@ -296,7 +296,7 @@ PharmaCode/
 │   ├── llms.txt/                 # AI crawler discovery index
 │   └── llms-full.txt/            # Extended AI crawler reference
 ├── components/                   # Reusable Next.js UI components
-├── docs/                         # Weekly analytics report & 9 generated charts
+├── docs/                         # Weekly analytics report, charts & README SVG icons
 ├── lib/                          # Single-source syllabus, types, schema, admin store
 ├── public/                       # Brand assets, app-ads.txt, kit & note previews
 └── pharmacode_app/               # Flutter Android application (v1.0.65+68)
@@ -314,7 +314,7 @@ PharmaCode/
 
 ---
 
-## 🚀 Getting Started
+## <img src="docs/assets/icons/rocket.svg" width="20" height="20" align="absmiddle" alt="" /> Getting Started
 
 ### Prerequisites
 
@@ -332,7 +332,7 @@ npm run dev
 ```
 
 <details>
-<summary><strong>⚙️ Environment Variables (<code>.env.local</code>) &amp; Verification Gates</strong></summary>
+<summary><img src="docs/assets/icons/settings.svg" width="15" height="15" align="absmiddle" alt="" /> <strong>Environment Variables (<code>.env.local</code>) &amp; Verification Gates</strong></summary>
 
 ```env
 NEXT_PUBLIC_SITE_URL=https://pharmacode.in
@@ -375,7 +375,7 @@ flutter build appbundle --release --no-pub
 
 ---
 
-## 🛡️ Security & Academic Standards
+## <img src="docs/assets/icons/shield-check.svg" width="20" height="20" align="absmiddle" alt="" /> Security & Academic Standards
 
 - **Content Protection:** Native `FLAG_SECURE` screen-capture blocking and encrypted offline sandbox storage inside the Android PDF reader.
 - **Backend Hardening:** All `/api/admin/*` endpoints enforce session validation; passwords use **Argon2** hashing; HTTP responses are sanitized to avoid leaking internal details.
@@ -386,7 +386,7 @@ flutter build appbundle --release --no-pub
 
 <div align="center">
 
-<p><strong>Built with ❤️ for India's B.Pharm &amp; Pharmacy Community</strong></p>
+<p><strong>Built with <img src="docs/assets/icons/heart.svg" width="14" height="14" align="absmiddle" alt="care" /> for India's B.Pharm &amp; Pharmacy Community</strong></p>
 
 <p>
   <a href="https://pharmacode.in">pharmacode.in</a>
