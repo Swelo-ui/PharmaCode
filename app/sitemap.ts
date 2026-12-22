@@ -155,6 +155,18 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.9,
   },
   {
+    url: `${BASE_URL}/blog/bpharm-lateral-entry-after-dpharm-2026-bridge-courses/`,
+    lastModified: new Date("2026-12-22"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/bpharm-mandatory-internship-240-hours-research-project-guide/`,
+    lastModified: new Date("2026-12-22"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+  {
     url: `${BASE_URL}/blog/pci-bpharm-passing-marks-75-25-exam-rules/`,
     lastModified: new Date("2026-12-22"),
     changeFrequency: "weekly",

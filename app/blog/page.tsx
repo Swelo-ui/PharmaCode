@@ -43,6 +43,24 @@ const POSTS: {
     isNew?: boolean;
 }[] = [
     {
+        tag: "🎓 PCI 2026 NEP Rules",
+        title: "B.Pharm Lateral Entry After D.Pharm (2026 NEP): Bridge Courses & 47 Credits",
+        date: "Dec 2026",
+        color: "#1A2B6B",
+        bg: "linear-gradient(135deg, #F0F4FF, #E0E7FF, #F8FAFC)",
+        href: "/blog/bpharm-lateral-entry-after-dpharm-2026-bridge-courses/",
+        isNew: true,
+    },
+    {
+        tag: "🧪 PCI 2026 NEP Rules",
+        title: "B.Pharm Internship (240 Hours) & Research Project Rules (PCI 2026 NEP)",
+        date: "Dec 2026",
+        color: "#059669",
+        bg: "linear-gradient(135deg, #ECFDF5, #D1FAE5, #F8FAFC)",
+        href: "/blog/bpharm-mandatory-internship-240-hours-research-project-guide/",
+        isNew: true,
+    },
+    {
         tag: "📝 PCI 2026 NEP Rules",
         title: "PCI B.Pharm Passing Marks & Exam Rules: 2026 NEP (40+60) vs Old (75+25)",
         date: "Dec 2026",

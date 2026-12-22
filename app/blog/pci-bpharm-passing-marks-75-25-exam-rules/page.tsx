@@ -985,10 +985,16 @@ export default function PciPassingMarksPage() {
                         8-Sem Syllabus
                     </Link>
                     <Link
-                        href="/blog/bpharm-1st-semester-nep-2020-notes-study-plan/"
+                        href="/blog/bpharm-lateral-entry-after-dpharm-2026-bridge-courses/"
                         className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD5E1] bg-white text-[#1A2B6B] font-display text-[13.5px] font-bold hover:bg-[#F1F5F9] transition-colors"
                     >
-                        Sem 1 Study Plan
+                        D.Pharm Lateral Entry
+                    </Link>
+                    <Link
+                        href="/blog/bpharm-mandatory-internship-240-hours-research-project-guide/"
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD5E1] bg-white text-[#1A2B6B] font-display text-[13.5px] font-bold hover:bg-[#F1F5F9] transition-colors"
+                    >
+                        Internship &amp; Project Rules
                     </Link>
                 </div>
             </section>
