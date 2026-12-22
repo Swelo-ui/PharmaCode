@@ -209,6 +209,9 @@ export function articleSchema(params: {
     dateModified?: string;
     authorName?: string;
     reviewedBy?: string;
+    citations?: string[];
+    about?: string[];
+    keywords?: string[];
 }) {
     return {
         "@context": "https://schema.org",
@@ -232,6 +235,25 @@ export function articleSchema(params: {
                       "@id": absUrl("/#organization"),
                       name: params.reviewedBy,
                   },
+              }
+            : {}),
+        ...(params.citations && params.citations.length > 0
+            ? {
+                  citation: params.citations,
+                  isBasedOn: params.citations[0],
+              }
+            : {}),
+        ...(params.about && params.about.length > 0
+            ? {
+                  about: params.about.map((name) => ({
+                      "@type": "Thing",
+                      name,
+                  })),
+              }
+            : {}),
+        ...(params.keywords && params.keywords.length > 0
+            ? {
+                  keywords: params.keywords.join(", "),
               }
             : {}),
         publisher: {

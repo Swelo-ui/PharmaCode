@@ -320,6 +320,22 @@ export default function PciPassingMarksPage() {
                     url: PAGE_PATH,
                     datePublished: "2026-12-17",
                     dateModified: "2026-12-22",
+                    reviewedBy: "PharmaCode Academic Editorial Board",
+                    citations: [PCI_PDF_URL, "https://www.pci.nic.in/"],
+                    about: [
+                        "Pharmacy Council of India",
+                        "Bachelor of Pharmacy",
+                        "National Education Policy 2020",
+                        "B.Pharm Passing Marks",
+                        "CGPA to Percentage Conversion",
+                    ],
+                    keywords: [
+                        "PCI B.Pharm passing marks",
+                        "B.Pharm 2026 NEP 2020 exam rules",
+                        "B.Pharm 40 60 pattern",
+                        "B.Pharm 75 25 passing marks",
+                        "B.Pharm CGPA to percentage PCI",
+                    ],
                     imageUrl: "/og-image.png",
                 })}
             />
@@ -335,7 +351,7 @@ export default function PciPassingMarksPage() {
                 <h1 className="font-display text-[26px] sm:text-[36px] font-black text-[#1A2B6B] leading-[1.2] tracking-[-0.015em] mb-4 text-left">
                     PCI B.Pharm Passing Marks &amp; Exam Rules: 2026 NEP (40+60) vs Old (75+25)
                 </h1>
-                <p className={`${PROSE} text-[#475569] mb-4`}>
+                <p className={`article-summary ${PROSE} text-[#475569] mb-4`}>
                     Before every semester exam, seniors and WhatsApp groups share ten different numbers for passing marks. One says 30 out of 75, another says 35, and now the new 2026 NEP 2020 syllabus has changed the whole marks split too. This guide explains every single PCI rule in plain English, with simple examples you can check in two seconds.
                 </p>
                 <p className="font-sans text-[12.5px] text-[#6B7FA3] text-left leading-relaxed">
@@ -1044,6 +1060,9 @@ export default function PciPassingMarksPage() {
                     >
                         pci.nic.in — Bachelor of Pharmacy (B.Pharm) Course Regulations
                     </a>
+                </p>
+                <p className="text-[12.5px] font-sans text-[#6B7FA3] text-left leading-relaxed pt-1 border-t border-[#E2E8F0]">
+                    <strong className="text-[#1A2B6B]">How to cite:</strong> PharmaCode, &ldquo;PCI B.Pharm Passing Marks &amp; Exam Rules: 2026 NEP (40+60) vs Old (75+25),&rdquo; verified against the 358-page PCI 2026 NEP 2020 PDF, {absUrl(PAGE_PATH)}
                 </p>
             </section>
 

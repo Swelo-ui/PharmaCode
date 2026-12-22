@@ -147,6 +147,21 @@ export default function BpharmLateralEntryPage() {
                     url: PAGE_PATH,
                     datePublished: "2026-12-22",
                     dateModified: "2026-12-22",
+                    reviewedBy: "PharmaCode Academic Editorial Board",
+                    citations: [PCI_PDF_URL, "https://www.pci.nic.in/"],
+                    about: [
+                        "Pharmacy Council of India",
+                        "Diploma in Pharmacy",
+                        "Bachelor of Pharmacy Lateral Entry",
+                        "National Education Policy 2020",
+                        "B.Pharm Bridge Courses",
+                    ],
+                    keywords: [
+                        "B.Pharm lateral entry after D.Pharm",
+                        "D.Pharm to B.Pharm bridge courses 2026",
+                        "B.Pharm lateral entry 47 credits",
+                        "B.Pharm 3rd semester lateral entry",
+                    ],
                     imageUrl: "/og-image.png",
                 })}
             />
@@ -162,7 +177,7 @@ export default function BpharmLateralEntryPage() {
                 <h1 className="font-display text-[26px] sm:text-[36px] font-black text-[#1A2B6B] leading-[1.2] tracking-[-0.015em] mb-4 text-left">
                     B.Pharm Lateral Entry After D.Pharm (2026 NEP): Bridge Courses &amp; 47 Credits
                 </h1>
-                <p className={`${PROSE} text-[#475569] mb-4`}>
+                <p className={`article-summary ${PROSE} text-[#475569] mb-4`}>
                     If you are finishing D.Pharm and planning to join B.Pharm directly in the second year, old blog posts will mislead you. Under the Pharmacy Council of India (PCI) 2026 NEP 2020 syllabus, the first year now includes Python, Healthcare Psychology, and Biostatistics—so lateral entry rules have changed too. Here is every rule straight from the official PDF, in plain English.
                 </p>
                 <p className="font-sans text-[12.5px] text-[#6B7FA3] text-left leading-relaxed">
@@ -451,6 +466,9 @@ export default function BpharmLateralEntryPage() {
                     <a href="https://www.pci.nic.in/" target="_blank" rel="noopener noreferrer" className="text-[#2563EB] hover:underline">
                         pci.nic.in — Bachelor of Pharmacy (B.Pharm) Course Regulations
                     </a>
+                </p>
+                <p className="text-[12.5px] font-sans text-[#6B7FA3] text-left leading-relaxed pt-1 border-t border-[#E2E8F0]">
+                    <strong className="text-[#1A2B6B]">How to cite:</strong> PharmaCode, &ldquo;B.Pharm Lateral Entry After D.Pharm (2026 NEP): Bridge Courses &amp; 47 Credits,&rdquo; verified against the 358-page PCI 2026 NEP 2020 PDF, {absUrl(PAGE_PATH)}
                 </p>
             </section>
 

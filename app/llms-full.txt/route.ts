@@ -47,6 +47,33 @@ ${semesterSections}
 - [Pharmacovigilance Interview Preparation Kit](${SITE.url}/blog/pharmacovigilance-interview-preparation-kit/): 44-page guide covering ICSR case processing, MedDRA coding, WHO-UMC causality, and PV interview Q&A.
 - [10 Free Pharmacovigilance Courses (WHO-UMC)](${SITE.url}/blog/free-pharmacovigilance-courses-who-umc/): Free certified pharmacovigilance training courses from Uppsala Monitoring Centre.
 - [Free Pharmaceutical Quality Assurance (QA) Course](${SITE.url}/blog/free-pharmaceutical-quality-assurance-certification/): Free QA certification covering GMP, ALCOA+, IPQC, CAPA, and Audits.
+
+## Official PCI B.Pharm Syllabus 2026 (NEP 2020) — Verified Regulation Guides
+> Primary Source: https://pci.gov.in/documents/1455/B.Pharm_Syllabus_2026-_NEP2020_compressed.pdf (358 pages, proposed from academic year 2026–27). Compiled and simplified for students by PharmaCode (${SITE.url}).
+
+### 1. Passing Marks, 40:60 vs 75:25 Split, Attendance & Grading
+- URL: ${SITE.url}/blog/pci-bpharm-passing-marks-75-25-exam-rules/
+- Combined Pass Rule (Sec 12.1): Minimum 50% combined (Internal + External) in each course separately (50/100, 37.5/75, 25/50).
+- New 2026 NEP Marks Split (Sec 10.3): 4-credit theory = 40 internal + 60 external (3 hr); 3-credit theory = 30 internal + 45 external (2 hr); 1/2-credit theory or practical = 20 internal + 30 external (1.5 hr theory, 3 or 4 hr lab).
+- Legacy 2014 Scheme (pre-2026–27 batches): Theory = 25 internal + 75 external (100); Practical = 15 internal + 35 external (50).
+- Attendance (Sec 6 & Table XII): Minimum 75% separately in each theory and practical course. Marks slabs: 90–100% (4 / 3.5 / 2 / 2), 85–89% (3 / 2.5 / 1.5 / 1.5), 75–84% (2 / 1.5 / 1 / 1), <75% (0).
+- Backlog & Progression (Sec 13–16): Internal marks carry forward; one-time sessional retake within the same semester; supplementary exams within 2 months of results; students must clear all Sem I–VII courses before sitting for Sem VIII final exams.
+- Grades & CGPA (Sec 17–20): O=10 (90–100%), A=9 (80–89.99%), B=8 (70–79.99%), C=7 (60–69.99%), D=6 (50–59.99%), F=0 (<50%), AB=0 (Absent). Uniform CGPA-to-percentage multiplier = 10.0. Distinction ≥7.50, First Class 6.00–7.49, Second Class 5.00–5.99. Credits uploaded to ABC and NAD.
+- Ranks (Sec 24) & Duration (Sec 26–27): Zero backlogs and 4-year completion required for ranks. Max duration = 8 years regular (6 years lateral entry); study break >2 years not condoned.
+
+### 2. B.Pharm Lateral Entry After D.Pharm (2026 NEP Rules)
+- URL: ${SITE.url}/blog/bpharm-lateral-entry-after-dpharm-2026-bridge-courses/
+- Entry & Duration (Sec 2.2, 3): Direct admission into Semester III for PCI-approved D.Pharm graduates (6 semesters / 3 years; max 6 years).
+- Credit Transfer (Sec 7.1.2): 47 credits total = 41 D.Pharm credits (recorded on Sem III marksheet) + 6 bridge course credits. Sem III–VIII = 146 credits; grand total = 193 credits.
+- 4 Mandatory Bridge Courses: Healthcare Psychology and Communication Skills (Theory 1 Cr + Practical 1 Cr) and Basics of Python Programming for Pharmaceutical Sciences (Theory 2 Cr) in Sem III; Applied Biostatistics and Data Analytics for Pharmaceutical Sciences (Theory 2 Cr) in Sem IV.
+- Progression Gate (Sec 16): Must clear all Sem III–VII courses before Semester VIII final exams.
+
+### 3. B.Pharm Mandatory Internship (240 Hours) & Research Project (150 Marks)
+- URL: ${SITE.url}/blog/bpharm-mandatory-internship-240-hours-research-project-guide/
+- Mandatory Internships (Sec 22, BP411I & BP612I): Minimum 240 hours spread across two semesters (4 credits each); 100 marks each = 75 Certificate & Report + 25 Presentation & Discussion.
+- Research Projects (Sec 21, BP710RP & BP810RP): 6 credits and 150 marks each in Sem VII & VIII; max 3 students per group; typed bound report ≥25 pages in triplicate. Continuous Sem VII→VIII theme allowed.
+- Research Project Marks (Tables XVIII–XIX): Dissertation Book = 60 marks (group score: Objectives 10, Methodology 20, Results & discussion 20, Conclusion 10); Presentation = 90 marks (individual score: Presentation 40, Communication 20, Q&A 30).
+- Industry & Community (Sec 23): At least 1 non-repeated industrial/field visit/year (individual report in continuous assessment); minimum 10 college MoUs (5 with pharma industry); adopted village/ward community service.
 `;
 
   return new Response(content, {
