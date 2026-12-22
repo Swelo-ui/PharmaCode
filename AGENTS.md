@@ -105,7 +105,8 @@ Every new page, blog post, or content update on `pharmacode.in` must satisfy all
 - **SEO (Technical & On-Page)**:
   - Export Next.js `Metadata` with `alternates: { canonical: absUrl("/...") }` (trailing slash) and `buildSocialMetadata(...)`.
   - Register the new route in [app/sitemap.ts](file:///h:/PharmaCode/app/sitemap.ts) and, if it is a major guide/hub, in [app/llms.txt/route.ts](file:///h:/PharmaCode/app/llms.txt/route.ts) and [app/llms-full.txt/route.ts](file:///h:/PharmaCode/app/llms-full.txt/route.ts).
-  - Always set explicit `sizes` on `<Image />` components and keep heading hierarchy strict (`<h1>` → `<h2>` → `<h3>`).
+  - Register unique, content-value images (diagrams, study notes previews, blog feature/kit previews) in [app/image-sitemap.xml/route.ts](file:///h:/PharmaCode/app/image-sitemap.xml/route.ts) under their canonical page `<url>` with descriptive `<image:title>` and `<image:caption>`. Never rename already-indexed image URLs; never list repeated UI assets (`logo.png`, `favicon.*`, `og-image.png`, `qr-payment.jpeg`) across multiple `<url>` entries.
+  - Always set explicit `sizes` on `<Image />` components, use keyword-rich hyphenated filenames for **new** images, and keep heading hierarchy strict (`<h1>` → `<h2>` → `<h3>`).
 - **AEO (Answer Engine Optimization)**:
   - Include question-phrased `<h2>`/`<h3>` headings (e.g., `"What is ...?"`) followed immediately by a concise **40–55 word** direct-answer `<p>` (`.answer-block` or `.article-summary`) — never hide primary FAQ questions inside `<span>` tags.
   - Use `<ol>`/`<ul>` lists (5–9 items) or a `<table>` (≤4 columns) for comparisons/steps.

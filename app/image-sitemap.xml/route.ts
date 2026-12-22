@@ -11,10 +11,240 @@ function escapeXml(value: string): string {
         .replace(/'/g, "&apos;");
 }
 
+interface StaticImageEntry {
+    pagePath: string;
+    images: { src: string; title: string; caption: string }[];
+}
+
+// Unique, high-value blog & kit preview images mapped to their single canonical URL
+// (No renamed files, no repeated UI assets like logo.png, favicon.*, og-image.png, or qr-payment.jpeg)
+const BLOG_IMAGE_ENTRIES: StaticImageEntry[] = [
+    {
+        pagePath: "/blog/clinical-data-management-guide/",
+        images: [
+            {
+                src: "/images/cdm-preview/cdm-01.webp",
+                title: "Clinical Data Management (CDM) Manual — Cover & Overview",
+                caption: "Free B.Pharm & Pharma career guide preview: Clinical Data Management (CDM) DMP, eCRF, and CDISC basics",
+            },
+            {
+                src: "/images/cdm-preview/cdm-02.webp",
+                title: "Clinical Data Management — DMP & eCRF Workflow",
+                caption: "Clinical Data Management (CDM) study manual preview covering Data Management Plan and eCRF design",
+            },
+            {
+                src: "/images/cdm-preview/cdm-03.webp",
+                title: "Clinical Data Management — CDISC SDTM & ADaM Standards",
+                caption: "CDM guide preview explaining CDASH, SDTM, ADaM standards and clinical trial data pipelines",
+            },
+            {
+                src: "/images/cdm-preview/cdm-04.webp",
+                title: "Clinical Data Management — Query Management & Database Lock",
+                caption: "CDM manual preview covering MedDRA coding, edit checks, and clinical database lock checklist",
+            },
+        ],
+    },
+    {
+        pagePath: "/blog/cro-operations-manual/",
+        images: [
+            {
+                src: "/images/cro-preview/cro-01.webp",
+                title: "CRO Operations Manual — Clinical Research & ICH-GCP Guide",
+                caption: "Free 15-chapter Clinical Research Organization (CRO) Operations Manual preview for pharmacy freshers",
+            },
+            {
+                src: "/images/cro-preview/cro-02.webp",
+                title: "CRO Operations — Clinical Trial Monitoring & CRA Roles",
+                caption: "CRO Operations Manual preview covering site initiation, monitoring visits, and CRA/CRC responsibilities",
+            },
+            {
+                src: "/images/cro-preview/cro-03.webp",
+                title: "CRO Operations — Essential Documents & TMF Management",
+                caption: "Clinical research guide preview covering Trial Master File (TMF), Investigator Site File, and ICH-GCP compliance",
+            },
+            {
+                src: "/images/cro-preview/cro-04.webp",
+                title: "CRO Operations — Interview Q&A for CRA & CRC Freshers",
+                caption: "CRO Operations Manual preview with clinical research interview questions and answers",
+            },
+        ],
+    },
+    {
+        pagePath: "/blog/free-pharmaceutical-quality-assurance-certification/",
+        images: [
+            {
+                src: "/blog/free-qa-course/pharma-lesson-masterclass.png",
+                title: "Free Pharmaceutical Quality Assurance (QA) Masterclass",
+                caption: "Free Pharmaceutical Quality Assurance certification course overview covering GMP, ALCOA+, IPQC and CAPA",
+            },
+            {
+                src: "/blog/free-qa-course/pharma-lesson-sample-certificate.jpg",
+                title: "Pharmaceutical Quality Assurance Free Certificate Sample",
+                caption: "Sample completion certificate for the free Pharmaceutical Quality Assurance (QA) certification course",
+            },
+        ],
+    },
+    {
+        pagePath: "/blog/free-pharmacovigilance-courses-who-umc/",
+        images: [
+            {
+                src: "/blog/free-pv-courses/who-umc-free-pv-courses.jpeg",
+                title: "10 Free Pharmacovigilance Courses by WHO-UMC",
+                caption: "Visual guide to 10 free certified Pharmacovigilance (PV) courses offered by WHO Uppsala Monitoring Centre",
+            },
+        ],
+    },
+    {
+        pagePath: "/blog/gpat-pharmacology-quick-revision-notes/",
+        images: [
+            {
+                src: "/images/gpat-preview/page_01.png",
+                title: "GPAT Pharmacology Quick Revision Notes — Cover",
+                caption: "30-page GPAT Pharmacology quick revision notes PDF preview for B.Pharm exam preparation",
+            },
+            {
+                src: "/images/gpat-preview/page_02.png",
+                title: "GPAT Pharmacology Revision — Table of Contents & Units",
+                caption: "GPAT Pharmacology notes preview showing 10 high-weightage units, DOC tables, and antidote summaries",
+            },
+            {
+                src: "/images/gpat-preview/page_22.png",
+                title: "GPAT Pharmacology — Drug of Choice & Antidotes Table",
+                caption: "GPAT Pharmacology revision sheet preview covering high-yield drugs of choice and clinical antidotes",
+            },
+            {
+                src: "/images/gpat-preview/page_27.png",
+                title: "GPAT Pharmacology — Solved Practice MCQs",
+                caption: "GPAT Pharmacology notes preview with solved multiple-choice questions and explanations",
+            },
+        ],
+    },
+    {
+        pagePath: "/blog/pharmacovigilance-interview-preparation-kit/",
+        images: [
+            {
+                src: "/blog/pv-kit/demo-01.png",
+                title: "Pharmacovigilance Interview Preparation Kit — Page 1",
+                caption: "Pharmacovigilance (PV) Interview Preparation Kit preview covering ICSR case processing and MedDRA",
+            },
+            {
+                src: "/blog/pv-kit/demo-02.png",
+                title: "Pharmacovigilance Interview Kit — Drug Safety Basics",
+                caption: "PV interview guide preview explaining ADR definitions, seriousness criteria, and reporting timelines",
+            },
+            {
+                src: "/blog/pv-kit/demo-03.png",
+                title: "Pharmacovigilance Interview Kit — ICSR Case Processing",
+                caption: "PV preparation kit preview showing end-to-end ICSR triage, data entry, and quality review workflow",
+            },
+            {
+                src: "/blog/pv-kit/demo-04.png",
+                title: "Pharmacovigilance Interview Kit — MedDRA Hierarchy & Coding",
+                caption: "PV interview notes preview covering MedDRA SOC, HLGT, HLT, PT, and LLT hierarchy",
+            },
+            {
+                src: "/blog/pv-kit/demo-05.png",
+                title: "Pharmacovigilance Interview Kit — WHO-UMC Causality Assessment",
+                caption: "PV interview kit preview detailing WHO-UMC and Naranjo causality assessment scales",
+            },
+            {
+                src: "/blog/pv-kit/demo-06.png",
+                title: "Pharmacovigilance Interview Kit — Signal Detection & Aggregate Reports",
+                caption: "PV preparation guide preview covering PSUR, PBRER, DSUR, and signal management",
+            },
+            {
+                src: "/blog/pv-kit/demo-07.png",
+                title: "Pharmacovigilance Interview Kit — Fresher Interview Q&A",
+                caption: "Pharmacovigilance fresher interview questions and model answers preview",
+            },
+            {
+                src: "/blog/pv-kit/demo-08.png",
+                title: "Pharmacovigilance Interview Kit — Regulatory Guidelines Summary",
+                caption: "PV guide preview covering ICH E2A-E2F, Schedule Y, and GVP modules",
+            },
+        ],
+    },
+    {
+        pagePath: "/blog/pharma-interview-preparation-kit/",
+        images: [
+            {
+                src: "/images/interview-preview/preview-01.webp",
+                title: "Pharma Interview Complete Preparation Kit — Cover",
+                caption: "Pharma QA, QC, Production and HR interview preparation handbook preview with 200+ Q&As",
+            },
+            {
+                src: "/images/interview-preview/preview-02.webp",
+                title: "Pharma Interview Kit — QA & QC Technical Questions",
+                caption: "Pharma interview guide preview covering Quality Assurance and Quality Control interview Q&A",
+            },
+            {
+                src: "/images/interview-preview/preview-03.webp",
+                title: "Pharma Interview Kit — Production & GMP Concepts",
+                caption: "Pharma fresher interview kit preview with GMP, tablet defects, and sterile manufacturing basics",
+            },
+            {
+                src: "/images/interview-preview/preview-04.webp",
+                title: "Pharma Interview Kit — Full Forms & HR Prep",
+                caption: "Pharma interview preparation guide preview covering essential pharma full forms and HR answers",
+            },
+        ],
+    },
+    {
+        pagePath: "/blog/qa-qms-mastery-kit/",
+        images: [
+            {
+                src: "/images/qa-preview/qa-01.webp",
+                title: "Pharma QA & QMS Mastery Kit — Cover",
+                caption: "55-page Pharmaceutical Quality Assurance (QA), IPQA & QMS Mastery Kit preview",
+            },
+            {
+                src: "/images/qa-preview/qa-02.webp",
+                title: "Pharma QA & QMS Kit — Deviations & CAPA Workflow",
+                caption: "QA & QMS guide preview explaining deviation handling, root cause analysis, and CAPA lifecycle",
+            },
+            {
+                src: "/images/qa-preview/qa-03.webp",
+                title: "Pharma QA & QMS Kit — OOS, OOT & ALCOA+ Data Integrity",
+                caption: "Quality Assurance mastery kit preview covering OOS/OOT investigations and ALCOA+ principles",
+            },
+            {
+                src: "/images/qa-preview/qa-04.webp",
+                title: "Pharma QA & QMS Kit — Revised Schedule M & Interview Q&A",
+                caption: "QA & QMS handbook preview covering Revised Schedule M compliance and 30 interview Q&As",
+            },
+        ],
+    },
+    {
+        pagePath: "/blog/uv-visible-ir-spectroscopy-practical-manual/",
+        images: [
+            {
+                src: "/images/uv-preview/page_01.png",
+                title: "UV-Visible & IR Spectroscopy Practical Manual — Cover",
+                caption: "BP701T & GPAT UV-Visible and IR Spectroscopy practical manual PDF preview",
+            },
+            {
+                src: "/images/uv-preview/page_05.png",
+                title: "UV-Visible Spectroscopy — Beer-Lambert Law & Deviations",
+                caption: "Spectroscopy manual preview covering Beer-Lambert law derivation, instrumentation, and deviations",
+            },
+            {
+                src: "/images/uv-preview/page_12.png",
+                title: "UV-Visible Spectroscopy — Woodward-Fieser Rules Table",
+                caption: "Spectroscopy study notes preview explaining Woodward-Fieser rules for lambda max calculation",
+            },
+            {
+                src: "/images/uv-preview/page_36.png",
+                title: "IR Spectroscopy — Characteristic Group Frequencies Chart",
+                caption: "IR Spectroscopy manual preview with functional group absorption frequencies table",
+            },
+        ],
+    },
+];
+
 export async function GET() {
     const baseUrl = SITE.url;
 
-    const urlEntries = SEMESTERS.filter((s) => s.num === 1 || s.num === 2)
+    const notesUrlEntries = SEMESTERS.filter((s) => s.num === 1 || s.num === 2)
         .flatMap((sem) =>
             sem.subjects
                 .map((sub) => ({ sem, sub, preview: getSubjectPreview(sem.num, sub.code) }))
@@ -43,8 +273,32 @@ export async function GET() {
                 imagesXml,
                 "  </url>",
             ].join("\n");
-        })
-        .join("\n");
+        });
+
+    const blogUrlEntries = BLOG_IMAGE_ENTRIES.map((entry) => {
+        const pageUrl = `${baseUrl}${entry.pagePath}`;
+        const imagesXml = entry.images
+            .map((img) => {
+                const imgLoc = `${baseUrl}${img.src}`;
+                return [
+                    "    <image:image>",
+                    `      <image:loc>${escapeXml(imgLoc)}</image:loc>`,
+                    `      <image:title>${escapeXml(img.title)}</image:title>`,
+                    `      <image:caption>${escapeXml(img.caption)}</image:caption>`,
+                    "    </image:image>",
+                ].join("\n");
+            })
+            .join("\n");
+
+        return [
+            "  <url>",
+            `    <loc>${escapeXml(pageUrl)}</loc>`,
+            imagesXml,
+            "  </url>",
+        ].join("\n");
+    });
+
+    const urlEntries = [...notesUrlEntries, ...blogUrlEntries].join("\n");
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
