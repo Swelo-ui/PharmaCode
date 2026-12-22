@@ -14,7 +14,7 @@ const PCI_PDF_URL =
 export const metadata: Metadata = {
     title: "PCI B.Pharm Passing Marks & Exam Rules: 2026 NEP (40+60) vs Old (75+25)",
     description:
-        "Verified PCI B.Pharm passing marks and exam rules from the official 2026 NEP 2020 syllabus PDF: new 40:60 credit-based pattern vs legacy 75+25 split, 50% pass rule, attendance marks, question paper format, SGPA/CGPA, and Semester VIII backlog gate.",
+        "Simple, student-friendly guide to PCI B.Pharm passing marks and exam rules from the official 2026 NEP 2020 PDF. Covers the new 40+60 pattern, old 75+25 rule, 50% pass mark, attendance, sessional tests, backlog rules, and CGPA to percentage.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "PCI B.Pharm passing marks",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     ...buildSocialMetadata({
         title: "PCI B.Pharm Passing Marks & Exam Rules: 2026 NEP (40+60) vs Old (75+25)",
         description:
-            "Every rule checked against the official PCI B.Pharm 2026 NEP 2020 PDF: 40:60 vs 75:25 marks, 50% combined pass criteria, question paper patterns, grades, and backlog rules.",
+            "Every PCI B.Pharm rule explained in plain English with easy examples: new 40+60 marks split, old 75+25 rule, attendance marks, paper format, grades, and backlog rules.",
         path: PAGE_PATH,
         imageAlt: "PCI B.Pharm Passing Marks and Exam Rules 2026 NEP 2020 vs 75+25 Pattern",
         type: "article",
@@ -40,200 +40,233 @@ export const metadata: Metadata = {
 
 const NEW_CREDIT_MARKS = [
     {
-        credits: "4 Credits (Theory)",
+        credits: "4-Credit Theory (big subject)",
         maxMarks: "100",
         internal: "40",
-        external: "60 (3 Hr)",
+        external: "60 (3 hr paper)",
         passMark: "50 / 100",
     },
     {
-        credits: "3 Credits (Theory)",
+        credits: "3-Credit Theory (medium subject)",
         maxMarks: "75",
         internal: "30",
-        external: "45 (2 Hr)",
+        external: "45 (2 hr paper)",
         passMark: "37.5 / 75",
     },
     {
-        credits: "2 or 1 Credit (Theory)",
+        credits: "1 or 2-Credit Theory (small subject)",
         maxMarks: "50",
         internal: "20",
-        external: "30 (1.5 Hr)",
+        external: "30 (1.5 hr paper)",
         passMark: "25 / 50",
     },
     {
-        credits: "2 or 1 Credit (Practical)",
+        credits: "1 or 2-Credit Practical (lab)",
         maxMarks: "50",
         internal: "20",
-        external: "30 (3 or 4 Hr)",
+        external: "30 (3 or 4 hr lab)",
         passMark: "25 / 50",
     },
     {
         credits: "Internship (BP411I / BP612I)",
         maxMarks: "100",
-        internal: "75 Report + Cert.",
-        external: "25 Presentation",
+        internal: "75 (report + cert.)",
+        external: "25 (presentation)",
         passMark: "50 / 100",
     },
     {
         credits: "Research Project (BP710RP / BP810RP)",
         maxMarks: "150",
-        internal: "60 Dissertation",
-        external: "90 Presentation",
+        internal: "60 (project book)",
+        external: "90 (presentation)",
         passMark: "75 / 150",
     },
 ];
 
 const INTERNAL_BREAKDOWN = [
     {
-        course: "4-Credit Theory (100 Marks)",
+        course: "4-Credit Theory (100 marks)",
         attendance: "10",
         activities: "10",
-        sessional: "20 (1 Hr avg of 2)",
+        sessional: "20 (avg of 2 tests)",
         total: "40",
     },
     {
-        course: "3-Credit Theory (75 Marks)",
+        course: "3-Credit Theory (75 marks)",
         attendance: "7.5",
         activities: "7.5",
-        sessional: "15 (1 Hr avg of 2)",
+        sessional: "15 (avg of 2 tests)",
         total: "30",
     },
     {
-        course: "2 or 1-Credit Theory (50 Marks)",
+        course: "1 or 2-Credit Theory (50 marks)",
         attendance: "5",
         activities: "5",
-        sessional: "10 (1 Hr avg of 2)",
+        sessional: "10 (avg of 2 tests)",
         total: "20",
     },
     {
-        course: "2 or 1-Credit Practical (50 Marks)",
+        course: "1 or 2-Credit Practical (50 marks)",
         attendance: "5",
-        activities: "5 (Records & viva)",
-        sessional: "10 (avg of 2)",
+        activities: "5 (file + viva)",
+        sessional: "10 (avg of 2 tests)",
         total: "20",
     },
 ];
 
 const ATTENDANCE_SLABS = [
-    { slab: "90% – 100%", c4: "4", c3: "3.5", c21: "2", prac: "2" },
-    { slab: "85% – 89%", c4: "3", c3: "2.5", c21: "1.5", prac: "1.5" },
-    { slab: "75% – 84%", c4: "2", c3: "1.5", c21: "1", prac: "1" },
-    { slab: "Below 75%", c4: "0", c3: "0", c21: "0", prac: "0" },
+    { slab: "90% to 100%", c4: "4 marks", c3: "3.5 marks", c21: "2 marks", prac: "2 marks" },
+    { slab: "85% to 89%", c4: "3 marks", c3: "2.5 marks", c21: "1.5 marks", prac: "1.5 marks" },
+    { slab: "75% to 84%", c4: "2 marks", c3: "1.5 marks", c21: "1 mark", prac: "1 mark" },
+    { slab: "Below 75%", c4: "0 (not allowed)", c3: "0 (not allowed)", c21: "0 (not allowed)", prac: "0 (not allowed)" },
 ];
 
 const PASS_EXAMPLES = [
     {
-        caseName: "2026 NEP (4-credit Theory): 30 Internal + 24 External",
-        total: "54 / 100",
-        status: "PASS",
-        reason: "Combined score is 54%, above the 50% requirement.",
-    },
-    {
-        caseName: "2026 NEP (3-credit Theory): 22 Internal + 14 External",
-        total: "36 / 75",
-        status: "BACKLOG",
-        reason: "Below 37.5 (50% of 75). Rewrite only the 45-mark external paper.",
-    },
-    {
-        caseName: "Legacy 2014 (Theory): 20 Internal + 32 External",
+        caseName: "New 2026 (4-credit): 28 college + 24 final exam",
         total: "52 / 100",
         status: "PASS",
-        reason: "Combined total crosses 50 out of 100.",
+        reason: "28 + 24 = 52. You crossed 50, so you pass.",
     },
     {
-        caseName: "Legacy 2014 (Theory): 18 Internal + 28 External",
+        caseName: "New 2026 (3-credit): 22 college + 14 final exam",
+        total: "36 / 75",
+        status: "BACKLOG",
+        reason: "You needed 37.5 to pass. You are short by 1.5 marks. Next time, give only the 45-mark final exam.",
+    },
+    {
+        caseName: "New 2026 (2-credit): 14 college + 12 final exam",
+        total: "26 / 50",
+        status: "PASS",
+        reason: "14 + 12 = 26. You crossed 25, so you pass.",
+    },
+    {
+        caseName: "Old 2014 (Theory): 20 college + 32 final exam",
+        total: "52 / 100",
+        status: "PASS",
+        reason: "20 + 32 = 52. Above 50, so you pass.",
+    },
+    {
+        caseName: "Old 2014 (Theory): 18 college + 28 final exam",
         total: "46 / 100",
         status: "BACKLOG",
-        reason: "Below 50/100. Internal 18 carries forward to the next attempt.",
+        reason: "46 is below 50. Your 18 college marks stay saved. You only rewrite the 75-mark final exam.",
     },
     {
-        caseName: "Practical (either syllabus): 14 Internal + 15 External",
+        caseName: "Practical (new or old): 14 college + 15 final exam",
         total: "29 / 50",
         status: "PASS",
-        reason: "Combined score is 58%, above the 25/50 cutoff.",
+        reason: "14 + 15 = 29. Above 25 out of 50, so you pass.",
     },
 ];
 
 const SEMESTER_CREDITS = [
     { sem: "Semester I", credits: "21", note: "Adds Python (BP101T) & Healthcare Psychology" },
-    { sem: "Semester II", credits: "26", note: "Adds Biostatistics & Data Analytics + SEC1–3" },
-    { sem: "Semester III", credits: "25", note: "Adds Machine Learning (BP301T) + AEC1–3" },
+    { sem: "Semester II", credits: "26", note: "Adds Biostatistics & Data Analytics + SEC1–3 electives" },
+    { sem: "Semester III", credits: "25", note: "Adds Machine Learning (BP301T) + AEC1–3 electives" },
     { sem: "Semester IV", credits: "23", note: "Includes mandatory Internship (BP411I, 4 credits)" },
-    { sem: "Semester V", credits: "22", note: "Core theory + Innovation & Startup Ecosystem" },
+    { sem: "Semester V", credits: "22", note: "Core subjects + Innovation and Startup Ecosystem" },
     { sem: "Semester VI", credits: "26", note: "AI in Pharma, AEC, SEC, VAC + Internship (BP612I)" },
     { sem: "Semester VII", credits: "26", note: "AI in Clinical, PV, RA + Research Project (6 credits)" },
-    { sem: "Semester VIII", credits: "24", note: "AI Ethics, NDDS, Electives + Research Project (6 credits)" },
+    { sem: "Semester VIII", credits: "24", note: "AI Ethics, NDDS, electives + Research Project (6 credits)" },
 ];
 
 const GRADES = [
-    { range: "90.00 – 100", letter: "O", gp: "10", label: "Outstanding" },
-    { range: "80.00 – 89.99", letter: "A", gp: "9", label: "Excellent" },
-    { range: "70.00 – 79.99", letter: "B", gp: "8", label: "Good" },
-    { range: "60.00 – 69.99", letter: "C", gp: "7", label: "Fair" },
-    { range: "50.00 – 59.99", letter: "D", gp: "6", label: "Average" },
-    { range: "Below 50", letter: "F", gp: "0", label: "Fail" },
-    { range: "Absent / Unregistered", letter: "AB", gp: "0", label: "Fail" },
+    { range: "90.00 – 100%", letter: "O", gp: "10", label: "Outstanding" },
+    { range: "80.00 – 89.99%", letter: "A", gp: "9", label: "Excellent" },
+    { range: "70.00 – 79.99%", letter: "B", gp: "8", label: "Good" },
+    { range: "60.00 – 69.99%", letter: "C", gp: "7", label: "Fair" },
+    { range: "50.00 – 59.99%", letter: "D", gp: "6", label: "Average" },
+    { range: "Below 50%", letter: "F", gp: "0", label: "Fail" },
+    { range: "Absent / Form not filled", letter: "AB", gp: "0", label: "Fail" },
+];
+
+const SESSIONAL_PATTERN = [
+    {
+        section: "Part I: MCQs / One-line (all compulsory)",
+        c4: "4×1 or 2×2 = 4 marks",
+        c3: "2×1 = 2 marks",
+        c21: "2×1 = 2 marks",
+    },
+    {
+        section: "Part II: Short Answers",
+        c4: "2 of 3 × 3 = 6 marks",
+        c3: "2 of 3 × 3 = 6 marks",
+        c21: "1 of 2 × 3 = 3 marks",
+    },
+    {
+        section: "Part III: Long Answers",
+        c4: "1 of 2 × 10 = 10 marks",
+        c3: "1 of 2 × 7 = 7 marks",
+        c21: "1 of 2 × 5 = 5 marks",
+    },
+    {
+        section: "Total Marks & Time",
+        c4: "20 marks / 1 hour",
+        c3: "15 marks / 1 hour",
+        c21: "10 marks / 1 hour",
+    },
 ];
 
 const END_SEM_PATTERN = [
     {
-        section: "I. MCQs / Objective (Compulsory)",
-        c4: "20 × 1 or 10 × 2 = 20",
-        c3: "10 × 1 = 10",
-        c21: "10 × 1 = 10",
+        section: "Part I: MCQs / One-line (all compulsory)",
+        c4: "20×1 or 10×2 = 20 marks",
+        c3: "10×1 = 10 marks",
+        c21: "10×1 = 10 marks",
     },
     {
-        section: "II. Short Answers (attempt 5 of 7)",
-        c4: "5 × 4 = 20",
-        c3: "5 × 4 = 20",
-        c21: "5 × 2 = 10",
+        section: "Part II: Short Answers (do any 5 of 7)",
+        c4: "5×4 = 20 marks",
+        c3: "5×4 = 20 marks",
+        c21: "5×2 = 10 marks",
     },
     {
-        section: "III. Long Answers (attempt 2 of 3)",
-        c4: "2 × 10 = 20",
-        c3: "2 × 7.5 = 15",
-        c21: "2 × 5 = 10",
+        section: "Part III: Long Answers (do any 2 of 3)",
+        c4: "2×10 = 20 marks",
+        c3: "2×7.5 = 15 marks",
+        c21: "2×5 = 10 marks",
     },
     {
-        section: "Total Marks / Duration",
-        c4: "60 Marks / 3 Hr",
-        c3: "45 Marks / 2 Hr",
-        c21: "30 Marks / 1.5 Hr",
+        section: "Total Marks & Time",
+        c4: "60 marks / 3 hours",
+        c3: "45 marks / 2 hours",
+        c21: "30 marks / 1.5 hours",
     },
 ];
 
 const FAQS = [
     {
-        q: "Did PCI replace the 75 + 25 B.Pharm exam pattern in 2026?",
-        a: "Yes. In the official B.Pharm Syllabus 2026 (NEP 2020), proposed from the 2026–27 academic year, PCI switched to a 40% internal and 60% external split scaled by credits: 40+60 (100 marks) for 4-credit courses, 30+45 (75 marks) for 3-credit courses, and 20+30 (50 marks) for 1- or 2-credit courses. Older batches admitted before 2026–27 continue under the legacy 75+25 theory and 35+15 practical pattern.",
+        q: "Did PCI replace the old 75 + 25 B.Pharm exam pattern in 2026?",
+        a: "Yes. In the official B.Pharm Syllabus 2026 (NEP 2020), planned from the 2026–27 academic year, PCI changed the split to 40% college (internal) and 60% final university exam (external). Big 4-credit subjects are 40+60 (100 marks), 3-credit subjects are 30+45 (75 marks), and 1- or 2-credit subjects are 20+30 (50 marks). Students who joined before 2026–27 stay on the old 75+25 theory and 35+15 practical pattern.",
     },
     {
         q: "What is the minimum passing mark in B.Pharm under PCI rules?",
-        a: "Under both the legacy 2014 scheme and the 2026 NEP 2020 regulations (Section 12.1), you must score at least 50% combined marks (Internal Assessment + End-Semester Exam) in each course. That means 50/100 for a 100-mark course, 37.5/75 for a 75-mark course, and 25/50 for a 50-mark theory or practical course.",
+        a: "You need at least 50% total marks in each subject, counting college marks and final exam marks together. That works out to 50 out of 100 for a 100-mark subject, 37.5 out of 75 for a 75-mark subject, and 25 out of 50 for a 50-mark theory or practical subject.",
     },
     {
-        q: "Can I improve my internal sessional marks if I scored poorly?",
-        a: "Yes, once per semester. Under Section 14 of the 2026 NEP 2020 regulations, a student gets one chance to rewrite the Sessional exam within that same semester to improve sessional marks. Your continuous internal assessment marks (attendance, interaction, and academic activities) do not change.",
+        q: "Can I improve my college sessional marks if I scored low?",
+        a: "Yes, once in that semester. Under the 2026 NEP rules, you can retake the sessional test one time within the same semester to improve your score. Your attendance, quiz, and assignment marks do not change.",
     },
     {
-        q: "What happens if I fail a subject and move to the next semester?",
-        a: "Your internal assessment marks carry forward safely, and you only rewrite the end-semester external paper (Section 13). You can progress to the next semester with backlogs, but under Section 16 you must clear every single course up to Semester VII before you are allowed to sit for the Semester VIII end-semester exam.",
+        q: "What happens if I fail one subject? Do I lose my internal marks?",
+        a: "No. Your internal (college) marks stay saved. When you give the back paper, you only write the final university exam again. You can also move to the next semester with a backlog, but you must clear all subjects from Semester I to VII before sitting for the Semester VIII final exam.",
     },
     {
-        q: "How do you convert B.Pharm CGPA to percentage under the 2026 PCI rules?",
-        a: "Section 19 sets a uniform conversion factor of 10.0 across examining authorities. Multiply your CGPA by 10 to get your percentage (for example, a CGPA of 7.65 equals 76.5%). Marksheets must list both actual marks and SGPA/CGPA, and credits are uploaded to ABC (Academic Bank of Credits) and NAD.",
+        q: "How do I convert B.Pharm CGPA to percentage?",
+        a: "Multiply your CGPA by 10. Under the 2026 PCI rules, 10.0 is the uniform conversion factor. For example, a 7.65 CGPA means 76.5%. Your marksheet must show both your actual marks and your SGPA/CGPA, and your credits are also saved online in ABC (Academic Bank of Credits) and NAD.",
     },
     {
-        q: "Is there any restriction on university ranks if I have one cleared backlog?",
-        a: "Yes. Under Section 24, a student who fails even one course during the programme is not eligible for university ranks or medals, even after clearing it later. To qualify for ranks, you must also finish the degree within the minimum four years.",
+        q: "Can I still get a university rank if I clear a backlog later?",
+        a: "No. If you fail even one subject during your B.Pharm, you are not eligible for university ranks or medals. To get a rank, you must pass every subject on the first try and finish the degree in the normal 4 years.",
     },
     {
-        q: "How many credits are required for a B.Pharm degree under NEP 2020?",
-        a: "The 2026 PCI syllabus requires 193 mandatory credits across eight semesters (Section 7.1.2 and Table IX). Regular students have up to 8 years (twice the prescribed duration) to finish. D.Pharm lateral entry students join in Semester III and receive 47 credits after clearing four bridge courses (41 from D.Pharm plus 6 from bridge courses).",
+        q: "How many total credits do I need to get the B.Pharm degree?",
+        a: "Under the 2026 NEP 2020 syllabus, you need 193 credits across 8 semesters. Regular students get up to 8 years to finish. D.Pharm students who join in Semester III (lateral entry) get 41 credits for their diploma plus 6 credits from four extra bridge subjects (47 total).",
     },
     {
-        q: "When do supplementary exams happen after regular results?",
-        a: "Under Section 15 of the 2026 regulations, universities should complete supplementary examinations within two months of publishing the regular end-semester results. Odd semester regular exams (I, III, V, VII) are tentatively scheduled for November/December, and even semesters (II, IV, VI, VIII) for May/June.",
+        q: "When are supplementary (back) exams held?",
+        a: "Under the 2026 rules, universities should complete supplementary exams within 2 months after regular results come out. Normally, odd semester exams (I, III, V, VII) happen around November–December, and even semester exams (II, IV, VI, VIII) happen around May–June.",
     },
 ];
 
@@ -251,7 +284,7 @@ export default function PciPassingMarksPage() {
                 data={articleSchema({
                     title: "PCI B.Pharm Passing Marks & Exam Rules: 2026 NEP (40+60) vs Old (75+25)",
                     description:
-                        "Every passing mark, internal assessment split, attendance rule, question paper pattern, backlog condition, and grading formula verified against the official PCI B.Pharm 2026 NEP 2020 Syllabus PDF.",
+                        "Every PCI B.Pharm exam rule explained in simple English using the official 2026 NEP 2020 syllabus PDF: 40+60 vs 75+25 pattern, passing marks, attendance, paper format, backlog rules, and CGPA.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-17",
                     dateModified: "2026-12-22",
@@ -264,177 +297,138 @@ export default function PciPassingMarksPage() {
 
             <header className="mt-5 mb-8">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider mb-3">
-                    PCI 2026 NEP 2020 · Official Exam Rules
+                    PCI 2026 NEP 2020 · Simple Exam Guide
                 </span>
                 <h1 className="font-display text-[26px] sm:text-[36px] font-black text-[#1A2B6B] leading-tight mb-3">
                     PCI B.Pharm Passing Marks &amp; Exam Rules: 2026 NEP (40+60) vs Old (75+25)
                 </h1>
                 <p className="font-sans text-[15px] text-[#475569] leading-relaxed mb-3">
-                    Most pharmacy websites still quote only the old 75 external + 25 internal rule. In 2026, the Pharmacy Council of India (PCI) published the 358-page NEP 2020 B.Pharm syllabus proposed from the 2026–27 session, and it changes how marks, sessional tests, question papers, and even Semester VIII eligibility work. Every number below comes directly from that official PDF, alongside the legacy 75+25 rule for senior batches still finishing under the 2014 regulations.
+                    Before every semester exam, seniors and WhatsApp groups share ten different numbers for passing marks. One says 30 out of 75, another says 35, and now the new 2026 NEP 2020 syllabus has changed the whole marks split too. This guide explains every single PCI rule in plain English, with simple examples you can check in two seconds.
                 </p>
                 <p className="font-sans text-[12px] text-[#64748B]">
-                    Published: Dec 17, 2026 · Updated: Dec 22, 2026 · Checked against PCI B.Pharm Syllabus 2026 (NEP 2020), Sections 1–27 · Reviewed by PharmaCode Editorial Team
+                    Published: Dec 17, 2026 · Updated: Dec 22, 2026 · Verified from official PCI B.Pharm Syllabus 2026 (NEP 2020) PDF · PharmaCode Editorial Team
                 </p>
             </header>
+
+            <section className="mb-10 rounded-2xl border border-[#BFDBFE] bg-[#F0F7FF] p-5 sm:p-6">
+                <h2 className="font-display text-[19px] sm:text-[21px] font-black text-[#1A2B6B] mb-3">
+                    Quick summary (read this first)
+                </h2>
+                <ul className="space-y-2.5 font-sans text-[14.5px] text-[#1E293B] leading-relaxed list-disc pl-5">
+                    <li>
+                        <strong>How much do you need to pass?</strong> Always <strong>50% total</strong> in each subject (college marks + final exam marks added together).
+                    </li>
+                    <li>
+                        <strong>New 2026 NEP batch:</strong> Marks are split <strong>40% college + 60% final exam</strong> (for example, 40 + 60 = 100 marks for big 4-credit subjects).
+                    </li>
+                    <li>
+                        <strong>Old batch (joined before 2026–27):</strong> Marks are still split <strong>25% college + 75% final exam</strong> for theory, and <strong>15 + 35</strong> for practicals.
+                    </li>
+                    <li>
+                        <strong>Attendance rule:</strong> At least <strong>75% attendance separately</strong> in every theory class and every practical lab.
+                    </li>
+                    <li>
+                        <strong>If you fail a subject:</strong> Your college marks stay safe. You only give the final exam again.
+                    </li>
+                    <li>
+                        <strong>Big Semester VIII rule:</strong> You can move to the next semester with a backlog, but you <strong>cannot sit for Semester VIII final exams</strong> until you clear every subject from Semester I to VII.
+                    </li>
+                </ul>
+            </section>
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
                     What is the minimum passing mark in B.Pharm under PCI rules?
                 </h2>
                 <p className="answer-block font-sans text-[15px] text-[#334155] leading-relaxed bg-[#F8FAFF] border-l-4 border-[#2563EB] p-4 rounded-r-xl">
-                    Under both the 2014 PCI regulations and the 2026 NEP 2020 syllabus (Section 12.1), you must score at least 50% combined marks (Internal Assessment + End-Semester Exam) in each course separately. That is 50 out of 100 for a 4-credit paper, 37.5 out of 75 for a 3-credit paper, and 25 out of 50 for a 1- or 2-credit theory or practical course.
+                    To pass any B.Pharm subject under PCI rules, you must get at least 50% marks when your internal (college) marks and external (final university exam) marks are added together. For a 100-mark subject you need 50, for a 75-mark subject you need 37.5, and for a 50-mark subject you need 25.
+                </p>
+                <p className="font-sans text-[14.5px] text-[#475569] leading-relaxed mt-3">
+                    Theory and practical are always counted separately. Even if you score 45 out of 50 in a lab practical, it will <strong>not</strong> help you pass a theory paper where you scored 45 out of 100.
                 </p>
             </section>
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
-                    Which exam pattern applies to your batch: 40+60 or 75+25?
+                    Which marks pattern applies to you: 40+60 or 75+25?
                 </h2>
                 <p className="font-sans text-[14.5px] text-[#475569] leading-relaxed mb-4">
-                    PCI proposed the NEP 2020 B.Pharm syllabus for rollout starting in the 2026–27 academic year, subject to official notification and university adoption. If you were admitted before 2026–27, your university almost certainly still evaluates you under the legacy 2014 scheme (75 external + 25 internal for theory; 35 external + 15 internal for practicals). If your college moved to the 2026 NEP 2020 syllabus, every course follows a 40% internal and 60% external split scaled by credits.
+                    In 2026, PCI released a new B.Pharm syllabus based on NEP 2020. It is planned to start from the <strong>2026–27 academic year</strong> once officially notified by PCI and adopted by your university.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[16px] font-bold text-[#1A2B6B] mb-1.5">
+                            Old Pattern (2014 PCI Rules)
+                        </h3>
+                        <p className="font-sans text-[13.5px] text-[#475569] leading-relaxed">
+                            For students who joined <strong>before 2026–27</strong> (2nd, 3rd, 4th year seniors).
+                        </p>
+                        <ul className="mt-2.5 space-y-1 font-sans text-[13.5px] text-[#334155] list-disc pl-5">
+                            <li>Theory: <strong>25 college + 75 final = 100</strong> (need 50)</li>
+                            <li>Practical: <strong>15 college + 35 final = 50</strong> (need 25)</li>
+                        </ul>
+                    </div>
+                    <div className="rounded-xl border border-[#BFDBFE] bg-[#F8FAFF] p-4">
+                        <h3 className="font-display text-[16px] font-bold text-[#1A2B6B] mb-1.5">
+                            New Pattern (2026 NEP 2020)
+                        </h3>
+                        <p className="font-sans text-[13.5px] text-[#475569] leading-relaxed">
+                            For new batches under the <strong>2026 NEP 2020 syllabus</strong>. Every subject uses <strong>40% college + 60% final</strong>, and total marks depend on subject size (credits).
+                        </p>
+                        <ul className="mt-2.5 space-y-1 font-sans text-[13.5px] text-[#334155] list-disc pl-5">
+                            <li>Big (4 credits): <strong>40 + 60 = 100</strong> (need 50)</li>
+                            <li>Medium (3 credits): <strong>30 + 45 = 75</strong> (need 37.5)</li>
+                            <li>Small (1–2 credits): <strong>20 + 30 = 50</strong> (need 25)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p className="font-sans text-[14px] text-[#475569] leading-relaxed mb-3">
+                    Here is the full marks table for the new 2026 NEP 2020 syllabus, including internships and final-year research projects:
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
-                    <table className="w-full min-w-[520px] text-left border-collapse text-[13px] sm:text-[14px]">
+                    <table className="w-full min-w-[540px] text-left border-collapse text-[13px] sm:text-[14px]">
                         <thead>
                             <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Course Type (2026 NEP)</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Max Marks</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Internal (40%)</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">External (60%)</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">50% Pass Mark</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Subject Type (2026 NEP)</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Total</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">College (40%)</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Final Exam (60%)</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Need to Pass</th>
                             </tr>
                         </thead>
                         <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
                             {NEW_CREDIT_MARKS.map((row) => (
                                 <tr key={row.credits}>
                                     <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.credits}</td>
-                                    <td className="p-3.5 font-mono">{row.maxMarks}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.maxMarks}</td>
                                     <td className="p-3.5 font-mono">{row.internal}</td>
                                     <td className="p-3.5 font-mono">{row.external}</td>
-                                    <td className="p-3.5 font-mono font-bold text-[#059669]">{row.passMark}</td>
+                                    <td className="p-3.5 font-mono font-bold text-[#059669] whitespace-nowrap">{row.passMark}</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                <p className="font-sans text-[12.5px] text-[#64748B] mt-2.5">
-                    Source: Section 10.3, Table X(a–h), Section 21, and Section 22 of the PCI B.Pharm Syllabus 2026 (NEP 2020) PDF.
+                <p className="font-sans text-[12px] text-[#64748B] mt-2">
+                    Official source: Section 10.3, Table X(a–h), Section 21, and Section 22 of the PCI 2026 PDF.
                 </p>
             </section>
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
-                    How are internal assessment marks calculated in the 2026 syllabus?
-                </h2>
-                <p className="answer-block font-sans text-[14.5px] text-[#334155] leading-relaxed bg-[#F8FAFF] border-l-4 border-[#4C6EF5] p-4 rounded-r-xl mb-4">
-                    Half of your internal marks come from continuous assessment (attendance, student–teacher interaction, and three academic activities or practical records) and the other half from the average of two sessional exams (Table XI). Because internal marks now carry 40% of your total score, college work matters far more than it did under the old 25% cap.
-                </p>
-                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-5">
-                    <table className="w-full min-w-[520px] text-left border-collapse text-[13px] sm:text-[14px]">
-                        <thead>
-                            <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Course</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Attendance &amp; Interaction</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Activities (avg of 3)*</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Sessional Exams</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Internal Total</th>
-                            </tr>
-                        </thead>
-                        <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
-                            {INTERNAL_BREAKDOWN.map((row) => (
-                                <tr key={row.course}>
-                                    <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.course}</td>
-                                    <td className="p-3.5 font-mono">{row.attendance}</td>
-                                    <td className="p-3.5 font-mono">{row.activities}</td>
-                                    <td className="p-3.5 font-mono">{row.sessional}</td>
-                                    <td className="p-3.5 font-mono font-bold text-[#1A2B6B]">{row.total}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-                <p className="font-sans text-[13px] text-[#475569] leading-relaxed mb-4">
-                    *For theory courses, colleges average any three of these: quiz, assignment, open-book test, field work, group discussion, or seminar. Practical courses with 4 hours per week have a 4-hour sessional and end-semester exam; practicals under 4 hours per week have a 3-hour exam.
-                </p>
-
-                <h3 className="font-display text-[17px] font-bold text-[#1A2B6B] mb-2.5">
-                    Attendance Marks Slab (Section 6 &amp; Table XII)
-                </h3>
-                <p className="font-sans text-[14px] text-[#475569] leading-relaxed mb-3">
-                    You need at least 75% attendance in every individual course, counted separately for theory and practical. Falling below 75% gives you zero attendance marks and makes you ineligible to sit for that course&apos;s end-semester exam.
-                </p>
-                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
-                    <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
-                        <thead>
-                            <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Attendance %</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">4-Credit Theory</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">3-Credit Theory</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">2/1-Credit Theory</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Practical</th>
-                            </tr>
-                        </thead>
-                        <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
-                            {ATTENDANCE_SLABS.map((row) => (
-                                <tr key={row.slab}>
-                                    <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.slab}</td>
-                                    <td className="p-3.5 font-mono">{row.c4}</td>
-                                    <td className="p-3.5 font-mono">{row.c3}</td>
-                                    <td className="p-3.5 font-mono">{row.c21}</td>
-                                    <td className="p-3.5 font-mono">{row.prac}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section className="mb-10">
-                <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
-                    What is the new end-semester question paper pattern (Table XV &amp; XVI)?
+                    Easy pass vs backlog examples (check your own score)
                 </h2>
                 <p className="font-sans text-[14.5px] text-[#475569] leading-relaxed mb-4">
-                    In the 2026 NEP 2020 scheme, end-semester theory papers are shorter and scaled to credits. A 4-credit paper lasts 3 hours for 60 marks, a 3-credit paper lasts 2 hours for 45 marks, and a 1- or 2-credit paper lasts 1.5 hours for 30 marks. Every paper splits into compulsory MCQs/objective questions, 5 short answers out of 7, and 2 long answers out of 3.
+                    Just add your college marks and your final exam marks. If the total reaches 50%, you pass.
                 </p>
-                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-4">
-                    <table className="w-full min-w-[520px] text-left border-collapse text-[13px] sm:text-[14px]">
-                        <thead>
-                            <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Section</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">4-Credit</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">3-Credit</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">2 or 1-Credit</th>
-                            </tr>
-                        </thead>
-                        <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
-                            {END_SEM_PATTERN.map((row) => (
-                                <tr key={row.section}>
-                                    <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.section}</td>
-                                    <td className="p-3.5 font-mono">{row.c4}</td>
-                                    <td className="p-3.5 font-mono">{row.c3}</td>
-                                    <td className="p-3.5 font-mono">{row.c21}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-                <p className="font-sans text-[13.5px] text-[#475569] leading-relaxed">
-                    For practical end-semester exams (30 marks total, Table XVI), marks break down as: Synopsis 7.5, Major Experiment 10, Minor Experiment 5, and Viva voce 7.5. Sessional practical exams (10 marks, Table XIV) follow the same four parts: Synopsis 2, Major Experiment 4, Minor Experiment 2, and Viva voce 2.
-                </p>
-            </section>
-
-            <section className="mb-10">
-                <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-4">
-                    Real pass vs backlog examples (both patterns)
-                </h2>
                 <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
                     <table className="w-full min-w-[560px] text-left border-collapse text-[13px] sm:text-[14px]">
                         <thead>
                             <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Score Split</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Example Score</th>
                                 <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Total</th>
                                 <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Result</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Why</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Simple Explanation</th>
                             </tr>
                         </thead>
                         <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
@@ -451,112 +445,337 @@ export default function PciPassingMarksPage() {
                         </tbody>
                     </table>
                 </div>
-                <p className="font-sans text-[13px] text-[#475569] leading-relaxed mt-3">
-                    One catch to verify with your own college: core PCI regulations rely on the 50% combined total, with no separate minimum external mark listed in Section 12.1. Some affiliated universities still enforce a separate minimum external score in their local ordinances (for example, 30% or 40% in the theory paper), so check your university exam notice before skipping a unit.
+                <p className="font-sans text-[13.5px] text-[#475569] leading-relaxed mt-3">
+                    <strong>One quick tip:</strong> PCI&apos;s own rule checks only the 50% combined total. It does not mention a separate minimum score for the final exam paper. Still, a few state universities add their own extra rule (like getting at least 30% or 40% in the final exam alone). Always read your university&apos;s exam notice once before exams so there are no surprises.
                 </p>
             </section>
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
-                    Backlog, promotion, and re-exam rules students often miss
+                    Where do your college (internal) marks come from in 2026?
                 </h2>
-                <ul className="space-y-3 font-sans text-[14.5px] text-[#334155] leading-relaxed list-disc pl-5">
-                    <li>
-                        <strong>Semester VIII backlog gate (Section 16):</strong> You can move into the next semester even with failed subjects, but you cannot sit for the Semester VIII end-semester exam until you have cleared every course from Semester I through Semester VII (Semester III to VII for D.Pharm lateral entry).
-                    </li>
-                    <li>
-                        <strong>One-time sessional improvement (Section 14):</strong> If a sessional goes badly, you get one chance to retake it within the same semester. Continuous assessment marks (attendance, quizzes, assignments) stay locked.
-                    </li>
-                    <li>
-                        <strong>Internal marks carry forward (Section 13):</strong> When you fail a course, you only rewrite the end-semester external exam. Your internal score stays intact.
-                    </li>
-                    <li>
-                        <strong>Supplementary timeline (Section 15):</strong> Universities are expected to finish supplementary exams within 2 months of declaring regular results. Odd semester exams fall tentatively in November/December and even semesters in May/June.
-                    </li>
-                    <li>
-                        <strong>Grace marks (Section 12.2):</strong> Grace marks and moderation follow individual university norms, aimed at helping students progress rather than repeat a year.
-                    </li>
-                    <li>
-                        <strong>Maximum 8 years to finish (Sections 26–27):</strong> You must complete the degree within twice its prescribed length (8 years for regular, 6 years for lateral entry). If you take a break in studies longer than 2 years, condonation for re-admission is not granted.
-                    </li>
-                    <li>
-                        <strong>No ranks with a backlog (Section 24):</strong> Even one failed paper during the degree disqualifies you from university ranks and medals, and you must also complete B.Pharm in the minimum 4 years to qualify.
-                    </li>
-                </ul>
-            </section>
-
-            <section className="mb-10">
-                <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
-                    How do PCI letter grades, SGPA, CGPA, and degree class work?
-                </h2>
-                <p className="answer-block font-sans text-[14.5px] text-[#334155] leading-relaxed bg-[#F8FAFF] border-l-4 border-[#2563EB] p-4 rounded-r-xl mb-4">
-                    PCI uses a 10-point grading scale where 90–100% earns an O (10 points) and 50–59.99% earns a D (6 points). Both F and AB count as 0 in SGPA calculations. Under Section 19 of the 2026 rules, CGPA converts to percentage with a flat multiplier of 10.0, so a 7.50 CGPA equals 75.0%.
+                <p className="answer-block font-sans text-[14.5px] text-[#334155] leading-relaxed bg-[#F8FAFF] border-l-4 border-[#4C6EF5] p-4 rounded-r-xl mb-4">
+                    In the 2026 NEP 2020 syllabus, college marks are 40% of your final result. Half of those marks come from two sessional tests, and the other half come from attendance, talking/participating in class, and three small class activities (or lab files and viva for practicals).
                 </p>
-                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-4">
-                    <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
+                <p className="font-sans text-[14.5px] text-[#475569] leading-relaxed mb-4">
+                    In simple words: if you attend class, submit assignments on time, and study well for the two sessional exams, you can lock in most of your 40% marks before the final exam even starts.
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-5">
+                    <table className="w-full min-w-[540px] text-left border-collapse text-[13px] sm:text-[14px]">
                         <thead>
                             <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Percentage of Marks</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Letter Grade</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Grade Point</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Performance</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Subject</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Attendance + Class Talk</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">3 Class Activities*</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">2 Sessional Tests</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
+                            {INTERNAL_BREAKDOWN.map((row) => (
+                                <tr key={row.course}>
+                                    <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.course}</td>
+                                    <td className="p-3.5 font-mono">{row.attendance}</td>
+                                    <td className="p-3.5 font-mono">{row.activities}</td>
+                                    <td className="p-3.5 font-mono">{row.sessional}</td>
+                                    <td className="p-3.5 font-mono font-bold text-[#1A2B6B] whitespace-nowrap">{row.total}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p className="font-sans text-[13.5px] text-[#475569] leading-relaxed mb-5">
+                    *Teachers take the average of any <strong>three</strong> of these: quiz, assignment, open-book test, field work, group discussion, or seminar. For labs, those marks come from your practical record file and regular viva.
+                </p>
+
+                <h3 className="font-display text-[17px] font-bold text-[#1A2B6B] mb-2">
+                    How many marks do you get for attendance?
+                </h3>
+                <p className="font-sans text-[14px] text-[#475569] leading-relaxed mb-3">
+                    You need at least <strong>75% attendance in every subject</strong>, counted separately for theory and practical. If you fall below 75% in even one lab or theory subject, you get 0 attendance marks and are not allowed to sit for that exam.
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
+                    <table className="w-full min-w-[480px] text-left border-collapse text-[13px] sm:text-[14px]">
+                        <thead>
+                            <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Your Attendance</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">4-Credit Theory</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">3-Credit Theory</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">1/2-Credit Theory</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Practical</th>
+                            </tr>
+                        </thead>
+                        <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
+                            {ATTENDANCE_SLABS.map((row) => (
+                                <tr key={row.slab}>
+                                    <td className="p-3.5 font-semibold text-[#1A2B6B] whitespace-nowrap">{row.slab}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c4}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c3}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c21}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.prac}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p className="font-sans text-[12px] text-[#64748B] mt-2">
+                    Official source: Section 6, Table XI, and Table XII of the PCI 2026 PDF.
+                </p>
+            </section>
+
+            <section className="mb-10">
+                <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
+                    What does the question paper look like in the 2026 syllabus?
+                </h2>
+                <p className="font-sans text-[14.5px] text-[#475569] leading-relaxed mb-4">
+                    In the new syllabus, papers are shorter than before. Every theory paper has three easy-to-follow parts: MCQs (all compulsory), short answers (with choices), and long answers (with choices).
+                </p>
+
+                <h3 className="font-display text-[17px] font-bold text-[#1A2B6B] mb-2">
+                    Final (End-Semester) Theory Paper
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-5">
+                    <table className="w-full min-w-[540px] text-left border-collapse text-[13px] sm:text-[14px]">
+                        <thead>
+                            <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Paper Part</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">4-Credit</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">3-Credit</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">1 or 2-Credit</th>
+                            </tr>
+                        </thead>
+                        <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
+                            {END_SEM_PATTERN.map((row) => (
+                                <tr key={row.section}>
+                                    <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.section}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c4}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c3}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c21}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 className="font-display text-[17px] font-bold text-[#1A2B6B] mb-2">
+                    College Sessional Theory Paper (always 1 hour)
+                </h3>
+                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-4">
+                    <table className="w-full min-w-[540px] text-left border-collapse text-[13px] sm:text-[14px]">
+                        <thead>
+                            <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Paper Part</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">4-Credit</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">3-Credit</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">1 or 2-Credit</th>
+                            </tr>
+                        </thead>
+                        <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
+                            {SESSIONAL_PATTERN.map((row) => (
+                                <tr key={row.section}>
+                                    <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.section}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c4}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c3}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.c21}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 font-sans text-[13.5px] text-[#334155] leading-relaxed">
+                    <p className="font-bold text-[#1A2B6B] mb-1.5">Practical (lab) exam marks split:</p>
+                    <ul className="space-y-1 list-disc pl-5">
+                        <li>
+                            <strong>Sessional lab (10 marks):</strong> Synopsis 2 + Major experiment 4 + Minor experiment 2 + Viva 2.
+                        </li>
+                        <li>
+                            <strong>Final university lab (30 marks):</strong> Synopsis 7.5 + Major experiment 10 + Minor experiment 5 + Viva 7.5.
+                        </li>
+                        <li>
+                            <strong>Lab exam time:</strong> 4 hours if the lab runs 4 hours/week in your timetable; 3 hours if it runs less than 4 hours/week.
+                        </li>
+                    </ul>
+                </div>
+                <p className="font-sans text-[12px] text-[#64748B] mt-2">
+                    Official source: Tables XIII, XIV, XV, and XVI of the PCI 2026 PDF.
+                </p>
+            </section>
+
+            <section className="mb-10">
+                <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
+                    Backlog, promotion, and re-exam rules (in plain words)
+                </h2>
+                <p className="font-sans text-[14.5px] text-[#475569] leading-relaxed mb-4">
+                    These are the seven rules that affect you the most if you miss a test or fail a paper:
+                </p>
+                <div className="space-y-3">
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15.5px] font-bold text-[#1A2B6B] mb-1">
+                            1. You can go to the next semester with a backlog — except Semester VIII
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
+                            If you fail a subject in Semester I, II, III, IV, V, or VI, you still move forward to the next semester. But before you can write the <strong>Semester VIII final exam</strong>, every single subject from Semester I to VII must be passed (Semester III to VII for D.Pharm lateral entry students).
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15.5px] font-bold text-[#1A2B6B] mb-1">
+                            2. Your college marks stay safe if you fail
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
+                            You never have to redo assignments or sessionals for a failed subject. Your internal marks carry forward, and you only rewrite the final university exam.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15.5px] font-bold text-[#1A2B6B] mb-1">
+                            3. One chance to improve a bad sessional test
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
+                            If one sessional exam goes badly, PCI allows <strong>one retake in that same semester</strong>. Remember, this only changes your sessional test mark—not your attendance or assignment marks.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15.5px] font-bold text-[#1A2B6B] mb-1">
+                            4. Supplementary (back) exams within 2 months
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
+                            Universities are supposed to finish supplementary exams within 2 months of regular results. Normally, odd semesters (I, III, V, VII) have exams in November/December and even semesters (II, IV, VI, VIII) in May/June.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15.5px] font-bold text-[#1A2B6B] mb-1">
+                            5. Grace marks depend on your university
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
+                            PCI allows grace marks so students who are short by just 1–5 marks do not lose a whole year. The exact number of grace marks is decided by your own university&apos;s rulebook.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15.5px] font-bold text-[#1A2B6B] mb-1">
+                            6. Maximum time to finish is 8 years
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
+                            You get double the course length to finish B.Pharm—so <strong>8 years</strong> for regular students and <strong>6 years</strong> for D.Pharm lateral entry. If you take a study gap longer than 2 years, you cannot rejoin.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15.5px] font-bold text-[#1A2B6B] mb-1">
+                            7. One backlog means no university rank or medal
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
+                            Even if you clear a backlog later, failing any subject once makes you ineligible for university ranks and gold medals. You also have to finish the degree in the normal 4 years to get a rank.
+                        </p>
+                    </div>
+                </div>
+                <p className="font-sans text-[12px] text-[#64748B] mt-2.5">
+                    Official source: Sections 12.2, 13, 14, 15, 16, 24, 26, and 27 of the PCI 2026 PDF.
+                </p>
+            </section>
+
+            <section className="mb-10">
+                <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
+                    How do grades, SGPA, CGPA, and percentage work?
+                </h2>
+                <p className="answer-block font-sans text-[14.5px] text-[#334155] leading-relaxed bg-[#F8FAFF] border-l-4 border-[#2563EB] p-4 rounded-r-xl mb-4">
+                    PCI uses a simple 10-point grading scale. Score 90% or more and you get grade O (10 points); score 50–59.99% and you get grade D (6 points). To turn your CGPA into a percentage, just multiply by 10 (for example, 7.50 CGPA = 75%).
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-4">
+                    <table className="w-full min-w-[460px] text-left border-collapse text-[13px] sm:text-[14px]">
+                        <thead>
+                            <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Your % Marks</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Grade</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Points</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Meaning</th>
                             </tr>
                         </thead>
                         <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
                             {GRADES.map((row) => (
                                 <tr key={row.letter}>
-                                    <td className="p-3.5 font-mono">{row.range}</td>
-                                    <td className="p-3.5 font-bold text-[#1A2B6B]">{row.letter}</td>
-                                    <td className="p-3.5 font-mono">{row.gp}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.range}</td>
+                                    <td className="p-3.5 font-bold text-[#1A2B6B] whitespace-nowrap">{row.letter}</td>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.gp}</td>
                                     <td className="p-3.5">{row.label}</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
-                    <strong>Declaration of Class (Section 20):</strong> First Class with Distinction requires a CGPA of <strong>7.50 and above</strong>, First Class is <strong>6.00 to 7.49</strong>, and Second Class is <strong>5.00 to 5.99</strong>. Examining authorities must record both raw marks and SGPA/CGPA on your marksheet and upload credits to the Academic Bank of Credits (ABC) and National Academic Depository (NAD).
+                <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 font-sans text-[14px] text-[#334155] leading-relaxed space-y-2">
+                    <p>
+                        <strong>Final degree class:</strong>{" "}
+                        Distinction if CGPA is <strong>7.50 or higher</strong> · First Class for <strong>6.00 to 7.49</strong> · Second Class for <strong>5.00 to 5.99</strong>.
+                    </p>
+                    <p>
+                        <strong>What SGPA and CGPA mean:</strong> SGPA is your average for one semester (including F and AB as 0). CGPA is your overall average across all 8 semesters, written to two decimal places. Your marksheet must show both marks and CGPA, and your credits are uploaded to <strong>ABC (Academic Bank of Credits)</strong> and <strong>NAD</strong>.
+                    </p>
+                </div>
+                <p className="font-sans text-[12px] text-[#64748B] mt-2">
+                    Official source: Sections 17, 18, 19, and 20, and Table XVII of the PCI 2026 PDF.
                 </p>
             </section>
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-3">
-                    New 2026 NEP 2020 semester-wise credits (193 total)
+                    New 2026 NEP 2020 syllabus: 193 credits at a glance
                 </h2>
-                <p className="font-sans text-[14.5px] text-[#475569] leading-relaxed mb-4">
-                    Each semester runs at least 90 working days with a minimum 7-day break between semesters (Section 5). Credits use a simple rule: 1 lecture hour per week equals 1 credit, 2 practical hours per week equal 1 credit (fractions of 0.5 or less round down), and 30 hours of internship or research project equal 1 credit.
+                <p className="font-sans text-[14.5px] text-[#475569] leading-relaxed mb-3">
+                    Every semester has at least <strong>90 teaching days</strong> with a break of at least <strong>7 days</strong> between semesters. Credits just measure how many hours you study a subject each week:
                 </p>
-                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
-                    <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
+                <ul className="space-y-1.5 font-sans text-[14px] text-[#334155] list-disc pl-5 mb-4">
+                    <li><strong>1 hour of theory class/week</strong> = 1 credit</li>
+                    <li><strong>2 hours of lab practical/week</strong> = 1 credit (a 0.5 fraction rounds down)</li>
+                    <li><strong>30 hours of internship or research project</strong> = 1 credit</li>
+                </ul>
+                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-4">
+                    <table className="w-full min-w-[460px] text-left border-collapse text-[13px] sm:text-[14px]">
                         <thead>
                             <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Semester</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Credits</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Key Additions in 2026 NEP Syllabus</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Semester</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Credits</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">What Is New Here</th>
                             </tr>
                         </thead>
                         <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
                             {SEMESTER_CREDITS.map((row) => (
                                 <tr key={row.sem}>
-                                    <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.sem}</td>
-                                    <td className="p-3.5 font-mono font-bold">{row.credits}</td>
+                                    <td className="p-3.5 font-semibold text-[#1A2B6B] whitespace-nowrap">{row.sem}</td>
+                                    <td className="p-3.5 font-mono font-bold whitespace-nowrap">{row.credits}</td>
                                     <td className="p-3.5">{row.note}</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                <p className="font-sans text-[13px] text-[#475569] leading-relaxed mt-3">
-                    Two practical requirements sit outside classroom exams: at least <strong>240 hours of mandatory internship</strong> spread across two semesters (Section 22; evaluated as 75 marks for report and certificate plus 25 for presentation), and at least <strong>one industrial or field visit every year</strong> to a non-repeated API, formulation, testing lab, or NABH-accredited hospital facility (Section 23.1).
+
+                <h3 className="font-display text-[17px] font-bold text-[#1A2B6B] mb-2">
+                    Extra compulsory things besides written exams
+                </h3>
+                <ul className="space-y-2.5 font-sans text-[14px] text-[#334155] leading-relaxed list-disc pl-5">
+                    <li>
+                        <strong>Mandatory internship (240 hours total):</strong> Split across two semesters in a pharma company, hospital, community pharmacy, cosmetics, food, or medical devices unit. Each internship is 100 marks (75 for report and certificate, 25 for presentation).
+                    </li>
+                    <li>
+                        <strong>Final-year research project (Sem VII &amp; VIII):</strong> Done in groups of up to 3 students with a bound report of at least 25 pages (3 copies). Out of 150 marks, 60 are for the report (same for the whole group) and 90 are for your own presentation, speaking, and Q&amp;A.
+                    </li>
+                    <li>
+                        <strong>One industrial or field visit every year:</strong> Your college must take you to a new API plant, formulation unit, testing lab, or NABH hospital each year without repeating the same place.
+                    </li>
+                    <li>
+                        <strong>D.Pharm lateral entry bridge subjects:</strong> Students joining directly in Semester III get 41 credits from D.Pharm plus 6 credits from four extra courses: Healthcare Psychology &amp; Communication Skills (theory + practical), Basics of Python Programming (in Sem III), and Applied Biostatistics &amp; Data Analytics (in Sem IV).
+                    </li>
+                </ul>
+                <p className="font-sans text-[12px] text-[#64748B] mt-2">
+                    Official source: Sections 5, 7, 21, 22, and 23, and Table IX of the PCI 2026 PDF.
                 </p>
             </section>
 
             <section className="mb-10 rounded-[16px] border border-[#DBEAFE] bg-[#F8FAFF] p-5 sm:p-6">
                 <h2 className="font-display text-[19px] font-bold text-[#1A2B6B] mb-2">
-                    Preparing for your next sessional or university exam?
+                    Want free unit-wise notes for your exams?
                 </h2>
                 <p className="font-sans text-[14px] text-[#475569] leading-relaxed">
-                    Grab unit-wise notes from the{" "}
+                    Download notes from the{" "}
                     <Link href="/notes/" className="font-semibold text-[#2563EB] hover:underline">
                         Free B.Pharm Notes PDF Hub
                     </Link>
@@ -564,7 +783,7 @@ export default function PciPassingMarksPage() {
                     <Link href="/syllabus/" className="font-semibold text-[#2563EB] hover:underline">
                         Complete PCI NEP 2020 Syllabus
                     </Link>
-                    , or start with our{" "}
+                    , or read our{" "}
                     <Link href="/blog/bpharm-1st-semester-nep-2020-notes-study-plan/" className="font-semibold text-[#2563EB] hover:underline">
                         Semester 1 Study Plan &amp; Notes Guide
                     </Link>
@@ -574,7 +793,7 @@ export default function PciPassingMarksPage() {
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[25px] font-black text-[#1A2B6B] mb-4">
-                    Frequently asked questions
+                    Common questions students ask
                 </h2>
                 <div className="space-y-3">
                     {FAQS.map((f) => (
@@ -588,7 +807,7 @@ export default function PciPassingMarksPage() {
 
             <section className="mb-10 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-2">
                 <h3 className="font-display text-[15px] font-bold text-[#1A2B6B] flex items-center gap-2">
-                    <BookOpen size={16} /> Official References
+                    <BookOpen size={16} /> Official PCI Sources
                 </h3>
                 <p className="text-[12.5px] font-sans text-[#475569] flex items-start gap-2">
                     <FileText size={14} className="mt-0.5 shrink-0 text-[#2563EB]" />
@@ -605,7 +824,7 @@ export default function PciPassingMarksPage() {
                     </span>
                 </p>
                 <p className="text-[12.5px] font-sans text-[#475569]">
-                    <cite className="not-italic font-semibold">Pharmacy Council of India Portal:</cite>{" "}
+                    <cite className="not-italic font-semibold">Pharmacy Council of India Website:</cite>{" "}
                     <a
                         href="https://www.pci.nic.in/"
                         target="_blank"
