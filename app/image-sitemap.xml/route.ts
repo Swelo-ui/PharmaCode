@@ -1,6 +1,6 @@
 import { SITE } from "@/lib/site";
 import { SEMESTERS } from "@/lib/syllabus";
-import { SEM1_PREVIEWS } from "@/lib/sem1-previews";
+import { getSubjectPreview } from "@/lib/sem2-previews";
 
 function escapeXml(value: string): string {
     return value
@@ -12,19 +12,21 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-    const sem1 = SEMESTERS.find((s) => s.num === 1);
     const baseUrl = SITE.url;
 
-    const urlEntries = (sem1?.subjects ?? [])
-        .filter((sub) => Boolean(SEM1_PREVIEWS[sub.code]))
-        .map((sub) => {
-            const preview = SEM1_PREVIEWS[sub.code];
-            const pageUrl = `${baseUrl}/syllabus/semester-1/${sub.slug}/`;
+    const urlEntries = SEMESTERS.filter((s) => s.num === 1 || s.num === 2)
+        .flatMap((sem) =>
+            sem.subjects
+                .map((sub) => ({ sem, sub, preview: getSubjectPreview(sem.num, sub.code) }))
+                .filter((entry): entry is { sem: typeof sem; sub: typeof sem.subjects[number]; preview: NonNullable<ReturnType<typeof getSubjectPreview>> } => Boolean(entry.preview))
+        )
+        .map(({ sem, sub, preview }) => {
+            const pageUrl = `${baseUrl}/syllabus/semester-${sem.num}/${sub.slug}/`;
             const imagesXml = preview.pages
                 .map((p) => {
                     const imgLoc = `${baseUrl}${p.imageUrl}`;
                     const imgTitle = `${sub.code} ${sub.name} — ${p.topic}`;
-                    const imgCaption = `B.Pharm Semester 1 ${sub.code} (${sub.name}) Unit I sample notes preview: ${p.topic}`;
+                    const imgCaption = `B.Pharm Semester ${sem.num} ${sub.code} (${sub.name}) Unit I sample notes preview: ${p.topic}`;
                     return [
                         "    <image:image>",
                         `      <image:loc>${escapeXml(imgLoc)}</image:loc>`,

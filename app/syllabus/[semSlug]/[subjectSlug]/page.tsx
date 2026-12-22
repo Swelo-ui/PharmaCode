@@ -11,7 +11,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { NotesPreviewSection } from "@/components/NotesPreviewSection";
-import { SEM1_PREVIEWS } from "@/lib/sem1-previews";
+import { getSubjectPreview } from "@/lib/sem2-previews";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import {
@@ -86,7 +86,7 @@ export async function generateMetadata({
         semSuffix,
         subject.credits
     );
-    const sem1Preview = sem.num === 1 ? SEM1_PREVIEWS[subject.code] : undefined;
+    const subjectPreview = getSubjectPreview(sem.num, subject.code);
     const socialMeta = buildSocialMetadata({
         title: `${seoTitle} | PharmaCode`,
         description: seoDesc,
@@ -107,25 +107,26 @@ export async function generateMetadata({
             `${subject.code} unit wise notes`,
             `B.Pharm semester ${sem.num} ${subject.name.split(" ")[0].toLowerCase()} syllabus`,
             `PCI NEP 2020 ${subject.name}`,
-            ...(sem1Preview
+            ...(subjectPreview
                 ? [
                       `${subject.code} handwritten notes`,
                       `${subject.code} diagrams`,
                       `${subject.code} unit 1 notes preview`,
+                      `B.Pharm sem ${sem.num} ${subject.code} diagrams`,
                   ]
                 : []),
         ],
         alternates: { canonical },
         ...socialMeta,
-        ...(sem1Preview
+        ...(subjectPreview
             ? {
                   openGraph: {
                       ...socialMeta.openGraph,
                       images: [
-                          ...sem1Preview.pages.map((p) => ({
+                          ...subjectPreview.pages.map((p) => ({
                               url: absUrl(p.imageUrl),
                               width: 1200,
-                              height: 1697,
+                              height: 1699,
                               alt: `${subject.code} ${subject.name} — ${p.topic}`,
                           })),
                       ],
@@ -241,7 +242,7 @@ function UnitCard({
                     }}
                 >
                     <Smartphone size={14} />
-                    {semNum === 1
+                    {semNum === 1 || semNum === 2
                         ? `Get ${subjectCode} Unit ${index + 1} Free PDF on Play Store App`
                         : `Get ${subjectCode} Unit ${index + 1} Notes on Play Store App`}
                 </a>
@@ -263,7 +264,7 @@ export default function SubjectPage({
 
     const tm = TYPE_META[subject.type] ?? TYPE_META.T;
     const canonical = absUrl(`/syllabus/semester-${sem.num}/${subject.slug}/`);
-    const sem1Preview = sem.num === 1 ? SEM1_PREVIEWS[subject.code] : undefined;
+    const subjectPreview = getSubjectPreview(sem.num, subject.code);
 
     /* Total lecture hours from units */
     const totalHours = subject.units
@@ -341,24 +342,24 @@ export default function SubjectPage({
     const subjectFaqs = faqSchema(faqItems);
 
     /* ImageObject JSON-LD for Google Images, AEO & GEO */
-    const previewImagesLd = sem1Preview
+    const previewImagesLd = subjectPreview
         ? {
               "@context": "https://schema.org",
               "@type": "ItemList",
               name: `${subject.code} ${subject.name} Sample Notes Preview Pages`,
-              itemListElement: sem1Preview.pages.map((p, idx) => ({
+              itemListElement: subjectPreview.pages.map((p, idx) => ({
                   "@type": "ListItem",
                   position: idx + 1,
                   item: {
                       "@type": "ImageObject",
                       contentUrl: absUrl(p.imageUrl),
                       url: `${canonical}#notes-preview`,
-                      name: `${subject.code} ${sem1Preview.unitLabel}: ${p.topic}`,
-                      caption: `${subject.code} ${subject.name} (${sem1Preview.unitLabel}) sample notes: ${p.topic}`,
-                      description: `B.Pharm Semester 1 ${subject.code} (${subject.name}) Unit I sample notes showing ${p.topic}.`,
+                      name: `${subject.code} ${subjectPreview.unitLabel}: ${p.topic}`,
+                      caption: `${subject.code} ${subject.name} (${subjectPreview.unitLabel}) sample notes: ${p.topic}`,
+                      description: `B.Pharm Semester ${sem.num} ${subject.code} (${subject.name}) Unit I sample notes showing ${p.topic}.`,
                       encodingFormat: "image/webp",
                       width: 1200,
-                      height: 1697,
+                      height: 1699,
                       representativeOfPage: idx === 0,
                       acquireLicensePage: SITE.playStoreUrl,
                       creator: {
@@ -451,17 +452,17 @@ export default function SubjectPage({
                         style={{ background: sem.color }}
                     >
                         <Smartphone size={16} />
-                        {sem.num === 1
+                        {sem.num === 1 || sem.num === 2
                             ? `Get ${subject.code} Free PDFs on Play Store App`
                             : `Download ${subject.code} Notes on Play Store App`}
                     </a>
                     <a
-                        href={sem1Preview ? "#notes-preview" : "#units"}
+                        href={subjectPreview ? "#notes-preview" : "#units"}
                         className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-sans bg-white transition-all duration-150 hover:shadow-sm"
                         style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
                     >
                         <BookOpen size={15} />
-                        {sem1Preview ? "Preview Notes" : "View Units"}
+                        {subjectPreview ? "Preview Notes" : "View Units"}
                     </a>
                     <Link
                         href={`/syllabus/semester-${sem.num}/`}
@@ -504,13 +505,14 @@ export default function SubjectPage({
                     </div>
                 )}
 
-                {/* ── Sample Notes Preview (Sem 1 Theory Subjects) ── */}
-                {sem1Preview && (
+                {/* ── Sample Notes Preview (Sem 1 & Sem 2 Theory Subjects) ── */}
+                {subjectPreview && (
                     <NotesPreviewSection
-                        preview={sem1Preview}
+                        preview={subjectPreview}
                         subjectName={subject.name}
                         semColor={sem.color}
                         semBg={sem.bg}
+                        semNum={sem.num}
                     />
                 )}
 

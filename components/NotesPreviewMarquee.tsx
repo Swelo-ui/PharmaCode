@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ShieldCheck } from "lucide-react";
 import { SEM1_PREVIEWS } from "@/lib/sem1-previews";
+import { SEM2_PREVIEWS } from "@/lib/sem2-previews";
 
 interface BeltSlide {
     id: string;
+    semNum: 1 | 2;
     code: string;
     subjectName: string;
     slug: string;
@@ -15,60 +17,107 @@ interface BeltSlide {
     pdfPageNumber: number;
 }
 
-const SUBJECT_META: Record<string, { name: string; slug: string; pickIndices: [number, number] }> = {
+const SEM1_META: Record<string, { name: string; slug: string; pickIndex: number }> = {
     BP101T: {
         name: "Python Programming",
         slug: "bp101t-basics-of-python-programming-for-pharmaceutical-sciences",
-        pickIndices: [1, 3],
+        pickIndex: 3,
     },
     BP102T: {
         name: "General Pharmacy",
         slug: "bp102t-general-pharmacy",
-        pickIndices: [2, 3],
+        pickIndex: 2,
     },
     BP103T: {
         name: "Healthcare Psychology",
         slug: "bp103t-healthcare-psychology-and-communication-skills",
-        pickIndices: [1, 3],
+        pickIndex: 1,
     },
     BP104T: {
         name: "Human Anatomy & Physiology I",
         slug: "bp104t-human-anatomy-physiology-and-pathophysiology-i",
-        pickIndices: [1, 2],
+        pickIndex: 1,
     },
     BP105T: {
         name: "Pharmacognosy",
         slug: "bp105t-introduction-to-pharmacognosy",
-        pickIndices: [1, 4],
+        pickIndex: 1,
     },
     BP106T: {
         name: "Inorganic & Analytical Chem",
         slug: "bp106t-pharmaceutical-inorganic-and-analytical-chemistry",
-        pickIndices: [2, 3],
+        pickIndex: 2,
     },
 };
 
-const BELT_SLIDES: BeltSlide[] = Object.entries(SUBJECT_META).flatMap(([code, meta]) => {
-    const preview = SEM1_PREVIEWS[code];
-    if (!preview) return [];
-    return meta.pickIndices
-        .map((idx) => preview.pages[idx])
-        .filter(Boolean)
-        .map((page) => ({
-            id: `${code}-${page.pageNumber}`,
-            code,
-            subjectName: meta.name,
-            slug: meta.slug,
-            topic: page.topic,
-            imageUrl: page.imageUrl,
-            pdfPageNumber: page.pdfPageNumber,
-        }));
+const SEM2_META: Record<string, { name: string; slug: string; pickIndex: number }> = {
+    BP201T: {
+        name: "Applied Biostatistics",
+        slug: "bp201t-applied-biostatistics-and-data-analytics-for-pharmaceutical-sciences",
+        pickIndex: 2,
+    },
+    BP202T: {
+        name: "Biochemistry",
+        slug: "bp202t-biochemistry",
+        pickIndex: 3,
+    },
+    BP203T: {
+        name: "Human Anatomy & Physiology II",
+        slug: "bp203t-human-anatomy-physiology-and-pathophysiology-ii",
+        pickIndex: 1,
+    },
+    BP204T: {
+        name: "Pharmaceutical Organic Chem",
+        slug: "bp204t-pharmaceutical-organic-chemistry",
+        pickIndex: 4,
+    },
+    BP205T: {
+        name: "Pharmacognosy & Phytochem",
+        slug: "bp205t-pharmacognosy-and-phytochemistry",
+        pickIndex: 0,
+    },
+    BP206T: {
+        name: "Physical Pharmaceutics",
+        slug: "bp206t-physical-pharmaceutics",
+        pickIndex: 0,
+    },
+};
+
+function buildSlide(
+    semNum: 1 | 2,
+    code: string,
+    meta: { name: string; slug: string; pickIndex: number }
+): BeltSlide | null {
+    const source = semNum === 1 ? SEM1_PREVIEWS : SEM2_PREVIEWS;
+    const preview = source[code];
+    const page = preview?.pages[meta.pickIndex];
+    if (!preview || !page) return null;
+    return {
+        id: `${code}-${page.pageNumber}`,
+        semNum,
+        code,
+        subjectName: meta.name,
+        slug: meta.slug,
+        topic: page.topic,
+        imageUrl: page.imageUrl,
+        pdfPageNumber: page.pdfPageNumber,
+    };
+}
+
+// Alternate Sem 2 and Sem 1 slides so students immediately discover both semesters
+const sem1Entries = Object.entries(SEM1_META);
+const sem2Entries = Object.entries(SEM2_META);
+const BELT_SLIDES: BeltSlide[] = sem1Entries.flatMap(([code1, meta1], i) => {
+    const s1 = buildSlide(1, code1, meta1);
+    const entry2 = sem2Entries[i];
+    const s2 = entry2 ? buildSlide(2, entry2[0], entry2[1]) : null;
+    return [s2, s1].filter((x): x is BeltSlide => x !== null);
 });
 
 function PreviewSlideCard({ slide, isDuplicate = false }: { slide: BeltSlide; isDuplicate?: boolean }) {
     return (
         <Link
-            href={`/syllabus/semester-1/${slide.slug}/#notes-preview`}
+            href={`/syllabus/semester-${slide.semNum}/${slide.slug}/#notes-preview`}
             tabIndex={isDuplicate ? -1 : undefined}
             onContextMenu={(e) => e.preventDefault()}
             onDragStart={(e) => e.preventDefault()}
@@ -89,7 +138,11 @@ function PreviewSlideCard({ slide, isDuplicate = false }: { slide: BeltSlide; is
                     className="w-full h-full object-cover object-top pointer-events-none select-none transition-transform duration-300 group-hover/card:scale-[1.03]"
                 />
                 <div aria-hidden="true" className="absolute inset-0 z-10 bg-transparent" />
-                <span className="absolute top-2 left-2 z-20 rounded-[6px] bg-[#1A2B6B]/90 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                <span
+                    className={`absolute top-2 left-2 z-20 rounded-[6px] px-2 py-0.5 font-mono text-[10px] font-bold text-white ${
+                        slide.semNum === 2 ? "bg-[#059669]/95" : "bg-[#1A2B6B]/90"
+                    }`}
+                >
                     {slide.code} · p.{slide.pdfPageNumber}
                 </span>
             </div>
@@ -121,26 +174,35 @@ export function NotesPreviewMarquee() {
                 <div className="flex flex-col items-center">
                     <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold bg-[#EEF2FF] text-[#3B5BDB] border border-[#C7D2FE] mb-2.5 font-sans">
                         <BookOpen size={12} />
-                        Semester 1 Notes Preview
+                        Semester 1 &amp; 2 Notes Preview
                     </div>
                     <h2
                         id="sem1-notes-belt-heading"
                         className="font-display text-[26px] sm:text-[34px] font-black text-[#1A2B6B] leading-tight"
                     >
-                        Sample Pages From Sem 1 Notes
+                        Sample Pages From Sem 1 &amp; Sem 2 Notes
                     </h2>
-                    <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] mt-2 max-w-[600px] mx-auto text-center">
-                        Tap any page to preview diagrams and theory from BP101T to BP106T. Full 5-unit PDFs are free in the PharmaCode app.
+                    <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] mt-2 max-w-[620px] mx-auto text-center">
+                        Tap any page to preview diagrams and theory from BP101T–BP106T and BP201T–BP206T. Full 5-unit PDFs are free in the PharmaCode app.
                     </p>
                 </div>
 
-                <Link
-                    href="/syllabus/semester-1/"
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[12px] bg-white border border-[#C7D2FE] px-5 py-2.5 text-[13px] font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] hover:border-[#4C6EF5] transition-colors shrink-0 font-sans mt-1"
-                >
-                    Browse Sem 1 Subjects
-                    <ArrowRight size={14} className="text-[#3B5BDB]" />
-                </Link>
+                <div className="flex flex-wrap items-center justify-center gap-2.5 mt-1">
+                    <Link
+                        href="/syllabus/semester-1/"
+                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[12px] bg-white border border-[#C7D2FE] px-5 py-2.5 text-[13px] font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] hover:border-[#4C6EF5] transition-colors shrink-0 font-sans"
+                    >
+                        Browse Sem 1
+                        <ArrowRight size={14} className="text-[#3B5BDB]" />
+                    </Link>
+                    <Link
+                        href="/syllabus/semester-2/"
+                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[12px] bg-[#10B981] hover:bg-[#059669] px-5 py-2.5 text-[13px] font-bold text-white transition-colors shrink-0 font-sans"
+                    >
+                        Browse Sem 2
+                        <ArrowRight size={14} />
+                    </Link>
+                </div>
             </div>
 
             {/* Smooth sliding belt (pauses on hover) */}
@@ -163,7 +225,7 @@ export function NotesPreviewMarquee() {
 
             <div className="mx-auto max-w-[1080px] px-4 sm:px-8 mt-5 flex items-center justify-center gap-2 text-[11.5px] sm:text-[12px] font-semibold text-[#64748B] font-sans">
                 <ShieldCheck size={14} className="text-[#10B981] shrink-0" />
-                <span>Diagram-rich Sem 1 sample notes · Hover to pause · Full offline PDFs on Google Play</span>
+                <span>Diagram-rich Sem 1 &amp; Sem 2 sample notes · Hover to pause · Full offline PDFs on Google Play</span>
             </div>
         </section>
     );

@@ -11,6 +11,7 @@ interface NotesPreviewSectionProps {
     subjectName: string;
     semColor: string;
     semBg: string;
+    semNum?: number;
 }
 
 export function NotesPreviewSection({
@@ -18,6 +19,7 @@ export function NotesPreviewSection({
     subjectName,
     semColor,
     semBg,
+    semNum = 1,
 }: NotesPreviewSectionProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const totalPreview = preview.pages.length;
@@ -106,7 +108,7 @@ export function NotesPreviewSection({
                         <Image
                             key={currentPage.imageUrl}
                             src={currentPage.imageUrl}
-                            alt={`${preview.subjectCode} ${subjectName} ${currentPage.topic} (B.Pharm Sem 1 Notes Preview Page ${currentPage.pdfPageNumber})`}
+                            alt={`${preview.subjectCode} ${subjectName} ${currentPage.topic} (B.Pharm Sem ${semNum} Notes Preview Page ${currentPage.pdfPageNumber})`}
                             title={`${preview.subjectCode}: ${currentPage.topic}`}
                             width={1200}
                             height={1697}

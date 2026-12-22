@@ -1,0 +1,276 @@
+import { SEM1_PREVIEWS, type Sem1SubjectPreview } from "./sem1-previews";
+
+export type SubjectPreview = Sem1SubjectPreview;
+
+export const SEM2_PREVIEWS: Record<string, Sem1SubjectPreview> = {
+    BP201T: {
+        subjectCode: "BP201T",
+        unitLabel: "Unit I",
+        unitTitle: "Descriptive Statistics",
+        totalUnitPages: 54,
+        totalSubjectPages: 249,
+        pages: [
+            {
+                pageNumber: 1,
+                pdfPageNumber: 8,
+                label: "Page 1",
+                topic: "Scales of Measurement Diagram (Nominal, Ordinal, Interval, Ratio)",
+                imageUrl: "/notes-preview/sem-2/bp201t/page-1.webp",
+            },
+            {
+                pageNumber: 2,
+                pdfPageNumber: 13,
+                label: "Page 2",
+                topic: "Four Sources of Data in Pharmacy Flowchart",
+                imageUrl: "/notes-preview/sem-2/bp201t/page-2.webp",
+            },
+            {
+                pageNumber: 3,
+                pdfPageNumber: 31,
+                label: "Page 3",
+                topic: "The 68-95-99.7 Empirical Rule Normal Distribution Curve",
+                imageUrl: "/notes-preview/sem-2/bp201t/page-3.webp",
+            },
+            {
+                pageNumber: 4,
+                pdfPageNumber: 35,
+                label: "Page 4",
+                topic: "Skewness and Symmetry in Single-Peaked Distributions",
+                imageUrl: "/notes-preview/sem-2/bp201t/page-4.webp",
+            },
+            {
+                pageNumber: 5,
+                pdfPageNumber: 38,
+                label: "Page 5",
+                topic: "Quartiles and Box Plot of Plasma Concentrations",
+                imageUrl: "/notes-preview/sem-2/bp201t/page-5.webp",
+            },
+        ],
+    },
+    BP202T: {
+        subjectCode: "BP202T",
+        unitLabel: "Unit I",
+        unitTitle: "Enzymology and Clinical Chemistry",
+        totalUnitPages: 58,
+        totalSubjectPages: 232,
+        pages: [
+            {
+                pageNumber: 1,
+                pdfPageNumber: 13,
+                label: "Page 1",
+                topic: "Holoenzyme Formation, Lock-and-Key and Induced-Fit Models",
+                imageUrl: "/notes-preview/sem-2/bp202t/page-1.webp",
+            },
+            {
+                pageNumber: 2,
+                pdfPageNumber: 18,
+                label: "Page 2",
+                topic: "Michaelis-Menten and Lineweaver-Burk Enzyme Kinetics Plots",
+                imageUrl: "/notes-preview/sem-2/bp202t/page-2.webp",
+            },
+            {
+                pageNumber: 3,
+                pdfPageNumber: 20,
+                label: "Page 3",
+                topic: "Competitive, Non-Competitive and Uncompetitive Inhibition Plots",
+                imageUrl: "/notes-preview/sem-2/bp202t/page-3.webp",
+            },
+            {
+                pageNumber: 4,
+                pdfPageNumber: 31,
+                label: "Page 4",
+                topic: "Five LDH Isoenzymes and Cardiac Biomarkers (CK-MB, AST, LDH-1)",
+                imageUrl: "/notes-preview/sem-2/bp202t/page-4.webp",
+            },
+            {
+                pageNumber: 5,
+                pdfPageNumber: 44,
+                label: "Page 5",
+                topic: "Bilirubin Metabolism Pathway and Routine LFT Panels",
+                imageUrl: "/notes-preview/sem-2/bp202t/page-5.webp",
+            },
+        ],
+    },
+    BP203T: {
+        subjectCode: "BP203T",
+        unitLabel: "Unit I",
+        unitTitle: "Nervous System",
+        totalUnitPages: 63,
+        totalSubjectPages: 292,
+        pages: [
+            {
+                pageNumber: 1,
+                pdfPageNumber: 8,
+                label: "Page 1",
+                topic: "Structure of a Myelinated Neuron and Impulse Direction",
+                imageUrl: "/notes-preview/sem-2/bp203t/page-1.webp",
+            },
+            {
+                pageNumber: 2,
+                pdfPageNumber: 16,
+                label: "Page 2",
+                topic: "Action Potential of a Neuron: Phases and Ionic Basis",
+                imageUrl: "/notes-preview/sem-2/bp203t/page-2.webp",
+            },
+            {
+                pageNumber: 3,
+                pdfPageNumber: 20,
+                label: "Page 3",
+                topic: "Chemical Synapse Structure and Neurotransmitter Release",
+                imageUrl: "/notes-preview/sem-2/bp203t/page-3.webp",
+            },
+            {
+                pageNumber: 4,
+                pdfPageNumber: 32,
+                label: "Page 4",
+                topic: "Midsagittal Section of Brain: Cerebrum, Brain Stem and Cerebellum",
+                imageUrl: "/notes-preview/sem-2/bp203t/page-4.webp",
+            },
+            {
+                pageNumber: 5,
+                pdfPageNumber: 36,
+                label: "Page 5",
+                topic: "Spinal Cord Cross Section and Reflex Arc Pathway",
+                imageUrl: "/notes-preview/sem-2/bp203t/page-5.webp",
+            },
+        ],
+    },
+    BP204T: {
+        subjectCode: "BP204T",
+        unitLabel: "Unit I",
+        unitTitle: "Alkanes and Cycloalkanes",
+        totalUnitPages: 25,
+        totalSubjectPages: 141,
+        pages: [
+            {
+                pageNumber: 1,
+                pdfPageNumber: 8,
+                label: "Page 1",
+                topic: "Kolbe Electrolysis Mechanism and Electrode Reactions",
+                imageUrl: "/notes-preview/sem-2/bp204t/page-1.webp",
+            },
+            {
+                pageNumber: 2,
+                pdfPageNumber: 12,
+                label: "Page 2",
+                topic: "Free Radical Substitution Mechanism: Initiation to Termination",
+                imageUrl: "/notes-preview/sem-2/bp204t/page-2.webp",
+            },
+            {
+                pageNumber: 3,
+                pdfPageNumber: 13,
+                label: "Page 3",
+                topic: "Reaction-Energy Profile Diagram and Transition States",
+                imageUrl: "/notes-preview/sem-2/bp204t/page-3.webp",
+            },
+            {
+                pageNumber: 4,
+                pdfPageNumber: 17,
+                label: "Page 4",
+                topic: "Baeyer Strain Theory and Angle Deviation in Cycloalkanes",
+                imageUrl: "/notes-preview/sem-2/bp204t/page-4.webp",
+            },
+            {
+                pageNumber: 5,
+                pdfPageNumber: 20,
+                label: "Page 5",
+                topic: "Chair and Boat Conformations of Cyclohexane (Axial & Equatorial)",
+                imageUrl: "/notes-preview/sem-2/bp204t/page-5.webp",
+            },
+        ],
+    },
+    BP205T: {
+        subjectCode: "BP205T",
+        unitLabel: "Unit I",
+        unitTitle: "Metabolic Pathways in Higher Plants and Biogenesis",
+        totalUnitPages: 49,
+        totalSubjectPages: 215,
+        pages: [
+            {
+                pageNumber: 1,
+                pdfPageNumber: 12,
+                label: "Page 1",
+                topic: "Shikimic Acid Pathway from PEP & E4P to Aromatic Amino Acids",
+                imageUrl: "/notes-preview/sem-2/bp205t/page-1.webp",
+            },
+            {
+                pageNumber: 2,
+                pdfPageNumber: 17,
+                label: "Page 2",
+                topic: "Acetate-Malonate Pathway to Fatty Acids and Polyketides",
+                imageUrl: "/notes-preview/sem-2/bp205t/page-2.webp",
+            },
+            {
+                pageNumber: 3,
+                pdfPageNumber: 18,
+                label: "Page 3",
+                topic: "Mevalonate Pathway: Acetyl-CoA to IPP/DMAPP and Terpene Classes",
+                imageUrl: "/notes-preview/sem-2/bp205t/page-3.webp",
+            },
+            {
+                pageNumber: 4,
+                pdfPageNumber: 23,
+                label: "Page 4",
+                topic: "Amino Acid Precursors, Alkaloid Classes and Representative Drugs",
+                imageUrl: "/notes-preview/sem-2/bp205t/page-4.webp",
+            },
+            {
+                pageNumber: 5,
+                pdfPageNumber: 40,
+                label: "Page 5",
+                topic: "CRISPR/Cas9 Components, NHEJ Knockout and HDR Knock-in",
+                imageUrl: "/notes-preview/sem-2/bp205t/page-5.webp",
+            },
+        ],
+    },
+    BP206T: {
+        subjectCode: "BP206T",
+        unitLabel: "Unit I",
+        unitTitle: "Solubility Distribution Phenomenon and Buffers",
+        totalUnitPages: 44,
+        totalSubjectPages: 226,
+        pages: [
+            {
+                pageNumber: 1,
+                pdfPageNumber: 15,
+                label: "Page 1",
+                topic: "CST Phase Diagrams: Phenol-Water, Triethylamine-Water & Nicotine-Water",
+                imageUrl: "/notes-preview/sem-2/bp206t/page-1.webp",
+            },
+            {
+                pageNumber: 2,
+                pdfPageNumber: 23,
+                label: "Page 2",
+                topic: "Measurement of Saturation Solubility (Shake-Flask Method Diagram)",
+                imageUrl: "/notes-preview/sem-2/bp206t/page-2.webp",
+            },
+            {
+                pageNumber: 3,
+                pdfPageNumber: 25,
+                label: "Page 3",
+                topic: "pH-Solubility Profile for Weak Bases and Weak Acids",
+                imageUrl: "/notes-preview/sem-2/bp206t/page-3.webp",
+            },
+            {
+                pageNumber: 4,
+                pdfPageNumber: 27,
+                label: "Page 4",
+                topic: "n-Octanol/Water Partition Coefficient and Separating Funnel Diagram",
+                imageUrl: "/notes-preview/sem-2/bp206t/page-4.webp",
+            },
+            {
+                pageNumber: 5,
+                pdfPageNumber: 36,
+                label: "Page 5",
+                topic: "Buffer Capacity vs pH Curve and Effective Buffer Range (pKa ± 1)",
+                imageUrl: "/notes-preview/sem-2/bp206t/page-5.webp",
+            },
+        ],
+    },
+};
+
+export function getSubjectPreview(semNum: number, subjectCode: string): SubjectPreview | undefined {
+    if (semNum === 1) return SEM1_PREVIEWS[subjectCode];
+    if (semNum === 2) return SEM2_PREVIEWS[subjectCode];
+    return undefined;
+}

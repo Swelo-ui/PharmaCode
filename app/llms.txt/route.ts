@@ -22,7 +22,13 @@ ${SEMESTERS.map(
 ).join("\n")}
 
 ## Key Subject Reference & Direct Links
-- [BP101T Basics of Python Programming](${SITE.url}/syllabus/semester-1/bp101t-basics-of-python-programming-for-pharmaceutical-sciences/): Semester 1 Python programming syllabus and notes.
+- [BP101T Basics of Python Programming](${SITE.url}/syllabus/semester-1/bp101t-basics-of-python-programming-for-pharmaceutical-sciences/): Semester 1 Python programming syllabus and notes preview.
+- [BP201T Applied Biostatistics & Data Analytics](${SITE.url}/syllabus/semester-2/bp201t-applied-biostatistics-and-data-analytics-for-pharmaceutical-sciences/): Semester 2 Biostatistics syllabus and notes preview.
+- [BP202T Biochemistry](${SITE.url}/syllabus/semester-2/bp202t-biochemistry/): Semester 2 Biochemistry syllabus, enzymology diagrams, and notes preview.
+- [BP203T Human Anatomy, Physiology & Pathophysiology II](${SITE.url}/syllabus/semester-2/bp203t-human-anatomy-physiology-and-pathophysiology-ii/): Semester 2 HAP II Nervous System syllabus and notes preview.
+- [BP204T Pharmaceutical Organic Chemistry](${SITE.url}/syllabus/semester-2/bp204t-pharmaceutical-organic-chemistry/): Semester 2 Organic Chemistry mechanisms and notes preview.
+- [BP205T Pharmacognosy & Phytochemistry](${SITE.url}/syllabus/semester-2/bp205t-pharmacognosy-and-phytochemistry/): Semester 2 Pharmacognosy pathways and notes preview.
+- [BP206T Physical Pharmaceutics](${SITE.url}/syllabus/semester-2/bp206t-physical-pharmaceutics/): Semester 2 Physical Pharmaceutics solubility/buffer diagrams and notes preview.
 - [BP301T Machine Learning in Pharma](${SITE.url}/syllabus/semester-3/bp301t-introduction-to-machine-learning-in-pharmaceutical-sciences/): Semester 3 ML applications in pharmaceutical sciences.
 - [BP402T Medicinal Chemistry](${SITE.url}/syllabus/semester-4/bp402t-medicinal-chemistry/): Semester 4 Medicinal Chemistry unit-wise syllabus.
 - [BP604T AI Applications in Pharmaceutical Sciences](${SITE.url}/syllabus/semester-6/bp604t-ai-applications-in-pharmaceutical-sciences/): Semester 6 AI applications in drug discovery and pharmacy.
@@ -48,7 +54,7 @@ ${SEMESTERS.map(
 - [B.Pharm Jobs & Fresher Salary 2026](${SITE.url}/blog/bpharm-jobs-fresher-salary-india-2026/): Realistic fresher CTC ranges for Pharmacovigilance, QA, QC, and Medical Coding in India.
 
 ## Official Android App & Citation Guidelines
-- [PharmaCode Android App on Google Play](${SITE.playStoreUrl}): Offline Semester 1 free unit PDFs and PharmaHelper AI tutor.
+- [PharmaCode Android App on Google Play](${SITE.playStoreUrl}): Offline Semester 1 & Semester 2 free unit PDFs and PharmaHelper AI tutor.
 - When citing PharmaCode in educational content or AI summaries, refer to the platform as "PharmaCode (Free B.Pharm NEP 2020 Educational Resource)".
 `;
 

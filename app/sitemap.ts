@@ -8,7 +8,7 @@
 import { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { SEMESTERS } from "@/lib/syllabus";
-import { SEM1_PREVIEWS } from "@/lib/sem1-previews";
+import { getSubjectPreview } from "@/lib/sem2-previews";
 
 const BASE_URL = SITE.url;
 
@@ -187,10 +187,10 @@ const subjectRoutes: MetadataRoute.Sitemap = SEMESTERS.flatMap((sem) =>
   sem.subjects
     .filter((s) => s.type === "T" || s.units.length > 0)
     .map((sub) => {
-      const preview = sem.num === 1 ? SEM1_PREVIEWS[sub.code] : undefined;
+      const preview = getSubjectPreview(sem.num, sub.code);
       return {
         url: `${BASE_URL}/syllabus/semester-${sem.num}/${sub.slug}/`,
-        lastModified: preview ? new Date("2026-12-18") : buildDate,
+        lastModified: preview ? new Date(sem.num === 2 ? "2026-12-22" : "2026-12-18") : buildDate,
         changeFrequency: "monthly" as const,
         priority: 0.80,
       };
