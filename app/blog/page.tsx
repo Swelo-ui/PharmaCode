@@ -43,8 +43,8 @@ const POSTS: {
     isNew?: boolean;
 }[] = [
     {
-        tag: "📝 PCI Exam Rules",
-        title: "PCI B.Pharm Passing Marks & Exam Rules (75 External + 25 Internal)",
+        tag: "📝 PCI 2026 NEP Rules",
+        title: "PCI B.Pharm Passing Marks & Exam Rules: 2026 NEP (40+60) vs Old (75+25)",
         date: "Dec 2026",
         color: "#2563EB",
         bg: "linear-gradient(135deg, #EFF6FF, #DBEAFE, #EEF2FF)",

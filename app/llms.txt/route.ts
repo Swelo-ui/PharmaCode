@@ -49,7 +49,7 @@ ${SEMESTERS.map(
 - [Free Clinical Research & ICH-GCP Courses](${SITE.url}/blog/free-clinical-research-courses-with-certificate/): Zero-cost NIDA CTN & Global Health Network ICH-GCP E6(R3) certificate courses.
 - [GPAT 2027 Syllabus, Weightage & Books](${SITE.url}/blog/gpat-2027-syllabus-subject-wise-weightage-books/): Official NBEMS 125-MCQ / 500-mark pattern, subject weightage, and standard reference books.
 - [BPharm 1st Semester NEP 2020 Guide](${SITE.url}/blog/bpharm-1st-semester-nep-2020-notes-study-plan/): 21-credit Semester 1 subject breakdown (BP101T–BP106T) and free PDF links.
-- [PCI B.Pharm Passing Marks Rules](${SITE.url}/blog/pci-bpharm-passing-marks-75-25-exam-rules/): 50% combined passing rule for 75+25 theory and 35+15 practicals, plus backlog carry-forward.
+- [PCI B.Pharm Passing Marks & Exam Rules (2026 NEP 40+60 vs 75+25)](${SITE.url}/blog/pci-bpharm-passing-marks-75-25-exam-rules/): Verified against the official PCI B.Pharm Syllabus 2026 (NEP 2020) PDF — credit-based 40:60 marks split, legacy 75+25 pattern, 50% pass rule, attendance slabs, question paper pattern, SGPA/CGPA (10×), and Semester VIII backlog gate.
 - [Pharmacist Registration After B.Pharm](${SITE.url}/blog/pharmacist-license-registration-india-state-pharmacy-council/): Step-by-step State Pharmacy Council registration, documents, fees, and DigiPharmed HPR.
 - [B.Pharm Jobs & Fresher Salary 2026](${SITE.url}/blog/bpharm-jobs-fresher-salary-india-2026/): Realistic fresher CTC ranges for Pharmacovigilance, QA, QC, and Medical Coding in India.
 

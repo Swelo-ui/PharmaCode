@@ -156,7 +156,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   },
   {
     url: `${BASE_URL}/blog/pci-bpharm-passing-marks-75-25-exam-rules/`,
-    lastModified: new Date("2026-12-17"),
+    lastModified: new Date("2026-12-22"),
     changeFrequency: "weekly",
     priority: 0.9,
   },
