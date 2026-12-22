@@ -245,7 +245,7 @@ export default function PciPassingMarksPage() {
     ];
 
     return (
-        <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left [&_p]:text-left [&_li]:text-left">
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
@@ -294,14 +294,14 @@ export default function PciPassingMarksPage() {
                     PCI proposed the NEP 2020 B.Pharm syllabus for rollout starting in the 2026–27 academic year, subject to official notification and university adoption. If you were admitted before 2026–27, your university almost certainly still evaluates you under the legacy 2014 scheme (75 external + 25 internal for theory; 35 external + 15 internal for practicals). If your college moved to the 2026 NEP 2020 syllabus, every course follows a 40% internal and 60% external split scaled by credits.
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
-                    <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
+                    <table className="w-full min-w-[520px] text-left border-collapse text-[13px] sm:text-[14px]">
                         <thead>
                             <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Course Type (2026 NEP)</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Max Marks</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Internal (40%)</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">External (60%)</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">50% Pass Mark</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Max Marks</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Internal (40%)</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">External (60%)</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">50% Pass Mark</th>
                             </tr>
                         </thead>
                         <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
@@ -330,14 +330,14 @@ export default function PciPassingMarksPage() {
                     Half of your internal marks come from continuous assessment (attendance, student–teacher interaction, and three academic activities or practical records) and the other half from the average of two sessional exams (Table XI). Because internal marks now carry 40% of your total score, college work matters far more than it did under the old 25% cap.
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-5">
-                    <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
+                    <table className="w-full min-w-[520px] text-left border-collapse text-[13px] sm:text-[14px]">
                         <thead>
                             <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Course</th>
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Attendance &amp; Interaction</th>
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Activities (avg of 3)*</th>
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Sessional Exams</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Internal Total</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Internal Total</th>
                             </tr>
                         </thead>
                         <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
@@ -397,13 +397,13 @@ export default function PciPassingMarksPage() {
                     In the 2026 NEP 2020 scheme, end-semester theory papers are shorter and scaled to credits. A 4-credit paper lasts 3 hours for 60 marks, a 3-credit paper lasts 2 hours for 45 marks, and a 1- or 2-credit paper lasts 1.5 hours for 30 marks. Every paper splits into compulsory MCQs/objective questions, 5 short answers out of 7, and 2 long answers out of 3.
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-4">
-                    <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
+                    <table className="w-full min-w-[520px] text-left border-collapse text-[13px] sm:text-[14px]">
                         <thead>
                             <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Section</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">4-Credit</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">3-Credit</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">2 or 1-Credit</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">4-Credit</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">3-Credit</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">2 or 1-Credit</th>
                             </tr>
                         </thead>
                         <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
@@ -428,12 +428,12 @@ export default function PciPassingMarksPage() {
                     Real pass vs backlog examples (both patterns)
                 </h2>
                 <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
-                    <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
+                    <table className="w-full min-w-[560px] text-left border-collapse text-[13px] sm:text-[14px]">
                         <thead>
                             <tr className="bg-[#EFF6FF] text-[#1A2B6B] font-display font-extrabold">
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Score Split</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Total</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Result</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Total</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0] whitespace-nowrap">Result</th>
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Why</th>
                             </tr>
                         </thead>
@@ -441,8 +441,8 @@ export default function PciPassingMarksPage() {
                             {PASS_EXAMPLES.map((row) => (
                                 <tr key={row.caseName}>
                                     <td className="p-3.5 font-semibold text-[#1A2B6B]">{row.caseName}</td>
-                                    <td className="p-3.5 font-mono">{row.total}</td>
-                                    <td className={`p-3.5 font-bold ${row.status === "PASS" ? "text-[#059669]" : "text-[#DC2626]"}`}>
+                                    <td className="p-3.5 font-mono whitespace-nowrap">{row.total}</td>
+                                    <td className={`p-3.5 font-bold whitespace-nowrap ${row.status === "PASS" ? "text-[#059669]" : "text-[#DC2626]"}`}>
                                         {row.status}
                                     </td>
                                     <td className="p-3.5">{row.reason}</td>
@@ -598,7 +598,7 @@ export default function PciPassingMarksPage() {
                             href={PCI_PDF_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#2563EB] hover:underline break-all"
+                            className="text-[#2563EB] hover:underline"
                         >
                             B.Pharm Syllabus 2026 (NEP 2020) Official Regulation PDF (pci.gov.in)
                         </a>
