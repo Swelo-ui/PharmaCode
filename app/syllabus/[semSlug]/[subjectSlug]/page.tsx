@@ -525,6 +525,42 @@ export default function SubjectPage({
                     />
                 )}
 
+                {/* ── Free Practical File PDF Card (BP107P) ─────── */}
+                {subject.code === "BP107P" && (
+                    <section className="mb-6 rounded-[18px] border border-[#BBF7D0] bg-gradient-to-br from-[#F0FDF4] via-white to-[#EEF2FF] p-5 shadow-sm">
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
+                            <span className="rounded-full bg-[#10B981] px-2.5 py-0.5 font-sans text-[10.5px] font-bold uppercase tracking-wider text-white">
+                                Free Practical PDF
+                            </span>
+                            <span className="rounded-full bg-[#EEF2FF] px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#1A2B6B]">
+                                42 Pages · 5.64 MB · 16 Experiments
+                            </span>
+                        </div>
+                        <h2 className="font-display text-[17px] sm:text-[19px] font-extrabold text-[#1A2B6B] mb-1">
+                            BP107P General Pharmacy Practical File PDF (Complete Lab Manual)
+                        </h2>
+                        <p className="font-sans text-[13px] text-[#475569] leading-[1.6] mb-4">
+                            Download all 16 official PCI 2026 NEP-2020 experiments in printable A4 2-page lab spreads—with dispensing labels, sieve table, Student Record &amp; Certificate page, and a one-page viva cheat sheet.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-2.5">
+                            <a
+                                href="/api/pdfs/download/?id=pdf-bp107p-practical"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#1A2B6B] px-5 py-2.5 font-sans text-[13px] font-bold text-white shadow-sm hover:bg-[#2840A0] transition-colors"
+                            >
+                                Download Free PDF (Google Drive)
+                            </a>
+                            <Link
+                                href="/blog/bp107p-general-pharmacy-practical-file-pdf/"
+                                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[#4C6EF5]/40 bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] transition-colors"
+                            >
+                                Preview Pages &amp; Full Index
+                            </Link>
+                        </div>
+                    </section>
+                )}
+
                 {/* ── Unit-wise Detailed Syllabus ───────────────── */}
                 {subject.units.length > 0 ? (
                     <section id="units">

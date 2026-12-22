@@ -311,6 +311,24 @@ const BASELINE_PDFS: AdminPdf[] = [
     previewPages: 6,
     description: 'Industrial QA, IPQA & QMS Playbook: Deviations, CAPA, OOS/OOT, Change Control, ALCOA+, Revised Schedule M & Top 30 Technical Interview Q&A (Included in ₹499 VIP Pass)',
   },
+  {
+    id: 'pdf-bp107p-practical',
+    title: 'BP107P General Pharmacy Practical File (16 Official PCI Experiments)',
+    subjectCode: 'BP107P',
+    subjectName: 'General Pharmacy (Practical)',
+    semester: 1,
+    unit: 'Complete 16-Experiment Lab Manual',
+    category: 'Lab Manual',
+    url: 'https://drive.google.com/uc?export=download&id=1exssqTKF9c-Jn5IMmeyH46ZsPFyK4C72',
+    fileSize: '5.64 MB',
+    pages: 42,
+    uploadedAt: '2026-12-22',
+    downloadsCount: 1,
+    isPremium: false,
+    priceRupees: 0,
+    previewPages: 42,
+    description: 'Free 42-page A4 handwritten-style BP107P General Pharmacy Practical File aligned with PCI B.Pharm 2026 NEP-2020. Includes all 16 experiments, dispensing labels, sieve table, Student Record & Certificate page, and one-page viva cheat sheet.',
+  },
 ];
 
 // ─── CLOUD GIST STORAGE (GUARANTEES PERSISTENCE ACROSS ALL LAMBDAS) ──────

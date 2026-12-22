@@ -43,6 +43,15 @@ const POSTS: {
     isNew?: boolean;
 }[] = [
     {
+        tag: "🧪 BP107P · Free Lab PDF",
+        title: "BP107P General Pharmacy Practical File PDF (42 Pages, All 16 Experiments)",
+        date: "Dec 2026",
+        color: "#059669",
+        bg: "linear-gradient(135deg, #ECFDF5, #D1FAE5, #EFF6FF)",
+        href: "/blog/bp107p-general-pharmacy-practical-file-pdf/",
+        isNew: true,
+    },
+    {
         tag: "🎓 PCI 2026 NEP Rules",
         title: "B.Pharm Lateral Entry After D.Pharm (2026 NEP): Bridge Courses & 47 Credits",
         date: "Dec 2026",

@@ -155,6 +155,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.9,
   },
   {
+    url: `${BASE_URL}/blog/bp107p-general-pharmacy-practical-file-pdf/`,
+    lastModified: new Date("2026-12-22"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
     url: `${BASE_URL}/blog/bpharm-lateral-entry-after-dpharm-2026-bridge-courses/`,
     lastModified: new Date("2026-12-22"),
     changeFrequency: "weekly",

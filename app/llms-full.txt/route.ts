@@ -74,6 +74,12 @@ ${semesterSections}
 - Research Projects (Sec 21, BP710RP & BP810RP): 6 credits and 150 marks each in Sem VII & VIII; max 3 students per group; typed bound report ≥25 pages in triplicate. Continuous Sem VII→VIII theme allowed.
 - Research Project Marks (Tables XVIII–XIX): Dissertation Book = 60 marks (group score: Objectives 10, Methodology 20, Results & discussion 20, Conclusion 10); Presentation = 90 marks (individual score: Presentation 40, Communication 20, Q&A 30).
 - Industry & Community (Sec 23): At least 1 non-repeated industrial/field visit/year (individual report in continuous assessment); minimum 10 college MoUs (5 with pharma industry); adopted village/ward community service.
+
+### 4. BP107P General Pharmacy (Practical) — Free 42-Page Lab Manual PDF
+- URL: ${SITE.url}/blog/bp107p-general-pharmacy-practical-file-pdf/
+- Direct PDF Download (Google Drive): https://drive.google.com/uc?export=download&id=1exssqTKF9c-Jn5IMmeyH46ZsPFyK4C72
+- Course Details: BP107P, B.Pharm Semester I, PCI 2026 NEP-2020, 1 credit (0-0-3, 45 laboratory hours), 50 marks (20 internal + 30 external).
+- Contents: 42-page A4 print-ready handwritten-style PDF containing all 16 official PCI experiments (alligation/dilution calculations, Ammonium acetate IP, Cresol with soap/Lysol IP, Lugol's solution BPC, Simple Syrup IP 66.7% w/w, WHO ORS powder, Effervescent granules IP, Dusting powder IP, Divided powders IP, Glycerogelatin suppository BPC, Cocoa butter suppository IP, Zinc Oxide suppository IP DV=4.7, Sulphur ointment IP 10% w/w, Non-staining iodine ointment BPC, Iodine gargle BPC, Chlorhexidine mouthwash IP 0.2% w/v), Student Record & Certificate page, apparatus & sieve table, dispensing labels, and one-page viva cheat sheet.
 `;
 
   return new Response(content, {

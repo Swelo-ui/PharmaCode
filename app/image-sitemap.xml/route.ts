@@ -239,6 +239,31 @@ const BLOG_IMAGE_ENTRIES: StaticImageEntry[] = [
             },
         ],
     },
+    {
+        pagePath: "/blog/bp107p-general-pharmacy-practical-file-pdf/",
+        images: [
+            {
+                src: "/images/bp107p-preview/bp107p-general-pharmacy-practical-file-cover.webp",
+                title: "BP107P General Pharmacy Practical File PDF — Cover Page",
+                caption: "Free 42-page A4 BP107P General Pharmacy Practical File PDF for B.Pharm Semester 1 (PCI 2026 NEP-2020)",
+            },
+            {
+                src: "/images/bp107p-preview/bp107p-general-pharmacy-practical-index-16-experiments.webp",
+                title: "BP107P General Pharmacy Practical — Master Index of 16 Experiments",
+                caption: "Complete index of all 16 official PCI experiments in BP107P General Pharmacy Practical File PDF",
+            },
+            {
+                src: "/images/bp107p-preview/bp107p-lab-apparatus-dispensing-label-sieve-rules.webp",
+                title: "BP107P Lab Apparatus, Dispensing Labels & Sieve Table",
+                caption: "Essential pharmacy lab apparatus sketches, 6-part dispensing label anatomy, sieve grades and safety rules",
+            },
+            {
+                src: "/images/bp107p-preview/bp107p-ammonium-acetate-solution-ip-experiment-preview.webp",
+                title: "BP107P Experiment 2 — Strong Solution of Ammonium Acetate IP",
+                caption: "Sample 2-page lab spread preview from BP107P General Pharmacy Practical File showing theory, formula and procedure",
+            },
+        ],
+    },
 ];
 
 export async function GET() {
