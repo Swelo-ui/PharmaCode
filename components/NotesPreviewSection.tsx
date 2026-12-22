@@ -62,7 +62,7 @@ export function NotesPreviewSection({
                             </span>
                         </div>
                         <h2 className="font-display font-extrabold text-[17px] sm:text-[19px] text-[#1A2B6B] leading-snug break-words">
-                            {preview.subjectCode} {preview.unitLabel} Notes Preview: {subjectName}
+                            Free {preview.subjectCode} {subjectName} Notes PDF — B.Pharm Sem {semNum} Preview
                         </h2>
                     </div>
                 </div>
@@ -108,12 +108,12 @@ export function NotesPreviewSection({
                         <Image
                             key={currentPage.imageUrl}
                             src={currentPage.imageUrl}
-                            alt={`${preview.subjectCode} ${subjectName} ${currentPage.topic} (B.Pharm Sem ${semNum} Notes Preview Page ${currentPage.pdfPageNumber})`}
-                            title={`${preview.subjectCode}: ${currentPage.topic}`}
+                            alt={`Free B.Pharm Semester ${semNum} Notes PDF: ${subjectName} (${preview.subjectCode}) — ${currentPage.topic}`}
+                            title={`${subjectName} (${preview.subjectCode}) Handwritten Notes — ${currentPage.topic}`}
                             width={1200}
-                            height={1697}
+                            height={1699}
                             sizes="(max-width: 768px) 95vw, 740px"
-                            quality={82}
+                            unoptimized
                             priority={activeIndex === 0}
                             draggable={false}
                             className="w-full h-auto block pointer-events-none select-none"
@@ -198,13 +198,13 @@ export function NotesPreviewSection({
                                     <div className="relative aspect-[3/4] w-full bg-[#F1F5F9] overflow-hidden">
                                         <Image
                                             src={p.imageUrl}
-                                            alt={`${preview.subjectCode} ${subjectName} ${p.topic} notes diagram`}
-                                            title={`${preview.subjectCode} — ${p.topic}`}
+                                            alt={`B.Pharm Sem ${semNum} ${subjectName} (${preview.subjectCode}) handwritten notes: ${p.topic}`}
+                                            title={`${subjectName} (${preview.subjectCode}) Notes — ${p.topic}`}
                                             width={240}
                                             height={340}
                                             sizes="(max-width: 640px) 105px, 145px"
-                                            quality={65}
-                                            loading="lazy"
+                                            unoptimized
+                                            loading="eager"
                                             draggable={false}
                                             className="w-full h-full object-cover object-top pointer-events-none select-none"
                                         />

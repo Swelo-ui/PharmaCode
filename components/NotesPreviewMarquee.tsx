@@ -127,13 +127,13 @@ function PreviewSlideCard({ slide, isDuplicate = false }: { slide: BeltSlide; is
             <div className="relative aspect-[3/4] w-full bg-[#F1F5F9] overflow-hidden">
                 <Image
                     src={slide.imageUrl}
-                    alt={`${slide.code} ${slide.subjectName}: ${slide.topic}`}
-                    title={`${slide.code}: ${slide.topic}`}
+                    alt={`Free B.Pharm Semester ${slide.semNum} Notes PDF: ${slide.subjectName} (${slide.code}) — ${slide.topic}`}
+                    title={`${slide.subjectName} (${slide.code}) B.Pharm Handwritten Notes`}
                     width={220}
                     height={311}
                     sizes="(max-width: 640px) 184px, 220px"
-                    quality={65}
-                    loading="lazy"
+                    unoptimized
+                    loading={isDuplicate ? "lazy" : "eager"}
                     draggable={false}
                     className="w-full h-full object-cover object-top pointer-events-none select-none transition-transform duration-300 group-hover/card:scale-[1.03]"
                 />
@@ -180,10 +180,10 @@ export function NotesPreviewMarquee() {
                         id="sem1-notes-belt-heading"
                         className="font-display text-[26px] sm:text-[34px] font-black text-[#1A2B6B] leading-tight"
                     >
-                        Sample Pages From Sem 1 &amp; Sem 2 Notes
+                        Free B.Pharm Notes PDF Preview (Sem 1 &amp; Sem 2)
                     </h2>
-                    <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] mt-2 max-w-[620px] mx-auto text-center">
-                        Tap any page to preview diagrams and theory from BP101T–BP106T and BP201T–BP206T. Full 5-unit PDFs are free in the PharmaCode app.
+                    <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] mt-2 max-w-[640px] mx-auto text-center">
+                        Handwritten diagrams, tables, and exam-ready theory aligned with the PCI NEP 2020 new syllabus. Tap any page to preview BP101T–BP106T and BP201T–BP206T notes free.
                     </p>
                 </div>
 
