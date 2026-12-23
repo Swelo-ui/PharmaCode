@@ -75,22 +75,34 @@ export default function Bp111pPage() {
                     caption: "40-page full A4 handwritten-style manual aligned with PCI 2026 NEP-2020.",
                 },
                 {
-                    src: "/images/bp111p-preview/bp111p-inorganic-chemistry-practical-index-16-experiments.webp",
-                    alt: "BP111P practical index listing all 16 official PCI limit tests, preparations and assays",
-                    title: "Master Index — All 16 Experiments",
-                    caption: "Clickable index covering limit tests, inorganic preparations, purity tests & assays.",
+                    src: "/images/bp111p-preview/bp111p-limit-test-for-chloride-ip-procedure-preview.webp",
+                    alt: "IP limit test for chloride Nessler cylinders diagram, AgNO3 reaction and procedure in BP111P practical PDF",
+                    title: "Limit Test for Chloride (Exp 1)",
+                    caption: "Labeled Nessler cylinders schematic, AgNO₃/dil. HNO₃ reaction, IP table & transverse viewing tip.",
                 },
                 {
-                    src: "/images/bp111p-preview/bp111p-limit-test-for-chloride-ip-procedure-preview.webp",
-                    alt: "IP limit test for chloride reaction, flow diagram and procedure in BP111P practical PDF",
-                    title: "Limit Test for Chloride (Exp 1)",
-                    caption: "Clear AgNO₃/HNO₃ reaction, Nessler cylinder workflow, pass rule & viva Q&As.",
+                    src: "/images/bp111p-preview/bp111p-limit-test-for-lead-dithizone-separatory-funnel.webp",
+                    alt: "IP limit test for lead dithizone chloroform extraction separatory funnel diagram in BP111P practical PDF",
+                    title: "Limit Test for Lead — Dithizone (Exp 4)",
+                    caption: "Separatory funnel liquid-liquid extraction visual with KCN masking, pH 9.5 buffer & safety warning.",
+                },
+                {
+                    src: "/images/bp111p-preview/bp111p-limit-test-for-arsenic-gutzeit-apparatus-diagram.webp",
+                    alt: "IP limit test for arsenic Gutzeit apparatus diagram showing HgCl2 paper and lead acetate wool in BP111P PDF",
+                    title: "Limit Test for Arsenic — Gutzeit (Exp 5)",
+                    caption: "Complete arsine gas pathway from Zn + HCl bottle through Pb-acetate wool to HgCl₂ test paper.",
+                },
+                {
+                    src: "/images/bp111p-preview/bp111p-assay-ammonium-chloride-formol-titration-setup.webp",
+                    alt: "Formol acid-base titration burette and conical flask apparatus setup for assay of ammonium chloride BP111P",
+                    title: "Assay of NH₄Cl — Formol Titration (Exp 13)",
+                    caption: "Clean burette-stand titration schematic, 0.005349 g/mL equivalence factor & neutralized formalin warning.",
                 },
                 {
                     src: "/images/bp111p-preview/bp111p-inorganic-chemistry-viva-cheat-sheet-preview.webp",
                     alt: "One-page BP111P viva cheat sheet covering limit tests, reagents and equivalence factors",
                     title: "One-Page Viva Cheat Sheet",
-                    caption: "All 5 limit tests, equivalence factors, indicator colours & common salt names.",
+                    caption: "All 5 IP limit tests, equivalence factors, indicator colours & common salt names.",
                 },
             ]}
             faqs={[

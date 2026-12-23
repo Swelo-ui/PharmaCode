@@ -256,7 +256,7 @@ export function PracticalManualPage(p: PracticalManualProps) {
                         <FileText size={20} className="text-[#4C6EF5]" />
                         Preview Pages Inside the PDF
                     </h2>
-                    <span className="font-sans text-[12px] font-semibold text-[#6B7FA3]">4 of {p.pages} pages</span>
+                    <span className="font-sans text-[12px] font-semibold text-[#6B7FA3]">{p.previews.length} of {p.pages} pages</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {p.previews.map((img) => (
