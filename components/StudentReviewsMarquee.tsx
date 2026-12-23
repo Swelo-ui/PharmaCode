@@ -1,101 +1,8 @@
 import React from "react";
 import { Star, Quote, ExternalLink, MessageSquarePlus } from "lucide-react";
+import { getAllStudentReviews, type StudentReview } from "@/lib/reviews";
 
-export interface StudentReview {
-  id: string;
-  name: string;
-  role: string;
-  rating: number;
-  comment: string;
-  avatarBg: string;
-  initials: string;
-}
-
-const ROW_1_REVIEWS: StudentReview[] = [
-  {
-    id: "rev-1",
-    name: "Sheenu Jain",
-    role: "B.Pharm Sem 2 • Indore",
-    rating: 5,
-    comment:
-      "I got this app just on time 😭.. Tq tq tq. Mere sessional me marks ekdm se spike kr gye and no backlogs anymore, HAP aur General Pharmacy ke unit notes bhot crisp hai.",
-    avatarBg: "from-[#4C6EF5] to-[#1A2B6B]",
-    initials: "SJ",
-  },
-  {
-    id: "rev-2",
-    name: "Priya_404",
-    role: "B.Pharm Sem 1 • Jaipur",
-    rating: 4,
-    comment:
-      "You saved me thanku 🌷 Python BP101T samajh hi nahi aa raha tha college me, yaha ke notes aur AI Tutor se pandas aur loops ek raat me clear ho gaya.",
-    avatarBg: "from-[#EC4899] to-[#BE185D]",
-    initials: "PR",
-  },
-  {
-    id: "rev-3",
-    name: "Sagar_67",
-    role: "B.Pharm Sem 2 • Pune",
-    rating: 5,
-    comment:
-      "This is amazing.. I am giving semester exam after completing unit 1 to 5 from here and feeling so confident. 🦕 11/10 highly suggested for NEP 2020 batch!",
-    avatarBg: "from-[#10B981] to-[#047857]",
-    initials: "SG",
-  },
-  {
-    id: "rev-4",
-    name: "Gayatri Sharma",
-    role: "B.Pharm Sem 3 • Lucknow",
-    rating: 5,
-    comment:
-      "Saved from buying expensive coaching and bulky reference books.. I can't afford those 3-4k courses, PharmaCode literally gives clean PCI unit PDFs for free 🙏",
-    avatarBg: "from-[#F59E0B] to-[#D97706]",
-    initials: "GS",
-  },
-];
-
-const ROW_2_REVIEWS: StudentReview[] = [
-  {
-    id: "rev-5",
-    name: "Vishu",
-    role: "B.Pharm Sem 2 • Delhi",
-    rating: 5,
-    comment:
-      "Bhai your unit-wise PDFs reduced my exam revision stress by 80%.. thank you ✨🙏 Sem 2 HAP II aur Physical Pharmaceutics ke notes ekdum exam-ready hai.",
-    avatarBg: "from-[#8B5CF6] to-[#6D28D9]",
-    initials: "VS",
-  },
-  {
-    id: "rev-6",
-    name: "Ankit Patel",
-    role: "B.Pharm Sem 4 • Ahmedabad",
-    rating: 4,
-    comment:
-      "Offline PDF viewer aur syllabus tracker kaafi smooth hai. Bas Sem 3 aur Sem 4 ke bhi saare unit PDFs jaldi daal do, baaki app top class hai 👍",
-    avatarBg: "from-[#06B6D4] to-[#0E7490]",
-    initials: "AP",
-  },
-  {
-    id: "rev-7",
-    name: "Riya Deshmukh",
-    role: "B.Pharm Sem 6 • Nagpur",
-    rating: 5,
-    comment:
-      "PV Master Kit aur QA interview Q&A ne mere campus placement mock interview me bhot help ki. Real ICSR & MedDRA examples mil gaye ek jagah!",
-    avatarBg: "from-[#F97316] to-[#C2410C]",
-    initials: "RD",
-  },
-  {
-    id: "rev-8",
-    name: "Karan Mehta",
-    role: "D.Pharm Graduate • Bhopal",
-    rating: 5,
-    comment:
-      "Best companion for PCI NEP 2020 syllabus. Clean UI, no annoying popups while reading notes, aur AI Tutor Hinglish me concepts samjha deta hai 💯",
-    avatarBg: "from-[#3B82F6] to-[#1D4ED8]",
-    initials: "KM",
-  },
-];
+export type { StudentReview };
 
 const PLAY_STORE_REVIEW_URL =
   "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm&pcampaignid=web_share";
@@ -152,7 +59,9 @@ function ReviewCard({ review }: { review: StudentReview }) {
   );
 }
 
-export function StudentReviewsMarquee() {
+export async function StudentReviewsMarquee() {
+  const { row1, row2 } = await getAllStudentReviews();
+
   return (
     <section
       aria-labelledby="student-reviews-heading"
@@ -195,7 +104,7 @@ export function StudentReviewsMarquee() {
             aria-hidden={pass === 1}
             className="flex shrink-0 gap-4 pr-4 animate-marquee-left group-hover:[animation-play-state:paused]"
           >
-            {ROW_1_REVIEWS.map((rev) => (
+            {row1.map((rev) => (
               <ReviewCard key={`${pass}-${rev.id}`} review={rev} />
             ))}
           </div>
@@ -213,7 +122,7 @@ export function StudentReviewsMarquee() {
             aria-hidden={pass === 1}
             className="flex shrink-0 gap-4 pr-4 animate-marquee-right group-hover:[animation-play-state:paused]"
           >
-            {ROW_2_REVIEWS.map((rev) => (
+            {row2.map((rev) => (
               <ReviewCard key={`${pass}-${rev.id}`} review={rev} />
             ))}
           </div>
