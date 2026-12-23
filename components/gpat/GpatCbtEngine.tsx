@@ -5,9 +5,12 @@ import { createPortal } from "react-dom";
 import {
     GPAT_QUESTIONS,
     GPAT_SECTIONS,
+    PHARMACIST_PYQ_QUESTIONS,
     QUESTION_MAP,
     buildAll200Ids,
+    buildAllQuestionsIds,
     buildNbemsMockIds,
+    buildPharmacistPyqIds,
     getQuestionsBySubject,
 } from "@/lib/gpat";
 import type { CbtMode, CbtSessionState, GpatSubjectId } from "@/lib/gpat/types";
@@ -15,6 +18,7 @@ import { clsx } from "@/lib/format";
 import { formatTimer } from "./utils";
 import { GpatQuestionPalette } from "./GpatQuestionPalette";
 import { GpatResultView } from "./GpatResultView";
+import { ReferenceTableBlock } from "./ReferenceTableBlock";
 import {
     Play,
     Clock,
@@ -123,9 +127,15 @@ export function GpatCbtEngine() {
             } else if (mode === "pyq-200") {
                 ids = buildAll200Ids();
                 durationSec = 240 * 60; // 4 hours
+            } else if (mode === "pharmacist-pyq") {
+                ids = buildPharmacistPyqIds();
+                durationSec = Math.min(360, ids.length) * 60;
+            } else if (mode === "all-questions") {
+                ids = buildAllQuestionsIds();
+                durationSec = 360 * 60; // 6 hours cap
             } else if (mode === "subject-practice" && subjectFilter) {
                 ids = getQuestionsBySubject(subjectFilter).map((q) => q.id);
-                durationSec = Math.max(20, ids.length) * 60; // ~1 min/question
+                durationSec = Math.min(240, Math.max(20, ids.length)) * 60;
             }
 
             if (ids.length === 0) return;
@@ -402,7 +412,7 @@ export function GpatCbtEngine() {
                 </div>
 
                 {/* Primary Mock Test Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div className="rounded-3xl bg-white border-2 border-[#4C6EF5]/30 shadow-card p-6 flex flex-col justify-between">
                         <div>
                             <div className="flex items-center justify-between gap-2 mb-3">
@@ -432,31 +442,61 @@ export function GpatCbtEngine() {
                         </button>
                     </div>
 
-                    <div className="rounded-3xl bg-white border border-[#DDE6FF] shadow-card p-6 flex flex-col justify-between">
+                    <div className="rounded-3xl bg-white border border-[#A7F3D0] shadow-card p-6 flex flex-col justify-between">
                         <div>
                             <div className="flex items-center justify-between gap-2 mb-3">
                                 <span className="px-3 py-1 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold uppercase tracking-wider">
-                                    Full PYQ Bank
+                                    New · Key Verified
                                 </span>
                                 <span className="font-mono text-xs font-bold text-muted">
-                                    {GPAT_QUESTIONS.length} PYQs · 800 Marks
+                                    {PHARMACIST_PYQ_QUESTIONS.length} PYQs · {PHARMACIST_PYQ_QUESTIONS.length * 4} Marks
                                 </span>
                             </div>
                             <h3 className="font-display text-xl font-black text-primary">
-                                All 200 GPAT PYQs (Marathon)
+                                Verified Pharmacist PYQs ({PHARMACIST_PYQ_QUESTIONS.length})
                             </h3>
                             <p className="text-sm text-[#475569] mt-2 leading-relaxed">
-                                Work through all 200 GPAT previous year questions across every pharmacy
-                                subject in one timed CBT session, with explanations for each answer.
+                                Audited PYQs from ESIC, RJ, Kerala PSC &amp; MP Pharmacist exams. Every
+                                answer key is cross-checked against IP, KDT &amp; Lachman with quick-revision
+                                tables on submit.
                             </p>
                         </div>
                         <button
                             type="button"
-                            onClick={() => startTest("pyq-200")}
+                            onClick={() => startTest("pharmacist-pyq")}
+                            className="mt-5 w-full min-h-[48px] rounded-xl bg-[#059669] text-white font-bold text-sm hover:bg-[#047857] transition-colors inline-flex items-center justify-center gap-2"
+                        >
+                            <Play size={16} fill="currentColor" />
+                            Start {PHARMACIST_PYQ_QUESTIONS.length} Pharmacist PYQs
+                        </button>
+                    </div>
+
+                    <div className="rounded-3xl bg-white border border-[#DDE6FF] shadow-card p-6 flex flex-col justify-between">
+                        <div>
+                            <div className="flex items-center justify-between gap-2 mb-3">
+                                <span className="px-3 py-1 rounded-full bg-[#EEF2FF] text-primary text-[11px] font-bold uppercase tracking-wider">
+                                    Full Bank
+                                </span>
+                                <span className="font-mono text-xs font-bold text-muted">
+                                    {GPAT_QUESTIONS.length} MCQs · {GPAT_QUESTIONS.length * 4} Marks
+                                </span>
+                            </div>
+                            <h3 className="font-display text-xl font-black text-primary">
+                                All {GPAT_QUESTIONS.length} MCQs (Marathon)
+                            </h3>
+                            <p className="text-sm text-[#475569] mt-2 leading-relaxed">
+                                Practise all 200 GPAT PYQs plus {PHARMACIST_PYQ_QUESTIONS.length} verified
+                                Pharmacist PYQs in one timed CBT session with explanations and revision
+                                tables.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => startTest("all-questions")}
                             className="mt-5 w-full min-h-[48px] rounded-xl bg-primary text-white font-bold text-sm hover:bg-[#142254] transition-colors inline-flex items-center justify-center gap-2"
                         >
                             <Play size={16} fill="currentColor" />
-                            Start All 200 PYQs CBT
+                            Start All {GPAT_QUESTIONS.length} MCQs CBT
                         </button>
                     </div>
                 </div>
@@ -720,12 +760,27 @@ export function GpatCbtEngine() {
                                         : "Check Answer & Explanation"}
                                 </button>
                                 {showExplanation && (
-                                    <div className="mt-3 rounded-xl bg-[#F0F4FF] border border-[#C7D2FE] p-3.5 text-xs sm:text-sm text-[#1E293B] text-left">
-                                        <p className="font-bold text-[#047857] mb-1 text-left">
+                                    <div className="mt-3 rounded-xl bg-[#F0F4FF] border border-[#C7D2FE] p-3.5 text-xs sm:text-sm text-[#1E293B] text-left space-y-2">
+                                        <p className="font-bold text-[#047857] text-left">
                                             Correct Answer: Option{" "}
                                             {String.fromCharCode(65 + currentQ.correctIndex)}
                                         </p>
                                         <p className="text-left leading-relaxed">{currentQ.explanation}</p>
+                                        {currentQ.bookAnswerNote && (
+                                            <p
+                                                className={clsx(
+                                                    "text-[11px] sm:text-xs font-medium rounded-lg px-3 py-1.5 border",
+                                                    currentQ.bookAnswerNote.startsWith("CORRECTED")
+                                                        ? "bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]"
+                                                        : "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]"
+                                                )}
+                                            >
+                                                {currentQ.bookAnswerNote}
+                                            </p>
+                                        )}
+                                        {currentQ.referenceTable && (
+                                            <ReferenceTableBlock table={currentQ.referenceTable} />
+                                        )}
                                     </div>
                                 )}
                             </div>

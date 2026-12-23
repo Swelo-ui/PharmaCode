@@ -5,6 +5,14 @@ export type GpatSubjectId =
     | "pharmacognosy"
     | "allied";
 
+export interface GpatReferenceTable {
+    caption: string;
+    headers: string[];
+    rows: string[][];
+}
+
+export type GpatQuestionBank = "gpat-pyq" | "pharmacist-pyq";
+
 export interface GpatQuestion {
     id: number;
     subject: GpatSubjectId;
@@ -14,6 +22,18 @@ export interface GpatQuestion {
     options: [string, string, string, string];
     correctIndex: 0 | 1 | 2 | 3;
     explanation: string;
+    /** Honest source attribution, e.g., "ESIC Pharmacist 2014" or "GPAT 2022" */
+    sourceExam?: string;
+    /** Distinguishes original 200 GPAT PYQs from verified Pharmacist Exam PYQs */
+    questionBank?: GpatQuestionBank;
+    /** True when the answer key was independently verified against official/textbook sources */
+    verifiedKey?: boolean;
+    /** Short verification note when cross-checked against printed book answer key */
+    bookAnswerNote?: string;
+    /** Optional textbook / regulatory source citation */
+    reference?: string;
+    /** Optional quick-revision comparison table shown in end-of-test review & practice mode */
+    referenceTable?: GpatReferenceTable;
 }
 
 export interface GpatSectionMeta {
@@ -31,7 +51,12 @@ export type QuestionStatus =
     | "marked"
     | "answered-marked";
 
-export type CbtMode = "nbems-mock" | "pyq-200" | "subject-practice";
+export type CbtMode =
+    | "nbems-mock"
+    | "pyq-200"
+    | "pharmacist-pyq"
+    | "all-questions"
+    | "subject-practice";
 
 export interface CbtSessionState {
     mode: CbtMode;

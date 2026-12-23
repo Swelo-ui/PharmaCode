@@ -5,6 +5,7 @@ import { QUESTION_MAP } from "@/lib/gpat";
 import type { CbtSessionState } from "@/lib/gpat/types";
 import { computeCbtResult, formatTimer } from "./utils";
 import { clsx } from "@/lib/format";
+import { ReferenceTableBlock } from "./ReferenceTableBlock";
 import {
     Award,
     CheckCircle2,
@@ -14,6 +15,8 @@ import {
     BookOpen,
     Clock,
     Target,
+    ShieldCheck,
+    AlertCircle,
 } from "lucide-react";
 
 type ReviewFilter = "all" | "correct" | "wrong" | "unattempted" | "marked";
@@ -25,6 +28,7 @@ interface GpatResultViewProps {
 
 export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
     const [filter, setFilter] = useState<ReviewFilter>("all");
+    const [visibleCount, setVisibleCount] = useState(50);
     const result = computeCbtResult(session.questionIds, session.answers);
     const timeSpent = Math.max(0, session.totalSeconds - session.remainingSeconds);
 
@@ -39,6 +43,7 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
         if (filter === "marked") return Boolean(session.marked[id]);
         return true;
     });
+    const visibleIds = filteredIds.slice(0, visibleCount);
 
     return (
         <div className="space-y-6">
@@ -222,7 +227,10 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                             <button
                                 key={key}
                                 type="button"
-                                onClick={() => setFilter(key)}
+                                onClick={() => {
+                                    setFilter(key);
+                                    setVisibleCount(50);
+                                }}
                                 className={clsx(
                                     "min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors",
                                     filter === key
@@ -237,7 +245,7 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                 </div>
 
                 <div className="space-y-4">
-                    {filteredIds.map((id) => {
+                    {visibleIds.map((id) => {
                         const q = QUESTION_MAP[id];
                         if (!q) return null;
                         const qNum = session.questionIds.indexOf(id) + 1;
@@ -251,13 +259,18 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                                 className="rounded-2xl border border-[#DDE6FF] p-4 sm:p-5 bg-[#FAFBFD]"
                             >
                                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex flex-wrap items-center gap-2">
                                         <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#EEF2FF] text-primary">
                                             Q.{qNum}
                                         </span>
                                         <span className="text-xs font-semibold text-muted">
-                                            {q.topic} · GPAT {q.year}
+                                            {q.topic} · {q.sourceExam ?? `GPAT ${q.year}`}
                                         </span>
+                                        {q.verifiedKey && (
+                                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#047857] bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 rounded-full">
+                                                <ShieldCheck size={11} /> Key Verified
+                                            </span>
+                                        )}
                                     </div>
                                     {isCorrect ? (
                                         <span className="inline-flex items-center gap-1 text-xs font-bold text-[#047857] bg-[#ECFDF5] px-2.5 py-1 rounded-full">
@@ -303,14 +316,60 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                                     })}
                                 </div>
 
-                                <div className="rounded-xl bg-[#EEF2FF]/70 border border-[#DDE6FF] px-4 py-3 text-xs sm:text-sm text-[#1E293B]">
-                                    <span className="font-bold text-primary">Explanation: </span>
-                                    {q.explanation}
+                                <div className="rounded-xl bg-[#EEF2FF]/70 border border-[#DDE6FF] px-4 py-3 text-xs sm:text-sm text-[#1E293B] space-y-2">
+                                    <p>
+                                        <span className="font-bold text-primary">Explanation: </span>
+                                        {q.explanation}
+                                    </p>
+
+                                    {q.bookAnswerNote && (
+                                        <div
+                                            className={clsx(
+                                                "flex items-start gap-2 rounded-lg px-3 py-2 text-[11px] sm:text-xs font-medium border",
+                                                q.bookAnswerNote.startsWith("CORRECTED")
+                                                    ? "bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]"
+                                                    : "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]"
+                                            )}
+                                        >
+                                            <AlertCircle size={14} className="shrink-0 mt-0.5" />
+                                            <span>{q.bookAnswerNote}</span>
+                                        </div>
+                                    )}
+
+                                    {q.referenceTable && (
+                                        <ReferenceTableBlock table={q.referenceTable} />
+                                    )}
+
+                                    {q.reference && (
+                                        <p className="text-[11px] text-muted pt-0.5">
+                                            <span className="font-semibold text-primary">Reference:</span>{" "}
+                                            <cite className="not-italic">{q.reference}</cite>
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                         );
                     })}
                 </div>
+
+                {filteredIds.length > visibleCount && (
+                    <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button
+                            type="button"
+                            onClick={() => setVisibleCount((c) => c + 50)}
+                            className="min-h-[44px] px-6 rounded-xl bg-secondary text-white text-sm font-bold hover:bg-[#3B5BDB] transition-colors"
+                        >
+                            Load 50 More ({filteredIds.length - visibleCount} remaining)
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setVisibleCount(filteredIds.length)}
+                            className="min-h-[44px] px-5 rounded-xl bg-[#F0F4FF] text-primary text-sm font-bold hover:bg-[#DDE6FF] transition-colors"
+                        >
+                            Show All {filteredIds.length}
+                        </button>
+                    </div>
+                )}
             </div>
         </div>
     );

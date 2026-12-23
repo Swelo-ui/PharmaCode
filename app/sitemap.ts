@@ -36,7 +36,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   },
   {
     url: `${BASE_URL}/gpat-mock/`,
-    lastModified: new Date("2026-12-18"),
+    lastModified: new Date("2026-12-23"),
     changeFrequency: "weekly",
     priority: 0.95,
   },

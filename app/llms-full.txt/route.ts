@@ -33,7 +33,7 @@ ${subjectsList}`;
 - Home: ${SITE.url}/
 - Syllabus Hub: ${SITE.url}/syllabus/
 - Free Notes PDF Hub: ${SITE.url}/notes/
-- GPAT Mock Test & 200 PYQs (TCS iON CBT): ${SITE.url}/gpat-mock/
+- GPAT, ESIC, RRB, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL/BCCL/SECL Pharmacist Mock Test (783 Solved PYQs, TCS iON CBT): ${SITE.url}/gpat-mock/
 - Career Guidance: ${SITE.url}/career/
 - Blog & Certification Guides: ${SITE.url}/blog/
 - About & Academic Standards: ${SITE.url}/about/

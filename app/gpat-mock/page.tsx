@@ -16,24 +16,34 @@ import { Calendar, CheckCircle2, ShieldCheck } from "lucide-react";
 const PAGE_PATH = "/gpat-mock/";
 
 export const metadata: Metadata = {
-    title: "GPAT Mock Test & 200 Solved PYQs (TCS iON CBT) | PharmaCode",
+    title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 PYQs) | PharmaCode",
     description:
-        "Free GPAT mock test in a TCS iON style CBT interface. Practise the 125-MCQ NBEMS pattern with +4/-1 negative marking, 180-minute timer, and 200 solved GPAT previous year questions.",
+        "Free TCS iON CBT mock test with 783 solved MCQs: 200 GPAT PYQs + 583 Pharmacist exam PYQs from ESIC, RRB Railway, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL, BCCL & SECL. Includes +4/-1 scoring, verified keys & quick-revision tables.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "GPAT mock test free",
         "GPAT TCS iON CBT",
-        "GPAT 200 PYQs solved",
-        "GPAT previous year question papers",
+        "ESIC Pharmacist previous year questions",
+        "RRB Railway Pharmacist mock test",
+        "DSSSB Pharmacist PYQ solved",
+        "ISRO Pharmacist previous year paper",
+        "Kerala PSC Pharmacist MCQ",
+        "MP Pharmacist NHM previous year questions",
+        "Rajasthan Pharmacist mock test",
+        "HPSSC HPSSB Pharmacist PYQ",
+        "MHPSC Maharashtra Pharmacist MCQ",
+        "OSSSC Pharmacist previous year paper",
+        "NCL BCCL SECL Pharmacist PYQ",
+        "BFUHSMC CGHS Pharmacist MCQ",
+        "Pharmacist exam mock test 783 MCQs",
         "NBEMS GPAT mock test",
-        "BPharm GPAT MCQ practice",
     ],
     ...buildSocialMetadata({
-        title: "GPAT Mock Test & 200 Solved PYQs (TCS iON CBT)",
+        title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 PYQs)",
         description:
-            "Practise 200 GPAT previous year questions and full 125-MCQ NBEMS mock papers in a TCS iON style test screen with +4/-1 scoring.",
+            "Free CBT mock simulator with 783 solved PYQs across GPAT, ESIC, RRB Railway, DSSSB, ISRO, Kerala PSC, MP, Rajasthan, HPSSC, MHPSC, OSSSC & Coal India Pharmacist exams.",
         path: PAGE_PATH,
-        imageAlt: "PharmaCode GPAT TCS iON CBT Mock Test Simulator",
+        imageAlt: "PharmaCode Multi-Exam CBT Mock Test — GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist PYQs",
         type: "article",
     }),
 };
@@ -46,10 +56,37 @@ const GPAT_PATTERN_ROWS = [
     { subject: "Other (Jurisprudence, Micro, Biotech)", mcqs: "11", marks: "44", weight: "8.8%" },
 ];
 
+const EXAMS_COVERED = [
+    {
+        category: "National PG Entrance",
+        exams: "GPAT (NBEMS) — 200 Core PYQs",
+        focus: "Pharmacology, Pharm. Chemistry, Pharmaceutics, Pharmacognosy & Allied",
+    },
+    {
+        category: "Central Govt & PSU",
+        exams: "ESIC, RRB (Railway), DSSSB, ISRO, CGHS Bangalore, NCL, BCCL, SECL",
+        focus: "Dispensing, Pharmacopoeia, Jurisprudence, Drug Store & Clinical",
+    },
+    {
+        category: "State PSC & Health Boards",
+        exams: "Rajasthan (RJ), Kerala PSC, MP & MP NHM, HPSSC/HPSSB (Hamirpur), MH/MHPSC, OSSSC, BFUHSMC, DL, AMC",
+        focus: "Hospital Pharmacy, Inorganic Chemistry, Biochemistry, Micro & Acts",
+    },
+    {
+        category: "Full Model Papers",
+        exams: "Objective Pharmacist Model Papers 1–5 (Verified Pharmacy Sections)",
+        focus: "Mixed timed CBT practice with source-checked answer keys",
+    },
+];
+
 const FAQS = [
     {
-        q: "How does the PharmaCode GPAT CBT mock test work?",
-        a: "The test screen follows the NBEMS and TCS iON layout: a 5-state colour-coded question palette on the right, a 180-minute countdown timer at the top, Save & Next, Mark for Review, and automatic +4/-1 scoring when you submit.",
+        q: "Which pharmacy exams are covered in this 783-MCQ CBT mock test?",
+        a: "The bank covers GPAT (200 PYQs) plus 583 source-verified Pharmacist exam PYQs from ESIC, RRB Railway, DSSSB, ISRO, CGHS Bangalore, Rajasthan, Kerala PSC, MP & MP NHM, HPSSC/HPSSB, Maharashtra (MH/MHPSC), OSSSC, BFUHSMC, NCL, BCCL, SECL, DL, AMC, and Model Papers 1–5.",
+    },
+    {
+        q: "How does the PharmaCode GPAT & Pharmacist CBT mock test work?",
+        a: "The test screen follows the NBEMS and TCS iON layout: a 5-state colour-coded question palette on the right, a countdown timer at the top, Save & Next, Mark for Review, automatic +4/-1 scoring, and paginated end-of-test review with quick-revision tables.",
     },
     {
         q: "What is the official NBEMS GPAT exam pattern and marking scheme?",
@@ -60,15 +97,15 @@ const FAQS = [
         a: "Yes. Under TCS iON and NBEMS rules, if you pick an option and click Mark for Review & Next (purple circle with a green dot), that answer is counted in your final score.",
     },
     {
-        q: "How many GPAT Previous Year Questions (PYQs) are in this test bank?",
-        a: "You can practise 200 GPAT previous year questions across Pharmaceutical Chemistry (60), Pharmaceutics (60), Pharmacology (45), Pharmacognosy (18), and Allied Subjects such as Jurisprudence, Microbiology, and Biotechnology (17), each with a clear explanation.",
+        q: "Are the Pharmacist PYQ answer keys checked for textbook accuracy?",
+        a: "Yes. All 583 Pharmacist PYQ answer keys are source-checked against scanned exam keys, and 100 high-yield items are audited against IPC, K.D. Tripathi, Lachman & Lieberman, and current Indian laws. Outdated printed keys—such as boric acid assay and MTP Amendment Act 2021—are corrected and annotated.",
     },
 ];
 
 export default function GpatMockPage() {
     const breadcrumbs = [
         { name: "Home", href: "/" },
-        { name: "GPAT Mock & 200 PYQs", href: PAGE_PATH },
+        { name: "GPAT & Pharmacist Mock Tests (783 PYQs)", href: PAGE_PATH },
     ];
 
     return (
@@ -76,12 +113,12 @@ export default function GpatMockPage() {
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
-                    title: "GPAT Mock Test & 200 PYQs — TCS iON CBT Simulator",
+                    title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 Solved PYQs)",
                     description:
-                        "Free NBEMS GPAT mock test simulator with TCS iON 5-state question palette, +4/-1 marking, and 200 solved GPAT PYQs.",
+                        "Free TCS iON CBT mock test simulator covering 200 GPAT PYQs and 583 source-verified Pharmacist exam PYQs from ESIC, RRB Railway, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL, BCCL, and SECL.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-18",
-                    dateModified: "2026-12-18",
+                    dateModified: "2026-12-23",
                     imageUrl: "/og-image.png",
                 })}
             />
@@ -90,7 +127,7 @@ export default function GpatMockPage() {
                     PAGE_PATH,
                     [".answer-block", ".faq-answer"],
                     "2026-12-18T00:00:00+05:30",
-                    "2026-12-18T00:00:00+05:30"
+                    "2026-12-23T00:00:00+05:30"
                 )}
             />
             <JsonLd data={faqSchema(FAQS)} />
@@ -101,10 +138,10 @@ export default function GpatMockPage() {
             <header className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-muted">
                     <span className="px-3 py-1 rounded-full bg-[#EEF2FF] text-secondary font-bold uppercase tracking-wider">
-                        TCS iON CBT Simulator · {GPAT_QUESTIONS.length} PYQs
+                        TCS iON CBT Simulator · {GPAT_QUESTIONS.length} Solved MCQs
                     </span>
                     <span className="inline-flex items-center gap-1">
-                        <Calendar size={13} /> Updated Dec 18, 2026
+                        <Calendar size={13} /> Updated Dec 23, 2026
                     </span>
                     <span className="inline-flex items-center gap-1 text-[#047857]">
                         <ShieldCheck size={14} /> Academic Review: PharmaCode Editorial Team
@@ -112,14 +149,15 @@ export default function GpatMockPage() {
                 </div>
 
                 <h1 className="font-display text-3xl sm:text-4xl font-black text-primary tracking-tight">
-                    GPAT Mock Test &amp; 200 PYQs (TCS iON CBT)
+                    GPAT &amp; Pharmacist Mock Test — {GPAT_QUESTIONS.length} Solved PYQs (TCS iON CBT)
                 </h1>
 
                 <p className="answer-block text-left text-sm sm:text-base text-[#334155] leading-relaxed bg-white border border-[#DDE6FF] rounded-2xl p-4 sm:p-5">
-                    Practise the 125-question <strong>NBEMS GPAT</strong> paper or work through all
-                    200 solved previous year questions in a timed test screen modelled on the TCS
-                    iON exam centre layout. Every test uses +4/-1 marking, a 5-state question
-                    palette, and subject-wise scorecards.
+                    Practise <strong>783 solved pharmacy MCQs</strong> in a TCS iON style CBT
+                    simulator: 200 <strong>NBEMS GPAT PYQs</strong> plus 583 source-verified{" "}
+                    <strong>Pharmacist exam PYQs</strong> from ESIC, RRB Railway, DSSSB, ISRO,
+                    CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL,
+                    BCCL &amp; SECL. Includes +4/-1 marking, answer key audits, and revision tables.
                 </p>
             </header>
 
@@ -193,13 +231,13 @@ export default function GpatMockPage() {
 
                 <div className="rounded-3xl bg-white border border-[#DDE6FF] p-6 space-y-4">
                     <h2 className="font-display text-xl font-black text-primary">
-                        What Does the 200 GPAT PYQ Bank Cover?
+                        What Does the {GPAT_QUESTIONS.length}-MCQ Question Bank Cover?
                     </h2>
                     <p className="answer-block text-left text-sm text-[#334155] leading-relaxed">
-                        These 200 questions follow the PCI B.Pharm NEP 2020 syllabus and common GPAT
-                        exam topics. Each answer includes a short explanation checked against standard
-                        textbooks: K.D. Tripathi, Lachman &amp; Lieberman, Wilson &amp; Gisvold, Pavia,
-                        and C.K. Kokate.
+                        The bank combines 200 core GPAT PYQs with 583 source-verified Pharmacist
+                        exam PYQs aligned to the PCI B.Pharm NEP 2020 syllabus. Every answer key is
+                        source-checked from scanned exam papers, with 100 high-yield items cross-checked
+                        against IPC, K.D. Tripathi, Lachman &amp; Lieberman, and current Indian laws.
                     </p>
                     <ul className="space-y-2.5 text-sm text-[#334155]">
                         {GPAT_SECTIONS.map((sec) => {
@@ -234,6 +272,43 @@ export default function GpatMockPage() {
                             GPAT Pharmacology Revision Notes →
                         </Link>
                     </div>
+                </div>
+            </section>
+
+            {/* Exams Covered (Multi-Exam SEO / AEO / GEO) */}
+            <section className="rounded-3xl bg-white border border-[#DDE6FF] p-6 sm:p-8 space-y-4">
+                <h2 className="font-display text-xl sm:text-2xl font-black text-primary">
+                    Which GPAT &amp; Pharmacist Recruitment Exams Are Included?
+                </h2>
+                <p className="answer-block text-left text-sm text-[#334155] leading-relaxed">
+                    Every question in this simulator is tagged with its real exam source so B.Pharm
+                    and D.Pharm candidates preparing for national PG entrances, central government
+                    recruitments, PSUs, and state pharmacy boards can practise high-yield repeated
+                    concepts in one place.
+                </p>
+                <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF]">
+                    <table className="w-full text-left text-xs sm:text-sm">
+                        <thead className="bg-[#F0F4FF] text-primary font-bold">
+                            <tr>
+                                <th className="px-4 py-3 whitespace-nowrap">Exam Category</th>
+                                <th className="px-4 py-3">Exams Included in Bank</th>
+                                <th className="px-4 py-3">Core Syllabus Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#EEF2FF]">
+                            {EXAMS_COVERED.map((row) => (
+                                <tr key={row.category}>
+                                    <td className="px-4 py-3 font-bold text-primary whitespace-nowrap">
+                                        {row.category}
+                                    </td>
+                                    <td className="px-4 py-3 font-semibold text-secondary">
+                                        {row.exams}
+                                    </td>
+                                    <td className="px-4 py-3 text-[#475569]">{row.focus}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             </section>
 
@@ -296,6 +371,39 @@ export default function GpatMockPage() {
                             className="text-secondary underline"
                         >
                             Central Drugs Standard Control Organization (CDSCO)
+                        </a>
+                    </cite>
+                    ,{" "}
+                    <cite>
+                        <a
+                            href="https://ipc.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-secondary underline"
+                        >
+                            Indian Pharmacopoeia Commission (IPC)
+                        </a>
+                    </cite>
+                    , and{" "}
+                    <cite>
+                        <a
+                            href="https://www.esic.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-secondary underline"
+                        >
+                            ESIC India
+                        </a>
+                    </cite>
+                    ,{" "}
+                    <cite>
+                        <a
+                            href="https://www.who.int/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-secondary underline"
+                        >
+                            World Health Organization (WHO)
                         </a>
                     </cite>
                     . Educational practice content only (not clinical or medical advice).

@@ -4,6 +4,13 @@ import { PHARMACEUTICS_QUESTIONS } from "./questions-pharmaceutics";
 import { PHARMACOLOGY_QUESTIONS } from "./questions-pharmacology";
 import { PHARMACOGNOSY_QUESTIONS } from "./questions-pharmacognosy";
 import { ALLIED_QUESTIONS } from "./questions-allied";
+import { PHARMACIST_PHARMACEUTICS_QUESTIONS } from "./questions-pharmacist-pharmaceutics";
+import { PHARMACIST_OTHER_QUESTIONS } from "./questions-pharmacist-other";
+import { VERIFIED_PHARMACEUTICS_QUESTIONS } from "./questions-verified-pharmaceutics";
+import { VERIFIED_PHARMACOLOGY_QUESTIONS } from "./questions-verified-pharmacology";
+import { VERIFIED_CHEMISTRY_QUESTIONS } from "./questions-verified-chemistry";
+import { VERIFIED_PHARMACOGNOSY_QUESTIONS } from "./questions-verified-pharmacognosy";
+import { VERIFIED_ALLIED_QUESTIONS } from "./questions-verified-allied";
 
 export const GPAT_SECTIONS: GpatSectionMeta[] = [
     {
@@ -43,12 +50,27 @@ export const GPAT_SECTIONS: GpatSectionMeta[] = [
     },
 ];
 
-export const GPAT_QUESTIONS: GpatQuestion[] = [
+export const GPAT_CORE_200: GpatQuestion[] = [
     ...CHEMISTRY_QUESTIONS,
     ...PHARMACEUTICS_QUESTIONS,
     ...PHARMACOLOGY_QUESTIONS,
     ...PHARMACOGNOSY_QUESTIONS,
     ...ALLIED_QUESTIONS,
+];
+
+export const PHARMACIST_PYQ_QUESTIONS: GpatQuestion[] = [
+    ...PHARMACIST_PHARMACEUTICS_QUESTIONS,
+    ...PHARMACIST_OTHER_QUESTIONS,
+    ...VERIFIED_CHEMISTRY_QUESTIONS,
+    ...VERIFIED_PHARMACEUTICS_QUESTIONS,
+    ...VERIFIED_PHARMACOLOGY_QUESTIONS,
+    ...VERIFIED_PHARMACOGNOSY_QUESTIONS,
+    ...VERIFIED_ALLIED_QUESTIONS,
+];
+
+export const GPAT_QUESTIONS: GpatQuestion[] = [
+    ...GPAT_CORE_200,
+    ...PHARMACIST_PYQ_QUESTIONS,
 ];
 
 export const QUESTION_MAP: Record<number, GpatQuestion> = Object.fromEntries(
@@ -73,5 +95,13 @@ export function buildNbemsMockIds(): number[] {
 }
 
 export function buildAll200Ids(): number[] {
+    return GPAT_CORE_200.map((q) => q.id);
+}
+
+export function buildPharmacistPyqIds(): number[] {
+    return PHARMACIST_PYQ_QUESTIONS.map((q) => q.id);
+}
+
+export function buildAllQuestionsIds(): number[] {
     return GPAT_QUESTIONS.map((q) => q.id);
 }
