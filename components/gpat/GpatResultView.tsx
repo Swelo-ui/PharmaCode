@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QUESTION_MAP } from "@/lib/gpat";
 import type { CbtSessionState } from "@/lib/gpat/types";
 import { computeCbtResult, formatTimer } from "./utils";
@@ -28,9 +28,18 @@ interface GpatResultViewProps {
 
 export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
     const [filter, setFilter] = useState<ReviewFilter>("all");
-    const [visibleCount, setVisibleCount] = useState(50);
+    const [visibleCount, setVisibleCount] = useState(10);
     const result = computeCbtResult(session.questionIds, session.answers);
     const timeSpent = Math.max(0, session.totalSeconds - session.remainingSeconds);
+
+    /* Ensure the score card starts cleanly at the top on submit (desktop & Android) */
+    useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        const raf = requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        });
+        return () => cancelAnimationFrame(raf);
+    }, []);
 
     const filteredIds = session.questionIds.filter((id) => {
         const q = QUESTION_MAP[id];
@@ -229,7 +238,7 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                                 type="button"
                                 onClick={() => {
                                     setFilter(key);
-                                    setVisibleCount(50);
+                                    setVisibleCount(10);
                                 }}
                                 className={clsx(
                                     "min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors",
@@ -316,24 +325,24 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                                     })}
                                 </div>
 
-                                <div className="rounded-xl bg-[#EEF2FF]/70 border border-[#DDE6FF] px-4 py-3 text-xs sm:text-sm text-[#1E293B] space-y-2">
-                                    <p>
+                                <div className="mt-3 pt-3 border-t border-[#E2E8F0] text-xs sm:text-sm text-[#1E293B] space-y-2">
+                                    <p className="leading-relaxed">
                                         <span className="font-bold text-primary">Explanation: </span>
                                         {q.explanation}
                                     </p>
 
                                     {q.bookAnswerNote && (
-                                        <div
+                                        <p
                                             className={clsx(
-                                                "flex items-start gap-2 rounded-lg px-3 py-2 text-[11px] sm:text-xs font-medium border",
+                                                "flex items-start gap-2 text-[11px] sm:text-xs font-medium pl-3 border-l-2 py-0.5 leading-relaxed",
                                                 q.bookAnswerNote.startsWith("CORRECTED")
-                                                    ? "bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]"
-                                                    : "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]"
+                                                    ? "border-[#D97706] text-[#92400E]"
+                                                    : "border-[#10B981] text-[#065F46]"
                                             )}
                                         >
                                             <AlertCircle size={14} className="shrink-0 mt-0.5" />
                                             <span>{q.bookAnswerNote}</span>
-                                        </div>
+                                        </p>
                                     )}
 
                                     {q.referenceTable && (
@@ -341,7 +350,7 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                                     )}
 
                                     {q.reference && (
-                                        <p className="text-[11px] text-muted pt-0.5">
+                                        <p className="text-[11px] text-muted pt-1">
                                             <span className="font-semibold text-primary">Reference:</span>{" "}
                                             <cite className="not-italic">{q.reference}</cite>
                                         </p>
@@ -353,20 +362,16 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                 </div>
 
                 {filteredIds.length > visibleCount && (
-                    <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <div className="mt-6 flex flex-col items-center gap-2">
+                        <p className="text-xs text-muted font-medium">
+                            Showing {visibleCount} of {filteredIds.length} solutions
+                        </p>
                         <button
                             type="button"
-                            onClick={() => setVisibleCount((c) => c + 50)}
-                            className="min-h-[44px] px-6 rounded-xl bg-secondary text-white text-sm font-bold hover:bg-[#3B5BDB] transition-colors"
+                            onClick={() => setVisibleCount((c) => c + 15)}
+                            className="w-full sm:w-auto min-h-[46px] px-7 rounded-xl bg-secondary text-white text-sm font-bold hover:bg-[#3B5BDB] transition-colors"
                         >
-                            Load 50 More ({filteredIds.length - visibleCount} remaining)
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setVisibleCount(filteredIds.length)}
-                            className="min-h-[44px] px-5 rounded-xl bg-[#F0F4FF] text-primary text-sm font-bold hover:bg-[#DDE6FF] transition-colors"
-                        >
-                            Show All {filteredIds.length}
+                            Load 15 More ({filteredIds.length - visibleCount} remaining)
                         </button>
                     </div>
                 )}

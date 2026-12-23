@@ -265,6 +265,9 @@ export function GpatCbtEngine() {
             document.exitFullscreen?.().catch(() => {});
         }
         setSession((prev) => (prev ? { ...prev, submitted: true } : prev));
+        requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        });
     }, []);
 
     useEffect(() => {
@@ -760,7 +763,7 @@ export function GpatCbtEngine() {
                                         : "Check Answer & Explanation"}
                                 </button>
                                 {showExplanation && (
-                                    <div className="mt-3 rounded-xl bg-[#F0F4FF] border border-[#C7D2FE] p-3.5 text-xs sm:text-sm text-[#1E293B] text-left space-y-2">
+                                    <div className="mt-3 pt-3 border-t border-[#DDE6FF] text-xs sm:text-sm text-[#1E293B] text-left space-y-2">
                                         <p className="font-bold text-[#047857] text-left">
                                             Correct Answer: Option{" "}
                                             {String.fromCharCode(65 + currentQ.correctIndex)}
@@ -769,10 +772,10 @@ export function GpatCbtEngine() {
                                         {currentQ.bookAnswerNote && (
                                             <p
                                                 className={clsx(
-                                                    "text-[11px] sm:text-xs font-medium rounded-lg px-3 py-1.5 border",
+                                                    "text-[11px] sm:text-xs font-medium pl-3 border-l-2 py-0.5 leading-relaxed",
                                                     currentQ.bookAnswerNote.startsWith("CORRECTED")
-                                                        ? "bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]"
-                                                        : "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]"
+                                                        ? "border-[#D97706] text-[#92400E]"
+                                                        : "border-[#10B981] text-[#065F46]"
                                                 )}
                                             >
                                                 {currentQ.bookAnswerNote}

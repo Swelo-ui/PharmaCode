@@ -286,30 +286,44 @@ export default function GpatMockPage() {
                     recruitments, PSUs, and state pharmacy boards can practise high-yield repeated
                     concepts in one place.
                 </p>
-                <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF]">
-                    <table className="w-full text-left text-xs sm:text-sm">
-                        <thead className="bg-[#F0F4FF] text-primary font-bold">
-                            <tr>
-                                <th className="px-4 py-3 whitespace-nowrap">Exam Category</th>
-                                <th className="px-4 py-3">Exams Included in Bank</th>
-                                <th className="px-4 py-3">Core Syllabus Focus</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#EEF2FF]">
-                            {EXAMS_COVERED.map((row) => (
-                                <tr key={row.category}>
-                                    <td className="px-4 py-3 font-bold text-primary whitespace-nowrap">
-                                        {row.category}
-                                    </td>
-                                    <td className="px-4 py-3 font-semibold text-secondary">
-                                        {row.exams}
-                                    </td>
-                                    <td className="px-4 py-3 text-[#475569]">{row.focus}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                {/* Mobile (< 640px): stacked list, zero horizontal scroll */}
+                <div className="sm:hidden divide-y divide-[#E2E8F0]">
+                    {EXAMS_COVERED.map((row) => (
+                        <div key={row.category} className="py-3 space-y-1">
+                            <p className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                                {row.category}
+                            </p>
+                            <p className="text-sm font-semibold text-secondary leading-snug">
+                                {row.exams}
+                            </p>
+                            <p className="text-xs text-[#475569] leading-relaxed">{row.focus}</p>
+                        </div>
+                    ))}
                 </div>
+
+                {/* Desktop (>= 640px): flat table without nested border box */}
+                <table className="hidden sm:table w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead>
+                        <tr className="border-b-2 border-[#DDE6FF] text-primary font-bold">
+                            <th className="py-2.5 pr-4">Exam Category</th>
+                            <th className="py-2.5 pr-4">Exams Included in Bank</th>
+                            <th className="py-2.5">Core Syllabus Focus</th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#EEF2FF]">
+                        {EXAMS_COVERED.map((row) => (
+                            <tr key={row.category}>
+                                <td className="py-3 pr-4 font-bold text-primary align-top">
+                                    {row.category}
+                                </td>
+                                <td className="py-3 pr-4 font-semibold text-secondary align-top">
+                                    {row.exams}
+                                </td>
+                                <td className="py-3 text-[#475569] align-top">{row.focus}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </section>
 
             {/* AEO FAQs */}
