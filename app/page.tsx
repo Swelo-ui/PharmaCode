@@ -16,7 +16,7 @@ import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { StudentReviewsMarquee } from "@/components/StudentReviewsMarquee";
 import { NotesPreviewMarquee } from "@/components/NotesPreviewMarquee";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
     title: {

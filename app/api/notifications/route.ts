@@ -19,11 +19,8 @@ export async function GET() {
   res.headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, Pragma, Cache-Control');
   
-  // Strict no-cache so broadcasts are received INSTANTLY with 0ms CDN lag
-  res.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
-  res.headers.set('Pragma', 'no-cache');
-  res.headers.set('Expires', '0');
-  res.headers.set('Surrogate-Control', 'no-store');
+  // 60-second CDN edge cache to absorb notification spikes without losing freshness
+  res.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
 
   return res;
 }

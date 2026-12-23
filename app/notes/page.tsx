@@ -9,7 +9,7 @@ import { Download, FileText, Star, BookOpen, CheckCircle2, Send } from "lucide-r
 import { getStoredPdfsAsync, type AdminPdf } from "@/lib/admin-store";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
     title: "B.Pharm Notes PDF Free — All 8 Semesters",

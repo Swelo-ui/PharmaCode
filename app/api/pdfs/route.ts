@@ -18,10 +18,8 @@ export async function GET() {
   res.headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, Pragma, Cache-Control');
   
-  // Real-time updates without stale caching
-  res.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
-  res.headers.set('Pragma', 'no-cache');
-  res.headers.set('Expires', '0');
+  // 5-minute CDN edge cache to protect Vercel Hobby origin & function quota
+  res.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
 
   return res;
 }

@@ -14,7 +14,7 @@ import {
     TrendingUp, UserCheck, CheckCircle2
 } from "lucide-react";
 
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
     title: "About PharmaCode — Your Career. Our Guidance. Real Opportunities.",
