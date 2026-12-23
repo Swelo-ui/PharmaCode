@@ -161,6 +161,30 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.95,
   },
   {
+    url: `${BASE_URL}/blog/bp108p-healthcare-psychology-communication-practical-file-pdf/`,
+    lastModified: new Date("2026-12-23"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
+    url: `${BASE_URL}/blog/bp109p-happ-1-practical-file-pdf/`,
+    lastModified: new Date("2026-12-23"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
+    url: `${BASE_URL}/blog/bp110p-pharmacognosy-practical-file-pdf/`,
+    lastModified: new Date("2026-12-23"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
+    url: `${BASE_URL}/blog/bp111p-inorganic-analytical-chemistry-practical-file-pdf/`,
+    lastModified: new Date("2026-12-23"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
     url: `${BASE_URL}/blog/bpharm-lateral-entry-after-dpharm-2026-bridge-courses/`,
     lastModified: new Date("2026-12-22"),
     changeFrequency: "weekly",

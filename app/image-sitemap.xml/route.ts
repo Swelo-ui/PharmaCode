@@ -264,6 +264,42 @@ const BLOG_IMAGE_ENTRIES: StaticImageEntry[] = [
             },
         ],
     },
+    {
+        pagePath: "/blog/bp108p-healthcare-psychology-communication-practical-file-pdf/",
+        images: [
+            { src: "/images/bp108p-preview/bp108p-healthcare-psychology-communication-practical-cover.webp", title: "BP108P Healthcare Psychology & Communication Practical PDF — Cover", caption: "Free 32-page A4 BP108P practical file for B.Pharm Semester 1 (PCI 2026 NEP-2020)" },
+            { src: "/images/bp108p-preview/bp108p-soler-active-listening-posture-diagram.webp", title: "BP108P SOLER Active Listening Posture Diagram", caption: "SOLER active listening body language and communication loop diagram for pharmacy students" },
+            { src: "/images/bp108p-preview/bp108p-spikes-breaking-bad-news-protocol-preview.webp", title: "BP108P SPIKES Protocol — Breaking Bad News", caption: "6-step SPIKES staircase protocol for empathetic clinical communication" },
+            { src: "/images/bp108p-preview/bp108p-sbar-clinical-handover-communication-preview.webp", title: "BP108P SBAR Clinical Handover Diagram", caption: "SBAR structured clinical handover and LASA medication error prevention guide" },
+        ],
+    },
+    {
+        pagePath: "/blog/bp109p-happ-1-practical-file-pdf/",
+        images: [
+            { src: "/images/bp109p-preview/bp109p-happ-1-practical-file-cover.webp", title: "BP109P HAPP-I Practical File PDF — Cover", caption: "Free 42-page A4 BP109P Human Anatomy Physiology and Pathophysiology I practical manual" },
+            { src: "/images/bp109p-preview/bp109p-compound-microscope-parts-diagram-preview.webp", title: "BP109P Compound Microscope Labeled Diagram", caption: "Labeled compound microscope parts and magnification table for B.Pharm Semester 1" },
+            { src: "/images/bp109p-preview/bp109p-improved-neubauer-chamber-grid-formula-preview.webp", title: "BP109P Improved Neubauer Chamber Grid & Formula", caption: "3x3 mm Neubauer counting grid showing 4 WBC squares, 5 RBC squares and dilution formulas" },
+            { src: "/images/bp109p-preview/bp109p-human-heart-skin-layers-anatomy-preview.webp", title: "BP109P Human Heart & Skin Layers Anatomy", caption: "4-chamber human heart and 3-layer skin cross-section diagrams for HAPP-I practical" },
+        ],
+    },
+    {
+        pagePath: "/blog/bp110p-pharmacognosy-practical-file-pdf/",
+        images: [
+            { src: "/images/bp110p-preview/bp110p-pharmacognosy-practical-file-cover.webp", title: "BP110P Pharmacognosy Practical File PDF — Cover", caption: "Free 36-page A4 BP110P Introduction to Pharmacognosy practical manual (PCI 2026)" },
+            { src: "/images/bp110p-preview/bp110p-pharmacognosy-practical-index-14-experiments.webp", title: "BP110P Master Index — 14 Official Experiments", caption: "Complete index of all 14 official PCI experiments in BP110P Pharmacognosy practical" },
+            { src: "/images/bp110p-preview/bp110p-stomatal-number-stomatal-index-formula-preview.webp", title: "BP110P Stomatal Number & Stomatal Index Formula", caption: "Quantitative leaf microscopy spread with SI = [S/(E+S)]x100 formula and worked example" },
+            { src: "/images/bp110p-preview/bp110p-pharmacognosy-viva-cheat-sheet-stains-preview.webp", title: "BP110P One-Page Viva Cheat Sheet & Stains", caption: "Quick revision sheet for pharmacognosy stains, leaf constants and botanical sources" },
+        ],
+    },
+    {
+        pagePath: "/blog/bp111p-inorganic-analytical-chemistry-practical-file-pdf/",
+        images: [
+            { src: "/images/bp111p-preview/bp111p-inorganic-analytical-chemistry-practical-cover.webp", title: "BP111P Inorganic & Analytical Chemistry Practical PDF — Cover", caption: "Free 40-page A4 BP111P Pharmaceutical Inorganic and Analytical Chemistry practical manual" },
+            { src: "/images/bp111p-preview/bp111p-inorganic-chemistry-practical-index-16-experiments.webp", title: "BP111P Master Index — 16 Official Experiments", caption: "Index of limit tests, inorganic preparations, purity tests and volumetric assays" },
+            { src: "/images/bp111p-preview/bp111p-limit-test-for-chloride-ip-procedure-preview.webp", title: "BP111P Limit Test for Chloride (IP)", caption: "IP limit test for chloride reaction, Nessler cylinder workflow and pass/fail rule" },
+            { src: "/images/bp111p-preview/bp111p-inorganic-chemistry-viva-cheat-sheet-preview.webp", title: "BP111P One-Page Viva Cheat Sheet", caption: "All 5 IP limit tests, equivalence factors, indicators and common salt synonyms" },
+        ],
+    },
 ];
 
 export async function GET() {

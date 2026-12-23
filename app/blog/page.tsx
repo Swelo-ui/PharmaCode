@@ -43,6 +43,42 @@ const POSTS: {
     isNew?: boolean;
 }[] = [
     {
+        tag: "🧪 BP111P · Free Lab PDF",
+        title: "BP111P Inorganic & Analytical Chemistry Practical File PDF (40 Pages)",
+        date: "Dec 2026",
+        color: "#2563EB",
+        bg: "linear-gradient(135deg, #EFF6FF, #DBEAFE, #ECFDF5)",
+        href: "/blog/bp111p-inorganic-analytical-chemistry-practical-file-pdf/",
+        isNew: true,
+    },
+    {
+        tag: "🌿 BP110P · Free Lab PDF",
+        title: "BP110P Pharmacognosy Practical File PDF (36 Pages, 14 Experiments)",
+        date: "Dec 2026",
+        color: "#059669",
+        bg: "linear-gradient(135deg, #ECFDF5, #D1FAE5, #FEF3C7)",
+        href: "/blog/bp110p-pharmacognosy-practical-file-pdf/",
+        isNew: true,
+    },
+    {
+        tag: "🫀 BP109P · Free Lab PDF",
+        title: "BP109P HAPP-I Practical File PDF (42 Pages, 17 Experiments & 7 Cases)",
+        date: "Dec 2026",
+        color: "#BE185D",
+        bg: "linear-gradient(135deg, #FCE7F3, #FFE4E6, #EFF6FF)",
+        href: "/blog/bp109p-happ-1-practical-file-pdf/",
+        isNew: true,
+    },
+    {
+        tag: "💬 BP108P · Free Lab PDF",
+        title: "BP108P Healthcare Psychology & Communication Practical PDF (32 Pages)",
+        date: "Dec 2026",
+        color: "#4338CA",
+        bg: "linear-gradient(135deg, #EEF2FF, #E0E7FF, #ECFDF5)",
+        href: "/blog/bp108p-healthcare-psychology-communication-practical-file-pdf/",
+        isNew: true,
+    },
+    {
         tag: "🧪 BP107P · Free Lab PDF",
         title: "BP107P General Pharmacy Practical File PDF (42 Pages, All 16 Experiments)",
         date: "Dec 2026",

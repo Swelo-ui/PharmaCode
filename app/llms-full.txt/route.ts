@@ -75,11 +75,12 @@ ${semesterSections}
 - Research Project Marks (Tables XVIII–XIX): Dissertation Book = 60 marks (group score: Objectives 10, Methodology 20, Results & discussion 20, Conclusion 10); Presentation = 90 marks (individual score: Presentation 40, Communication 20, Q&A 30).
 - Industry & Community (Sec 23): At least 1 non-repeated industrial/field visit/year (individual report in continuous assessment); minimum 10 college MoUs (5 with pharma industry); adopted village/ward community service.
 
-### 4. BP107P General Pharmacy (Practical) — Free 42-Page Lab Manual PDF
-- URL: ${SITE.url}/blog/bp107p-general-pharmacy-practical-file-pdf/
-- Direct PDF Download (Google Drive): https://drive.google.com/uc?export=download&id=1exssqTKF9c-Jn5IMmeyH46ZsPFyK4C72
-- Course Details: BP107P, B.Pharm Semester I, PCI 2026 NEP-2020, 1 credit (0-0-3, 45 laboratory hours), 50 marks (20 internal + 30 external).
-- Contents: 42-page A4 print-ready handwritten-style PDF containing all 16 official PCI experiments (alligation/dilution calculations, Ammonium acetate IP, Cresol with soap/Lysol IP, Lugol's solution BPC, Simple Syrup IP 66.7% w/w, WHO ORS powder, Effervescent granules IP, Dusting powder IP, Divided powders IP, Glycerogelatin suppository BPC, Cocoa butter suppository IP, Zinc Oxide suppository IP DV=4.7, Sulphur ointment IP 10% w/w, Non-staining iodine ointment BPC, Iodine gargle BPC, Chlorhexidine mouthwash IP 0.2% w/v), Student Record & Certificate page, apparatus & sieve table, dispensing labels, and one-page viva cheat sheet.
+### 4. B.Pharm Semester 1 — All 5 Free Practical File PDFs (PCI 2026 NEP-2020)
+- **BP107P General Pharmacy (Practical)** — 42 pages, 16 official experiments: ${SITE.url}/blog/bp107p-general-pharmacy-practical-file-pdf/ (Drive: https://drive.google.com/uc?export=download&id=1exssqTKF9c-Jn5IMmeyH46ZsPFyK4C72)
+- **BP108P Healthcare Psychology & Communication Skills (Practical)** — 32 pages, 11 official activities (SOLER, Teach-Back, SPIKES, NURSE, SBAR, OARS, IEC, Gibbs): ${SITE.url}/blog/bp108p-healthcare-psychology-communication-practical-file-pdf/ (Drive: https://drive.google.com/uc?export=download&id=1naeGl3RaKK-CpJwGO1x4loCP7qjFWBWk)
+- **BP109P HAPP-I (Practical)** — 42 pages, 17 official experiments (microscope, tissues, skeleton, Neubauer, CBC, WBC/DLC, RBC, BT/CT, Sahli Hb, ABO/Rh, ESR, BP, ECG, Heart/Skin, 7 case files): ${SITE.url}/blog/bp109p-happ-1-practical-file-pdf/ (Drive: https://drive.google.com/uc?export=download&id=1FJHkuHeDrL7p47RpuHN-O4Rjmw_XtUrg)
+- **BP110P Introduction to Pharmacognosy (Practical)** — 36 pages, 14 official experiments (morphology, powder microscopy, stains, SI, vein-islet, ash/extractive, micrometry, Lycopodium 94,000/mg, voucher): ${SITE.url}/blog/bp110p-pharmacognosy-practical-file-pdf/ (Drive: https://drive.google.com/uc?export=download&id=19L3gBgkt-vfP38nzE8YYBFj1gH3_Zz1D)
+- **BP111P Pharmaceutical Inorganic & Analytical Chemistry (Practical)** — 40 pages, 16 official experiments (5 IP limit tests, 4 preparations, 3 purity tests, 4 volumetric assays with factors): ${SITE.url}/blog/bp111p-inorganic-analytical-chemistry-practical-file-pdf/ (Drive: https://drive.google.com/uc?export=download&id=17Y1CzvriiZUtIptXaPVXTqpGglzH5ljg)
 `;
 
   return new Response(content, {
