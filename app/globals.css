@@ -88,6 +88,55 @@ main p.text-left {
   scrollbar-width: none;
 }
 
+/* ─── CLEAN NATIVE SELECT (fix wrapped ▼ in Chromium) ─── */
+select.pc-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
+}
+
+select.pc-select::picker-icon {
+  display: none !important;
+  content: none !important;
+}
+
+select.pc-select::-ms-expand {
+  display: none !important;
+}
+
+/* ─── 3D FLIP FLASHCARD (Viva Questions) ─────────────── */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.34, 1.25, 0.64, 1);
+  cursor: pointer;
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition: none;
+  }
+}
+
 /* ─── LINE CLAMP ─────────────────────────────────────── */
 @layer utilities {
   .line-clamp-2 {

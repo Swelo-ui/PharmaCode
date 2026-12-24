@@ -5,6 +5,7 @@
 //  Replace the old next-sitemap static approach entirely.
 // ============================================================
 
+import { entries } from "@/lib/tools/catalog";
 import { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { SEMESTERS } from "@/lib/syllabus";
@@ -16,6 +17,24 @@ const buildDate = new Date("2026-12-16");
 
 // ─── 1. STATIC / CORE PAGES ──────────────────────────────────
 const staticRoutes: MetadataRoute.Sitemap = [
+  ...entries.map(([id, [, path]]) => ({
+    url: BASE_URL + path,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "weekly" as const,
+    priority: id === "hub" ? 0.95 : 0.9,
+  })),
+  {
+    url: `${BASE_URL}/tools/sgpa-calculator/rgpv/`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
+    url: `${BASE_URL}/tools/sgpa-calculator/aktu/`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
   {
     url: `${BASE_URL}/`,
     lastModified: buildDate,

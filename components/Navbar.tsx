@@ -6,13 +6,14 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { clsx } from "@/lib/format";
 import { SITE } from "@/lib/site";
-import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu, Send, Award } from "lucide-react";
+import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu, Send, Award, Calculator } from "lucide-react";
 
 const NAV_ITEMS = [
     { href: "/", label: "Home", icon: Home },
     { href: "/syllabus/", label: "Syllabus", icon: BookOpen },
     { href: "/notes/", label: "Notes", icon: FileText },
     { href: "/gpat-mock/", label: "GPAT Mock", icon: Award },
+    { href: "/tools/", label: "Tools", icon: Calculator },
     { href: "/blog/", label: "Blog", icon: PenLine },
 ];
 
@@ -94,7 +95,7 @@ export function Navbar() {
                 </Link>
 
                 {/* Desktop links */}
-                <div className="hidden md:flex items-center gap-0.5">
+                <div className="hidden lg:flex items-center gap-0.5">
                     {NAV_ITEMS.map(({ href, label }) => {
                         const active = isActive(href);
                         return (
@@ -102,7 +103,7 @@ export function Navbar() {
                                 key={href}
                                 href={href}
                                 className={clsx(
-                                    "rounded-[9px] px-[13px] py-2 text-[13px] transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap",
+                                    "rounded-[9px] px-[13px] min-h-[44px] py-2 text-[13px] transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap",
                                     active
                                         ? "bg-[#EEF2FF] font-bold text-[#3B5BDB]"
                                         : "font-semibold text-[#475569] hover:bg-[#F4F6FF] hover:text-primary",
@@ -144,7 +145,7 @@ export function Navbar() {
                 </div>
 
                 {/* Mobile controls */}
-                <div className="flex md:hidden items-center gap-1">
+                <div className="flex lg:hidden items-center gap-1">
                     <Link
                         href="/search/"
                         aria-label="Search B.Pharm subjects and notes"
@@ -173,7 +174,7 @@ export function Navbar() {
             {/* Backdrop */}
             <div
                 className={clsx(
-                    "fixed inset-0 z-40 md:hidden transition-all duration-300",
+                    "fixed inset-0 z-40 lg:hidden transition-all duration-300",
                     menuOpen ? "bg-black/30 pointer-events-auto" : "bg-transparent pointer-events-none",
                 )}
                 onClick={() => setMenuOpen(false)}
@@ -183,7 +184,7 @@ export function Navbar() {
             {/* Drawer panel — always rendered, slides in/out */}
             <div
                 className={clsx(
-                    "fixed top-[68px] left-0 right-0 z-40 md:hidden bg-white border-b border-[#E0E8FF] shadow-xl transition-all duration-300",
+                    "fixed top-[68px] left-0 right-0 z-40 lg:hidden bg-white border-b border-[#E0E8FF] shadow-xl transition-all duration-300",
                     menuOpen
                         ? "opacity-100 translate-y-0 pointer-events-auto"
                         : "opacity-0 -translate-y-3 pointer-events-none",

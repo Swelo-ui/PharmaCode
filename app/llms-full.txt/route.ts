@@ -1,3 +1,4 @@
+import { entries } from "@/lib/tools/catalog";
 import { SITE } from "@/lib/site";
 import { SEMESTERS, TOTAL_CREDITS, TOTAL_SUBJECTS } from "@/lib/syllabus";
 
@@ -33,6 +34,9 @@ ${subjectsList}`;
 - Home: ${SITE.url}/
 - Syllabus Hub: ${SITE.url}/syllabus/
 - Free Notes PDF Hub: ${SITE.url}/notes/
+${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
+- [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
+- [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.
 - GPAT, ESIC, RRB, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL/BCCL/SECL Pharmacist Mock Test (783 Solved PYQs, TCS iON CBT): ${SITE.url}/gpat-mock/
 - Career Guidance: ${SITE.url}/career/
 - Blog & Certification Guides: ${SITE.url}/blog/

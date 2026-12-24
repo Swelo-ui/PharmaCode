@@ -3,9 +3,11 @@ import Image from "next/image";
 import { Smartphone, Send } from "lucide-react";
 import { SEMESTERS } from "@/lib/syllabus";
 import { SITE } from "@/lib/site";
+import { entries as TOOL_ENTRIES } from "@/lib/tools/catalog";
 
 const RESOURCES = [
     { href: "/notes/", label: "Free Notes" },
+    { href: "/tools/", label: "Pharmacy Tools" },
     { href: "/blog/", label: "Blog" },
     { href: "/about/", label: "About Us" },
     { href: "/contact/", label: "Contact Us" },
@@ -168,6 +170,23 @@ export function Footer() {
                                         className="font-sans text-[12.5px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
                                     >
                                         {g.label}
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div>
+                            <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-2.5">
+                                Free Pharmacy Tools
+                            </p>
+                            <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                                {TOOL_ENTRIES.slice(1).map(([id, [name, href]]) => (
+                                    <Link
+                                        key={id}
+                                        href={href}
+                                        className="font-sans text-[12.5px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
+                                    >
+                                        {name}
                                     </Link>
                                 ))}
                             </div>

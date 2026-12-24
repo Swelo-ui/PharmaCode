@@ -1,3 +1,4 @@
+import { entries } from "@/lib/tools/catalog";
 import { SITE } from "@/lib/site";
 import { SEMESTERS } from "@/lib/syllabus";
 
@@ -10,6 +11,9 @@ export async function GET() {
 - [PharmaCode Home](${SITE.url}/): Complete B.Pharm NEP 2020 syllabus overview, Semester 1 free notes app access, and FAQs.
 - [B.Pharm Complete Syllabus Hub](${SITE.url}/syllabus/): Directory of all 8 semesters, 88 subjects, and 193 credits under PCI NEP 2020.
 - [B.Pharm Free Notes PDF Hub](${SITE.url}/notes/): Unit-wise free B.Pharm notes and study kits across all semesters.
+${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
+- [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
+- [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.
 - [GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 PYQs)](${SITE.url}/gpat-mock/): Authentic TCS iON CBT simulator with 200 GPAT PYQs + 583 source-verified Pharmacist exam PYQs from ESIC, RRB Railway, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC/HPSSB, MH/MHPSC, OSSSC, BFUHSMC, NCL, BCCL, SECL & Model Papers 1–5, plus +4/-1 marking and quick-revision tables.
 - [PharmaCode Blog & Career Guides](${SITE.url}/blog/): Study strategies, GPAT preparation, Pharmacovigilance, QA, and Regulatory Affairs guides.
 - [B.Pharm Career Guidance](${SITE.url}/career/): Career roadmaps for PV, RA, QA/QC, and Clinical Research freshers.

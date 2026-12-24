@@ -151,6 +151,7 @@ export default function GpatMockPage() {
                 <h1 className="font-display text-3xl sm:text-4xl font-black text-primary tracking-tight">
                     GPAT &amp; Pharmacist Mock Test — {GPAT_QUESTIONS.length} Solved PYQs (TCS iON CBT)
                 </h1>
+                <Link className="inline-flex min-h-[44px] items-center font-bold underline text-primary" href="/tools/gpat-score-calculator/">Calculate your GPAT score</Link>
 
                 <p className="answer-block text-left text-sm sm:text-base text-[#334155] leading-relaxed bg-white border border-[#DDE6FF] rounded-2xl p-4 sm:p-5">
                     Practise <strong>783 solved pharmacy MCQs</strong> in a TCS iON style CBT
