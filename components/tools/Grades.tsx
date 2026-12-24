@@ -82,9 +82,9 @@ function Sheet({
   const [template, select] = useState("Custom / earlier curriculum");
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
       <div className="lg:col-span-7 space-y-4">
-        <div className="rounded-2xl border border-border-soft bg-surface/50 p-4 sm:p-5 space-y-3">
+        <div className="space-y-3">
           {preset === "rgpv" ? (
             <p className="text-left text-[13px] text-[#334155]">
               Use offered credits from your RGPV marksheet. Keep failed (F) and

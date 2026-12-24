@@ -55,34 +55,32 @@ export function Science({ beer = false }: { beer?: boolean }) {
 function Converter({ reverse }: { reverse: boolean }) {
   const [v, set] = useState(reverse ? "10" : "0.5");
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
       <div className="lg:col-span-6 space-y-4">
-        <div className="rounded-2xl border border-border-soft bg-surface/50 p-4 sm:p-5">
-          <Field
-            label={reverse ? "Transmittance (%T)" : "Absorbance (A)"}
-            value={v}
-            set={set}
-          />
-          <p className="mt-3 text-left text-[12px] text-text-muted">
-            {reverse
-              ? "Enter a value above 0% and at most 100%. Formula: A = 2 − log₁₀(%T)."
-              : "Enter a non-negative absorbance reading. Formula: %T = 100 × 10⁻ᴬ."}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {(reverse ? ["1", "10", "50", "100"] : ["0.1", "0.5", "1", "2"]).map(
-              (preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => set(preset)}
-                  className="min-h-[38px] rounded-lg border border-border-soft bg-white px-3 py-1 font-mono text-[12px] font-bold text-primary transition hover:border-secondary hover:bg-surface"
-                >
-                  {preset}
-                  {reverse ? "%" : " A"}
-                </button>
-              ),
-            )}
-          </div>
+        <Field
+          label={reverse ? "Transmittance (%T)" : "Absorbance (A)"}
+          value={v}
+          set={set}
+        />
+        <p className="text-left text-[13px] text-text-muted">
+          {reverse
+            ? "Enter a value above 0% and at most 100%. Formula: A = 2 − log₁₀(%T)."
+            : "Enter a non-negative absorbance reading. Formula: %T = 100 × 10⁻ᴬ."}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {(reverse ? ["1", "10", "50", "100"] : ["0.1", "0.5", "1", "2"]).map(
+            (preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => set(preset)}
+                className="min-h-[40px] rounded-lg border border-border-soft bg-surface/60 px-3.5 py-1.5 font-mono text-[12px] font-bold text-primary transition hover:border-secondary hover:bg-surface"
+              >
+                {preset}
+                {reverse ? "%" : " A"}
+              </button>
+            ),
+          )}
         </div>
       </div>
 
@@ -141,7 +139,7 @@ function Law({ specific = false }: { specific?: boolean }) {
             set={select}
           />
         )}
-        <div className="rounded-2xl border border-border-soft bg-surface/50 p-4 sm:p-5 space-y-4">
+        <div className="space-y-4">
           {!specific && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <Select

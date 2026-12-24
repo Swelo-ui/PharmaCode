@@ -31,7 +31,7 @@ export function Graph({
   const x = (n: number) => 70 + (390 * (n - min)) / (max - min || 1);
   const y = (n: number) => 190 - (160 * (n - low)) / (high - low);
   return (
-    <div className="rounded-xl border border-border-soft bg-white p-3">
+    <div className="pt-4 border-t border-border-soft">
       <svg
         ref={ref}
         xmlns="http://www.w3.org/2000/svg"
@@ -39,7 +39,7 @@ export function Graph({
         role="img"
         aria-label={"Absorbance versus " + label}
         fill="#1A2B6B"
-        fontSize="14"
+        fontSize="16"
         className="w-full h-auto"
       >
         <rect width="520" height="250" fill="white" />

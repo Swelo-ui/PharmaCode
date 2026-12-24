@@ -24,7 +24,7 @@ export function GpaGauge({
             : ["Needs Review", "bg-[#FEE2E2] text-[#B91C1C]"];
 
   return (
-    <div className="flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-border-soft bg-white p-4">
+    <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-border-soft">
       <div className="relative h-28 w-28 shrink-0">
         <svg viewBox="0 0 112 112" className="h-full w-full -rotate-90" role="img" aria-label={`${label} ${safe.toFixed(2)} out of 10`}>
           <circle cx="56" cy="56" r={r} fill="none" stroke="#E0E8FF" strokeWidth="10" />
@@ -81,8 +81,8 @@ export function GpatBreakdownBar({
   const bPct = (100 * blank) / total;
 
   return (
-    <div className="rounded-xl border border-border-soft bg-white p-3.5 space-y-2.5">
-      <div className="flex h-3 w-full overflow-hidden rounded-full bg-surface">
+    <div className="pt-2 space-y-2.5">
+      <div className="flex h-3.5 w-full overflow-hidden rounded-full bg-surface">
         <div
           className="h-full bg-[#10B981] transition-all duration-300"
           style={{ width: `${cPct}%` }}

@@ -36,6 +36,7 @@ export function BeerLambertVisual({
   );
   const absorbedPct = 100 - transmittance;
   const exitOpacity = Math.max(0.05, transmittance / 100);
+  void absorbedPct;
 
   // Scale optical path width smoothly (0.2 cm .. 5 cm -> 54px .. 144px)
   const w = Math.round(
@@ -72,14 +73,14 @@ export function BeerLambertVisual({
   );
 
   return (
-    <div className="rounded-2xl border border-border-soft bg-white p-4 sm:p-5 text-primary shadow-sm overflow-hidden">
+    <div className="pt-4 border-t border-border-soft text-primary overflow-hidden">
       {/* Top header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <div className="min-w-0">
           <div className="text-[11px] font-bold uppercase tracking-wider text-secondary">
             Live Quartz Cuvette Simulator
           </div>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-[12px] sm:text-[13px] font-bold text-primary">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[13px] font-bold text-primary">
             <span>
               A = <span className="text-secondary">{safeA.toFixed(3)}</span> AU
             </span>
@@ -88,23 +89,19 @@ export function BeerLambertVisual({
               %T ={" "}
               <span className="text-[#15803D]">{transmittance.toFixed(1)}%</span>
             </span>
-            <span className="text-border-soft hidden xs:inline">|</span>
-            <span className="hidden xs:inline text-text-muted">
-              Absorbed {absorbedPct.toFixed(1)}%
-            </span>
           </div>
         </div>
-        <span className="shrink-0 rounded-full border border-border-soft bg-surface px-2.5 py-1 font-mono text-[11px] font-bold text-primary">
+        <span className="shrink-0 rounded-full bg-surface px-2.5 py-1 font-mono text-[11px] font-bold text-primary">
           l = {Number.isFinite(pathLength) ? pathLength.toFixed(2) : "1.00"} cm
         </span>
       </div>
 
-      {/* Light, clean 3D Quartz Cuvette Chamber SVG */}
+      {/* Clean borderless 3D Quartz Cuvette Chamber SVG */}
       <svg
         viewBox="0 0 460 198"
         role="img"
         aria-label={`3D quartz cuvette simulation. Absorbance ${safeA.toFixed(3)} AU, transmittance ${transmittance.toFixed(1)} percent, path length ${Number.isFinite(pathLength) ? pathLength.toFixed(2) : "1.00"} cm.`}
-        className="w-full h-auto rounded-xl border border-border-soft bg-gradient-to-b from-[#F8FAFF] via-[#F1F5FF] to-[#E6EEFF]"
+        className="w-full h-auto rounded-xl bg-gradient-to-b from-[#F8FAFF] via-[#F1F5FF] to-[#E6EEFF]"
       >
         <defs>
           {/* Incident light beam (warm golden amber) */}
@@ -416,9 +413,9 @@ export function BeerLambertVisual({
         </g>
       </svg>
 
-      {/* Interactive Sliders (Light, clean theme) */}
+      {/* Interactive Sliders (flat, no extra box border) */}
       {showSliders && (onChangeEpsilon || onChangeConcentration || onChangePathLength) && (
-        <div className="mt-4 space-y-3 rounded-xl border border-border-soft bg-surface/50 p-3.5">
+        <div className="mt-3.5 space-y-3">
           {onChangeEpsilon && (
             <label className="block">
               <div className="flex justify-between gap-2 text-[12px] font-bold mb-1">

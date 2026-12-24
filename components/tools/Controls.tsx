@@ -88,10 +88,12 @@ export function ModeTabs({
       <div
         role="tablist"
         aria-label={label}
-        className="flex flex-wrap gap-2"
+        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
       >
-        {options.map((opt) => {
+        {options.map((opt, idx) => {
           const active = opt === value;
+          const isOrphanLast =
+            options.length % 2 === 1 && idx === options.length - 1;
           return (
             <button
               key={opt}
@@ -99,7 +101,9 @@ export function ModeTabs({
               role="tab"
               aria-selected={active}
               onClick={() => set(opt)}
-              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-[13px] font-bold transition ${
+              className={`min-h-[46px] flex items-center justify-center text-center rounded-xl px-3 py-2 text-[13px] font-bold leading-snug transition sm:shrink-0 sm:whitespace-nowrap sm:px-4 ${
+                isOrphanLast ? "col-span-2 sm:col-span-1" : ""
+              } ${
                 active
                   ? "bg-primary text-white shadow-sm"
                   : "border border-border-soft bg-surface/70 text-primary hover:border-secondary hover:bg-surface"
@@ -177,7 +181,7 @@ export function download(name: string, content: string, type = "text/plain") {
 export function Output({ calculate }: { calculate: () => ReactNode }) {
   try {
     return (
-      <div className="rounded-2xl border border-border-soft bg-gradient-to-br from-[#F0F4FF] to-[#FFFFFF] p-4 sm:p-5">
+      <div className="space-y-4 pt-4 border-t border-border-soft lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
         {calculate()}
       </div>
     );
@@ -185,7 +189,7 @@ export function Output({ calculate }: { calculate: () => ReactNode }) {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-[14px] font-semibold text-[#991B1B]"
+        className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 text-[14px] font-semibold text-[#991B1B]"
       >
         {error instanceof Error ? error.message : "Check inputs."}
       </div>
@@ -210,11 +214,11 @@ export function Report({
         </div>
       )}
       {headline && (
-        <div className="mt-1 font-display text-[28px] sm:text-[34px] font-black leading-tight text-primary break-words">
+        <div className="mt-1 font-display text-[30px] sm:text-[36px] font-black leading-tight text-primary break-words">
           {headline}
         </div>
       )}
-      <output className="mt-2 block whitespace-pre-line rounded-xl border border-border-soft bg-white p-3.5 font-mono text-[13px] leading-relaxed text-[#334155]">
+      <output className="mt-2 block whitespace-pre-line rounded-xl bg-surface/70 px-3.5 py-3 font-mono text-[13px] leading-relaxed text-[#334155]">
         {value}
       </output>
       <div className="mt-3 flex flex-wrap gap-2">

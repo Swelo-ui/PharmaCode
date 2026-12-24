@@ -17,9 +17,9 @@ export function Exam() {
     [parts, edit] = useState("");
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
       <div className="lg:col-span-6 space-y-4">
-        <div className="rounded-2xl border border-border-soft bg-surface/50 p-4 sm:p-5 space-y-4">
+        <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-end">
             <Select
               label="Exam year"

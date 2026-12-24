@@ -133,7 +133,7 @@ export function Resource({
       : null;
 
   return (
-    <article className="mx-auto w-full max-w-[1120px] px-4 sm:px-6 lg:px-8 py-5 sm:py-7 overflow-x-clip">
+    <article className="mx-auto w-full max-w-[1120px] px-3 sm:px-6 lg:px-8 py-4 sm:py-7 overflow-x-clip">
       <JsonLd
         data={[
           breadcrumbSchema(crumbs),
@@ -192,7 +192,7 @@ export function Resource({
       </header>
 
       {/* ── Interactive Tool Workbench ───────────────────── */}
-      <div className="mt-6 rounded-3xl border border-border-soft bg-white p-4 sm:p-6 lg:p-7 shadow-card">
+      <div className="mt-5 rounded-2xl sm:rounded-3xl border border-border-soft bg-white p-4 sm:p-6 lg:p-7 shadow-card">
         {children}
       </div>
 
