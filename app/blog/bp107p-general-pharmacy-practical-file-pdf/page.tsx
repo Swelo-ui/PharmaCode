@@ -20,9 +20,7 @@ import {
 } from "lucide-react";
 
 const PAGE_PATH = "/blog/bp107p-general-pharmacy-practical-file-pdf/";
-const DRIVE_PREVIEW_URL = "https://drive.google.com/file/d/1exssqTKF9c-Jn5IMmeyH46ZsPFyK4C72/view";
-const DRIVE_DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1exssqTKF9c-Jn5IMmeyH46ZsPFyK4C72";
-const API_DOWNLOAD_URL = "/api/pdfs/download/?id=pdf-bp107p-practical";
+const LOCAL_PDF_PATH = "/pdfs/bp107p-general-pharmacy-practical-file-pci-2026.pdf";
 const BP107P_SYLLABUS_URL = "/syllabus/semester-1/bp107p-general-pharmacy-practical/";
 
 const PREVIEW_IMAGES = [
@@ -148,7 +146,7 @@ export default function Bp107pPracticalFilePage() {
             "Free 42-page A4 handwritten-style practical file covering all 16 official PCI B.Pharm 2026 NEP-2020 BP107P experiments, dispensing labels, sieve table, Student Record & Certificate page, and one-page viva cheat sheet.",
         url: absUrl(PAGE_PATH),
         encodingFormat: "application/pdf",
-        contentUrl: DRIVE_DOWNLOAD_URL,
+        contentUrl: absUrl(LOCAL_PDF_PATH),
         fileSize: "5.64 MB",
         numberOfPages: 42,
         inLanguage: "en-IN",
@@ -274,22 +272,23 @@ export default function Bp107pPracticalFilePage() {
 
                 <div className="flex flex-col sm:flex-row gap-3 mb-5">
                     <a
-                        href={API_DOWNLOAD_URL}
+                        href={LOCAL_PDF_PATH}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener"
                         className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] bg-white px-6 py-3 font-sans text-[14px] font-extrabold text-[#1A2B6B] shadow-md transition-all hover:bg-[#F0F4FF] active:scale-[0.98]"
                     >
                         <Download size={18} />
-                        Download Free PDF (5.64 MB)
+                        Open &amp; Download Free PDF (5.64 MB)
                     </a>
                     <a
-                        href={DRIVE_PREVIEW_URL}
+                        href={LOCAL_PDF_PATH}
+                        download=""
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener"
                         className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-white/40 bg-white/10 px-5 py-3 font-sans text-[14px] font-bold text-white transition-all hover:bg-white/20 active:scale-[0.98]"
                     >
                         <ExternalLink size={16} />
-                        Preview on Google Drive
+                        Direct PDF Download
                     </a>
                 </div>
 
@@ -470,18 +469,18 @@ export default function Bp107pPracticalFilePage() {
                         Ready to download your free BP107P Practical File?
                     </h2>
                     <p className="font-sans text-[13px] text-[#475569] mt-0.5">
-                        Direct Google Drive PDF · 42 pages · 5.64 MB · Printable A4 layout
+                        Direct PharmaCode PDF · 42 pages · 5.64 MB · Printable A4 layout
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2.5 shrink-0">
                     <a
-                        href={API_DOWNLOAD_URL}
+                        href={LOCAL_PDF_PATH}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener"
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#1A2B6B] px-5 py-2.5 font-sans text-[13px] font-bold text-white shadow-sm hover:bg-[#2840A0] transition-colors"
                     >
                         <Download size={15} />
-                        Download PDF
+                        Open / Download PDF
                     </a>
                     <Link
                         href={BP107P_SYLLABUS_URL}

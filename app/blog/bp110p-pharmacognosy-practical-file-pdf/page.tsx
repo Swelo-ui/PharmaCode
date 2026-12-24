@@ -40,6 +40,7 @@ export default function Bp110pPage() {
             syllabusPath="/syllabus/semester-1/bp110p-introduction-to-pharmacognosy-practical/"
             apiPdfId="pdf-bp110p-practical"
             driveFileId="19L3gBgkt-vfP38nzE8YYBFj1gH3_Zz1D"
+            localPdfPath="/pdfs/bp110p-pharmacognosy-practical-file-pci-2026.pdf"
             fileSize="6.35 MB"
             pages={36}
             hours={45}

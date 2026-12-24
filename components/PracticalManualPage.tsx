@@ -41,6 +41,7 @@ export interface PracticalManualProps {
     syllabusPath: string;
     apiPdfId: string;
     driveFileId: string;
+    localPdfPath?: string;
     fileSize: string;
     pages: number;
     hours: number;
@@ -65,6 +66,8 @@ export function PracticalManualPage(p: PracticalManualProps) {
     const drivePreviewUrl = `https://drive.google.com/file/d/${p.driveFileId}/view`;
     const driveDownloadUrl = `https://drive.google.com/uc?export=download&id=${p.driveFileId}`;
     const apiDownloadUrl = `/api/pdfs/download/?id=${p.apiPdfId}`;
+    const directPdfUrl = p.localPdfPath ? p.localPdfPath : apiDownloadUrl;
+    const directPdfAbsUrl = p.localPdfPath ? absUrl(p.localPdfPath) : driveDownloadUrl;
     const published = p.datePublished || "2026-12-23";
 
     const breadcrumbs = [
@@ -81,7 +84,7 @@ export function PracticalManualPage(p: PracticalManualProps) {
         description: p.seoDescription,
         url: absUrl(p.pagePath),
         encodingFormat: "application/pdf",
-        contentUrl: driveDownloadUrl,
+        contentUrl: directPdfAbsUrl,
         fileSize: p.fileSize,
         numberOfPages: p.pages,
         inLanguage: "en-IN",
@@ -193,22 +196,23 @@ export function PracticalManualPage(p: PracticalManualProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3 mb-5">
                     <a
-                        href={apiDownloadUrl}
+                        href={directPdfUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener"
                         className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] bg-white px-6 py-3 font-sans text-[14px] font-extrabold text-[#1A2B6B] shadow-md transition-all hover:bg-[#F0F4FF] active:scale-[0.98]"
                     >
                         <Download size={18} />
-                        Download Free PDF ({p.fileSize})
+                        Open &amp; Download Free PDF ({p.fileSize})
                     </a>
                     <a
-                        href={drivePreviewUrl}
+                        href={p.localPdfPath ? directPdfUrl : drivePreviewUrl}
+                        download={p.localPdfPath ? "" : undefined}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener"
                         className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-white/40 bg-white/10 px-5 py-3 font-sans text-[14px] font-bold text-white transition-all hover:bg-white/20 active:scale-[0.98]"
                     >
                         <ExternalLink size={16} />
-                        Preview on Google Drive
+                        {p.localPdfPath ? "Direct PDF Download" : "Preview on Google Drive"}
                     </a>
                 </div>
 
@@ -319,18 +323,18 @@ export function PracticalManualPage(p: PracticalManualProps) {
                         Download your free {p.code} Practical File PDF
                     </h2>
                     <p className="font-sans text-[13px] text-[#475569] mt-0.5">
-                        Direct Google Drive PDF · {p.pages} pages · {p.fileSize} · Printable A4 layout
+                        {p.localPdfPath ? "Direct PharmaCode PDF" : "Direct Google Drive PDF"} · {p.pages} pages · {p.fileSize} · Printable A4 layout
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2.5 shrink-0">
                     <a
-                        href={apiDownloadUrl}
+                        href={directPdfUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener"
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#1A2B6B] px-5 py-2.5 font-sans text-[13px] font-bold text-white shadow-sm hover:bg-[#2840A0] transition-colors"
                     >
                         <Download size={15} />
-                        Download PDF
+                        Open / Download PDF
                     </a>
                     <Link
                         href={p.syllabusPath}

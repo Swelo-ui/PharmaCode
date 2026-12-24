@@ -42,6 +42,7 @@ export default function Bp109pPage() {
             syllabusPath="/syllabus/semester-1/bp109p-human-anatomy-physiology-and-pathophysiology-i-practical/"
             apiPdfId="pdf-bp109p-practical"
             driveFileId="1FJHkuHeDrL7p47RpuHN-O4Rjmw_XtUrg"
+            localPdfPath="/pdfs/bp109p-happ-1-practical-file-pci-2026.pdf"
             fileSize="6.75 MB"
             pages={42}
             hours={45}

@@ -40,6 +40,7 @@ export default function Bp108pPage() {
             syllabusPath="/syllabus/semester-1/bp108p-healthcare-psychology-and-communication-skills-practical/"
             apiPdfId="pdf-bp108p-practical"
             driveFileId="1naeGl3RaKK-CpJwGO1x4loCP7qjFWBWk"
+            localPdfPath="/pdfs/bp108p-healthcare-psychology-communication-practical-file-pci-2026.pdf"
             fileSize="6.24 MB"
             pages={32}
             hours={30}

@@ -133,6 +133,27 @@ const nextConfig = {
                     },
                 ],
             },
+            {
+                source: "/pdfs/:path*.pdf",
+                headers: [
+                    {
+                        key: "Content-Type",
+                        value: "application/pdf",
+                    },
+                    {
+                        key: "Content-Disposition",
+                        value: "inline",
+                    },
+                    {
+                        key: "X-Robots-Tag",
+                        value: "index, follow, max-snippet:-1",
+                    },
+                    {
+                        key: "Cache-Control",
+                        value: "public, max-age=604800, stale-while-revalidate=86400",
+                    },
+                ],
+            },
         ];
     },
 };

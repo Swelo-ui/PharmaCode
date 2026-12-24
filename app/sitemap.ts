@@ -245,7 +245,41 @@ const subjectRoutes: MetadataRoute.Sitemap = SEMESTERS.flatMap((sem) =>
     })
 );
 
-// ─── 4. EXPORT: merge all routes ─────────────────────────────
+// ─── 4. DIRECT PRACTICAL PDFs (for Google PDF Badge & SERP) ──
+const pdfRoutes: MetadataRoute.Sitemap = [
+  {
+    url: `${BASE_URL}/pdfs/bp107p-general-pharmacy-practical-file-pci-2026.pdf`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/pdfs/bp108p-healthcare-psychology-communication-practical-file-pci-2026.pdf`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/pdfs/bp109p-happ-1-practical-file-pci-2026.pdf`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/pdfs/bp110p-pharmacognosy-practical-file-pci-2026.pdf`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/pdfs/bp111p-inorganic-analytical-chemistry-practical-file-pci-2026.pdf`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+];
+
+// ─── 5. EXPORT: merge all routes ─────────────────────────────
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...staticRoutes, ...semesterRoutes, ...subjectRoutes];
+  return [...staticRoutes, ...semesterRoutes, ...subjectRoutes, ...pdfRoutes];
 }

@@ -40,6 +40,7 @@ export default function Bp111pPage() {
             syllabusPath="/syllabus/semester-1/bp111p-pharmaceutical-inorganic-and-analytical-chemistry-practical/"
             apiPdfId="pdf-bp111p-practical"
             driveFileId="17Y1CzvriiZUtIptXaPVXTqpGglzH5ljg"
+            localPdfPath="/pdfs/bp111p-inorganic-analytical-chemistry-practical-file-pci-2026.pdf"
             fileSize="4.27 MB"
             pages={40}
             hours={45}
