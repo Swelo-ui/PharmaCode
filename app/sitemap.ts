@@ -120,7 +120,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   },
   {
     url: `${BASE_URL}/blog/qa-qms-mastery-kit/`,
-    lastModified: new Date("2026-12-16"),
+    lastModified: new Date("2026-12-24"),
     changeFrequency: "weekly",
     priority: 0.9,
   },

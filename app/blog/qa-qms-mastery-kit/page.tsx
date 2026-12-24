@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
@@ -104,7 +105,7 @@ export default function QaQmsMasteryKitPage() {
                         "Complete 55-page QA, IPQA & QMS playbook covering Deviations, CAPA, OOS/OOT, ALCOA+, Revised Schedule M, 5 sample forms & Top 30 interview Q&A.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-16",
-                    dateModified: "2026-12-16",
+                    dateModified: "2026-12-24",
                     imageUrl: "/images/qa-preview/qa-01.webp",
                 })}
             />
@@ -129,7 +130,7 @@ export default function QaQmsMasteryKitPage() {
                 <div className="flex flex-wrap items-center gap-3 text-[12px] text-white/80 font-sans">
                     <span>Published: Dec 16, 2026</span>
                     <span>•</span>
-                    <span>Updated: Dec 16, 2026</span>
+                    <span>Updated: Dec 24, 2026</span>
                     <span>•</span>
                     <span>Reviewed by PharmaCode Editorial &amp; Academic Team</span>
                 </div>
@@ -234,6 +235,111 @@ export default function QaQmsMasteryKitPage() {
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </section>
+
+            <section className="mb-12">
+                <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
+                    What is the difference between Deviation, OOS, OOT, and CAPA?
+                </h2>
+                <p className="answer-block font-sans text-[14.5px] text-[#334155] leading-relaxed mb-5">
+                    A deviation is any departure from an approved SOP, batch record, or cGMP requirement. Out-of-Specification (OOS) means a lab test result falls outside pharmacopoeial or registered limits, while Out-of-Trend (OOT) flags a statistically unusual result still within limits. CAPA addresses the confirmed root cause so the failure does not recur.
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white mb-6">
+                    <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
+                        <thead>
+                            <tr className="bg-[#FFF7ED] text-[#1A2B6B] font-display font-extrabold">
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Term</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Where It Happens</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Immediate Action</th>
+                            </tr>
+                        </thead>
+                        <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
+                            <tr>
+                                <td className="p-3.5 font-semibold">Incident</td>
+                                <td className="p-3.5">Shop floor / Lab (minor event)</td>
+                                <td className="p-3.5">Document event, assess if product quality is affected</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3.5 font-semibold">Deviation</td>
+                                <td className="p-3.5">Manufacturing, Packaging, Warehouse</td>
+                                <td className="p-3.5">Quarantine batch, notify QA within 24 hours, classify severity</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3.5 font-semibold">OOS Result</td>
+                                <td className="p-3.5">Quality Control (QC) Lab</td>
+                                <td className="p-3.5">Preserve original flasks/solutions; run Phase I lab check first</td>
+                            </tr>
+                            <tr>
+                                <td className="p-3.5 font-semibold">OOT Result</td>
+                                <td className="p-3.5">Stability / Trending / SPC Charts</td>
+                                <td className="p-3.5">Evaluate historical batch slope and investigate drift before failure</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-4">
+                    Top 5 Free QA, IPQA &amp; QMS Interview Questions with Model Answers
+                </h2>
+                <div className="space-y-4">
+                    {[
+                        {
+                            q: "1. What is ALCOA+ in pharmaceutical data integrity?",
+                            a: "ALCOA stands for Attributable, Legible, Contemporaneous, Original, and Accurate. The '+' adds Complete, Consistent, Enduring, and Available. Regulators like US FDA (21 CFR Part 11), WHO, and CDSCO audit every manual logbook and electronic audit trail against these nine principles before batch release.",
+                        },
+                        {
+                            q: "2. Why can QC analysts never discard an OOS result and simply retest?",
+                            a: "Testing into compliance violates US FDA May 2022 OOS guidance and cGMP. The original volumetric flasks, standards, and HPLC vials must be retained until a documented Phase I laboratory investigation either proves an assignable lab error (such as dilution error or instrument fault) or escalates the case to Phase II manufacturing investigation.",
+                        },
+                        {
+                            q: "3. What is the difference between Corrective Action and Preventive Action (CAPA)?",
+                            a: "Corrective Action eliminates the root cause of a deviation or non-conformance that has already occurred so it does not repeat. Preventive Action removes the root cause of a potential non-conformance before any failure occurs, usually identified through risk assessments, trending, or internal audits.",
+                        },
+                        {
+                            q: "4. What are the core checks performed during IPQA line clearance?",
+                            a: "Before starting a new batch, IPQA verifies that all materials, labels, and documents from the previous product are removed, equipment is cleaned and within valid status tag limits, room differential pressure, temperature, and relative humidity are within range, and the approved Batch Manufacturing Record (BMR) matches the dispensed raw materials.",
+                        },
+                        {
+                            q: "5. What is Revised Schedule M (2023/2024) in India?",
+                            a: "Revised Schedule M updates India's Drugs and Cosmetics Rules cGMP requirements to align closer with WHO GMP. It strengthens requirements for Pharmaceutical Quality Systems (PQS), Quality Risk Management (QRM), computerised systems validation, data integrity, and stability studies across Indian manufacturing plants.",
+                        },
+                    ].map((item) => (
+                        <div key={item.q} className="rounded-[14px] border border-[#E2E8F0] bg-white p-4 sm:p-5">
+                            <h3 className="font-display text-[15.5px] sm:text-[16.5px] font-bold text-[#1A2B6B] mb-1.5">
+                                {item.q}
+                            </h3>
+                            <p className="font-sans text-[13.5px] sm:text-[14px] text-[#475569] leading-[1.7]">
+                                {item.a}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section className="mb-10 rounded-xl border border-[#DDE8FF] bg-[#F8FAFF] p-5">
+                <h2 className="font-display text-[17px] font-extrabold text-[#1A2B6B] mb-3">
+                    Related Free QA, Regulatory &amp; B.Pharm Study Guides
+                </h2>
+                <div className="flex flex-wrap gap-2.5 text-[13px] font-sans font-semibold">
+                    <Link href="/blog/free-pharmaceutical-quality-assurance-certification/" className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-[#1A2B6B] hover:border-[#EA580C] hover:text-[#EA580C] transition-colors">
+                        Free QA Certification Guide
+                    </Link>
+                    <Link href="/blog/regulatory-affairs-complete-guide/" className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-[#1A2B6B] hover:border-[#EA580C] hover:text-[#EA580C] transition-colors">
+                        Regulatory Affairs Complete Guide
+                    </Link>
+                    <Link href="/blog/pharma-interview-preparation-kit/" className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-[#1A2B6B] hover:border-[#EA580C] hover:text-[#EA580C] transition-colors">
+                        Pharma Interview Prep Kit
+                    </Link>
+                    <Link href="/syllabus/semester-8/bp805t-sterile-dosage-forms-and-novel-drug-delivery-system/" className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-[#1A2B6B] hover:border-[#EA580C] hover:text-[#EA580C] transition-colors">
+                        BP805T · Sterile Dosage Forms
+                    </Link>
+                    <Link href="/syllabus/semester-1/bp102t-general-pharmacy/" className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-[#1A2B6B] hover:border-[#EA580C] hover:text-[#EA580C] transition-colors">
+                        BP102T · General Pharmacy
+                    </Link>
+                    <Link href="/syllabus/semester-2/bp201t-applied-biostatistics-and-data-analytics-for-pharmaceutical-sciences/" className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-[#1A2B6B] hover:border-[#EA580C] hover:text-[#EA580C] transition-colors">
+                        BP201T · Biostatistics
+                    </Link>
                 </div>
             </section>
 

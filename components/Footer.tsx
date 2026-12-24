@@ -17,14 +17,16 @@ const RESOURCES = [
 
 const KEY_SUBJECTS = [
     { href: "/syllabus/semester-1/bp101t-basics-of-python-programming-for-pharmaceutical-sciences/", label: "BP101T · Python Programming" },
+    { href: "/syllabus/semester-1/bp102t-general-pharmacy/", label: "BP102T · General Pharmacy" },
+    { href: "/syllabus/semester-2/bp201t-applied-biostatistics-and-data-analytics-for-pharmaceutical-sciences/", label: "BP201T · Biostatistics" },
     { href: "/syllabus/semester-6/bp604t-ai-applications-in-pharmaceutical-sciences/", label: "BP604T · AI in Pharma" },
     { href: "/syllabus/semester-7/bp705t-pharmacovigilance/", label: "BP705T · Pharmacovigilance" },
-    { href: "/syllabus/semester-7/bp707t-regulatory-affairs/", label: "BP707T · Regulatory Affairs" },
-    { href: "/syllabus/semester-8/bp801t-ethical-considerations-and-translational-applications-of-ai-in-pharmacy/", label: "BP801T · AI Ethics" },
+    { href: "/syllabus/semester-8/bp805t-sterile-dosage-forms-and-novel-drug-delivery-system/", label: "BP805T · Sterile Dosage Forms" },
 ];
 
 const CAREER_GUIDES = [
     { href: "/blog/regulatory-affairs-complete-guide/", label: "RA Complete Guide" },
+    { href: "/blog/qa-qms-mastery-kit/", label: "QA & QMS Mastery Kit" },
     { href: "/blog/pharmacovigilance-interview-preparation-kit/", label: "PV Interview Kit" },
     { href: "/blog/free-pharmacovigilance-courses-who-umc/", label: "Free WHO-UMC PV Courses" },
     { href: "/blog/free-pharmaceutical-quality-assurance-certification/", label: "Free QA Certification" },
