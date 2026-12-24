@@ -68,13 +68,20 @@ export function DilutionCalculator() {
                   }`}
                 />
 
-                {/* Clean, borderless full-width Dilution Visual */}
+                {/* Clean, borderless full-width Dilution Visual with live micro-details */}
                 <div className="pt-4 border-t border-border-soft">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-secondary mb-2">
-                    Visual Dilution Preview
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-secondary">
+                      Live Dilution Preview
+                    </div>
+                    {isValidDilution && v1 > 0 && (
+                      <span className="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[11px] font-bold text-primary">
+                        DF = {fmt(v2 / v1)}×
+                      </span>
+                    )}
                   </div>
                   <svg
-                    viewBox="0 0 380 156"
+                    viewBox="0 0 380 166"
                     role="img"
                     aria-label={`Stock concentration ${fmt(c1)} diluted to ${fmt(c2)} with ${fmt(Math.max(0, solvent))} solvent`}
                     className="w-full h-auto"
@@ -90,53 +97,111 @@ export function DilutionCalculator() {
                       </linearGradient>
                     </defs>
 
-                    {/* Stock Beaker */}
-                    <g transform="translate(18, 12)">
-                      <rect x="4" y="42" width="84" height="60" rx="4" fill="url(#dilStock)" />
-                      <line x1="12" y1="42" x2="80" y2="42" stroke="#93C5FD" strokeWidth="2" />
-                      <path d="M2 4 L2 96 Q2 104 10 104 L82 104 Q90 104 90 96 L90 4" fill="none" stroke="#334155" strokeWidth="2.5" strokeLinecap="round" />
-                      <line x1="-3" y1="4" x2="95" y2="4" stroke="#334155" strokeWidth="2.5" strokeLinecap="round" />
-                      {/* Graduations */}
-                      <line x1="12" y1="30" x2="24" y2="30" stroke="#94A3B8" strokeWidth="1.5" />
-                      <line x1="12" y1="54" x2="22" y2="54" stroke="#E0F2FE" strokeWidth="1.5" opacity="0.8" />
-                      <line x1="12" y1="78" x2="22" y2="78" stroke="#E0F2FE" strokeWidth="1.5" opacity="0.8" />
-                      <text x="46" y="124" textAnchor="middle" fill="#1A2B6B" fontSize="14" fontWeight="800">
-                        Stock: {fmt(c1)}
-                      </text>
-                      <text x="46" y="140" textAnchor="middle" fill="#64748B" fontSize="12" fontWeight="700">
-                        V₁ = {fmt(v1)}
-                      </text>
-                    </g>
+                    {(() => {
+                      const maxV = Math.max(v1, v2, 1);
+                      const stockH = Math.round(Math.max(20, Math.min(82, (v1 / maxV) * 82)));
+                      const finalH = Math.round(Math.max(24, Math.min(88, (v2 / maxV) * 88)));
+                      const stockY = 102 - stockH;
+                      const finalY = 106 - finalH;
+                      const stockDots = [
+                        [22, 18], [46, 12], [68, 22], [30, 38], [58, 44], [20, 62],
+                        [44, 68], [66, 60], [34, 82], [58, 84], [48, 28], [26, 48],
+                      ];
+                      const finalCount = Math.max(
+                        3,
+                        Math.min(stockDots.length, Math.round((c2 / Math.max(c1, c2, 0.0001)) * stockDots.length)),
+                      );
+                      return (
+                        <>
+                          {/* Stock Beaker */}
+                          <g transform="translate(16, 14)">
+                            <rect x="4" y={stockY} width="84" height={stockH} rx="4" fill="url(#dilStock)" style={{ transition: "all 260ms ease-out" }} />
+                            <ellipse cx="46" cy={stockY} rx="40" ry="4" fill="#93C5FD" opacity="0.65" style={{ transition: "all 260ms ease-out" }} />
+                            {/* Dense solute particles in stock */}
+                            {stockDots.map(([dx, dy], idx) => {
+                              const py = stockY + 6 + ((stockH - 12) * dy) / 100;
+                              return (
+                                <circle
+                                  key={idx}
+                                  cx={dx + 4}
+                                  cy={py}
+                                  r={idx % 3 === 0 ? 2.2 : 1.5}
+                                  fill="#E0F2FE"
+                                  opacity="0.85"
+                                />
+                              );
+                            })}
+                            {/* Glass reflection stripe */}
+                            <rect x="10" y="10" width="5" height="84" rx="2" fill="#FFFFFF" opacity="0.32" />
+                            <path d="M2 4 L2 96 Q2 104 10 104 L82 104 Q90 104 90 96 L90 4" fill="none" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" />
+                            <line x1="-3" y1="4" x2="95" y2="4" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" />
+                            {/* Graduation marks */}
+                            {[24, 44, 64, 84].map((gy) => (
+                              <line key={gy} x1="12" y1={gy} x2={gy % 40 === 4 ? 25 : 20} y2={gy} stroke="#94A3B8" strokeWidth="1.4" opacity="0.85" />
+                            ))}
+                            <text x="46" y="124" textAnchor="middle" fill="#1A2B6B" fontSize="13.5" fontWeight="800">
+                              Stock: {fmt(c1)}
+                            </text>
+                            <text x="46" y="140" textAnchor="middle" fill="#64748B" fontSize="12" fontWeight="700">
+                              V₁ = {fmt(v1)}
+                            </text>
+                          </g>
 
-                    {/* Arrow + solvent label */}
-                    <g transform="translate(122, 54)">
-                      <text x="64" y="-4" textAnchor="middle" fill="#4C6EF5" fontSize="13.5" fontWeight="800">
-                        {isValidDilution ? `+ ${fmt(solvent)}` : "C₂ > C₁"}
-                      </text>
-                      <line x1="8" y1="10" x2="108" y2="10" stroke="#4C6EF5" strokeWidth="3" strokeLinecap="round" />
-                      <polygon points="106,3 122,10 106,17" fill="#4C6EF5" />
-                      <text x="64" y="29" textAnchor="middle" fill="#64748B" fontSize="12" fontWeight="700">
-                        {isValidDilution ? "solvent" : "check values"}
-                      </text>
-                    </g>
+                          {/* Arrow + animated solvent droplets */}
+                          <g transform="translate(122, 54)">
+                            <text x="64" y="-6" textAnchor="middle" fill="#4C6EF5" fontSize="13" fontWeight="800">
+                              {isValidDilution ? `+ ${fmt(solvent)}` : "C₂ > C₁"}
+                            </text>
+                            <line x1="8" y1="10" x2="108" y2="10" stroke="#4C6EF5" strokeWidth="3" strokeLinecap="round" />
+                            <polygon points="106,3 122,10 106,17" fill="#4C6EF5" />
+                            <text x="64" y="29" textAnchor="middle" fill="#64748B" fontSize="11.5" fontWeight="700">
+                              {isValidDilution ? "top up solvent" : "check values"}
+                            </text>
+                            {isValidDilution && solvent > 0 && (
+                              <circle cx="64" cy="-22" r="3" fill="#38BDF8">
+                                <animate attributeName="cy" values="-28;-12" dur="1.4s" repeatCount="indefinite" />
+                                <animate attributeName="opacity" values="0.9;0.1" dur="1.4s" repeatCount="indefinite" />
+                              </circle>
+                            )}
+                          </g>
 
-                    {/* Final Beaker */}
-                    <g transform="translate(260, 8)">
-                      <rect x="4" y="22" width="96" height="84" rx="4" fill="url(#dilFinal)" />
-                      <line x1="12" y1="22" x2="92" y2="22" stroke="#BAE6FD" strokeWidth="2" />
-                      <path d="M2 4 L2 100 Q2 108 10 108 L94 108 Q102 108 102 100 L102 4" fill="none" stroke="#334155" strokeWidth="2.5" strokeLinecap="round" />
-                      <line x1="-3" y1="4" x2="107" y2="4" stroke="#334155" strokeWidth="2.5" strokeLinecap="round" />
-                      {/* Graduations */}
-                      <line x1="12" y1="36" x2="24" y2="36" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.7" />
-                      <line x1="12" y1="60" x2="22" y2="60" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.7" />
-                      <line x1="12" y1="84" x2="22" y2="84" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.7" />
-                      <text x="52" y="128" textAnchor="middle" fill="#1A2B6B" fontSize="14" fontWeight="800">
-                        Final: {fmt(c2)}
-                      </text>
-                      <text x="52" y="144" textAnchor="middle" fill="#64748B" fontSize="12" fontWeight="700">
-                        V₂ = {fmt(v2)}
-                      </text>
-                    </g>
+                          {/* Final Beaker */}
+                          <g transform="translate(260, 10)">
+                            <rect x="4" y={finalY} width="96" height={finalH} rx="4" fill="url(#dilFinal)" style={{ transition: "all 260ms ease-out" }} />
+                            <ellipse cx="52" cy={finalY} rx="46" ry="4.5" fill="#BAE6FD" opacity="0.7" style={{ transition: "all 260ms ease-out" }} />
+                            {/* Diluted solute particles (fewer dots) */}
+                            {stockDots.slice(0, finalCount).map(([dx, dy], idx) => {
+                              const py = finalY + 8 + ((finalH - 16) * dy) / 100;
+                              return (
+                                <circle
+                                  key={idx}
+                                  cx={dx + 12}
+                                  cy={py}
+                                  r={idx % 3 === 0 ? 2.1 : 1.4}
+                                  fill="#FFFFFF"
+                                  opacity="0.82"
+                                />
+                              );
+                            })}
+                            {/* Glass reflection stripe */}
+                            <rect x="11" y="10" width="5.5" height="88" rx="2" fill="#FFFFFF" opacity="0.38" />
+                            {/* Calibration mark */}
+                            <line x1="68" y1={finalY} x2="96" y2={finalY} stroke="#1A2B6B" strokeWidth="1.4" strokeDasharray="3 2" opacity="0.65" />
+                            <path d="M2 4 L2 100 Q2 108 10 108 L94 108 Q102 108 102 100 L102 4" fill="none" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" />
+                            <line x1="-3" y1="4" x2="107" y2="4" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" />
+                            {[24, 44, 64, 84].map((gy) => (
+                              <line key={gy} x1="12" y1={gy} x2={gy % 40 === 4 ? 25 : 20} y2={gy} stroke="#94A3B8" strokeWidth="1.4" opacity="0.85" />
+                            ))}
+                            <text x="52" y="128" textAnchor="middle" fill="#1A2B6B" fontSize="13.5" fontWeight="800">
+                              Final: {fmt(c2)}
+                            </text>
+                            <text x="52" y="144" textAnchor="middle" fill="#64748B" fontSize="12" fontWeight="700">
+                              V₂ = {fmt(v2)}
+                            </text>
+                          </g>
+                        </>
+                      );
+                    })()}
                   </svg>
                 </div>
 

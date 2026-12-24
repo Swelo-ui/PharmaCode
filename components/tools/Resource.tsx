@@ -202,7 +202,7 @@ export function Resource({
           <Info className="h-3.5 w-3.5" aria-hidden />
           Quick Summary
         </div>
-        <p className="answer-block text-left font-sans text-[15px] leading-relaxed text-[#334155]">
+        <p className="answer-block text-justify hyphens-auto [text-justify:inter-word] font-sans text-[15px] leading-relaxed text-[#334155]">
           {guide.summary}
         </p>
       </section>
@@ -222,7 +222,7 @@ export function Resource({
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface font-mono text-[12px] font-bold text-secondary">
                   {i + 1}
                 </span>
-                <span>{step}</span>
+                <span className="text-justify hyphens-auto [text-justify:inter-word]">{step}</span>
               </li>
             ))}
           </ol>
@@ -232,14 +232,45 @@ export function Resource({
           <h2 className="font-display text-[20px] font-black text-primary leading-snug">
             {guide.tableTitle}
           </h2>
-          <div className="mt-4 overflow-x-auto rounded-xl border border-border-soft">
-            <table className="w-full min-w-[320px] border-collapse text-left text-[13px] sm:text-[14px]">
+          {/* Mobile: zero-slider vertical cards */}
+          <div className="mt-4 space-y-2.5 sm:hidden">
+            {guide.tableRows.map((row, rIdx) => (
+              <div
+                key={rIdx}
+                className="rounded-xl border border-border-soft bg-surface/40 p-3.5 space-y-1.5"
+              >
+                {row.map((cell, cIdx) => (
+                  <div
+                    key={cIdx}
+                    className="flex items-baseline justify-between gap-3 text-[13px] leading-snug"
+                  >
+                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-text-muted">
+                      {guide.tableHeaders[cIdx]}
+                    </span>
+                    <span
+                      className={`text-right break-words ${
+                        cIdx === 0
+                          ? "font-display font-extrabold text-primary"
+                          : "font-sans font-medium text-[#334155]"
+                      }`}
+                    >
+                      {cell}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop/Tablet: clean semantic HTML table (zero slider) */}
+          <div className="mt-4 hidden sm:block rounded-xl border border-border-soft overflow-hidden">
+            <table className="w-full table-fixed border-collapse text-left text-[13.5px]">
               <thead>
                 <tr className="bg-surface text-primary">
                   {guide.tableHeaders.map((h) => (
                     <th
                       key={h}
-                      className="px-3.5 py-2.5 font-display font-extrabold border-b border-border-soft"
+                      className="px-3.5 py-2.5 font-display font-extrabold border-b border-border-soft break-words"
                     >
                       {h}
                     </th>
@@ -255,7 +286,7 @@ export function Resource({
                     {row.map((cell, cIdx) => (
                       <td
                         key={cIdx}
-                        className={`px-3.5 py-2.5 text-[#334155] ${
+                        className={`px-3.5 py-2.5 text-[#334155] break-words ${
                           cIdx === 0
                             ? "font-semibold text-primary"
                             : "font-sans"
@@ -278,7 +309,7 @@ export function Resource({
           <FlaskConical className="h-5 w-5 text-secondary shrink-0" aria-hidden />
           {guide.noteTitle}
         </h2>
-        <p className="mt-2 text-left font-sans text-[14px] leading-relaxed text-[#1E3A8A]">
+        <p className="mt-2 text-justify hyphens-auto [text-justify:inter-word] font-sans text-[14px] leading-relaxed text-[#1E3A8A]">
           {guide.noteBody}
         </p>
       </section>
@@ -297,7 +328,7 @@ export function Resource({
               <h3 className="font-display text-[16px] sm:text-[17px] font-extrabold text-primary leading-snug">
                 {faq.q}
               </h3>
-              <p className="faq-answer mt-2 text-left font-sans text-[14px] sm:text-[15px] leading-relaxed text-[#475569]">
+              <p className="faq-answer mt-2 text-justify hyphens-auto [text-justify:inter-word] font-sans text-[14px] sm:text-[15px] leading-relaxed text-[#475569]">
                 {faq.a}
               </p>
             </div>
@@ -382,15 +413,15 @@ export function Resource({
         </section>
       )}
 
-      {/* ── Internal Study Links ─────────────────────────── */}
+      {/* ── Internal Study Links (Symmetric 2-col on Android) */}
       <nav
         aria-label="Related PharmaCode study resources"
-        className="mt-8 flex flex-wrap gap-2.5"
+        className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap"
       >
         {id !== "hub" && (
           <Link
             href="/tools/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border-soft bg-white px-4 py-2 text-[13px] font-bold text-primary transition hover:border-secondary hover:bg-surface"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
           >
             All Tools
           </Link>
@@ -398,33 +429,35 @@ export function Resource({
         {id === "exam" && (
           <Link
             href="/gpat-mock/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-[13px] font-bold text-white transition hover:bg-secondary"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-white transition hover:bg-secondary"
           >
-            Start GPAT Mock CBT
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            GPAT Mock CBT
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
           </Link>
         )}
         {(id === "beer" || id === "spectro") && (
           <Link
             href="/blog/uv-visible-ir-spectroscopy-practical-manual/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border-soft bg-white px-4 py-2 text-[13px] font-bold text-primary transition hover:border-secondary hover:bg-surface"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
           >
-            <FileText className="h-4 w-4 text-secondary" aria-hidden />
-            UV-Vis Spectroscopy Manual
+            <FileText className="h-4 w-4 text-secondary shrink-0" aria-hidden />
+            UV-Vis Manual
           </Link>
         )}
         <Link
           href="/syllabus/"
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border-soft bg-white px-4 py-2 text-[13px] font-bold text-primary transition hover:border-secondary hover:bg-surface"
+          className={`inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface ${
+            id === "hub" ? "col-span-1" : ""
+          }`}
         >
-          <BookOpen className="h-4 w-4 text-secondary" aria-hidden />
+          <BookOpen className="h-4 w-4 text-secondary shrink-0" aria-hidden />
           B.Pharm Syllabus
         </Link>
         <Link
           href="/notes/"
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border-soft bg-white px-4 py-2 text-[13px] font-bold text-primary transition hover:border-secondary hover:bg-surface"
+          className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
         >
-          <FileText className="h-4 w-4 text-secondary" aria-hidden />
+          <FileText className="h-4 w-4 text-secondary shrink-0" aria-hidden />
           Free Notes PDF
         </Link>
       </nav>

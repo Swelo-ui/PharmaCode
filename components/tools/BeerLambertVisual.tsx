@@ -336,7 +336,7 @@ export function BeerLambertVisual({
             opacity="0.45"
           />
 
-          {/* Small etched "Q" quartz mark on upper corner */}
+          {/* Small etched "Q" quartz mark & mm scale on upper corner */}
           <text
             x={right - wall - 5}
             y={topY + 13}
@@ -344,10 +344,48 @@ export function BeerLambertVisual({
             fill="#334155"
             fontSize="8.5"
             fontWeight="800"
-            opacity="0.6"
+            opacity="0.65"
           >
-            Q
+            Q · {Math.round(pathLength * 10)}mm
           </text>
+          {/* Fine etched graduation ticks on left outer wall */}
+          {[0, 1, 2, 3, 4].map((tick) => {
+            const ty = liqTop + 10 + tick * 15;
+            return ty < botY - baseH - 4 ? (
+              <line
+                key={tick}
+                x1={left + wall + 2}
+                y1={ty}
+                x2={left + wall + (tick % 2 === 0 ? 10 : 6)}
+                y2={ty}
+                stroke="#FFFFFF"
+                strokeWidth="1.2"
+                opacity="0.65"
+              />
+            ) : null;
+          })}
+          {/* Live photon wave rays passing through solution */}
+          {[89, 103, 117].map((ry, rIdx) => (
+            <line
+              key={ry}
+              x1={left + wall + 2}
+              y1={ry}
+              x2={right - wall - 2}
+              y2={ry}
+              stroke="#FEF08A"
+              strokeWidth={rIdx === 1 ? "2" : "1.2"}
+              strokeDasharray="6 5"
+              opacity={Math.max(0.12, 0.72 * (transmittance / 100))}
+            >
+              <animate
+                attributeName="stroke-dashoffset"
+                from="22"
+                to="0"
+                dur={`${0.9 + rIdx * 0.15}s`}
+                repeatCount="indefinite"
+              />
+            </line>
+          ))}
         </g>
 
         {/* Path length dimension bracket */}
@@ -412,6 +450,28 @@ export function BeerLambertVisual({
           </text>
         </g>
       </svg>
+
+      {/* Live Absorbed vs Transmitted Energy Bar */}
+      <div className="mt-3 space-y-1.5">
+        <div className="flex items-center justify-between text-[11px] font-bold">
+          <span className="text-[#15803D]">
+            Transmitted: {transmittance.toFixed(1)}%
+          </span>
+          <span className="text-[#B45309]">
+            Absorbed: {(100 - transmittance).toFixed(1)}%
+          </span>
+        </div>
+        <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-surface">
+          <div
+            className="h-full bg-[#10B981] transition-all duration-200"
+            style={{ width: `${transmittance}%` }}
+          />
+          <div
+            className="h-full bg-[#F59E0B] transition-all duration-200"
+            style={{ width: `${100 - transmittance}%` }}
+          />
+        </div>
+      </div>
 
       {/* Interactive Sliders (flat, no extra box border) */}
       {showSliders && (onChangeEpsilon || onChangeConcentration || onChangePathLength) && (
