@@ -17,6 +17,20 @@ const nextConfig = {
             },
         ],
     },
+    async redirects() {
+        return [
+            {
+                source: "/privacy-policy.html",
+                destination: "/privacy-policy/",
+                permanent: true,
+            },
+            {
+                source: "/terms.html",
+                destination: "/terms/",
+                permanent: true,
+            },
+        ];
+    },
     async rewrites() {
         return [
             {

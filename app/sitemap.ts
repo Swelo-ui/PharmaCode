@@ -53,6 +53,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.6,
   },
   {
+    url: `${BASE_URL}/contact/`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "yearly",
+    priority: 0.6,
+  },
+  {
     url: `${BASE_URL}/career/`,
     lastModified: buildDate,
     changeFrequency: "weekly",

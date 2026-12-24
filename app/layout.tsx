@@ -189,7 +189,7 @@ export default function RootLayout({
                 <Script
                     id="google-adsense"
                     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4586974769522828"
-                    strategy="lazyOnload"
+                    strategy="afterInteractive"
                     crossOrigin="anonymous"
                 />
             </body>

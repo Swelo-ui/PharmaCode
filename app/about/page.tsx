@@ -352,6 +352,42 @@ export default function AboutPage() {
                 <StudentReviewsMarquee />
             </div>
 
+            {/* ── EDITORIAL TRANSPARENCY & CONTACT ── */}
+            <section className="rounded-[20px] border border-[#DDE8FF] bg-white p-6 sm:p-8 mb-10 sm:mb-14 shadow-2xs">
+                <div className="max-w-[760px] mx-auto text-center space-y-3">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#EEF2FF] text-[#3730A3] font-sans text-[11px] font-extrabold uppercase tracking-wider">
+                        Editorial Review &amp; Contact
+                    </span>
+                    <h2 className="font-display text-[20px] sm:text-[26px] font-black text-[#1A2B6B]">
+                        Verified by PharmaCode Academic Team
+                    </h2>
+                    <p className="font-sans text-[13.5px] sm:text-[14.5px] text-[#475569] leading-[1.75]">
+                        Every syllabus entry, unit-wise study guide, and practical manual on PharmaCode is cross-checked against the official Pharmacy Council of India (<cite>pci.nic.in</cite>) NEP 2020 curriculum. For academic corrections, content requests, privacy inquiries, or collaborations, reach us directly at{" "}
+                        <a
+                            href="mailto:pharmacode.connect@gmail.com"
+                            className="font-semibold text-[#2563EB] hover:underline"
+                        >
+                            pharmacode.connect@gmail.com
+                        </a>
+                        .
+                    </p>
+                    <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                        <Link
+                            href="/contact/"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#1A2B6B] px-5 py-2.5 font-sans text-[13px] font-bold text-white hover:bg-[#0F1D5C] transition-colors"
+                        >
+                            Contact Us <ArrowRight size={15} />
+                        </Link>
+                        <Link
+                            href="/privacy-policy/"
+                            className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] border border-[#CBD5E1] bg-white px-5 py-2.5 font-sans text-[13px] font-semibold text-[#1A2B6B] hover:bg-[#F8FAFF] transition-colors"
+                        >
+                            Privacy Policy
+                        </Link>
+                    </div>
+                </div>
+            </section>
+
             {/* ── PLAY STORE & RESOURCE HUB CTA ── */}
             <div className="mb-10 sm:mb-14">
                 <PlayStoreBanner variant="sem1" showPoster={false} />
