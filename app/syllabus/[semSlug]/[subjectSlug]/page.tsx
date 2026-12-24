@@ -580,22 +580,21 @@ export default function SubjectPage({
                                 {card.title}
                             </h2>
                             <p className="font-sans text-[13px] text-[#475569] leading-[1.6] mb-4">
-                                {card.desc}
+                                {card.desc} Open the dedicated practical file page to preview sample pages, check the complete experiment index, and download the free printable PDF.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-2.5">
-                                <a
-                                    href={`/api/pdfs/download/?id=${card.pdfId}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#1A2B6B] px-5 py-2.5 font-sans text-[13px] font-bold text-white shadow-sm hover:bg-[#2840A0] transition-colors"
-                                >
-                                    Download Free PDF (Google Drive)
-                                </a>
                                 <Link
                                     href={card.blogUrl}
+                                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#1A2B6B] px-5 py-2.5 font-sans text-[13px] font-bold text-white shadow-sm hover:bg-[#2840A0] transition-colors"
+                                >
+                                    <BookOpen size={15} />
+                                    Open Practical File &amp; Download PDF
+                                </Link>
+                                <Link
+                                    href={`${card.blogUrl}#preview`}
                                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[#4C6EF5]/40 bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] transition-colors"
                                 >
-                                    Preview Pages &amp; Full Index
+                                    Preview Sample Pages
                                 </Link>
                             </div>
                         </section>
