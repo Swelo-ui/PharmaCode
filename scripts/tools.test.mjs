@@ -121,5 +121,7 @@ test("dilution and molarity calculations", () => {
   assert.equal(solveMolarity(0, [0, 1, 1, 58.44]), 58.44);
   assert.equal(solveMolarity(2, [58.44, 1, 0, 58.44]), 1);
   assert.equal(solveMolarity(3, [58.44, 1, 1, 0]), 58.44);
-  assert.throws(() => solveMolarity(1, [10, 0, 0, 58.44]), /positive/i);
+  assert.throws(() => solveMolarity(1, [10, 0, 0, 58.44]), /positive|greater than zero/i);
+  assert.throws(() => solveMolarity(0, [0, 0.1, 0, 58.44]), /Volume/i);
+  assert.throws(() => solveMolarity(0, [0, 0.1, 0.5, 0]), /Molar mass/i);
 });

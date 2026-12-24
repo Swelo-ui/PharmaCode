@@ -96,9 +96,18 @@ export function Resource({
         }),
   };
 
-  const relatedTools = entries
-    .filter(([key]) => key !== "hub" && key !== id)
-    .slice(0, id === "hub" ? 0 : 4);
+  const relatedTools =
+    id === "hub"
+      ? []
+      : entries
+          .filter(([key]) => key !== "hub" && key !== id)
+          .sort(([, a], [, b]) => {
+            const currentCat = catalog[id][2];
+            const aMatch = a[2] === currentCat ? 0 : 1;
+            const bMatch = b[2] === currentCat ? 0 : 1;
+            return aMatch - bMatch;
+          })
+          .slice(0, 4);
 
   const howToSchema = {
     "@context": "https://schema.org",
@@ -443,6 +452,22 @@ export function Resource({
             <FileText className="h-4 w-4 text-secondary shrink-0" aria-hidden />
             UV-Vis Manual
           </Link>
+        )}
+        {(id === "sgpa" || id === "hub") && (
+          <>
+            <Link
+              href="/tools/sgpa-calculator/rgpv/"
+              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
+            >
+              RGPV SGPA
+            </Link>
+            <Link
+              href="/tools/sgpa-calculator/aktu/"
+              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
+            >
+              AKTU SGPA
+            </Link>
+          </>
         )}
         <Link
           href="/syllabus/"

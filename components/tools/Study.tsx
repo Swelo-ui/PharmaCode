@@ -233,7 +233,28 @@ export function Dictionary() {
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {list.map((t) => (
+        {list.length === 0 ? (
+          <div className="md:col-span-2 rounded-2xl border border-border-soft bg-surface/50 p-6 text-center space-y-3">
+            <p className="text-[14px] font-bold text-primary">
+              No matching abbreviations found.
+            </p>
+            <p className="text-[13px] text-text-muted">
+              Try a shorter keyword or reset your filters to view all {terms.length} sourced terms.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                set("");
+                filter("All categories");
+                pick("All");
+              }}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-5 py-2 text-[13px] font-bold text-white transition hover:bg-secondary"
+            >
+              Clear all filters
+            </button>
+          </div>
+        ) : (
+        list.map((t) => (
           <section
             key={t.code}
             className="flex flex-col rounded-2xl border border-border-soft bg-white p-5 transition hover:border-secondary/60 hover:shadow-sm"
@@ -277,7 +298,8 @@ export function Dictionary() {
               </cite>
             </div>
           </section>
-        ))}
+        ))
+        )}
       </div>
     </div>
   );

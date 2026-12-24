@@ -73,11 +73,13 @@ export const guides: Record<Tool, ToolGuide> = {
     tableHeaders: ["Tool", "Category", "Best for"],
     tableRows: [
       ["UV-Vis Spectrophotometer Calculator", "Laboratory", "Curves, λmax, A ↔ %T, E1% 1cm"],
-      ["Beer–Lambert Law Calculator", "Laboratory", "Solving A = εcl with unit conversion"],
+      ["Beer–Lambert Law Calculator", "Laboratory", "Solving A = εcl with 3D cuvette"],
+      ["Dilution Calculator (C₁V₁ = C₂V₂)", "Laboratory", "Stock, target & solvent volume"],
+      ["Molarity Calculator", "Laboratory", "Mass to weigh & solution prep"],
       ["GPAT Score Calculator", "Exam prep", "+4/−1 marks, answer key & accuracy"],
-      ["SGPA & CGPA Calculators", "Grades", "Credit-weighted 10-point grades"],
+      ["SGPA & CGPA Calculators", "Grades", "NEP 2020, RGPV & AKTU grades"],
       ["Pharmacy Abbreviations", "Study", "PV, QA, QC, RA, PK terminology"],
-      ["Viva Question Bank", "Study", "Flashcards, exam & revision modes"],
+      ["Viva Question Bank", "Study", "3D flashcards, exam & revision"],
     ],
     noteTitle: "Privacy & academic accuracy",
     noteBody:
@@ -89,7 +91,7 @@ export const guides: Record<Tool, ToolGuide> = {
       },
       {
         q: "Are these B.Pharm calculators completely free without login?",
-        a: "Yes. All seven tools on PharmaCode are 100% free and work without creating an account or signing in. Calculations run client-side in your browser, so they work quickly even on slow Android mobile connections.",
+        a: "Yes. All nine tools on PharmaCode are 100% free and work without creating an account or signing in. Calculations run client-side in your browser, so they work quickly even on slow Android mobile connections.",
       },
       {
         q: "Do these tools work well on Android mobile phones?",

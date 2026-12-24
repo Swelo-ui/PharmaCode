@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
 import { average, number, type Pair } from "@/lib/tools/math";
 import { Field, ModeTabs, Select, Report, Output } from "./Controls";
@@ -59,6 +60,23 @@ export function Grades({
         templates={templates}
         cumulative={cumulative}
       />
+      {!cumulative && (
+        <div className="mt-5 pt-4 border-t border-border-soft flex flex-wrap items-center gap-2 text-[12px] font-bold text-text-muted">
+          <span>Dedicated university pages:</span>
+          <Link
+            href="/tools/sgpa-calculator/rgpv/"
+            className="rounded-lg bg-surface px-3 py-1.5 text-primary hover:bg-[#E0E8FF] transition"
+          >
+            RGPV SGPA →
+          </Link>
+          <Link
+            href="/tools/sgpa-calculator/aktu/"
+            className="rounded-lg bg-surface px-3 py-1.5 text-primary hover:bg-[#E0E8FF] transition"
+          >
+            AKTU SGPA →
+          </Link>
+        </div>
+      )}
     </>
   );
 }

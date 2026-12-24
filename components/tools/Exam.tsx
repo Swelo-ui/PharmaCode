@@ -100,7 +100,8 @@ export function Exam() {
         <Output
           calculate={() => {
             let totals = counts,
-              detail = "";
+              detail = "",
+              singleSubjectWarn = false;
             if (mode === modes[1]) {
               const k = key.toUpperCase().replace(/\s/g, ""),
                 a = answers.toUpperCase().replace(/\s/g, "");
@@ -133,6 +134,7 @@ export function Exam() {
                   "Each row needs a subject and three whole counts.",
                 );
                 nums.forEach((n, i) => (sum[i] += n));
+                if (nums[0] + nums[1] + nums[2] > 60) singleSubjectWarn = true;
                 detail +=
                   "\n" + name.trim() + " · " + (4 * nums[0] - nums[1]) + " marks";
               }
@@ -166,6 +168,15 @@ export function Exam() {
                 </div>
 
                 <GpatBreakdownBar correct={r} incorrect={w} blank={b} />
+
+                {singleSubjectWarn && (
+                  <p
+                    role="status"
+                    className="rounded-xl bg-[#FFFBEB] px-3.5 py-2.5 text-left text-[12px] font-semibold text-[#92400E]"
+                  >
+                    Note: One subject exceeds 60 questions. That is fine for a custom mock, though the official GPAT paper spreads 125 MCQs across multiple subjects.
+                  </p>
+                )}
 
                 <div className="grid grid-cols-3 gap-2.5">
                   {[

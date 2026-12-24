@@ -167,17 +167,22 @@ export function solveDilution(target: number, values: number[]) {
 export function solveMolarity(target: number, values: number[]) {
   const [mass, molarity, volume, molarMass] = values.map(valid);
   check(target >= 0 && target <= 3, "Select a valid variable to solve.");
+  if (target !== 2) {
+    check(volume > 0, "Volume must be greater than zero.");
+  }
+  if (target !== 3) {
+    check(molarMass > 0, "Molar mass must be greater than zero.");
+  }
   if (target === 0) {
     return valid(molarity * volume * molarMass);
   }
   if (target === 1) {
-    check(volume > 0 && molarMass > 0, "Volume and molar mass must be positive.");
     return valid(mass / (molarMass * volume));
   }
   if (target === 2) {
-    check(molarity > 0 && molarMass > 0, "Molarity and molar mass must be positive.");
+    check(molarity > 0, "Molarity must be greater than zero.");
     return valid(mass / (molarity * molarMass));
   }
-  check(molarity > 0 && volume > 0, "Molarity and volume must be positive.");
+  check(molarity > 0, "Molarity must be greater than zero.");
   return valid(mass / (molarity * volume));
 }
