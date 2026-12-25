@@ -204,7 +204,7 @@ export function Footer() {
                         © 2026 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
                     </p>
                     <p className="font-sans text-[11px] text-[#A5B4DC]">
-                        Verified by PharmaCode Academic Team · For Pharmacy Students in India
+                        Verified by PharmaCode Academic Desk · For Pharmacy Students in India
                     </p>
                 </div>
 

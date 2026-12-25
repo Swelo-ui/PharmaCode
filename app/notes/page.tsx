@@ -103,6 +103,11 @@ export default async function NotesPage() {
                 <PlayStoreBanner variant="sem1" />
             </div>
 
+            {/* App-Exclusive Protected PDF Notice */}
+            <div className="mb-6 rounded-[14px] border border-[#DBEAFE] bg-[#F8FAFF] px-4 py-3 text-center font-sans text-[13px] text-[#334155]">
+                <strong className="text-[#1A2B6B]">Full 5-Unit Handwritten PDF, Offline Reader &amp; Complete Practical Files</strong> — free on the PharmaCode App. Browse subject syllabi, previews, and exam guides right here first.
+            </div>
+
             {/* Telegram Channel CTA */}
             <div className="mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[16px] border border-[#BAE6FD] bg-[#F0F9FF] px-5 py-4">
                 <div className="flex items-start sm:items-center gap-3">
@@ -249,31 +254,35 @@ export default async function NotesPage() {
                                 </div>
                                 <div className="space-y-2.5">
                                     <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-[#9CA3AF]">
-                                        <span>PDF · {s.units.length} Units</span>
+                                        <span>5-Unit Syllabus · Notes Guide</span>
                                         <span className="whitespace-nowrap">100% Free</span>
                                     </div>
                                     <div className="flex flex-col gap-2">
-                                        <a
-                                            href={SITE.playStoreUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                        <Link
+                                            href={`/syllabus/semester-${sem.num}/${s.slug}/`}
                                             className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] py-2.5 px-3 text-[12px] font-bold text-white transition-all duration-150 hover:opacity-90 hover:shadow-sm active:scale-[0.98]"
                                             style={{ background: sem.color }}
                                         >
-                                            {sem.num === 1 ? "Get Sem 1 Notes on App" : "Download Notes on App"}
-                                        </a>
-                                        <Link
-                                            href={`/syllabus/semester-${sem.num}/${s.slug}/`}
-                                            className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[10px] border bg-white py-2 text-[12px] font-semibold transition-all duration-150 hover:bg-[#F8FAFF]"
-                                            style={{ borderColor: `${sem.color}44`, color: sem.color }}
-                                        >
-                                            View Unit Syllabus
+                                            {sem.num === 1 && s.code === "BP101T"
+                                                ? "Read Unit I Notes & Syllabus"
+                                                : "View Syllabus & Study Guide"}
                                         </Link>
                                     </div>
                                 </div>
                             </article>
                         )),
                 )}
+            </div>
+
+            {/* Bottom App-Exclusive Banner */}
+            <div className="mt-10 rounded-[16px] border border-[#DDE8FF] bg-[#F8FAFF] p-5 text-center">
+                <p className="font-display text-[16px] sm:text-[18px] font-extrabold text-[#1A2B6B] mb-1.5">
+                    Need the full 5-unit handwritten PDFs offline?
+                </p>
+                <p className="font-sans text-[13px] text-[#475569] mb-4 max-w-[600px] mx-auto">
+                    Full 5-Unit Handwritten PDF, Offline Reader &amp; Complete Practical Files are available free inside the PharmaCode App on Google Play.
+                </p>
+                <PlayStoreBanner variant="sem1" showPoster={false} />
             </div>
         </div>
     );

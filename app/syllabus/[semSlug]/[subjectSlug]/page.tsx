@@ -11,6 +11,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { NotesPreviewSection } from "@/components/NotesPreviewSection";
+import { BP101TUnit1Notes } from "@/components/BP101TUnit1Notes";
 import { getSubjectPreview } from "@/lib/sem2-previews";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
@@ -524,6 +525,9 @@ export default function SubjectPage({
                         semNum={sem.num}
                     />
                 )}
+
+                {/* ── Test HTML Notes (BP101T Unit I Only — Piracy-Safe Study Guide) ── */}
+                {subject.code === "BP101T" && <BP101TUnit1Notes />}
 
                 {/* ── Free Practical File PDF Card (Sem 1: BP107P–BP111P) ── */}
                 {(() => {

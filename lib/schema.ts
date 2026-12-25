@@ -98,7 +98,7 @@ export function webPageSpeakableSchema(
         publisher: { "@id": absUrl("/#organization") },
         author: {
             "@type": "Organization",
-            name: "PharmaCode Team",
+            name: "PharmaCode Academic Desk",
             url: absUrl("/about/"),
         },
         speakable: {
@@ -225,7 +225,7 @@ export function articleSchema(params: {
         author: {
             "@type": "Organization",
             "@id": absUrl("/#organization"),
-            name: params.authorName || "PharmaCode Academic Editorial Board",
+            name: params.authorName || "PharmaCode Academic Desk",
             url: absUrl("/about/"),
         },
         ...(params.reviewedBy
