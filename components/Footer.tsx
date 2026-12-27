@@ -34,50 +34,67 @@ const CAREER_GUIDES = [
     { href: "/blog/free-pharmaceutical-quality-assurance-certification/", label: "Free QA Certification" },
 ];
 
+const FOOTER_GROUPS = [
+    {
+        title: "Semesters",
+        links: SEMESTERS.map(({ num }) => ({
+            href: `/syllabus/semester-${num}/`,
+            label: `Semester ${num}`,
+        })),
+    },
+    { title: "Resources", links: RESOURCES },
+    { title: "Key Subjects", links: KEY_SUBJECTS },
+    { title: "Career Guides", links: CAREER_GUIDES },
+    {
+        title: "Free Pharmacy Tools",
+        links: TOOL_ENTRIES.slice(1).map(([, [label, href]]) => ({ label, href })),
+    },
+];
+
 export function Footer() {
     return (
         <footer className="bg-[#0F1D5C] text-white">
-
             {/* ── Main content ─────────────────────────────── */}
-            <div className="mx-auto max-w-[960px] px-5 sm:px-6 pt-10 pb-8">
-
-                {/* ── Brand block — full width on mobile ───────── */}
-                <div className="flex items-center gap-3 mb-2">
-                    <div className="shrink-0 w-[44px] h-[44px] rounded-[12px] overflow-hidden bg-white flex items-center justify-center shadow-md">
-                        <Image
-                            src="/logo.png"
-                            alt="PharmaCode logo"
-                            width={36}
-                            height={36}
-                            sizes="36px"
-                            className="object-contain"
-                        />
-                    </div>
-                    <div>
-                        <span className="font-display text-[22px] font-black leading-none tracking-tight">
-                            <span className="text-white">Pharma</span>
-                            <span className="text-[#93C5FD]">Code</span>
-                        </span>
-                        <div className="flex items-center gap-2 mt-[4px]">
-                            {(["Code", "Cure", "Care"] as const).map((w, i) => (
-                                <span
-                                    key={w}
-                                    className="font-sans text-[12px] font-extrabold"
-                                    style={{ color: ["#93C5FD", "#6EE7B7", "#FCA5A5"][i] }}
-                                >
-                                    • {w}
+            <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-12 pb-8">
+                {/* ── Brand & CTA top row ──────────────────────── */}
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#1E3280] pb-8 mb-8">
+                    <div className="space-y-3 max-w-[460px]">
+                        <div className="flex items-center gap-3">
+                            <div className="shrink-0 w-[44px] h-[44px] rounded-[12px] overflow-hidden bg-white flex items-center justify-center shadow-md">
+                                <Image
+                                    src="/logo.png"
+                                    alt="PharmaCode logo"
+                                    width={36}
+                                    height={36}
+                                    sizes="36px"
+                                    className="object-contain"
+                                />
+                            </div>
+                            <div>
+                                <span className="font-display text-[22px] font-black leading-none tracking-tight">
+                                    <span className="text-white">Pharma</span>
+                                    <span className="text-[#93C5FD]">Code</span>
                                 </span>
-                            ))}
+                                <div className="flex items-center gap-2 mt-[4px]">
+                                    {(["Code", "Cure", "Care"] as const).map((w, i) => (
+                                        <span
+                                            key={w}
+                                            className="font-sans text-[12px] font-extrabold"
+                                            style={{ color: ["#93C5FD", "#6EE7B7", "#FCA5A5"][i] }}
+                                        >
+                                            • {w}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
+                        <p className="font-sans text-[13.5px] text-[#B4C4E8] leading-[1.6]">
+                            India&apos;s first B.Pharm NEP 2020 syllabus platform — unit-wise notes,
+                            AI subjects, and free Sem 1 PDF resources for pharmacy students.
+                        </p>
                     </div>
-                </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                    <p className="font-sans text-[13px] text-[#B4C4E8] leading-[1.6] max-w-[460px]">
-                        India&apos;s first B.Pharm NEP 2020 syllabus platform — unit-wise notes,
-                        AI subjects, and free Sem 1 PDF resources for pharmacy students.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
                         <a
                             href={SITE.telegramUrl}
                             target="_blank"
@@ -100,114 +117,53 @@ export function Footer() {
                 </div>
 
                 {/* ── Links grid ───────────────────────────────── */}
-                {/* Mobile: 2 cols | sm: 3 cols | md: 4 cols */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-8 mb-10">
-
-                    {/* Semesters */}
-                    <div>
-                        <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
-                            Semesters
-                        </p>
-                        <div className="flex flex-col gap-2">
-                            {SEMESTERS.map((s) => (
-                                <Link
-                                    key={s.num}
-                                    href={`/syllabus/semester-${s.num}/`}
-                                    className="font-sans text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
+                <nav
+                    aria-label="Footer"
+                    className="mb-10 grid grid-cols-2 items-start gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-[0.75fr_0.95fr_1.45fr_1.2fr_1.65fr] lg:gap-x-6"
+                >
+                    {FOOTER_GROUPS.map(({ title, links }, groupIndex) => {
+                        const isLast = groupIndex === FOOTER_GROUPS.length - 1;
+                        return (
+                            <div
+                                key={title}
+                                className={`min-w-0 ${isLast ? "col-span-2 lg:col-span-1" : ""}`}
+                            >
+                                <h2 className="mb-3 font-display text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#E0E7FF]">
+                                    {title}
+                                </h2>
+                                <ul
+                                    className={`grid gap-0.5 lg:gap-1 ${
+                                        isLast ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1" : "grid-cols-1"
+                                    }`}
                                 >
-                                    Semester {s.num}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Resources */}
-                    <div>
-                        <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
-                            Resources
-                        </p>
-                        <div className="flex flex-col gap-2">
-                            {RESOURCES.map((r) => (
-                                <Link
-                                    key={r.href}
-                                    href={r.href}
-                                    className="font-sans text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
-                                >
-                                    {r.label}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Key Subjects & Guides — spans 2 cols on mobile so text doesn't crush */}
-                    <div className="col-span-2 sm:col-span-1 md:col-span-2 space-y-6">
-                        <div>
-                            <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-3">
-                                Key Subjects
-                            </p>
-                            <div className="flex flex-col gap-2">
-                                {KEY_SUBJECTS.map((k) => (
-                                    <Link
-                                        key={k.label}
-                                        href={k.href}
-                                        className="font-sans text-[13px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
-                                    >
-                                        {k.label}
-                                    </Link>
-                                ))}
+                                    {links.map(({ href, label }) => (
+                                        <li key={href} className="min-w-0">
+                                            <Link
+                                                href={href}
+                                                className="flex min-h-[44px] lg:min-h-0 lg:py-1.5 items-center rounded font-sans text-[13.5px] leading-5 text-[#B8C7E8] transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                                            >
+                                                {label}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
-                        </div>
-
-                        <div>
-                            <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-2.5">
-                                Career Guides
-                            </p>
-                            <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-                                {CAREER_GUIDES.map((g) => (
-                                    <Link
-                                        key={g.href}
-                                        href={g.href}
-                                        className="font-sans text-[12.5px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
-                                    >
-                                        {g.label}
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div>
-                            <p className="font-display text-[12px] font-extrabold text-[#E0E7FF] uppercase tracking-wider mb-2.5">
-                                Free Pharmacy Tools
-                            </p>
-                            <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-                                {TOOL_ENTRIES.slice(1).map(([id, [name, href]]) => (
-                                    <Link
-                                        key={id}
-                                        href={href}
-                                        className="font-sans text-[12.5px] text-[#8B9CC8] hover:text-white transition-colors duration-150"
-                                    >
-                                        {name}
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+                        );
+                    })}
+                </nav>
 
                 {/* ── Divider ──────────────────────────────────── */}
                 <div className="h-px bg-[#1E3280] mb-5" />
 
                 {/* ── Bottom bar ───────────────────────────────── */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-                    <p className="font-sans text-[11px] text-[#A5B4DC]">
+                    <p className="font-sans text-[12px] text-[#A5B4DC]">
                         © 2026 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
                     </p>
-                    <p className="font-sans text-[11px] text-[#A5B4DC]">
+                    <p className="font-sans text-[12px] text-[#A5B4DC]">
                         Verified by PharmaCode Academic Desk · For Pharmacy Students in India
                     </p>
                 </div>
-
             </div>
         </footer>
     );
