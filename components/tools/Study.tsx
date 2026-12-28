@@ -9,6 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ClipboardCheck,
+  Cpu,
   Droplets,
   ExternalLink,
   FlaskConical,
@@ -16,15 +17,18 @@ import {
   Layers,
   Shuffle,
   SkipForward,
+  TestTubes,
 } from "lucide-react";
 import { entries, TOOL_TAGS, type Tool } from "@/lib/tools/catalog";
 import { terms, type Card } from "@/lib/tools/study";
 import { Copy, Field, ModeTabs, Select } from "./Controls";
 
 const ICONS: Record<Exclude<Tool, "hub">, typeof Calculator> = {
+  hplc: Cpu,
   spectro: Activity,
   beer: FlaskConical,
   dilution: Droplets,
+  serialDilution: TestTubes,
   molarity: Beaker,
   exam: ClipboardCheck,
   sgpa: Calculator,

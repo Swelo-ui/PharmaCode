@@ -19,7 +19,7 @@ const buildDate = new Date("2026-12-16");
 const staticRoutes: MetadataRoute.Sitemap = [
   ...entries.map(([id, [, path]]) => ({
     url: BASE_URL + path,
-    lastModified: new Date("2026-12-24"),
+    lastModified: new Date("2026-12-28"),
     changeFrequency: "weekly" as const,
     priority: id === "hub" ? 0.95 : 0.9,
   })),

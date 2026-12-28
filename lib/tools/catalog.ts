@@ -5,7 +5,13 @@ export const catalog = {
     "Pharmacy Tools & Calculators",
     "/tools/",
     "Study",
-    "Free UV-Vis spectrophotometer, Beer–Lambert, dilution, molarity, GPAT score, SGPA/CGPA calculators, pharmacy abbreviations & viva questions.",
+    "Free 3D HPLC simulator, UV-Vis spectrophotometer, Beer–Lambert, dilution & serial dilution, molarity, GPAT score, SGPA/CGPA calculators, abbreviations & viva.",
+  ],
+  hplc: [
+    "3D Virtual HPLC Simulator",
+    "/tools/hplc-simulator/",
+    "Laboratory",
+    "Interactive 3D reversed-phase HPLC lab simulator with fluid path, pump priming, C18/C8 columns, isocratic & gradient methods, UV/PDA chromatogram & faults.",
   ],
   spectro: [
     "UV-Vis Spectrophotometer Calculator",
@@ -23,7 +29,13 @@ export const catalog = {
     "Dilution Calculator (C1V1 = C2V2)",
     "/tools/dilution-calculator/",
     "Laboratory",
-    "Calculate stock volume, solvent to add, or target concentration instantly using C₁V₁ = C₂V₂ with unit conversions.",
+    "Free C₁V₁ = C₂V₂ dilution calculator with live microcentrifuge tube diagram, serial & reverse dilution, pharma presets, PNG/SVG export & CSV table.",
+  ],
+  serialDilution: [
+    "Serial Dilution Calculator",
+    "/tools/serial-dilution-calculator/",
+    "Laboratory",
+    "Build 2-fold, 5-fold, 10-fold & half-log serial dilutions with a visual tube ladder diagram (no scrollbar), smart unit scaling, PNG/SVG & CSV export.",
   ],
   molarity: [
     "Molarity Calculator",
@@ -70,9 +82,11 @@ export const entries = Object.entries(catalog) as [
 ][];
 
 export const TOOL_TAGS: Record<Exclude<Tool, "hub">, string[]> = {
+  hplc: ["3D Lab", "C18 / C8", "UV / PDA", "Troubleshooting"],
   spectro: ["A ↔ %T", "Calibration Curve", "λmax", "CSV Export"],
   beer: ["A = εcl", "3D Cuvette", "Unit Converter"],
-  dilution: ["C₁V₁ = C₂V₂", "Solvent Volume", "Lab Recipe"],
+  dilution: ["C₁V₁ = C₂V₂", "Serial", "Reverse", "Make Solution"],
+  serialDilution: ["1:2 / 1:10", "Tube Table", "CSV Export"],
   molarity: ["g/mol", "Mass to Weigh", "Solution Prep"],
   exam: ["+4 / −1", "Answer Key", "Scorecard"],
   sgpa: ["NEP 2020", "RGPV", "AKTU"],

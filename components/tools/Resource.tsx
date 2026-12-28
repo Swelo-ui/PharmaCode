@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
-  CheckCircle2,
   ExternalLink,
   FileText,
   FlaskConical,
@@ -17,7 +16,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import {
   breadcrumbSchema,
-  faqSchema,
   webPageSpeakableSchema,
 } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
@@ -25,7 +23,7 @@ import { catalog, entries, type Tool } from "@/lib/tools/catalog";
 import { guides } from "@/lib/tools/guides";
 
 const DATE_PUBLISHED = "2026-12-24";
-const DATE_MODIFIED = "2026-12-24";
+const DATE_MODIFIED = "2026-12-28";
 
 export function metadataFor(id: Tool): Metadata {
   const [, path, , description] = catalog[id];
@@ -109,19 +107,6 @@ export function Resource({
           })
           .slice(0, 4);
 
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: guide.stepsTitle,
-    description: description,
-    step: guide.steps.map((text, idx) => ({
-      "@type": "HowToStep",
-      position: idx + 1,
-      name: `Step ${idx + 1}`,
-      text,
-    })),
-  };
-
   const hubItemListSchema =
     id === "hub"
       ? {
@@ -141,8 +126,14 @@ export function Resource({
         }
       : null;
 
+  const isWideApp = id === "hplc";
+
   return (
-    <article className="mx-auto w-full max-w-[1120px] px-3 sm:px-6 lg:px-8 py-4 sm:py-7 overflow-x-clip">
+    <article
+      className={`mx-auto w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 overflow-x-clip ${
+        isWideApp ? "max-w-[1440px]" : "max-w-[1120px]"
+      }`}
+    >
       <JsonLd
         data={[
           breadcrumbSchema(crumbs),
@@ -152,9 +143,7 @@ export function Resource({
             `${DATE_PUBLISHED}T00:00:00+05:30`,
             `${DATE_MODIFIED}T00:00:00+05:30`,
           ),
-          faqSchema(guide.faqs),
           appSchema,
-          howToSchema,
           ...(hubItemListSchema ? [hubItemListSchema] : []),
         ]}
       />
@@ -188,22 +177,25 @@ export function Resource({
               100% Free · Browser-Based
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#86EFAC]" aria-hidden />
-              Android &amp; PC Optimized
-            </span>
-            <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-[#93C5FD]" aria-hidden />
               Updated{" "}
-              <time dateTime={DATE_MODIFIED}>24 December 2026</time>
+              <time dateTime={DATE_MODIFIED}>28 December 2026</time>
             </span>
           </div>
         </div>
       </header>
 
-      {/* ── Interactive Tool Workbench ───────────────────── */}
-      <div className="mt-5 rounded-2xl sm:rounded-3xl border border-border-soft bg-white p-4 sm:p-6 lg:p-7 shadow-card">
-        {children}
-      </div>
+      {/* ── Interactive Tool Workbench (full-bleed for 3D HPLC app, card for calculators) ── */}
+      {isWideApp ? (
+        <div className="mt-5">{children}</div>
+      ) : (
+        <div className="mt-5 rounded-2xl sm:rounded-3xl border border-border-soft bg-white p-4 sm:p-6 lg:p-7 shadow-card">
+          {children}
+        </div>
+      )}
+
+      {/* ── SEO / AEO / GEO Reading Column ── */}
+      <div className={isWideApp ? "mx-auto max-w-[1120px]" : ""}>
 
       {/* ── AEO / GEO Direct Answer Summary ──────────────── */}
       <section className="mt-8 rounded-2xl border border-border-soft bg-white p-5 sm:p-7 shadow-sm">
@@ -211,7 +203,7 @@ export function Resource({
           <Info className="h-3.5 w-3.5" aria-hidden />
           Quick Summary
         </div>
-        <p className="answer-block text-justify hyphens-auto [text-justify:inter-word] font-sans text-[15px] leading-relaxed text-[#334155]">
+        <p className="answer-block text-left font-sans text-[15px] leading-relaxed text-[#334155]">
           {guide.summary}
         </p>
       </section>
@@ -380,7 +372,7 @@ export function Resource({
           </Link>{" "}
           · Published{" "}
           <time dateTime={DATE_PUBLISHED}>24 December 2026</time> · Last updated{" "}
-          <time dateTime={DATE_MODIFIED}>24 December 2026</time>. Educational
+          <time dateTime={DATE_MODIFIED}>28 December 2026</time>. Educational
           study tool only — not medical advice.
         </p>
       </section>
@@ -453,6 +445,33 @@ export function Resource({
             UV-Vis Manual
           </Link>
         )}
+        {id === "dilution" && (
+          <Link
+            href="/tools/serial-dilution-calculator/"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
+          >
+            Serial Dilution
+            <ArrowRight className="h-4 w-4 text-secondary shrink-0" aria-hidden />
+          </Link>
+        )}
+        {id === "serialDilution" && (
+          <Link
+            href="/tools/dilution-calculator/"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
+          >
+            C₁V₁ = C₂V₂ Dilution
+            <ArrowRight className="h-4 w-4 text-secondary shrink-0" aria-hidden />
+          </Link>
+        )}
+        {id === "hplc" && (
+          <Link
+            href="/tools/uv-vis-spectrophotometer-calculator/"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
+          >
+            UV-Vis Calculator
+            <ArrowRight className="h-4 w-4 text-secondary shrink-0" aria-hidden />
+          </Link>
+        )}
         {(id === "sgpa" || id === "hub") && (
           <>
             <Link
@@ -486,6 +505,7 @@ export function Resource({
           Free Notes PDF
         </Link>
       </nav>
+      </div>
     </article>
   );
 }

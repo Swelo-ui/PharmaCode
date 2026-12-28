@@ -32,17 +32,33 @@ export function Navbar() {
     /* Close drawer on route change */
     useEffect(() => { setMenuOpen(false); }, [pathname]);
 
+    const toggleRef = useRef<HTMLButtonElement>(null);
     /* Escape key */
     useEffect(() => {
-        const h = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+        if (!menuOpen) return;
+        const h = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                setMenuOpen(false);
+                toggleRef.current?.focus({ preventScroll: true });
+            }
+        };
         window.addEventListener("keydown", h);
         return () => window.removeEventListener("keydown", h);
-    }, []);
+    }, [menuOpen]);
 
-    /* Lock body scroll */
+    // Keep the sticky header anchored to the viewport, not a scrolling body.
     useEffect(() => {
-        document.body.style.overflow = menuOpen ? "hidden" : "";
-        return () => { document.body.style.overflow = ""; };
+        if (!menuOpen) return;
+        const root = document.documentElement;
+        const previous = root.style.overflow;
+        root.style.overflow = "hidden";
+        const desktop = window.matchMedia("(min-width: 1024px)");
+        const close = () => setMenuOpen(false);
+        desktop.addEventListener("change", close);
+        return () => {
+            root.style.overflow = previous;
+            desktop.removeEventListener("change", close);
+        };
     }, [menuOpen]);
 
     const isActive = (href: string) =>
@@ -158,6 +174,8 @@ export function Navbar() {
                         onClick={() => setMenuOpen((v) => !v)}
                         aria-label={menuOpen ? "Close menu" : "Open menu"}
                         aria-expanded={menuOpen}
+                        ref={toggleRef}
+                        aria-controls="mobile-navigation"
                         className="btn-press flex items-center justify-center w-11 h-11 rounded-[10px] transition-colors duration-200 hover:bg-[#EEF2FF] active:bg-[#E0E8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6EF5]"
                     >
                         <span className={clsx("transition-all duration-200", menuOpen ? "rotate-90 opacity-0 absolute" : "rotate-0 opacity-100")}>
@@ -174,23 +192,20 @@ export function Navbar() {
             {/* Backdrop */}
             <div
                 className={clsx(
-                    "fixed inset-0 z-40 lg:hidden transition-all duration-300",
+                    "fixed inset-x-0 bottom-0 top-[68px] z-40 lg:hidden transition-all duration-300",
                     menuOpen ? "bg-black/30 pointer-events-auto" : "bg-transparent pointer-events-none",
                 )}
                 onClick={() => setMenuOpen(false)}
                 aria-hidden="true"
             />
 
-            {/* Drawer panel — always rendered, slides in/out */}
-            <div
-                className={clsx(
-                    "fixed top-[68px] left-0 right-0 z-40 lg:hidden bg-white border-b border-[#E0E8FF] shadow-xl transition-all duration-300",
-                    menuOpen
-                        ? "opacity-100 translate-y-0 pointer-events-auto"
-                        : "opacity-0 -translate-y-3 pointer-events-none",
-                )}
+            <div id="mobile-navigation" hidden={!menuOpen}
+                className="fixed top-[68px] right-0 z-40 w-full max-w-[420px] max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain lg:hidden bg-white border-b border-[#E0E8FF] shadow-xl sm:rounded-bl-2xl"
+                onClick={(event) => {
+                    if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
+                }}
             >
-                <div className="max-w-[480px] mx-auto px-4 py-3 flex flex-col gap-1">
+                <div className="px-4 py-3 flex flex-col gap-1 pb-[max(12px,env(safe-area-inset-bottom))]">
                     {NAV_ITEMS.map(({ href, label, icon: Icon }, i) => (
                         <Link
                             key={href}

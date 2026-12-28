@@ -186,3 +186,105 @@ export function solveMolarity(target: number, values: number[]) {
   check(molarity > 0, "Molarity must be greater than zero.");
   return valid(mass / (molarity * volume));
 }
+
+export interface SerialStep {
+  step: number;
+  label: string;
+  concentration: number;
+  transferVol: number; // volume taken from previous tube (0 for stock/tube 0)
+  diluentVol: number; // solvent added to this tube
+  totalVol: number; // volume in tube after mixing
+  remainingVol: number; // volume left after transferring to next tube
+  cumulativeDf: number;
+}
+
+/**
+ * Serial dilution where each tube i (1..steps) contains `totalVol`
+ * prepared by mixing `transferVol = totalVol / df` from tube i-1
+ * with `diluentVol = totalVol - transferVol` of diluent.
+ */
+export function calculateSerialDilution(
+  startConc: number,
+  dilutionFactor: number,
+  steps: number,
+  tubeVol: number,
+): SerialStep[] {
+  const c0 = valid(startConc);
+  const df = valid(dilutionFactor);
+  const v = valid(tubeVol);
+  check(c0 > 0, "Starting concentration must be greater than zero.");
+  check(df > 1, "Dilution factor must be greater than 1 (e.g., 2 for 1:2 or 10 for 1:10).");
+  check(
+    Number.isInteger(steps) && steps >= 1 && steps <= 12,
+    "Enter between 1 and 12 dilution steps.",
+  );
+  check(v > 0, "Final volume per tube must be greater than zero.");
+
+  const transferVol = v / df;
+  const diluentVol = v - transferVol;
+  const rows: SerialStep[] = [];
+
+  for (let i = 1; i <= steps; i++) {
+    const cumulativeDf = df ** i;
+    rows.push({
+      step: i,
+      label: `Tube ${i}`,
+      concentration: valid(c0 / cumulativeDf),
+      transferVol,
+      diluentVol,
+      totalVol: v,
+      remainingVol: i === steps ? v : diluentVol,
+      cumulativeDf,
+    });
+  }
+  return rows;
+}
+
+export function calculateReverseDilution(
+  stockConc: number,
+  stockVol: number,
+  solventVol: number,
+) {
+  const c1 = valid(stockConc);
+  const v1 = valid(stockVol);
+  const vs = valid(solventVol);
+  check(c1 > 0, "Stock concentration must be greater than zero.");
+  check(v1 > 0, "Stock volume added must be greater than zero.");
+  const v2 = valid(v1 + vs);
+  const c2 = valid((c1 * v1) / v2);
+  const df = valid(v2 / v1);
+  return { c1, v1, vs, v2, c2, df };
+}
+
+/**
+ * Compute solid mass in grams needed for target concentration & volume.
+ * Supports: "mol/L", "mmol/L", "µmol/L", "mg/mL", "µg/mL", "% w/v"
+ */
+export function calculateMakeSolutionMassG(
+  targetConc: number,
+  concUnit: string,
+  volumeMl: number,
+  molarMass: number,
+): number {
+  const c = valid(targetConc);
+  const vMl = valid(volumeMl);
+  check(c > 0, "Target concentration must be greater than zero.");
+  check(vMl > 0, "Final volume must be greater than zero.");
+
+  if (concUnit === "% w/v") {
+    // g per 100 mL
+    return valid((c / 100) * vMl);
+  }
+  if (concUnit === "mg/mL") {
+    return valid((c * vMl) / 1000);
+  }
+  if (concUnit === "µg/mL") {
+    return valid((c * vMl) / 1_000_000);
+  }
+  const mm = valid(molarMass);
+  check(mm > 0, "Molar mass must be greater than zero for molar units.");
+  const vL = vMl / 1000;
+  const molar =
+    concUnit === "mol/L" ? c : concUnit === "mmol/L" ? c * 1e-3 : c * 1e-6;
+  return valid(molar * vL * mm);
+}
