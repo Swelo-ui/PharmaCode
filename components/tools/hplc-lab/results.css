@@ -132,11 +132,8 @@
 .cs-results .csr-scroll {
   overflow-x: auto;
   max-width: 100%;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.cs-results .csr-scroll::-webkit-scrollbar {
-  display: none;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 .cs-results svg.csr-plot {
   display: block;
@@ -219,7 +216,7 @@
     margin-left: 0;
   }
   .cs-results .csr-scroll .csr-plot {
-    min-width: 460px;
+    min-width: 360px;
   }
 }
 
@@ -232,7 +229,7 @@
   overflow-wrap: anywhere;
 }
 .cs-results .csr-reference summary { padding: 10px 0 4px; }
-.cs-results .csr-reference input[type=file] { width: 260px; padding: 8px; }
+.cs-results .csr-reference input[type=file] { width: 100%; max-width: 260px; padding: 8px; }
 .cs-results .csr-reference form { align-items: end; gap: 8px; }
 .cs-results .csr-reference [role=alert] { padding: 8px 10px; border-radius: 6px; }
 .cs-results .csr-reference table { background: white; }

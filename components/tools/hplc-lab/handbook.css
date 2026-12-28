@@ -81,9 +81,10 @@
 }
 .hb-3d-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
   padding: 9px 12px;
   background: #f5f9fb;
   border-top: 1px solid var(--hb-line);
@@ -93,11 +94,12 @@
 .hb-3d-bar > div {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
 }
 .hb-3d-bar button {
-  padding: 5px 8px;
+  padding: 6px 10px;
+  min-height: 36px;
   font-size: 11.5px;
   border-radius: 6px;
 }

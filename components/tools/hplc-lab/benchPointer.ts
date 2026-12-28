@@ -321,16 +321,27 @@ export function bindBenchPointer(
     tipAction.textContent = info.action
     tip.style.display = 'block'
     const bounds = canvas.getBoundingClientRect()
-    const x = e.clientX - bounds.left
-    // Dock card to the outer left or right edge so it never overlaps the 3D instrument.
-    if (x < bounds.width / 2) {
-      tip.style.left = '14px'
+    if (bounds.width < 540) {
+      // Compact centered banner on narrow mobile screens so tooltip never hides the rack or controls
+      tip.style.width = 'auto'
+      tip.style.maxWidth = 'calc(100% - 68px)'
+      tip.style.left = '8px'
       tip.style.right = 'auto'
-      tip.style.top = '60px'
+      tip.style.top = '54px'
     } else {
-      tip.style.left = 'auto'
-      tip.style.right = '62px'
-      tip.style.top = '60px'
+      tip.style.width = '236px'
+      tip.style.maxWidth = 'calc(100% - 16px)'
+      const x = e.clientX - bounds.left
+      // Dock card to the outer left or right edge so it never overlaps the 3D instrument.
+      if (x < bounds.width / 2) {
+        tip.style.left = '14px'
+        tip.style.right = 'auto'
+        tip.style.top = '60px'
+      } else {
+        tip.style.left = 'auto'
+        tip.style.right = '62px'
+        tip.style.top = '60px'
+      }
     }
   }
   function start(e: PointerEvent) {
