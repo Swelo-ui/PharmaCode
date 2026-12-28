@@ -233,25 +233,25 @@ export function Resource({
           <h2 className="font-display text-[20px] font-black text-primary leading-snug">
             {guide.tableTitle}
           </h2>
-          {/* Mobile: zero-slider vertical cards */}
+          {/* Mobile: zero-slider vertical cards (label on top, full-width value below) */}
           <div className="mt-4 space-y-2.5 sm:hidden">
             {guide.tableRows.map((row, rIdx) => (
               <div
                 key={rIdx}
-                className="rounded-xl border border-border-soft bg-surface/40 p-3.5 space-y-1.5"
+                className="rounded-xl border border-border-soft bg-surface/40 p-3.5 space-y-2.5"
               >
                 {row.map((cell, cIdx) => (
                   <div
                     key={cIdx}
-                    className="flex items-baseline justify-between gap-3 text-[13px] leading-snug"
+                    className="flex flex-col gap-0.5 min-w-0 text-[13.5px] leading-snug"
                   >
-                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-text-muted">
+                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-text-muted">
                       {guide.tableHeaders[cIdx]}
                     </span>
                     <span
-                      className={`text-right break-words ${
+                      className={`w-full min-w-0 text-left break-words ${
                         cIdx === 0
-                          ? "font-display font-extrabold text-primary"
+                          ? "font-display font-extrabold text-[14.5px] text-primary"
                           : "font-sans font-medium text-[#334155]"
                       }`}
                     >

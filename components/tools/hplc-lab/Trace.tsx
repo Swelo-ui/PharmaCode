@@ -33,11 +33,11 @@ export default function Trace({
   const low = pressure ? 0 : Math.floor(minVal * 1.08)
   const spanY = Math.max(1, top - low)
 
-  // Plot geometry inside 820×228 analytical frame
-  const left = 60
-  const right = 796
+  // Plot geometry inside 640×240 analytical frame (stays legible on Android with zero horizontal scroll)
+  const left = 54
+  const right = 620
   const pTop = 18
-  const pBottom = 184
+  const pBottom = 186
   const w = right - left
   const h = pBottom - pTop
 
@@ -85,20 +85,20 @@ export default function Trace({
 
   return (
     <section className="lab-panel l-trace">
-      <div className="l-heading">
-        <div className="flex items-center gap-2.5 flex-wrap">
+      <div className="l-heading l-trace-head">
+        <div className="l-trace-title-row">
           <h3>
             <ChartSpline size={18} /> {pressure ? 'Pump Pressure Trace' : 'Real-Time Chromatogram'}
           </h3>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F4FF] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#1A2B6B]">
+          <span className="l-trace-badge">
             {pressure
-              ? `Now: ${lastVal !== null ? lastVal.toFixed(1) : '0.0'} bar`
+              ? `${lastVal !== null ? lastVal.toFixed(1) : '0.0'} bar`
               : run
-                ? `DAD · ${run.method.nm} nm · Max ${maxVal.toFixed(1)} mAU`
+                ? `${run.method.nm} nm · ${maxVal.toFixed(1)} mAU`
                 : 'UV/DAD · Ready'}
           </span>
         </div>
-        <div className="l-toggle">
+        <div className="l-toggle l-trace-toggle">
           <button aria-pressed={!pressure} onClick={() => show(false)}>
             UV · mAU
           </button>
@@ -110,7 +110,7 @@ export default function Trace({
 
       <div className="l-plot l-plot-real">
         <svg
-          viewBox="0 0 820 228"
+          viewBox="0 0 640 240"
           role="img"
           aria-label={pressure ? 'Pressure trend in bar' : 'UV detector response in mAU over retention time in minutes'}
         >
@@ -155,7 +155,7 @@ export default function Trace({
                   strokeDasharray={i === 0 || i === 6 ? undefined : '3 3'}
                 />
                 <line x1={x} x2={x} y1={pBottom} y2={pBottom + 5} stroke="#64748B" strokeWidth="1" />
-                <text x={x} y={pBottom + 18} textAnchor="middle" fill="#475569" fontSize="11" fontWeight="600">
+                <text x={x} y={pBottom + 21} textAnchor="middle" fill="#475569" fontSize="13.5" fontWeight="600">
                   {pressure ? `${i * 5}` : ((duration / 360) * i).toFixed(2)}
                 </text>
               </g>
@@ -169,7 +169,7 @@ export default function Trace({
             return (
               <g key={`vy-${i}`}>
                 <line x1={left - 4} x2={left} y1={y} y2={y} stroke="#64748B" strokeWidth="1" />
-                <text x={left - 9} y={y + 4} textAnchor="end" fill="#475569" fontSize="11" fontWeight="600">
+                <text x={left - 8} y={y + 4.5} textAnchor="end" fill="#475569" fontSize="13" fontWeight="600">
                   {Math.abs(labelVal) < 0.05 ? '0' : labelVal.toFixed(top < 20 ? 1 : 0)}
                 </text>
               </g>
@@ -226,7 +226,7 @@ export default function Trace({
                   y={labelY}
                   textAnchor="middle"
                   fill="#1A2B6B"
-                  fontSize="10.5"
+                  fontSize="12.5"
                   fontWeight="700"
                 >
                   {pk.rtMin.toFixed(2)} min
@@ -238,10 +238,10 @@ export default function Trace({
           {/* Axis labels */}
           <text
             x={left + w / 2}
-            y="220"
+            y="230"
             textAnchor="middle"
             fill="#1A2B6B"
-            fontSize="11.5"
+            fontSize="13.5"
             fontWeight="700"
           >
             {pressure ? 'Elapsed Monitoring Window (s)' : 'Retention Time (min)'}
@@ -251,7 +251,7 @@ export default function Trace({
             y={pTop + h / 2}
             textAnchor="middle"
             fill="#1A2B6B"
-            fontSize="11.5"
+            fontSize="13.5"
             fontWeight="700"
             transform={`rotate(-90 16 ${pTop + h / 2})`}
           >
@@ -260,9 +260,10 @@ export default function Trace({
         </svg>
 
         {!pressure && !run && (
-          <span>
-            <Activity size={15} /> Baseline standby — inject a sample to acquire live chromatogram
-          </span>
+          <div className="l-plot-standby" role="status">
+            <Activity size={15} />
+            Baseline standby — inject a sample to acquire live chromatogram
+          </div>
         )}
       </div>
     </section>

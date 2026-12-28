@@ -124,18 +124,59 @@
 .hb .hb-quiz p:not(:empty) { margin-top: 12px; }
 .hb .hb-sources a { display: flex; gap: 8px; align-items: center; color: var(--hb-green); padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
 .hb .hb-turn { padding-top: 16px; border-top: 1px solid var(--hb-line); justify-content: space-between; flex-wrap: wrap; }
-.hb :is(a,button,input):focus-visible { outline: 2px solid #00736b; outline-offset: 2px; }
+.hb .hb-mobile-select { display: none; }
+.hb :is(a,button,input,select):focus-visible { outline: 2px solid #00736b; outline-offset: 2px; }
 @media (max-width: 690px) {
   .hb .hb-grid { display: block; }
-  .hb .hb-tools { padding: 12px; }
-  .hb aside { position: static; max-height: none; border: 0; border-bottom: 1px solid var(--hb-line); padding: 10px 12px; }
-  .hb .hb-progress { display: flex; align-items: center; margin: 0 0 8px; }
+  .hb .hb-tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+  .hb .hb-tools label {
+    flex: none;
+    width: 100%;
+    min-height: 44px;
+  }
+  .hb .hb-lang {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 4px;
+  }
+  .hb .hb-lang button {
+    min-height: 40px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .hb aside {
+    position: static;
+    max-height: none;
+    border: 0;
+    border-bottom: 1px solid var(--hb-line);
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+  }
+  .hb .hb-progress { display: flex; align-items: center; gap: 10px; margin: 0; }
   .hb .hb-progress strong { white-space: nowrap; }
-  .hb progress { min-width: 0; }
-  .hb nav { max-height: 132px; overflow: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
-  .hb nav button { padding: 7px 8px; min-height: 40px; }
-  .hb article { padding: 18px 14px; }
-  .hb article h2 { font-size: 22px; }
-  .hb .hb-quiz { padding: 12px; }
-  .hb .hb-turn button { padding: 8px; font-size: 13px; }
+  .hb progress { min-width: 0; flex: 1; }
+  .hb nav { display: none; }
+  .hb .hb-mobile-select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #17364b;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+  }
+  .hb article { padding: 16px 14px 20px; }
+  .hb article h2 { font-size: 22px; margin-bottom: 16px; }
+  .hb .hb-quiz { padding: 14px; }
+  .hb .hb-turn button { min-height: 42px; padding: 8px 12px; font-size: 13px; }
 }

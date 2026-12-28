@@ -196,8 +196,9 @@ export default function Handbook({ onPractice, onLanguage }: { onPractice: (part
     setAnswer(undefined)
     setQuery('')
     requestAnimationFrame(() => {
+      const dialog = heading.current?.closest('dialog')
+      if (dialog) dialog.scrollTo({ top: 0, behavior: 'smooth' })
       heading.current?.focus({ preventScroll: true })
-      heading.current?.scrollIntoView({ block: 'nearest' })
     })
   }
   const level = page < 5 ? 'Beginner|Shuruaat' : page < 8 ? 'Intermediate|Agla level' : 'Advanced|Advanced'
@@ -209,6 +210,23 @@ export default function Handbook({ onPractice, onLanguage }: { onPractice: (part
     <div className="hb-grid">
       <aside>
         <div className="hb-progress"><strong>{passed.length} / {lessons.length} {t('checks passed|checks sahi')}</strong><progress aria-label={t('Checks passed|Sahi jawaab')} max={lessons.length} value={passed.length}/></div>
+        <select
+          className="hb-mobile-select"
+          aria-label={t('Select lesson|Lesson chuno')}
+          value={page}
+          onChange={(e) => open(Number(e.target.value))}
+        >
+          {matches.map((p) => {
+            const index = pages.indexOf(p)
+            const num = index === lessons.length ? 'A–Z' : String(index + 1).padStart(2, '0')
+            return (
+              <option key={p.id} value={index}>
+                {num} · {t(p.title)}
+              </option>
+            )
+          })}
+          {!matches.length && <option value={page}>{t('No matches|Kuch nahi mila')}</option>}
+        </select>
         <nav aria-label={t('Chapters|Lessons')}>
           {matches.map(p => {
             const index = pages.indexOf(p)
