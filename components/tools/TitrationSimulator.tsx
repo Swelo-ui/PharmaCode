@@ -57,7 +57,37 @@ export function TitrationSimulator() {
   const [dripSpeed, setDripSpeed] = useState<1 | 2 | 4>(1);
   const [isSwirling, setIsSwirling] = useState<boolean>(false);
   const [dropPulse, setDropPulse] = useState<number>(0);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
   const [endpointReached, setEndpointReached] = useState<boolean>(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const playDropSound = useCallback(() => {
+    if (!soundEnabled || typeof window === "undefined") return;
+    try {
+      const AC =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtxRef.current) audioCtxRef.current = new AC();
+      const ctx = audioCtxRef.current;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      const now = ctx.currentTime;
+      osc.frequency.setValueAtTime(520 + Math.random() * 90, now);
+      osc.frequency.exponentialRampToValueAtTime(980, now + 0.065);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.095);
+    } catch {
+      // Ignore audio errors on restricted devices
+    }
+  }, [soundEnabled]);
 
   // 3-trial observation table
   const [trials, setTrials] = useState<TrialRow[]>(EMPTY_TRIALS);
@@ -111,9 +141,10 @@ export function TitrationSimulator() {
         return next;
       });
       setDropPulse((p) => p + 1);
+      playDropSound();
       triggerSwirl();
     },
-    [triggerSwirl]
+    [playDropSound, triggerSwirl]
   );
 
   // Continuous drip interval
@@ -130,9 +161,10 @@ export function TitrationSimulator() {
         return Math.min(50, Math.round((prev + step) * 100) / 100);
       });
       setDropPulse((p) => p + 1);
+      if (dripSpeed < 4) playDropSound();
     }, ms);
     return () => window.clearInterval(id);
-  }, [isDripping, dripSpeed]);
+  }, [isDripping, dripSpeed, playDropSound]);
 
   // Reset helper
   const resetBench = useCallback(() => {
@@ -398,9 +430,12 @@ export function TitrationSimulator() {
             volumeAdded={volumeAdded}
             flaskState={flaskState}
             isDripping={isDripping}
+            dripSpeed={dripSpeed}
             isSwirling={isSwirling}
             dropPulse={dropPulse}
             liveY={liveY}
+            soundEnabled={soundEnabled}
+            onToggleSound={() => setSoundEnabled((s) => !s)}
           />
         </div>
 
