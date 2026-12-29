@@ -126,7 +126,7 @@ export function Resource({
         }
       : null;
 
-  const isWideApp = id === "hplc";
+  const isWideApp = id === "hplc" || id === "titration";
 
   return (
     <article
@@ -462,6 +462,24 @@ export function Resource({
             C₁V₁ = C₂V₂ Dilution
             <ArrowRight className="h-4 w-4 text-secondary shrink-0" aria-hidden />
           </Link>
+        )}
+        {id === "titration" && (
+          <>
+            <Link
+              href="/blog/bp111p-inorganic-analytical-chemistry-practical-file-pdf/"
+              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
+            >
+              <FileText className="h-4 w-4 text-secondary shrink-0" aria-hidden />
+              BP111P Manual PDF
+            </Link>
+            <Link
+              href="/tools/molarity-calculator/"
+              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3.5 py-2 text-center text-[13px] font-bold leading-snug text-primary transition hover:border-secondary hover:bg-surface"
+            >
+              Molarity Calculator
+              <ArrowRight className="h-4 w-4 text-secondary shrink-0" aria-hidden />
+            </Link>
+          </>
         )}
         {id === "hplc" && (
           <Link

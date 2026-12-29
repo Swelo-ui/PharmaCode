@@ -13,6 +13,12 @@ export const catalog = {
     "Laboratory",
     "Interactive 3D reversed-phase HPLC lab simulator with fluid path, pump priming, C18/C8 columns, isocratic & gradient methods, UV/PDA chromatogram & faults.",
   ],
+  titration: [
+    "Virtual Titration Simulator",
+    "/tools/titration-simulator/",
+    "Laboratory",
+    "Free animated acid–base and redox titration simulator with live pH/mV curves, 50 mL burette meniscus guide, 3-trial table, Exam Mode & PDF practical record.",
+  ],
   spectro: [
     "UV-Vis Spectrophotometer Calculator",
     UV_VIS_PATH,
@@ -83,6 +89,7 @@ export const entries = Object.entries(catalog) as [
 
 export const TOOL_TAGS: Record<Exclude<Tool, "hub">, string[]> = {
   hplc: ["3D Lab", "C18 / C8", "UV / PDA", "Troubleshooting"],
+  titration: ["Acid–Base", "Redox KMnO₄", "pH Curve", "Exam Mode"],
   spectro: ["A ↔ %T", "Calibration Curve", "λmax", "CSV Export"],
   beer: ["A = εcl", "3D Cuvette", "Unit Converter"],
   dilution: ["C₁V₁ = C₂V₂", "Serial", "Reverse", "Make Solution"],

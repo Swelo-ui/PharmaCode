@@ -25,6 +25,7 @@ import { Copy, Field, ModeTabs, Select } from "./Controls";
 
 const ICONS: Record<Exclude<Tool, "hub">, typeof Calculator> = {
   hplc: Cpu,
+  titration: FlaskConical,
   spectro: Activity,
   beer: FlaskConical,
   dilution: Droplets,

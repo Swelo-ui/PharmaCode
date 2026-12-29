@@ -63,7 +63,7 @@ export const guides: Record<Tool, ToolGuide> = {
       "pharmacy viva questions",
     ],
     summary:
-      "Eleven free pharmacy tools built for B.Pharm practicals, GPAT prep, and QC lab practice. Run the 3D HPLC simulator, calculate dilutions with live tube diagrams, solve UV-Vis and molarity numericals, check GPAT +4/−1 marks, compute SGPA or CGPA, search sourced abbreviations, and practise viva flashcards with no login.",
+      "Twelve free pharmacy tools built for B.Pharm practicals, GPAT prep, and QC lab practice. Run the 3D HPLC & animated titration simulators, calculate dilutions with live tube diagrams, solve UV-Vis and molarity numericals, check GPAT +4/−1 marks, compute SGPA or CGPA, search sourced abbreviations, and practise viva flashcards with no login.",
     stepsTitle: "How to choose the right pharmacy tool",
     steps: [
       "Open the 3D Virtual HPLC Simulator to practise pump priming, C18/C8 column fitting, gradient runs, and fault diagnosis.",
@@ -76,6 +76,7 @@ export const guides: Record<Tool, ToolGuide> = {
     tableHeaders: ["Tool", "Category", "Best for"],
     tableRows: [
       ["3D Virtual HPLC Simulator", "Laboratory", "Pump priming, C18/C8, UV/PDA & faults"],
+      ["Virtual Titration Simulator", "Laboratory", "Acid–base, redox, pH curves & PDF record"],
       ["UV-Vis Spectrophotometer Calculator", "Laboratory", "Curves, λmax, A ↔ %T, E1% 1cm"],
       ["Beer–Lambert Law Calculator", "Laboratory", "Solving A = εcl with 3D cuvette"],
       ["Dilution Calculator (C₁V₁ = C₂V₂)", "Laboratory", "Live tube diagram, reverse & solid prep"],
@@ -96,7 +97,7 @@ export const guides: Record<Tool, ToolGuide> = {
       },
       {
         q: "Are these B.Pharm calculators completely free without login?",
-        a: "Yes. All eleven tools on PharmaCode are free and work without an account. Calculations run directly in your browser, so they stay fast on mobile data too.",
+        a: "Yes. All twelve tools on PharmaCode are free and work without an account. Calculations run directly in your browser, so they stay fast on mobile data too.",
       },
       {
         q: "Do these tools work well on Android mobile phones?",
@@ -108,6 +109,81 @@ export const guides: Record<Tool, ToolGuide> = {
       },
     ],
     references: [pci, iupacBeer, whoSpec],
+  },
+
+  titration: {
+    h1: "Interactive Virtual Titration Simulator & Curve Lab",
+    seoTitle: "Virtual Titration Simulator Online Free · Acid-Base & Redox Lab",
+    badge: "VOLUMETRIC ANALYSIS · BP111P VIRTUAL LAB",
+    keywords: [
+      "titration simulator online free",
+      "virtual titration lab",
+      "acid base titration simulator",
+      "interactive titration simulator",
+      "redox titration simulator",
+      "KMnO4 oxalic acid titration simulator",
+      "Mohr salt KMnO4 titration",
+      "Na2CO3 HCl methyl orange titration",
+      "B.Pharm titration practical",
+      "BP111P virtual chemistry lab",
+      "titration curve generator",
+      "burette reading meniscus simulator",
+    ],
+    summary:
+      "Free online titration lab for B.Pharm (BP111P) and Class 11–12 chemistry practicals. Run four acid–base and redox titrations with a 50 mL burette, live pH or mV curves, meniscus guides, Exam Mode unknowns, a 3-trial reading table, and printable practical record PDFs right in your browser.",
+    stepsTitle: "How to run a titration in Practice or Exam Mode",
+    steps: [
+      "Pick one of the four practicals: HCl vs. NaOH, Oxalic Acid vs. KMnO₄, Na₂CO₃ vs. HCl, or Mohr's Salt vs. KMnO₄.",
+      "Stay in Practice Mode to see the full curve while you learn, or switch to Exam Mode for a hidden unknown concentration.",
+      "Add titrant with +1 Drop (0.05 mL), +0.5 mL, +1.0 mL, or Continuous Drip (1× to 4× speed) and watch the flask color shift.",
+      "Stop at the first steady endpoint color and read the burette at eye level (lower meniscus for clear liquids, upper edge for purple KMnO₄).",
+      "Log three concordant readings, check your molarity using (M₁V₁)/n₁ = (M₂V₂)/n₂, and print your practical record PDF.",
+    ],
+    tableTitle: "Four included titration practicals",
+    tableHeaders: ["Experiment", "Ratio (n₁:n₂)", "Indicator & Endpoint"],
+    tableRows: [
+      ["HCl vs. NaOH", "1 : 1", "Phenolphthalein (Colorless to Faint Pink)"],
+      ["Oxalic Acid vs. KMnO₄", "2 : 5", "Self-indicator at 60°C (Colorless to Pink)"],
+      ["Na₂CO₃ vs. HCl", "2 : 1", "Methyl Orange (Yellow to Reddish-Orange)"],
+      ["Mohr's Salt vs. KMnO₄", "2 : 10", "Self-indicator (Pale Green to Faint Pink)"],
+    ],
+    noteTitle: "How we verified the calculations",
+    noteBody:
+      "Every experiment uses (M₁ × V₁) / n₁ = (M₂ × V₂) / n₂ directly. For example, 20.0 mL of 0.050 M oxalic acid dihydrate (126.07 g/mol) needs 20.00 mL of 0.020 M KMnO₄ at a 2:5 ratio. Acid–base runs plot pH against volume, including the two-step diprotic curve for Na₂CO₃. Redox runs plot redox potential E in mV versus SHE instead of a fake pH line.",
+    faqs: [
+      {
+        q: "What is the best free online titration simulator for B.Pharm and chemistry students?",
+        a: "PharmaCode's Virtual Titration Simulator runs free on Android phones and PCs without login. You get four volumetric practicals, a 50 mL burette with meniscus lines, live pH and redox curves, an Exam Mode with hidden unknowns, instant grading, and a printable 3-trial practical record PDF.",
+      },
+      {
+        q: "Why do we read the upper meniscus for KMnO₄ titration?",
+        a: "Potassium permanganate is dark purple, so the bottom curve of the liquid is hard to see against the burette scale. Reading the upper edge at eye level keeps readings consistent, and any small offset cancels out when you subtract the initial reading from the final reading.",
+      },
+      {
+        q: "How do I calculate unknown molarity from titration readings?",
+        a: "Take n₁ (titrant) and n₂ (analyte) from the balanced equation and compute M₂ = (M₁ × V₁ × n₂) / (V₂ × n₁), where V₁ is your concordant mean burette volume. To get strength in g/L, multiply M₂ by the analyte's molar mass.",
+      },
+      {
+        q: "Why is oxalic acid heated to 60–70°C before titrating with KMnO₄, while Mohr's salt is not?",
+        a: "Oxalic acid reacts slowly with KMnO₄ at room temperature until enough Mn²⁺ forms to speed it up, so warming to 60–70°C gets the reaction going. Mohr's salt already reacts fast in the cold, and heating would oxidize Fe²⁺ to Fe³⁺ in air.",
+      },
+      {
+        q: "Why is methyl orange used instead of phenolphthalein for Na₂CO₃ vs. HCl?",
+        a: "Sodium carbonate neutralizes in two stages. Phenolphthalein flips near pH 8.3 at the halfway step (CO₃²⁻ to HCO₃⁻), whereas methyl orange changes between pH 3.1 and 4.4 and marks the final equivalence point near pH 3.8.",
+      },
+    ],
+    references: [
+      pci,
+      [
+        "IUPAC Gold Book · Titration & Equivalence Point",
+        "https://goldbook.iupac.org/terms/view/T06387",
+      ],
+      [
+        "IUPAC Gold Book · Acid–Base Indicator",
+        "https://goldbook.iupac.org/terms/view/I03005",
+      ],
+      whoSpec,
+    ],
   },
 
   spectro: {
