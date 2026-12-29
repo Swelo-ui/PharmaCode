@@ -342,11 +342,11 @@ export function TitrationSimulator() {
       {/* ── Top Control Bar: Experiment Presets + Mode Switch ── */}
       <div className="no-print rounded-2xl border border-border-soft bg-white p-3.5 sm:p-4 shadow-sm">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* Experiment Tabs (smooth scroll on Android, wrap on PC) */}
+          {/* Experiment Tabs (symmetric 2x2 grid on Android, single clean row on PC — zero sliders) */}
           <div
             role="tablist"
             aria-label="Select titration experiment"
-            className="flex gap-2 overflow-x-auto pb-1 no-scrollbar lg:flex-wrap lg:pb-0"
+            className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
           >
             {EXPERIMENTS.map((item) => {
               const active = item.id === expId;
@@ -357,7 +357,7 @@ export function TitrationSimulator() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleExperimentChange(item.id)}
-                  className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2 text-[13px] font-bold transition ${
+                  className={`min-h-[44px] w-full sm:w-auto rounded-xl border px-2.5 sm:px-3.5 py-2 text-center text-[12px] sm:text-[13px] font-bold leading-tight transition ${
                     active
                       ? "border-secondary bg-secondary text-white shadow-sm"
                       : "border-border-soft bg-surface/60 text-primary hover:border-secondary hover:bg-surface"
@@ -369,23 +369,23 @@ export function TitrationSimulator() {
             })}
           </div>
 
-          {/* Practice vs Exam Mode Toggle */}
-          <div className="flex shrink-0 items-center gap-2">
+          {/* Practice vs Exam Mode Toggle (full-width clean fit on Android) */}
+          <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap shrink-0">
             <div
               role="group"
               aria-label="Simulator mode"
-              className="inline-flex rounded-xl border border-border-soft bg-surface p-1"
+              className="grid flex-1 grid-cols-2 rounded-xl border border-border-soft bg-surface p-1 sm:flex sm:flex-none"
             >
               <button
                 type="button"
                 onClick={() => handleModeChange("practice")}
-                className={`min-h-[38px] rounded-lg px-3 py-1.5 text-[12px] font-bold transition ${
+                className={`min-h-[40px] rounded-lg px-3 py-1.5 text-[12px] font-bold transition ${
                   mode === "practice"
                     ? "bg-white text-primary shadow-sm"
                     : "text-text-muted hover:text-primary"
                 }`}
               >
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center justify-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden />
                   Practice
                 </span>
@@ -393,13 +393,13 @@ export function TitrationSimulator() {
               <button
                 type="button"
                 onClick={() => handleModeChange("exam")}
-                className={`min-h-[38px] rounded-lg px-3 py-1.5 text-[12px] font-bold transition ${
+                className={`min-h-[40px] rounded-lg px-3 py-1.5 text-[12px] font-bold transition ${
                   mode === "exam"
                     ? "bg-primary text-white shadow-sm"
                     : "text-text-muted hover:text-primary"
                 }`}
               >
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center justify-center gap-1.5">
                   <GraduationCap className="h-3.5 w-3.5" aria-hidden />
                   Exam Mode
                 </span>
@@ -410,11 +410,11 @@ export function TitrationSimulator() {
               <button
                 type="button"
                 onClick={handleNewUnknown}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border-soft bg-white px-3 py-2 text-[12px] font-bold text-primary transition hover:border-secondary hover:bg-surface"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-border-soft bg-white px-3 py-2 text-[12px] font-bold text-primary transition hover:border-secondary hover:bg-surface sm:w-auto"
                 aria-label="Generate new unknown analyte concentration"
               >
                 <Shuffle className="h-3.5 w-3.5 text-secondary" aria-hidden />
-                <span className="hidden sm:inline">New Sample</span>
+                <span>New Sample</span>
               </button>
             )}
           </div>
@@ -727,23 +727,90 @@ export function TitrationSimulator() {
             </div>
           </div>
 
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[300px] border-collapse text-left text-[13px]">
+          {/* Android: zero-slider stacked Trial Cards */}
+          <div className="mt-3 space-y-2.5 sm:hidden">
+            {trials.map((row, idx) => {
+              const used = trialVolumes[idx];
+              return (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-border-soft bg-surface/40 p-3 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-[13.5px] font-extrabold text-primary">
+                      Trial #{idx + 1}
+                    </span>
+                    <span className="rounded-md bg-white px-2 py-0.5 font-mono text-[12px] font-bold text-secondary border border-border-soft">
+                      Used: {used !== null && used > 0 ? `${used.toFixed(2)} mL` : "—"}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="block">
+                      <span className="mb-1 block text-[10.5px] font-bold uppercase tracking-wider text-text-muted">
+                        Initial (mL)
+                      </span>
+                      <input
+                        type="number"
+                        step="0.05"
+                        min="0"
+                        max="50"
+                        value={row.initial}
+                        onChange={(e) =>
+                          updateTrialField(idx, "initial", e.target.value)
+                        }
+                        aria-label={`Trial ${idx + 1} initial burette reading in mL`}
+                        className="min-h-[42px] w-full rounded-lg border border-border-soft bg-white px-2.5 font-mono text-[13px] font-semibold text-primary focus:border-secondary focus:outline-none"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[10.5px] font-bold uppercase tracking-wider text-text-muted">
+                        Final (mL)
+                      </span>
+                      <input
+                        type="number"
+                        step="0.05"
+                        min="0"
+                        max="50"
+                        placeholder="--"
+                        value={row.final}
+                        onChange={(e) =>
+                          updateTrialField(idx, "final", e.target.value)
+                        }
+                        aria-label={`Trial ${idx + 1} final burette reading in mL`}
+                        className="min-h-[42px] w-full rounded-lg border border-border-soft bg-white px-2.5 font-mono text-[13px] font-semibold text-primary focus:border-secondary focus:outline-none"
+                      />
+                    </label>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => recordTrial(idx)}
+                    className="no-print min-h-[42px] w-full rounded-lg border border-secondary/40 bg-white px-3 py-1.5 text-[12.5px] font-bold text-secondary transition hover:bg-secondary hover:text-white active:scale-[0.99]"
+                  >
+                    Record Current Reading ({volumeAdded.toFixed(2)} mL)
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Tablet & PC: clean full-width semantic HTML table (zero sliders) */}
+          <div className="mt-3 hidden sm:block rounded-xl border border-border-soft overflow-hidden">
+            <table className="w-full table-fixed border-collapse text-left text-[13px]">
               <thead>
                 <tr className="bg-surface text-primary">
-                  <th className="rounded-tl-xl px-2.5 py-2 font-display font-extrabold">
+                  <th className="w-[12%] px-3 py-2.5 font-display font-extrabold">
                     Trial
                   </th>
-                  <th className="px-2.5 py-2 font-display font-extrabold">
+                  <th className="w-[22%] px-3 py-2.5 font-display font-extrabold">
                     Initial (mL)
                   </th>
-                  <th className="px-2.5 py-2 font-display font-extrabold">
+                  <th className="w-[22%] px-3 py-2.5 font-display font-extrabold">
                     Final (mL)
                   </th>
-                  <th className="px-2.5 py-2 font-display font-extrabold">
+                  <th className="w-[18%] px-3 py-2.5 font-display font-extrabold">
                     Used (mL)
                   </th>
-                  <th className="no-print rounded-tr-xl px-2.5 py-2 text-right font-display font-extrabold">
+                  <th className="no-print w-[26%] px-3 py-2.5 text-right font-display font-extrabold">
                     Action
                   </th>
                 </tr>
@@ -753,10 +820,10 @@ export function TitrationSimulator() {
                   const used = trialVolumes[idx];
                   return (
                     <tr key={idx}>
-                      <td className="px-2.5 py-2.5 font-mono font-bold text-primary">
+                      <td className="px-3 py-2.5 font-mono font-bold text-primary">
                         #{idx + 1}
                       </td>
-                      <td className="px-1.5 py-2">
+                      <td className="px-2 py-2">
                         <input
                           type="number"
                           step="0.05"
@@ -767,10 +834,10 @@ export function TitrationSimulator() {
                             updateTrialField(idx, "initial", e.target.value)
                           }
                           aria-label={`Trial ${idx + 1} initial burette reading in mL`}
-                          className="min-h-[38px] w-[72px] rounded-lg border border-border-soft bg-surface/40 px-2 font-mono text-[12.5px] font-semibold text-primary focus:border-secondary focus:bg-white focus:outline-none"
+                          className="min-h-[38px] w-full max-w-[92px] rounded-lg border border-border-soft bg-surface/40 px-2.5 font-mono text-[12.5px] font-semibold text-primary focus:border-secondary focus:bg-white focus:outline-none"
                         />
                       </td>
-                      <td className="px-1.5 py-2">
+                      <td className="px-2 py-2">
                         <input
                           type="number"
                           step="0.05"
@@ -782,17 +849,17 @@ export function TitrationSimulator() {
                             updateTrialField(idx, "final", e.target.value)
                           }
                           aria-label={`Trial ${idx + 1} final burette reading in mL`}
-                          className="min-h-[38px] w-[72px] rounded-lg border border-border-soft bg-surface/40 px-2 font-mono text-[12.5px] font-semibold text-primary focus:border-secondary focus:bg-white focus:outline-none"
+                          className="min-h-[38px] w-full max-w-[92px] rounded-lg border border-border-soft bg-surface/40 px-2.5 font-mono text-[12.5px] font-semibold text-primary focus:border-secondary focus:bg-white focus:outline-none"
                         />
                       </td>
-                      <td className="px-2.5 py-2.5 font-mono font-bold text-secondary">
+                      <td className="px-3 py-2.5 font-mono font-bold text-secondary">
                         {used !== null && used > 0 ? used.toFixed(2) : "—"}
                       </td>
-                      <td className="no-print px-2 py-2 text-right">
+                      <td className="no-print px-3 py-2 text-right">
                         <button
                           type="button"
                           onClick={() => recordTrial(idx)}
-                          className="min-h-[36px] whitespace-nowrap rounded-lg border border-secondary/40 bg-surface px-2.5 py-1 text-[11.5px] font-bold text-secondary transition hover:bg-secondary hover:text-white"
+                          className="min-h-[38px] whitespace-nowrap rounded-lg border border-secondary/40 bg-surface px-3 py-1 text-[12px] font-bold text-secondary transition hover:bg-secondary hover:text-white"
                         >
                           Record {volumeAdded.toFixed(2)}
                         </button>
