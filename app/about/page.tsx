@@ -11,7 +11,7 @@ import {
     Sparkles, ShieldCheck, Compass, FileCheck2,
     Briefcase, GraduationCap, ArrowRight,
     BookOpen, Award, Target, HelpCircle, Newspaper, Library, Users2, FileText,
-    TrendingUp, UserCheck, ExternalLink, Mail
+    TrendingUp, UserCheck, ExternalLink, Mail, Linkedin
 } from "lucide-react";
 
 export const revalidate = 86400;
@@ -380,46 +380,165 @@ export default function AboutPage() {
             <section
                 id="founder"
                 aria-labelledby="founder-heading"
-                className="my-12 grid scroll-mt-24 items-center gap-7 border-y border-[#DCE4F5] py-10 text-left font-sans text-[#1A2B6B] md:my-16 md:grid-cols-[36%_1fr] md:gap-12 md:py-16 lg:gap-16"
+                className="my-10 sm:my-14 scroll-mt-24 font-sans text-[#1A2B6B] text-left hyphens-none"
             >
-                <Image
-                    src="/images/himanshu-sharma-founder.jpg"
-                    alt="Himanshu Sharma, founder of PharmaCode"
-                    width={640}
-                    height={640}
-                    sizes="(min-width: 1100px) 366px, (min-width: 768px) 34vw, (min-width: 420px) 384px, 92vw"
-                    className="aspect-square w-full max-w-sm rounded-xl object-cover"
-                />
-                <div className="min-w-0 hyphens-none">
-                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#344DB5]">Our founder</span>
-                    <h2 id="founder-heading" className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold leading-tight tracking-tight">Himanshu Sharma</h2>
-                    <p className="mt-2 text-left text-lg font-semibold">Founder, PharmaCode</p>
-                    <p className="text-left text-base text-[#475569]">Registered Pharmacist · India</p>
-                    <div className="mt-6 max-w-[58ch] space-y-4 text-base leading-7 text-[#334155]">
-                        <p className="text-left">
-                            Himanshu founded PharmaCode to help B.Pharm students find the right material for each unit of their syllabus. Students can start with a topic, read the notes and test their understanding with practice questions.
-                        </p>
-                        <p className="text-left">
-                            He earned his B.Pharm at ShriRam Group of Colleges and is registered with the Madhya Pradesh State Pharmacy Council. His background in computer applications shapes how he builds study tools for pharmacy students.
+                {/* Top Bento Hero Card */}
+                <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-[#DDE8FF] bg-gradient-to-br from-[#F4F7FF] via-white to-[#F8FAFF] p-5 sm:p-8 md:p-10 shadow-[0_12px_40px_-16px_rgba(26,43,107,0.12)]">
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-[#4C6EF5]/10 blur-3xl"
+                    />
+                    <div className="relative z-10 flex flex-col gap-6 sm:gap-8 md:flex-row md:items-center md:gap-10">
+                        {/* Portrait */}
+                        <div className="flex flex-col items-center shrink-0 md:items-start">
+                            <div className="relative rounded-[28px] border border-white/85 bg-white/45 p-2 backdrop-blur-md shadow-[0_18px_42px_-14px_rgba(26,43,107,0.22),inset_0_1px_1px_rgba(255,255,255,0.95)] ring-1 ring-[#CBD5E1]/55">
+                                <Image
+                                    src="/images/himanshu-sharma-founder.jpg"
+                                    alt="Himanshu Sharma, founder of PharmaCode"
+                                    width={640}
+                                    height={640}
+                                    sizes="(min-width: 1024px) 224px, (min-width: 768px) 200px, 176px"
+                                    className="h-44 w-44 rounded-[20px] object-cover object-top sm:h-48 sm:w-48 lg:h-56 lg:w-56"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Identity & Intro */}
+                        <div className="min-w-0 flex-1 text-left">
+                            <div className="flex items-center gap-2">
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] border border-[#DDE8FF] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#3730A3]">
+                                    Our founder
+                                </span>
+                            </div>
+
+                            <h2
+                                id="founder-heading"
+                                className="mt-3 font-display text-[28px] sm:text-[34px] lg:text-[38px] font-black leading-[1.1] tracking-tight text-[#1A2B6B]"
+                            >Himanshu Sharma</h2>
+                            <p className="mt-1.5 text-left text-[14.5px] sm:text-[15.5px] font-semibold text-[#4C6EF5]">
+                                Founder &amp; Registered Pharmacist (MP) · Greater Gwalior, India
+                            </p>
+
+                            <p className="mt-4 max-w-[60ch] text-left text-[14px] sm:text-[15px] leading-[1.72] text-[#475569]">
+                                Himanshu built PharmaCode to bring structured, PCI NEP 2020-aligned notes, practical guides, and career resources for B.Pharm students onto one clean platform — combining pharmaceutical training with computer applications to make complex topics simpler to learn.
+                            </p>
+
+                            {/* Quick highlight chips */}
+                            <div className="mt-4 flex flex-wrap gap-2">
+                                <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#334155]">
+                                    B.Pharm · CGPA 8.09 (RGPV)
+                                </span>
+                                <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#334155]">
+                                    D.C.A.
+                                </span>
+                                <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#334155]">
+                                    Pharma Anveshan 2025 Winner
+                                </span>
+                            </div>
+
+                            {/* Action Buttons */}
+                            <div className="mt-5 flex flex-col gap-2.5 xs:flex-row xs:flex-wrap sm:items-center">
+                                <a
+                                    href="https://www.linkedin.com/in/himanshu-sharma-374421326/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[12px] bg-[#1A2B6B] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-[0_6px_18px_-6px_rgba(26,43,107,0.45)] transition-all hover:bg-[#2846B2] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A2B6B]"
+                                >
+                                    <Linkedin size={16} aria-hidden="true" />
+                                    View full profile on LinkedIn
+                                    <ExternalLink size={13} aria-hidden="true" className="opacity-80" />
+                                </a>
+                                <a
+                                    href="mailto:himanshusharma.shriram@gmail.com"
+                                    aria-label="Contact Himanshu Sharma at himanshusharma.shriram@gmail.com"
+                                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[12px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#1A2B6B] transition-all hover:bg-[#F0F4FF] hover:border-[#93B4FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4C6EF5]"
+                                >
+                                    <Mail size={16} aria-hidden="true" className="text-[#4C6EF5]" />
+                                    Contact Founder
+                                </a>
+                            </div>
+
+                            <p className="mt-3 text-left text-[12px] text-[#64748B]">
+                                Direct email:{" "}
+                                <span className="font-mono font-medium text-[#334155] select-all [overflow-wrap:anywhere]">
+                                    himanshusharma.shriram<wbr />@gmail.com
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Light Bento Details Grid (Education, Experience, Achievements, Publications) */}
+                <div className="mt-4 grid grid-cols-1 gap-0 border-y border-[#E2E8F0] divide-y divide-[#E2E8F0] sm:mt-5 sm:grid-cols-2 sm:gap-4 sm:border-0 sm:divide-y-0">
+                    <div className="py-5 text-left sm:rounded-[20px] sm:border sm:border-[#DDE8FF] sm:bg-white sm:p-6 sm:shadow-[0_4px_20px_-12px_rgba(26,43,107,0.12)] sm:transition-shadow sm:hover:shadow-[0_10px_28px_-14px_rgba(26,43,107,0.2)]">
+                        <div className="flex items-center gap-3">
+                            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#EEF2FF] text-[#4C6EF5]">
+                                <GraduationCap size={19} aria-hidden="true" />
+                            </span>
+                            <h3 className="font-display text-[15.5px] font-extrabold text-[#1A2B6B]">
+                                Education &amp; Registration
+                            </h3>
+                        </div>
+                        <p className="mt-3 text-left text-[13.5px] leading-[1.68] text-[#475569]">
+                            B.Pharm from <strong className="font-semibold text-[#1A2B6B]">ShriRam Group of Colleges</strong> (RGPV University, 2022–2026; CGPA 8.09), Registered Pharmacist with the <strong className="font-semibold text-[#1A2B6B]">Madhya Pradesh State Pharmacy Council</strong>, and D.C.A. from Makhanlal Chaturvedi University.
                         </p>
                     </div>
-                    <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2 font-semibold text-[#2846B2]">
-                        <a
-                            href="https://www.linkedin.com/in/himanshu-sharma-374421326/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[44px] items-center gap-2 underline-offset-4 hover:underline focus-visible:outline-offset-4"
-                        >
-                            View full profile on LinkedIn <ExternalLink size={16} aria-hidden="true" />
-                        </a>
-                        <a
-                            href="mailto:himanshusharma.shriram@gmail.com"
-                            aria-label="Contact Himanshu Sharma by email"
-                            className="inline-flex min-h-[44px] items-center gap-2 underline-offset-4 hover:underline focus-visible:outline-offset-4"
-                        >
-                            Contact <Mail size={17} aria-hidden="true" />
-                        </a>
+
+                    <div className="py-5 text-left sm:rounded-[20px] sm:border sm:border-[#DDE8FF] sm:bg-white sm:p-6 sm:shadow-[0_4px_20px_-12px_rgba(26,43,107,0.12)] sm:transition-shadow sm:hover:shadow-[0_10px_28px_-14px_rgba(26,43,107,0.2)]">
+                        <div className="flex items-center gap-3">
+                            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#ECFDF5] text-[#059669]">
+                                <Briefcase size={19} aria-hidden="true" />
+                            </span>
+                            <h3 className="font-display text-[15.5px] font-extrabold text-[#1A2B6B]">
+                                Pharma &amp; Safety Experience
+                            </h3>
+                        </div>
+                        <p className="mt-3 text-left text-[13.5px] leading-[1.68] text-[#475569]">
+                            Industrial training at <strong className="font-semibold text-[#1A2B6B]">Plica Vaccines Pvt. Ltd.</strong> (WHO-GMP &amp; GLP certified facility — QA, QC, Microbiology &amp; Production) and Head Student Representative at the Pharmacovigilance Center (SRCP).
+                        </p>
                     </div>
+
+                    <div className="py-5 text-left sm:rounded-[20px] sm:border sm:border-[#DDE8FF] sm:bg-white sm:p-6 sm:shadow-[0_4px_20px_-12px_rgba(26,43,107,0.12)] sm:transition-shadow sm:hover:shadow-[0_10px_28px_-14px_rgba(26,43,107,0.2)]">
+                        <div className="flex items-center gap-3">
+                            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#FFFBEB] text-[#D97706]">
+                                <Award size={19} aria-hidden="true" />
+                            </span>
+                            <h3 className="font-display text-[15.5px] font-extrabold text-[#1A2B6B]">
+                                Achievements &amp; Recognition
+                            </h3>
+                        </div>
+                        <p className="mt-3 text-left text-[13.5px] leading-[1.68] text-[#475569]">
+                            <strong className="font-semibold text-[#1A2B6B]">1st Position</strong> — Pharma Anveshan 2025 (PCI National Event) · <strong className="font-semibold text-[#1A2B6B]">Top 2% National Finalist</strong> — India AI Impact Buildathon (GUVI × HCL) 2026 · 3× National Pharmacy Week Winner.
+                        </p>
+                    </div>
+
+                    <div className="py-5 text-left sm:rounded-[20px] sm:border sm:border-[#DDE8FF] sm:bg-white sm:p-6 sm:shadow-[0_4px_20px_-12px_rgba(26,43,107,0.12)] sm:transition-shadow sm:hover:shadow-[0_10px_28px_-14px_rgba(26,43,107,0.2)]">
+                        <div className="flex items-center gap-3">
+                            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#F5F3FF] text-[#7C3AED]">
+                                <BookOpen size={19} aria-hidden="true" />
+                            </span>
+                            <h3 className="font-display text-[15.5px] font-extrabold text-[#1A2B6B]">
+                                Publications &amp; Book Chapters
+                            </h3>
+                        </div>
+                        <p className="mt-3 text-left text-[13.5px] leading-[1.68] text-[#475569]">
+                            Contributed chapters including <em>Exploring 3D Printed Dosage Forms</em>, <em>Pathophysiological Roles of Angiotensin-II</em>, <em>A Brief Overview on Drug Interactions</em>, and <em>AI in Treatment of Cancer</em>.
+                        </p>
+                    </div>
+                </div>
+
+                {/* Subtle bottom bar */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-[12.5px] text-[#64748B]">
+                    <span>Full academic timeline, projects &amp; certificates are listed on LinkedIn.</span>
+                    <a
+                        href={SITE.linkedInUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 font-semibold text-[#1A2B6B] hover:text-[#4C6EF5] hover:underline underline-offset-4"
+                    >
+                        <Linkedin size={14} aria-hidden="true" className="text-[#0A66C2]" />
+                        PharmaCode LinkedIn Page
+                    </a>
                 </div>
             </section>
 
