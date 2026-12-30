@@ -505,9 +505,24 @@ img {
   will-change: transform;
 }
 
+@keyframes unit-marquee-infinite {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-unit-marquee {
+  animation: unit-marquee-infinite 26s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-unit-marquee {
     animation: none;
   }
 }

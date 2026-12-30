@@ -34,6 +34,8 @@ ${subjectsList}`;
 - Home: ${SITE.url}/
 - Syllabus Hub: ${SITE.url}/syllabus/
 - Notes & Syllabus Hub: ${SITE.url}/notes/
+- Sem 1 Unit-Wise Notes Hub (BP101T–BP106T, 30 PDFs & full HTML notes): ${SITE.url}/notes/semester-1/
+- Sem 1 Rapid MCQs (90 Q&As with explanations): ${SITE.url}/notes/semester-1/bp101t/mcq/ · ${SITE.url}/notes/semester-1/bp102t/mcq/ · ${SITE.url}/notes/semester-1/bp103t/mcq/ · ${SITE.url}/notes/semester-1/bp104t/mcq/ · ${SITE.url}/notes/semester-1/bp105t/mcq/ · ${SITE.url}/notes/semester-1/bp106t/mcq/
 ${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
 - [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
 - [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.

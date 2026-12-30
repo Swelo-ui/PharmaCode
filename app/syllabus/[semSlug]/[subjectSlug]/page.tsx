@@ -14,6 +14,8 @@ import { BP101TUnit1Notes } from "@/components/BP101TUnit1Notes";
 import { RecommendedBooks } from "@/components/RecommendedBooks";
 import { getBooksForSubject, resolveReferenceAffiliateLink } from "@/lib/affiliate-books";
 import { getSubjectPreview } from "@/lib/sem2-previews";
+import { getSem1UnitsBySubject, getSem1UnitPath } from "@/lib/sem1-notes";
+import { getSem1McqPath } from "@/lib/sem1-mcqs";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import {
@@ -91,6 +93,7 @@ export async function generateMetadata({
         subject.credits
     );
     const subjectPreview = getSubjectPreview(sem.num, subject.code);
+    const sem1UnitNotes = sem.num === 1 && subject.type === "T" ? getSem1UnitsBySubject(subject.code) : [];
     const socialMeta = buildSocialMetadata({
         title: `${seoTitle} | PharmaCode`,
         description: seoDesc,
@@ -233,6 +236,7 @@ export default function SubjectPage({
     const tm = TYPE_META[subject.type] ?? TYPE_META.T;
     const canonical = absUrl(`/syllabus/semester-${sem.num}/${subject.slug}/`);
     const subjectPreview = getSubjectPreview(sem.num, subject.code);
+    const sem1UnitNotes = sem.num === 1 && subject.type === "T" ? getSem1UnitsBySubject(subject.code) : [];
 
     /* Total lecture hours from units */
     const totalHours = subject.units
@@ -407,34 +411,65 @@ export default function SubjectPage({
                     </p>
                 </div>
 
-                {/* ── CTA Buttons — full width, outside card ───── */}
+                {/* ── CTA Buttons — reading-first for Sem 1 notes ───── */}
                 <div className="flex flex-col sm:flex-row gap-2.5 mt-3 mb-6">
-                    <a
-                        href={SITE.playStoreUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-white text-[14px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
-                        style={{ background: sem.color }}
-                    >
-                        <Smartphone size={16} />
-                        View PharmaCode on Google Play
-                    </a>
-                    <a
-                        href={subjectPreview ? "#notes-preview" : "#units"}
-                        className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-sans bg-white transition-all duration-150 hover:shadow-sm"
-                        style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
-                    >
-                        <BookOpen size={15} />
-                        {subjectPreview ? "Preview Notes" : "View Units"}
-                    </a>
-                    <Link
-                        href={`/syllabus/semester-${sem.num}/`}
-                        className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-sans bg-white transition-all duration-150 hover:shadow-sm"
-                        style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
-                    >
-                        <ArrowLeft size={15} />
-                        All Sem {sem.num}
-                    </Link>
+                    {sem1UnitNotes.length > 0 ? (
+                        <>
+                            <Link
+                                href={getSem1UnitPath(sem1UnitNotes[0].codeSlug, sem1UnitNotes[0].unitSlug)}
+                                className="flex-1 min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-white text-[14px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
+                                style={{ background: sem.color }}
+                            >
+                                <BookOpen size={16} />
+                                Read {subject.code} Notes (All 5 Units)
+                            </Link>
+                            <Link
+                                href={getSem1McqPath(subject.code)}
+                                className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-bold font-sans bg-white transition-all duration-150 hover:bg-[#EEF2FF]"
+                                style={{ border: `1.5px solid ${sem.color}`, color: sem.color }}
+                            >
+                                Practice 15 MCQs
+                            </Link>
+                            <a
+                                href={SITE.playStoreUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-[13px] font-semibold font-sans bg-white border border-[#CBD5E1] text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B] transition-colors"
+                            >
+                                <Smartphone size={15} />
+                                Google Play App
+                            </a>
+                        </>
+                    ) : (
+                        <>
+                            <a
+                                href={SITE.playStoreUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-white text-[14px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
+                                style={{ background: sem.color }}
+                            >
+                                <Smartphone size={16} />
+                                View PharmaCode on Google Play
+                            </a>
+                            <a
+                                href={subjectPreview ? "#notes-preview" : "#units"}
+                                className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-sans bg-white transition-all duration-150 hover:shadow-sm"
+                                style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
+                            >
+                                <BookOpen size={15} />
+                                {subjectPreview ? "Preview Notes" : "View Units"}
+                            </a>
+                            <Link
+                                href={`/syllabus/semester-${sem.num}/`}
+                                className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-semibold font-sans bg-white transition-all duration-150 hover:shadow-sm"
+                                style={{ border: `1.5px solid ${sem.color}55`, color: sem.color }}
+                            >
+                                <ArrowLeft size={15} />
+                                All Sem {sem.num}
+                            </Link>
+                        </>
+                    )}
                 </div>
 
                 {/* ── SEO: Canonical URL display ───────────────── */}
@@ -445,6 +480,49 @@ export default function SubjectPage({
                         {canonical}
                     </code>
                 </div>
+
+                {/* ── Sem 1 Full Unit-Wise Notes & PDF Reader ───── */}
+                {sem1UnitNotes.length > 0 && (
+                    <section className="mb-6 rounded-[16px] border border-[#C7D2FE] bg-gradient-to-br from-[#EEF2FF] via-white to-[#F0FDF4] p-5 shadow-sm">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h2 className="font-display text-[17px] sm:text-[19px] font-black text-[#1A2B6B]">
+                                {subject.code} Unit-Wise Notes &amp; PDFs (All 5 Units)
+                            </h2>
+                            <Link
+                                href={getSem1McqPath(subject.code)}
+                                className="rounded-lg border border-[#C7D2FE] bg-white px-2.5 py-1 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] transition-colors"
+                            >
+                                Practice MCQs →
+                            </Link>
+                            <Link
+                                href="/notes/semester-1/"
+                                className="font-sans text-[12px] font-bold text-[#3B5BDB] hover:underline"
+                            >
+                                All Sem 1 Notes →
+                            </Link>
+                        </div>
+                        <p className="font-sans text-[13px] text-[#334155] mb-3.5">
+                            Read full HTML study notes, exam practice questions, and open the in-page PDF reader directly on PharmaCode — no Google Drive redirects.
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            {sem1UnitNotes.map((u) => (
+                                <Link
+                                    key={u.unitSlug}
+                                    href={getSem1UnitPath(u.codeSlug, u.unitSlug)}
+                                    className="rounded-xl border border-[#DBEAFE] bg-white px-3.5 py-2.5 hover:border-[#4C6EF5] hover:shadow-sm transition-all"
+                                >
+                                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                                        <span className="font-mono font-bold text-[#4C6EF5]">Unit {u.unitNum}</span>
+                                        <span className="font-sans text-[#64748B]">{u.pageCount}p · {u.fileSize}</span>
+                                    </div>
+                                    <div className="mt-1 font-display text-[13px] font-bold text-[#1A2B6B] leading-snug line-clamp-2">
+                                        {u.unitTitle}
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
                 {/* ── Course Objectives ─────────────────────────── */}
                 {subject.objectives && subject.objectives.length > 0 && (

@@ -22,7 +22,7 @@ export function Breadcrumb({ items, variant = "default" }: BreadcrumbProps) {
                                 {item.name}
                             </span>
                         ) : (
-                            <Link href={item.href} className={`${isLight ? "text-[#93C5FD] hover:text-white" : "text-secondary hover:underline"}`}>
+                            <Link href={item.href} className={`${isLight ? "text-[#93C5FD] hover:text-white" : "text-[#2F4AC7] hover:underline"}`}>
                                 {item.name}
                             </Link>
                         )}

@@ -11,6 +11,8 @@ export async function GET() {
 - [PharmaCode Home](${SITE.url}/): Complete B.Pharm NEP 2020 syllabus overview, notes previews and Android app access, and FAQs.
 - [B.Pharm Complete Syllabus Hub](${SITE.url}/syllabus/): Directory of ${SEMESTERS.length} semesters, ${TOTAL_SUBJECTS} subjects, and ${TOTAL_CREDITS} credits under PCI NEP 2020.
 - [B.Pharm Notes & Syllabus](${SITE.url}/notes/): Subject syllabi and selected website PDF downloads.
+- [B.Pharm Semester 1 Notes Hub (30 Unit Pages)](${SITE.url}/notes/semester-1/): Full readable HTML notes, exam questions, in-page PDF reader, and direct downloads for BP101T–BP106T.
+- [BP101T–BP106T Semester 1 Rapid MCQs](${SITE.url}/notes/semester-1/bp102t/mcq/): 90 unit-wise MCQs with instant answers and explanations across all 6 Semester 1 theory subjects (bp101t, bp102t, bp103t, bp104t, bp105t, bp106t).
 ${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
 - [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
 - [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.

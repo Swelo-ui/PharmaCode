@@ -2,7 +2,7 @@
 // components/SubjectRow.tsx
 import { useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Star, ChevronDown, Smartphone } from "lucide-react";
+import { ExternalLink, Star, ChevronDown, Smartphone, FileText } from "lucide-react";
 import type { Subject } from "@/lib/syllabus";
 import { SITE } from "@/lib/site";
 
@@ -23,6 +23,8 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
     const [open, setOpen] = useState(false);
     const tm = TYPE_META[subject.type] ?? TYPE_META.T;
     const hasUnits = subject.units.length > 0;
+    const hasSem1Notes = semNum === 1 && subject.type === "T" && /^BP10[1-6]T$/i.test(subject.code);
+    const codeSlug = subject.code.toLowerCase();
 
     return (
         <div
@@ -119,8 +121,26 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                                         {subject.type === "T" ? `U${i + 1}` : "•"}
                                     </span>
                                     <span className="font-sans font-semibold text-[12px] sm:text-[13px] text-[#1A2B6B] leading-[1.45] flex-1">
-                                        {unit.title}
+                                        {hasSem1Notes ? (
+                                            <Link
+                                                href={`/notes/semester-1/${codeSlug}/unit-${i + 1}/`}
+                                                className="hover:text-[#4C6EF5] hover:underline"
+                                            >
+                                                {unit.title}
+                                            </Link>
+                                        ) : (
+                                            unit.title
+                                        )}
                                     </span>
+                                    {hasSem1Notes && (
+                                        <Link
+                                            href={`/notes/semester-1/${codeSlug}/unit-${i + 1}/`}
+                                            className="shrink-0 inline-flex items-center gap-1 rounded-md bg-[#EEF2FF] px-2 py-1 font-sans text-[10.5px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap"
+                                        >
+                                            <FileText size={11} aria-hidden="true" />
+                                            Notes
+                                        </Link>
+                                    )}
                                     {unit.hours && (
                                         <span className="shrink-0 font-sans text-[10px] text-[#9CA3AF] whitespace-nowrap">
                                             {unit.hours}
@@ -133,16 +153,36 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
 
                     {/* Action buttons */}
                     <div className="px-3 sm:px-4 pt-3 flex flex-col sm:flex-row gap-2">
-                        <a
-                            href={SITE.playStoreUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full sm:flex-1 min-h-[44px] py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
-                            style={{ background: semColor }}
-                        >
-                            <Smartphone size={14} />
-                            View PharmaCode on Google Play
-                        </a>
+                        {hasSem1Notes ? (
+                            <>
+                                <Link
+                                    href={`/notes/semester-1/${codeSlug}/unit-1/`}
+                                    className="w-full sm:flex-1 min-h-[44px] py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
+                                    style={{ background: semColor }}
+                                >
+                                    <FileText size={14} aria-hidden="true" />
+                                    Read Unit Notes &amp; PDFs
+                                </Link>
+                                <Link
+                                    href={`/notes/semester-1/${codeSlug}/mcq/`}
+                                    className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[10px] text-[12px] sm:text-[13px] font-bold font-sans bg-white transition-all duration-150 hover:bg-[#EEF2FF]"
+                                    style={{ border: `1.5px solid ${semColor}`, color: semColor }}
+                                >
+                                    Practice 15 MCQs
+                                </Link>
+                            </>
+                        ) : (
+                            <a
+                                href={SITE.playStoreUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full sm:flex-1 min-h-[44px] py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
+                                style={{ background: semColor }}
+                            >
+                                <Smartphone size={14} />
+                                View PharmaCode on Google Play
+                            </a>
+                        )}
                         {hasUnits && (
                             <Link
                                 href={`/syllabus/semester-${semNum}/${subject.slug}/`}
