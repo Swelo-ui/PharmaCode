@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { NotesPreviewSection } from "@/components/NotesPreviewSection";
 import { BP101TUnit1Notes } from "@/components/BP101TUnit1Notes";
 import { RecommendedBooks } from "@/components/RecommendedBooks";
-import { getBooksForSubject } from "@/lib/affiliate-books";
+import { getBooksForSubject, resolveReferenceAffiliateLink } from "@/lib/affiliate-books";
 import { getSubjectPreview } from "@/lib/sem2-previews";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
@@ -24,6 +24,7 @@ import {
     Link2,
     ClipboardList,
     BookOpen,
+    ExternalLink,
     Target,
     Smartphone,
 } from "lucide-react";
@@ -615,12 +616,45 @@ export default function SubjectPage({
                             </h2>
                         </div>
                         <ol className="flex flex-col gap-3 list-decimal list-inside">
-                            {subject.references.map((ref, i) => (
-                                <li key={i} className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.6] break-words [overflow-wrap:anywhere]">
-                                    <span className="text-[#1F2937] font-medium">{ref}</span>
-                                </li>
-                            ))}
+                            {subject.references.map((ref, i) => {
+                                const resolved = resolveReferenceAffiliateLink(ref);
+                                if (!resolved) {
+                                    return (
+                                        <li key={i} className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.6] break-words [overflow-wrap:anywhere]">
+                                            <span className="text-[#1F2937] font-medium">{ref}</span>
+                                        </li>
+                                    );
+                                }
+                                return (
+                                    <li key={i} className="font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.6] break-words [overflow-wrap:anywhere]">
+                                        <a
+                                            href={resolved.url}
+                                            target="_blank"
+                                            rel="sponsored noopener noreferrer"
+                                            className="text-[#1A2B6B] font-medium hover:text-[#4C6EF5] hover:underline underline-offset-2 transition-colors"
+                                        >
+                                            {ref}
+                                        </a>{" "}
+                                        <a
+                                            href={resolved.url}
+                                            target="_blank"
+                                            rel="sponsored noopener noreferrer"
+                                            className={`ml-1 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 align-middle font-sans text-[11px] font-bold transition-colors ${
+                                                resolved.isDirect
+                                                    ? "bg-[#1A2B6B] text-white hover:bg-[#4C6EF5]"
+                                                    : "bg-[#EEF2FF] text-[#4C6EF5] hover:bg-[#4C6EF5] hover:text-white"
+                                            }`}
+                                        >
+                                            <span>{resolved.isDirect ? "Buy on Amazon" : "Find on Amazon"}</span>
+                                            <ExternalLink size={10} strokeWidth={2.5} aria-hidden="true" />
+                                        </a>
+                                    </li>
+                                );
+                            })}
                         </ol>
+                        <p className="mt-3 font-sans text-[11px] text-[#6B7FA3]">
+                            As an Amazon Associate, I earn from qualifying purchases.
+                        </p>
                     </div>
                 )}
 
