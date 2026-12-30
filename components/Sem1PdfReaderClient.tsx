@@ -60,8 +60,22 @@ export function Sem1PdfReaderClient({
             try {
                 const pdfjs = await import("pdfjs-dist");
                 pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-                const task = pdfjs.getDocument({ url: pdfPath });
-                const doc = await task.promise;
+
+                // Primary: Cloudflare R2 CDN (zero Vercel egress).
+                // Automatic fallback: same-origin /pdfs/sem-1/... if a user's local DNS/ISP blocks cdn.pharmacode.in.
+                let doc: PDFDocumentProxy;
+                try {
+                    const task = pdfjs.getDocument({ url: pdfPath });
+                    doc = await task.promise;
+                } catch (primaryErr) {
+                    const fallbackPath = pdfPath.includes("/pdfs/sem-1/")
+                        ? pdfPath.slice(pdfPath.indexOf("/pdfs/sem-1/"))
+                        : null;
+                    if (!fallbackPath || fallbackPath === pdfPath) throw primaryErr;
+                    const fallbackTask = pdfjs.getDocument({ url: fallbackPath });
+                    doc = await fallbackTask.promise;
+                }
+
                 if (cancelled) return;
                 pdfDocRef.current = doc;
                 setTotalPages(doc.numPages);
