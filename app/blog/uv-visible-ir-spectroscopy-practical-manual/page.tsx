@@ -6,6 +6,8 @@ import { breadcrumbSchema, articleSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { ProtectedDemoGrid, type DemoPageItem } from "@/components/ProtectedDemoGrid";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { RecommendedBooks } from "@/components/RecommendedBooks";
+import { getBooksByCategories } from "@/lib/affiliate-books";
 import {
     BookOpen,
     Calculator,
@@ -23,7 +25,7 @@ const PAGE_PATH = "/blog/uv-visible-ir-spectroscopy-practical-manual/";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
-    title: "UV-Visible-IR Spectroscopy: A Practical Training Manual (51 Pages) — PharmaCode",
+    title: "UV-Visible-IR Spectroscopy: A Practical Training Manual (51 Pages)",
     description:
         "Complete 51-page UV-Visible-IR Spectroscopy Practical Training Manual for B.Pharm BP701T & GPAT. Covers EMR, Beer-Lambert Law numericals, Woodward-Fieser Rules, IR group frequencies, instrumentation & Page-50 revision sheet.",
     alternates: { canonical: absUrl(PAGE_PATH) },
@@ -312,6 +314,12 @@ export default function UvSpectroscopyManualPage() {
                     ))}
                 </ul>
             </section>
+
+            <RecommendedBooks
+                books={getBooksByCategories(["spectroscopy"])}
+                title="Recommended Spectroscopy Books & Lab Calculator"
+                subtitle="Standard references for UV-Vis/IR numericals, instrumental analysis & GPAT preparation."
+            />
 
             {/* ── REFERENCES ── */}
             <section className="mb-10 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">

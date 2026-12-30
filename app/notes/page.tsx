@@ -8,44 +8,21 @@ import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { Download, FileText, Star, BookOpen, CheckCircle2, Send } from "lucide-react";
 import { getStoredPdfsAsync, type AdminPdf } from "@/lib/admin-store";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { RecommendedBooks } from "@/components/RecommendedBooks";
+import { getAllAffiliateBooks } from "@/lib/affiliate-books";
 
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: "B.Pharm Notes PDF Free — All 8 Semesters",
-    description:
-        "Free B.Pharm & B.Pharmacy unit-wise notes PDF for 1st to 8th sem (PCI syllabus). Pharmacology, Med Chem, HAP, Analysis & Python study material.",
-    keywords: [
-        "B.Pharm notes PDF free download",
-        "B Pharmacy notes PDF",
-        "B.Pharm notes free download all semester",
-        "B.Pharm unit wise notes PDF download",
-        "B.Pharm subject wise notes",
-        "HAP Pharmaceutics Pharmacology notes PDF",
-        "B.Pharm study material PDF",
-        "PCI syllabus B.Pharm notes",
-        "B.Pharm 1st sem notes PDF",
-        "B.Pharm 2nd sem notes PDF",
-        "B.Pharm 3rd sem notes PDF",
-        "B.Pharm 4th sem notes PDF",
-        "B.Pharm 5th sem notes PDF",
-        "B.Pharm 6th sem notes PDF",
-        "B.Pharm 7th sem notes PDF",
-        "B.Pharm 8th sem notes PDF",
-        "pharmacology notes B.Pharm PDF",
-        "medicinal chemistry notes B.Pharm",
-        "pharmaceutical chemistry notes PDF",
-        "B.Pharm Python programming notes",
-        "biochemistry B.Pharm notes",
-        "free pharmacy study material India",
-        "PCI NEP 2020 notes PDF",
-    ],
+    title: "B.Pharm Notes, PDF Downloads & Syllabus by Semester",
+    description: "Browse the B.Pharm syllabus by semester, preview selected notes and find website PDF downloads. Check the PharmaCode app for additional materials.",
+    keywords: ["B.Pharm notes", "B.Pharmacy PDF downloads", "B.Pharm notes preview", "PCI NEP 2020 syllabus"],
     alternates: { canonical: absUrl("/notes/") },
     ...buildSocialMetadata({
-        title: "B.Pharm Notes PDF Free — All 8 Semesters | PharmaCode",
-        description: "Download free B.Pharm & B.Pharmacy unit-wise PDF notes for all 8 semesters (1st to 8th sem PCI syllabus) with subject-wise study material & AI tutor.",
+        title: "B.Pharm Notes, PDFs & Syllabus by Semester | PharmaCode",
+        description: "Browse subject syllabi, selected notes previews and website PDF downloads. Additional resources are available in the PharmaCode app.",
         path: "/notes/",
-        imageAlt: "PharmaCode Free B.Pharm Notes PDF",
+        imageAlt: "PharmaCode B.Pharm Notes and Syllabus",
     }),
 };
 
@@ -57,7 +34,7 @@ export default async function NotesPage() {
 
     let adminPdfs: AdminPdf[] = [];
     try {
-        adminPdfs = await getStoredPdfsAsync();
+        adminPdfs = (await getStoredPdfsAsync()).filter((pdf) => !pdf.isPremium && pdf.url?.trim());
     } catch {
         adminPdfs = [];
     }
@@ -67,7 +44,7 @@ export default async function NotesPage() {
         sem.subjects
             .filter((s) => s.type === "T" && s.units.length > 0)
             .map((s, i) => ({
-                name: `${s.code} ${s.name} Notes PDF — B.Pharm Sem ${sem.num}`,
+                name: `${s.code} ${s.name} Syllabus — B.Pharm Sem ${sem.num}`,
                 url: `/syllabus/semester-${sem.num}/${s.slug}/`,
                 position: i + 1,
             }))
@@ -81,10 +58,10 @@ export default async function NotesPage() {
 
             <h1 className="fade-up mb-2 font-display text-[26px] sm:text-[32px] font-black text-primary leading-tight flex items-center gap-3">
                 <Download size={28} strokeWidth={2.5} className="text-secondary shrink-0" />
-                B.Pharm &amp; BPharm Notes PDF — Free Download
+                B.Pharm Notes &amp; Syllabus by Semester
             </h1>
             <p className="fade-up fade-up-1 mb-4 font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
-                Latest PCI NEP 2020 Syllabus · 1st to 8th Semester B.Pharmacy Unit-Wise PDF Notes &amp; Study Material
+                Choose your semester to see subjects and units. Notes previews and PDF downloads vary by subject.
             </p>
             <div className="mb-7 flex flex-wrap gap-2">
                 {SEMESTERS.map((sem) => (
@@ -93,45 +70,14 @@ export default async function NotesPage() {
                         href={`/syllabus/semester-${sem.num}/`}
                         className="rounded-lg border border-[#DBEAFE] bg-[#F8FAFF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] hover:bg-[#EEF2FF] transition-colors"
                     >
-                        BPharm Sem {sem.num} Notes
+                        Sem {sem.num} Syllabus
                     </Link>
                 ))}
             </div>
 
-            {/* Primary Sem 1 Play Store Banner */}
-            <div className="mb-6">
-                <PlayStoreBanner variant="sem1" />
-            </div>
-
             {/* App-Exclusive Protected PDF Notice */}
             <div className="mb-6 rounded-[14px] border border-[#DBEAFE] bg-[#F8FAFF] px-4 py-3 text-center font-sans text-[13px] text-[#334155]">
-                <strong className="text-[#1A2B6B]">Full 5-Unit Handwritten PDF, Offline Reader &amp; Complete Practical Files</strong> — free on the PharmaCode App. Browse subject syllabi, previews, and exam guides right here first.
-            </div>
-
-            {/* Telegram Channel CTA */}
-            <div className="mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[16px] border border-[#BAE6FD] bg-[#F0F9FF] px-5 py-4">
-                <div className="flex items-start sm:items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#0369A1] text-white shadow-sm">
-                        <Send size={18} strokeWidth={2.3} />
-                    </span>
-                    <div>
-                        <p className="font-display text-[15px] font-extrabold text-[#0F1D5C]">
-                            Get B.Pharm Notes &amp; Subject-Wise PDFs on Telegram
-                        </p>
-                        <p className="font-sans text-[12.5px] text-[#475569]">
-                            Daily Sem 1–8 study material, PCI syllabus updates, important questions &amp; PYQs.
-                        </p>
-                    </div>
-                </div>
-                <a
-                    href={SITE.telegramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-press shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#0369A1] px-5 py-2.5 font-sans text-[13px] font-bold text-white shadow-sm transition-all hover:bg-[#075985] active:scale-95"
-                >
-                    <Send size={14} strokeWidth={2.5} />
-                    Join Telegram Channel
-                </a>
+                <strong className="text-[#1A2B6B]">Where can I get PDFs?</strong> Look for a download link to get a PDF on this website. A preview shows only part of the notes. Open the PharmaCode app for app-only materials, including paid guides.
             </div>
 
             {/* Direct Admin Verified PDFs Section */}
@@ -143,11 +89,11 @@ export default async function NotesPage() {
                                 <BookOpen size={14} />
                             </span>
                             <h2 className="font-display text-[19px] sm:text-[22px] font-black text-primary">
-                                Verified Direct Study PDF Downloads
+                                Website PDF Downloads
                             </h2>
                         </div>
                         <span className="text-[12px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-0.5">
-                            {adminPdfs.length} Verified Kits Live
+                            {adminPdfs.length} available
                         </span>
                     </div>
 
@@ -189,7 +135,7 @@ export default async function NotesPage() {
                                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
                                     <span className="text-[10px] text-slate-400 flex items-center gap-1">
                                         <CheckCircle2 size={12} className="text-emerald-500" />
-                                        PCI Compliant
+                                        {pdf.category}
                                     </span>
                                     <a
                                         href={`/api/pdfs/download/?id=${pdf.id}`}
@@ -198,7 +144,7 @@ export default async function NotesPage() {
                                         className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-[12px] font-bold text-white shadow-sm hover:bg-indigo-700 active:scale-95 transition-all"
                                     >
                                         <Download size={13} />
-                                        Download PDF Now
+                                        Download PDF
                                     </a>
                                 </div>
                             </div>
@@ -209,7 +155,7 @@ export default async function NotesPage() {
 
             <h2 className="font-display text-[19px] sm:text-[22px] font-black text-primary mb-5 flex items-center justify-center gap-2 text-center">
                 <FileText size={18} className="text-secondary shrink-0" />
-                All Semester Theory Subjects Notes &amp; Syllabus
+                Theory Subjects by Semester
             </h2>
 
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3">
@@ -254,8 +200,8 @@ export default async function NotesPage() {
                                 </div>
                                 <div className="space-y-2.5">
                                     <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-[#9CA3AF]">
-                                        <span>5-Unit Syllabus · Notes Guide</span>
-                                        <span className="whitespace-nowrap">100% Free</span>
+                                        <span>{s.units.length} {s.units.length === 1 ? "unit" : "units"}</span>
+                                        <span className="whitespace-nowrap">Theory</span>
                                     </div>
                                     <div className="flex flex-col gap-2">
                                         <Link
@@ -263,9 +209,7 @@ export default async function NotesPage() {
                                             className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] py-2.5 px-3 text-[12px] font-bold text-white transition-all duration-150 hover:opacity-90 hover:shadow-sm active:scale-[0.98]"
                                             style={{ background: sem.color }}
                                         >
-                                            {sem.num === 1 && s.code === "BP101T"
-                                                ? "Read Unit I Notes & Syllabus"
-                                                : "View Syllabus & Study Guide"}
+                                            View Subject Syllabus
                                         </Link>
                                     </div>
                                 </div>
@@ -274,13 +218,46 @@ export default async function NotesPage() {
                 )}
             </div>
 
+            {/* Telegram Channel CTA */}
+            <div className="mb-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[16px] border border-[#BAE6FD] bg-[#F0F9FF] px-5 py-4">
+                <div className="flex items-start sm:items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#0369A1] text-white shadow-sm">
+                        <Send size={18} strokeWidth={2.3} />
+                    </span>
+                    <div>
+                        <p className="font-display text-[15px] font-extrabold text-[#0F1D5C]">
+                            B.Pharm Updates on Telegram
+                        </p>
+                        <p className="font-sans text-[12.5px] text-[#475569]">
+                            Follow the channel for syllabus updates and study resources.
+                        </p>
+                    </div>
+                </div>
+                <a
+                    href={SITE.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-press shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#0369A1] px-5 py-2.5 font-sans text-[13px] font-bold text-white shadow-sm transition-all hover:bg-[#075985] active:scale-95"
+                >
+                    <Send size={14} strokeWidth={2.5} />
+                    Join Telegram Channel
+                </a>
+            </div>
+
+            {/* Recommended Textbooks */}
+            <RecommendedBooks
+                books={getAllAffiliateBooks()}
+                title="Best B.Pharm & GPAT Reference Textbooks"
+                subtitle="Curated standard textbooks for Semester 1–8 exams, practicals, and GPAT preparation."
+            />
+
             {/* Bottom App-Exclusive Banner */}
             <div className="mt-10 rounded-[16px] border border-[#DDE8FF] bg-[#F8FAFF] p-5 text-center">
                 <p className="font-display text-[16px] sm:text-[18px] font-extrabold text-[#1A2B6B] mb-1.5">
-                    Need the full 5-unit handwritten PDFs offline?
+                    Want to study offline?
                 </p>
                 <p className="font-sans text-[13px] text-[#475569] mb-4 max-w-[600px] mx-auto">
-                    Full 5-Unit Handwritten PDF, Offline Reader &amp; Complete Practical Files are available free inside the PharmaCode App on Google Play.
+                    Check the PharmaCode app for notes you can save offline. Availability and pricing vary by resource.
                 </p>
                 <PlayStoreBanner variant="sem1" showPoster={false} />
             </div>

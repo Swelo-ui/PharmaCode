@@ -5,12 +5,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema, faqSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { RecommendedBooks } from "@/components/RecommendedBooks";
+import { getBooksByCategories } from "@/lib/affiliate-books";
 import { BookOpen } from "lucide-react";
 
 const PAGE_PATH = "/blog/gpat-2027-syllabus-subject-wise-weightage-books/";
 
 export const metadata: Metadata = {
-    title: "GPAT 2027 Syllabus, Subject-Wise Weightage & Standard Books — PharmaCode",
+    title: "GPAT 2027 Syllabus, Subject-Wise Weightage & Standard Books",
     description:
         "Complete NBEMS GPAT 2027 exam pattern (125 MCQs, 500 marks, +4/-1), exact subject-wise marks weightage, and standard reference books for Pharmaceutics, Pharmacology, Med Chem & Pharmacognosy.",
     alternates: { canonical: absUrl(PAGE_PATH) },
@@ -160,6 +162,12 @@ export default function Gpat2027WeightagePage() {
                     ))}
                 </div>
             </section>
+
+            <RecommendedBooks
+                books={getBooksByCategories(["gpat", "pharmacology"])}
+                title="Buy Recommended GPAT & Standard Reference Books"
+                subtitle="Direct Amazon India links for high-weightage GPAT subjects and solved-paper guides."
+            />
 
             <section className="mb-10 rounded-[16px] border border-[#99F6E4] bg-[#F0FDFA] p-5 sm:p-6">
                 <h2 className="font-display text-[19px] font-bold text-[#1A2B6B] mb-2">

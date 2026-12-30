@@ -9,9 +9,10 @@ import {
 } from "@/lib/syllabus";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
-import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { NotesPreviewSection } from "@/components/NotesPreviewSection";
 import { BP101TUnit1Notes } from "@/components/BP101TUnit1Notes";
+import { RecommendedBooks } from "@/components/RecommendedBooks";
+import { getBooksForSubject } from "@/lib/affiliate-books";
 import { getSubjectPreview } from "@/lib/sem2-previews";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
@@ -45,12 +46,12 @@ function truncateAtWord(text: string, maxLen: number): string {
 }
 
 function buildSubjectSeoTitle(code: string, name: string, semNum: number): string {
-    const withSem = `${code} ${name} Notes PDF (Sem ${semNum})`;
+    const withSem = `${code} ${name} Syllabus (Sem ${semNum})`;
     if (withSem.length <= 45) return withSem;
-    const plain = `${code} ${name} Notes PDF`;
+    const plain = `${code} ${name} Syllabus`;
     if (plain.length <= 45) return plain;
-    const maxNameLen = Math.max(12, 45 - code.length - " Notes PDF".length - 1);
-    return `${code} ${truncateAtWord(name, maxNameLen)} Notes PDF`;
+    const maxNameLen = Math.max(12, 45 - code.length - " Syllabus".length - 1);
+    return `${code} ${truncateAtWord(name, maxNameLen)} Syllabus`;
 }
 
 function buildSubjectSeoDescription(
@@ -60,7 +61,8 @@ function buildSubjectSeoDescription(
     semSuffix: string,
     credits: number
 ): string {
-    const tail = ` notes PDF & ${unitCount}-unit PCI syllabus (B.Pharm ${semSuffix} Sem, ${credits} credits). Free study material on PharmaCode.`;
+    const units = unitCount ? `, ${unitCount} ${unitCount === 1 ? "unit" : "units"}` : "";
+    const tail = ` syllabus for B.Pharm ${semSuffix} semester (${credits} credits${units}). View the PCI course outline on PharmaCode.`;
     const full = `${code} ${name}${tail}`;
     if (full.length <= 155) return full;
     const maxNameLen = Math.max(20, 155 - code.length - 1 - tail.length);
@@ -92,36 +94,18 @@ export async function generateMetadata({
         title: `${seoTitle} | PharmaCode`,
         description: seoDesc,
         path: `/syllabus/semester-${sem.num}/${subject.slug}/`,
-        imageAlt: `${subject.code} ${subject.name} Notes PDF`,
+        imageAlt: `${subject.code} ${subject.name} Syllabus`,
     });
     return {
         title: seoTitle,
         description: seoDesc,
         keywords: [
-            `${subject.code} notes`,
-            `${subject.code} notes PDF`,
+            `${subject.code} syllabus`,
             `${subject.code} ${subject.name}`,
-            `${subject.name} B.Pharm notes`,
-            `${subject.name} notes PDF free download`,
             `${subject.name} syllabus PCI`,
-            `B.Pharm ${semSuffix} sem ${subject.name.split(" ")[0].toLowerCase()} notes`,
-            `${subject.code} unit wise notes`,
-            `B.Pharm semester ${sem.num} ${subject.name.split(" ")[0].toLowerCase()} syllabus`,
+            `B.Pharm semester ${sem.num} ${subject.name} syllabus`,
             `PCI NEP 2020 ${subject.name}`,
-            ...(subjectPreview
-                ? [
-                      `free B.Pharm notes`,
-                      `B.Pharm notes download`,
-                      `B.Pharm new syllabus notes`,
-                      `B.Pharm ${semSuffix} semester notes PDF`,
-                      `B.Pharm sem ${sem.num} handwritten notes`,
-                      `${subject.name} handwritten notes PDF`,
-                      `${subject.code} handwritten notes`,
-                      `${subject.code} diagrams`,
-                      `${subject.code} unit 1 notes preview`,
-                      `PCI NEP 2020 B.Pharm notes`,
-                  ]
-                : []),
+            ...(subjectPreview ? [`${subject.code} sample notes preview`] : []),
         ],
         alternates: { canonical },
         ...socialMeta,
@@ -156,15 +140,11 @@ function UnitCard({
     index,
     semColor,
     semBg,
-    subjectCode,
-    semNum,
 }: {
     unit: SubjectUnit;
     index: number;
     semColor: string;
     semBg: string;
-    subjectCode: string;
-    semNum: number;
 }) {
     return (
         <div className="bg-white rounded-[14px] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200 border border-[#F0F4FF]">
@@ -234,26 +214,6 @@ function UnitCard({
                     </ul>
                 </div>
             )}
-
-            {/* Per-unit download button — direct Play Store App link */}
-            <div className="px-4 sm:px-5 py-3">
-                <a
-                    href={SITE.playStoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] text-[12px] sm:text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90 active:scale-[0.98]"
-                    style={{
-                        background: semBg,
-                        color: semColor,
-                        border: `1.5px solid ${semColor}33`,
-                    }}
-                >
-                    <Smartphone size={14} />
-                    {semNum === 1 || semNum === 2
-                        ? `Get ${subjectCode} Unit ${index + 1} Free PDF on Play Store App`
-                        : `Get ${subjectCode} Unit ${index + 1} Notes on Play Store App`}
-                </a>
-            </div>
         </div>
     );
 }
@@ -287,18 +247,11 @@ export default function SubjectPage({
         "@type": "Course",
         name: subject.name,
         courseCode: subject.code,
-        description: `${subject.code} ${subject.name} — Complete detailed syllabus as per PCI B.Pharm NEP 2020. Semester ${sem.num}.`,
+        description: `${subject.code} ${subject.name} — PCI B.Pharm NEP 2020 syllabus, Semester ${sem.num}.`,
         url: canonical,
         numberOfCredits: subject.credits,
         educationalLevel: "Undergraduate — B.Pharm",
         inLanguage: "en-IN",
-        isAccessibleForFree: true,
-        offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "INR",
-            category: "Free",
-        },
         provider: {
             "@type": "EducationalOrganization",
             "@id": absUrl("/#organization"),
@@ -342,8 +295,10 @@ export default function SubjectPage({
                 : `Students should refer to official PCI NEP 2020 standard textbooks and university reference lists for ${subject.code}.`,
         },
         {
-            q: `Where can I download ${subject.code} notes PDF for free?`,
-            a: `You can access free ${subject.code} ${subject.name} unit-wise notes PDF, topic summaries, and complete PCI syllabus directly on PharmaCode and the official Android app on Google Play.`,
+            q: `Where can I find study notes for ${subject.code}?`,
+            a: subjectPreview
+                ? `Select Preview Notes to read sample pages for ${subject.code} ${subjectPreview.unitLabel}. Check the Notes page for other available material.`
+                : `Check the Notes page for ${subject.code} study materials. Availability varies by subject and unit.`,
         },
     ];
     const subjectFaqs = faqSchema(faqItems);
@@ -361,16 +316,15 @@ export default function SubjectPage({
                       "@type": "ImageObject",
                       contentUrl: absUrl(p.imageUrl),
                       url: `${canonical}#notes-preview`,
-                      name: `Free B.Pharm Sem ${sem.num} Notes: ${subject.name} (${subject.code}) — ${p.topic}`,
-                      caption: `B.Pharm Semester ${sem.num} ${subject.name} (${subject.code}) handwritten notes PDF: ${p.topic} (PCI NEP 2020 syllabus)`,
-                      description: `Free B.Pharm ${sem.num === 1 ? "1st" : "2nd"} semester notes preview for ${subject.name} (${subject.code}, ${subjectPreview.unitLabel}): ${p.topic}. Aligned with PCI NEP 2020 new syllabus.`,
+                      name: `B.Pharm Sem ${sem.num} sample notes: ${subject.name} (${subject.code}) — ${p.topic}`,
+                      caption: `${subject.name} (${subject.code}) notes preview: ${p.topic}`,
+                      description: `Sample page for ${subject.name} (${subject.code}, ${subjectPreview.unitLabel}): ${p.topic}.`,
                       encodingFormat: "image/webp",
                       width: 1200,
                       height: 1699,
                       representativeOfPage: idx === 0,
                       license: absUrl("/terms/"),
-                      acquireLicensePage: SITE.playStoreUrl,
-                      creditText: "Free B.Pharm Notes — PharmaCode",
+                      creditText: "PharmaCode",
                       copyrightNotice: "© PharmaCode (pharmacode.in)",
                       creator: {
                           "@type": "Organization",
@@ -447,7 +401,7 @@ export default function SubjectPage({
 
                     {/* Description line */}
                     <p className="font-sans text-[13px] text-[#6B7FA3] leading-[1.6]">
-                        Complete unit-wise syllabus for {subject.code} as per the PCI B.Pharm NEP 2020 curriculum
+                        Course outline for {subject.code} under the PCI B.Pharm NEP 2020 curriculum
                         {` (Semester ${sem.num} — ${sem.label})`}.
                     </p>
                 </div>
@@ -462,9 +416,7 @@ export default function SubjectPage({
                         style={{ background: sem.color }}
                     >
                         <Smartphone size={16} />
-                        {sem.num === 1 || sem.num === 2
-                            ? `Get ${subject.code} Free PDFs on Play Store App`
-                            : `Download ${subject.code} Notes on Play Store App`}
+                        View PharmaCode on Google Play
                     </a>
                     <a
                         href={subjectPreview ? "#notes-preview" : "#units"}
@@ -627,15 +579,13 @@ export default function SubjectPage({
                                     index={i}
                                     semColor={sem.color}
                                     semBg={sem.bg}
-                                    subjectCode={subject.code}
-                                    semNum={sem.num}
                                 />
                             ))}
                         </div>
                     </section>
                 ) : (
                     /* No units yet — placeholder */
-                    <div
+                    <div id="units"
                         className="rounded-[16px] px-5 py-10 text-center"
                         style={{ background: sem.bg, border: `1.5px dashed ${sem.color}55` }}
                     >
@@ -643,22 +593,17 @@ export default function SubjectPage({
                             <ClipboardList size={36} className="text-[#9CA3AF]" />
                         </div>
                         <p className="font-display font-bold text-[15px] text-[#1A2B6B] mb-1">
-                            Detailed Syllabus Coming Soon
+                            Unit details unavailable
                         </p>
                         <p className="font-sans text-[13px] text-[#6B7FA3]">
-                            Check back shortly or download the notes PDF for full content.
+                            Unit details are not listed yet. Check your university syllabus for the current outline.
                         </p>
                     </div>
                 )}
 
-                {/* ── Bottom Play Store CTA ────────────────────── */}
-                <div className="mt-8">
-                    <PlayStoreBanner
-                        variant="compact"
-                        subjectCode={subject.code}
-                        semesterNum={sem.num}
-                    />
-                </div>
+                <Link href="/notes/" className="mt-6 inline-flex min-h-[44px] items-center font-semibold text-primary underline">
+                    Browse available study notes
+                </Link>
 
                 {/* ── Recommended Textbooks & References ──────── */}
                 {subject.references && subject.references.length > 0 && (
@@ -762,6 +707,19 @@ export default function SubjectPage({
                             })}
                     </div>
                 </div>
+
+                {/* ── Recommended Textbooks (Affiliate Shelf) ─── */}
+                {(() => {
+                    const matchedBooks = getBooksForSubject(subject.code);
+                    if (!matchedBooks.length) return null;
+                    return (
+                        <RecommendedBooks
+                            books={matchedBooks}
+                            title={`Recommended Books for ${subject.code}`}
+                            subtitle={`Standard textbooks commonly prescribed for ${subject.name}.`}
+                        />
+                    );
+                })()}
 
                 {/* ── Prev / Next Subject navigation ───────────── */}
                 {(() => {

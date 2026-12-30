@@ -164,6 +164,9 @@ export function Footer() {
                         Verified by PharmaCode Academic Desk · For Pharmacy Students in India
                     </p>
                 </div>
+                <p className="mt-2.5 text-center sm:text-left font-sans text-[11px] text-[#8DA2D6]">
+                    As an Amazon Associate, I earn from qualifying purchases.
+                </p>
             </div>
         </footer>
     );

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { GpatCbtEngine } from "@/components/gpat/GpatCbtEngine";
+import { RecommendedBooks } from "@/components/RecommendedBooks";
+import { getBooksByCategories } from "@/lib/affiliate-books";
 import { GPAT_QUESTIONS, GPAT_SECTIONS } from "@/lib/gpat";
 import {
     articleSchema,
@@ -16,34 +18,17 @@ import { Calendar, CheckCircle2, ShieldCheck } from "lucide-react";
 const PAGE_PATH = "/gpat-mock/";
 
 export const metadata: Metadata = {
-    title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 PYQs) | PharmaCode",
+    title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 Practice MCQs)",
     description:
-        "Free TCS iON CBT mock test with 783 solved MCQs: 200 GPAT PYQs + 583 Pharmacist exam PYQs from ESIC, RRB Railway, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL, BCCL & SECL. Includes +4/-1 scoring, verified keys & quick-revision tables.",
+        "Practise 783 GPAT and pharmacist recruitment MCQs from past exams and model papers. Try timed tests with +4/-1 scoring and review explanations.",
     alternates: { canonical: absUrl(PAGE_PATH) },
-    keywords: [
-        "GPAT mock test free",
-        "GPAT TCS iON CBT",
-        "ESIC Pharmacist previous year questions",
-        "RRB Railway Pharmacist mock test",
-        "DSSSB Pharmacist PYQ solved",
-        "ISRO Pharmacist previous year paper",
-        "Kerala PSC Pharmacist MCQ",
-        "MP Pharmacist NHM previous year questions",
-        "Rajasthan Pharmacist mock test",
-        "HPSSC HPSSB Pharmacist PYQ",
-        "MHPSC Maharashtra Pharmacist MCQ",
-        "OSSSC Pharmacist previous year paper",
-        "NCL BCCL SECL Pharmacist PYQ",
-        "BFUHSMC CGHS Pharmacist MCQ",
-        "Pharmacist exam mock test 783 MCQs",
-        "NBEMS GPAT mock test",
-    ],
+    keywords: ["GPAT mock test", "pharmacist recruitment practice", "pharmacy model papers"],
     ...buildSocialMetadata({
-        title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 PYQs)",
+        title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 Practice MCQs)",
         description:
-            "Free CBT mock simulator with 783 solved PYQs across GPAT, ESIC, RRB Railway, DSSSB, ISRO, Kerala PSC, MP, Rajasthan, HPSSC, MHPSC, OSSSC & Coal India Pharmacist exams.",
+            "Practise 783 GPAT and pharmacist recruitment MCQs from past exams and model papers. Try timed tests with +4/-1 scoring and review explanations.",
         path: PAGE_PATH,
-        imageAlt: "PharmaCode Multi-Exam CBT Mock Test — GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist PYQs",
+        imageAlt: "PharmaCode Multi-Exam CBT Mock Test — GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist MCQs",
         type: "article",
     }),
 };
@@ -59,7 +44,7 @@ const GPAT_PATTERN_ROWS = [
 const EXAMS_COVERED = [
     {
         category: "National PG Entrance",
-        exams: "GPAT (NBEMS) — 200 Core PYQs",
+        exams: "GPAT (NBEMS) — 200 Core MCQs",
         focus: "Pharmacology, Pharm. Chemistry, Pharmaceutics, Pharmacognosy & Allied",
     },
     {
@@ -74,15 +59,15 @@ const EXAMS_COVERED = [
     },
     {
         category: "Full Model Papers",
-        exams: "Objective Pharmacist Model Papers 1–5 (Verified Pharmacy Sections)",
-        focus: "Mixed timed CBT practice with source-checked answer keys",
+        exams: "Objective Pharmacist Model Papers 1–5 (Pharmacy Sections)",
+        focus: "Mixed timed CBT practice with answer explanations",
     },
 ];
 
 const FAQS = [
     {
         q: "Which pharmacy exams are covered in this 783-MCQ CBT mock test?",
-        a: "The bank covers GPAT (200 PYQs) plus 583 source-verified Pharmacist exam PYQs from ESIC, RRB Railway, DSSSB, ISRO, CGHS Bangalore, Rajasthan, Kerala PSC, MP & MP NHM, HPSSC/HPSSB, Maharashtra (MH/MHPSC), OSSSC, BFUHSMC, NCL, BCCL, SECL, DL, AMC, and Model Papers 1–5.",
+        a: "The bank includes 200 GPAT practice questions and 583 pharmacist recruitment questions. The second set mixes past exam questions from boards such as ESIC, RRB and Kerala PSC with model papers for practice.",
     },
     {
         q: "How does the PharmaCode GPAT & Pharmacist CBT mock test work?",
@@ -97,15 +82,15 @@ const FAQS = [
         a: "Yes. Under TCS iON and NBEMS rules, if you pick an option and click Mark for Review & Next (purple circle with a green dot), that answer is counted in your final score.",
     },
     {
-        q: "Are the Pharmacist PYQ answer keys checked for textbook accuracy?",
-        a: "Yes. All 583 Pharmacist PYQ answer keys are source-checked against scanned exam keys, and 100 high-yield items are audited against IPC, K.D. Tripathi, Lachman & Lieberman, and current Indian laws. Outdated printed keys—such as boric acid assay and MTP Amendment Act 2021—are corrected and annotated.",
+        q: "Are all questions from previous exams?",
+        a: "No. Model paper questions are practice material, not past exam questions. Use the explanations to review your reasoning. For official answers or changes to exam rules, consult the relevant examination authority.",
     },
 ];
 
 export default function GpatMockPage() {
     const breadcrumbs = [
         { name: "Home", href: "/" },
-        { name: "GPAT & Pharmacist Mock Tests (783 PYQs)", href: PAGE_PATH },
+        { name: "GPAT & Pharmacist Mock Tests (783 Practice MCQs)", href: PAGE_PATH },
     ];
 
     return (
@@ -113,9 +98,9 @@ export default function GpatMockPage() {
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
-                    title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 Solved PYQs)",
+                    title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 Practice MCQs)",
                     description:
-                        "Free TCS iON CBT mock test simulator covering 200 GPAT PYQs and 583 source-verified Pharmacist exam PYQs from ESIC, RRB Railway, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL, BCCL, and SECL.",
+                        "Practise 783 GPAT and pharmacist recruitment MCQs from past exams and model papers. Try timed tests with +4/-1 scoring and review explanations.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-18",
                     dateModified: "2026-12-23",
@@ -149,16 +134,12 @@ export default function GpatMockPage() {
                 </div>
 
                 <h1 className="font-display text-3xl sm:text-4xl font-black text-primary tracking-tight">
-                    GPAT &amp; Pharmacist Mock Test — {GPAT_QUESTIONS.length} Solved PYQs (TCS iON CBT)
+                    GPAT &amp; Pharmacist Mock Test — {GPAT_QUESTIONS.length} Practice MCQs
                 </h1>
                 <Link className="inline-flex min-h-[44px] items-center font-bold underline text-primary" href="/tools/gpat-score-calculator/">Calculate your GPAT score</Link>
 
                 <p className="answer-block text-left text-sm sm:text-base text-[#334155] leading-relaxed bg-white border border-[#DDE6FF] rounded-2xl p-4 sm:p-5">
-                    Practise <strong>783 solved pharmacy MCQs</strong> in a TCS iON style CBT
-                    simulator: 200 <strong>NBEMS GPAT PYQs</strong> plus 583 source-verified{" "}
-                    <strong>Pharmacist exam PYQs</strong> from ESIC, RRB Railway, DSSSB, ISRO,
-                    CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL,
-                    BCCL &amp; SECL. Includes +4/-1 marking, answer key audits, and revision tables.
+                    Practise <strong>{GPAT_QUESTIONS.length} pharmacy MCQs</strong> in a timed test. The bank combines previous exam questions and model papers. Choose a subject or a full mock, then review your answers and explanations. This independent practice tool is not an official examination portal.
                 </p>
             </header>
 
@@ -235,10 +216,7 @@ export default function GpatMockPage() {
                         What Does the {GPAT_QUESTIONS.length}-MCQ Question Bank Cover?
                     </h2>
                     <p className="answer-block text-left text-sm text-[#334155] leading-relaxed">
-                        The bank combines 200 core GPAT PYQs with 583 source-verified Pharmacist
-                        exam PYQs aligned to the PCI B.Pharm NEP 2020 syllabus. Every answer key is
-                        source-checked from scanned exam papers, with 100 high-yield items cross-checked
-                        against IPC, K.D. Tripathi, Lachman &amp; Lieberman, and current Indian laws.
+                        The bank includes 200 GPAT practice questions and 583 pharmacist recruitment questions. The counts below include model papers as well as past exam material. Use them to plan your revision, not to predict how many questions will appear in your exam.
                     </p>
                     <ul className="space-y-2.5 text-sm text-[#334155]">
                         {GPAT_SECTIONS.map((sec) => {
@@ -253,7 +231,7 @@ export default function GpatMockPage() {
                                         {sec.label}
                                     </span>
                                     <span className="font-mono text-xs font-bold text-secondary shrink-0">
-                                        {count} PYQs
+                                        {count} MCQs
                                     </span>
                                 </li>
                             );
@@ -282,10 +260,7 @@ export default function GpatMockPage() {
                     Which GPAT &amp; Pharmacist Recruitment Exams Are Included?
                 </h2>
                 <p className="answer-block text-left text-sm text-[#334155] leading-relaxed">
-                    Every question in this simulator is tagged with its real exam source so B.Pharm
-                    and D.Pharm candidates preparing for national PG entrances, central government
-                    recruitments, PSUs, and state pharmacy boards can practise high-yield repeated
-                    concepts in one place.
+                    The table groups practice material by exam and subject. Model papers cover similar topics but do not represent questions actually asked by a recruitment board.
                 </p>
                 {/* Mobile (< 640px): stacked list, zero horizontal scroll */}
                 <div className="sm:hidden divide-y divide-[#E2E8F0]">
@@ -348,6 +323,12 @@ export default function GpatMockPage() {
                     ))}
                 </div>
             </section>
+
+            <RecommendedBooks
+                books={getBooksByCategories(["gpat", "pharmacology"])}
+                title="Recommended Books for GPAT & Pharmacist Exams"
+                subtitle="High-yield standard textbooks and solved-paper guides recommended alongside CBT mock practice."
+            />
 
             {/* GEO Authoritative Citations */}
             <footer className="rounded-2xl bg-[#F0F4FF] border border-[#DDE6FF] p-5 text-xs text-[#475569] space-y-2">
