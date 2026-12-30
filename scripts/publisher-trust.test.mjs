@@ -38,3 +38,15 @@ test('GPAT distinguishes model papers from past questions', () => {
   assert.ok(/model paper/i.test(mock));
   for (const path of ['app/gpat-mock/page.tsx','app/llms.txt/route.ts','app/llms-full.txt/route.ts']) assert.ok(!/783 (?:solved )?PYQs|583 (?:source-verified )?Pharmacist exam PYQs|real exam source/i.test(text(path)),path);
 });
+test('founder introduction directs readers to the personal LinkedIn profile', () => {
+  const section = text('app/about/page.tsx').split('id="founder"')[1].split('</section>')[0];
+  const link = section.split('href="https://www.linkedin.com/in/himanshu-sharma-374421326/"')[1].split('</a>')[0];
+  assert.match(link, /View full profile on LinkedIn/);
+  assert.ok(section.includes('mailto:himanshusharma.shriram@gmail.com'));
+  assert.ok(!section.includes('break-all'));
+});
+test('founder profile leads with the name and a short biography instead of a CV', () => {
+  const section = text('app/about/page.tsx').split('id="founder"')[1].split('</section>')[0];
+  assert.match(section, /<h2[^>]*>Himanshu Sharma<\/h2>/);
+  assert.ok(section.includes('Our founder') && !section.includes('<dl'));
+});
