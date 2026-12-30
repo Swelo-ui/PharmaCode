@@ -65,12 +65,12 @@ export default async function NotesPage() {
             <p className="fade-up fade-up-1 mb-4 font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
                 Choose your semester to see subjects and units. Notes previews and PDF downloads vary by subject.
             </p>
-            <div className="mb-7 flex flex-wrap gap-2">
+            <div className="mb-7 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                 {SEMESTERS.map((sem) => (
                     <Link
                         key={sem.num}
                         href={`/syllabus/semester-${sem.num}/`}
-                        className="rounded-lg border border-[#DBEAFE] bg-[#F8FAFF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] hover:bg-[#EEF2FF] transition-colors"
+                        className="flex min-h-[40px] items-center justify-center rounded-lg border border-[#DBEAFE] bg-[#F8FAFF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] hover:bg-[#EEF2FF] transition-colors whitespace-nowrap"
                     >
                         Sem {sem.num} Syllabus
                     </Link>
@@ -106,30 +106,30 @@ export default async function NotesPage() {
                                 className="flex flex-col justify-between rounded-[14px] border border-indigo-100 bg-gradient-to-br from-white to-indigo-50/30 p-4 shadow-sm hover:border-indigo-300 transition-all"
                             >
                                 <div>
-                                    <div className="flex items-center justify-between gap-2 mb-2">
-                                        <div className="flex items-center gap-1.5">
-                                            <span className="rounded-md bg-indigo-600 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 mb-2.5">
+                                        <div className="flex items-center gap-1.5 shrink-0">
+                                            <span className="whitespace-nowrap rounded-md bg-indigo-600 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
                                                 {pdf.subjectCode}
                                             </span>
-                                            <span className="rounded-md bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-800">
+                                            <span className="whitespace-nowrap rounded-md bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-800">
                                                 Sem {pdf.semester}
                                             </span>
                                         </div>
-                                        <span className="text-[11px] font-semibold text-slate-500">
+                                        <span className="text-[11px] font-semibold text-slate-500 leading-tight">
                                             {pdf.unit}
                                         </span>
                                     </div>
                                     <h3 className="text-[14px] font-bold text-slate-900 leading-snug mb-1">
                                         {pdf.title}
                                     </h3>
-                                    <div className="flex items-center gap-3 text-[11px] text-slate-500 mt-2">
-                                        <span className="flex items-center gap-1">
+                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 mt-2">
+                                        <span className="flex items-center gap-1 whitespace-nowrap">
                                             <FileText size={12} className="text-slate-400" />
                                             {pdf.fileSize} · {pdf.pages} Pages
                                         </span>
-                                        <span className="flex items-center gap-1 text-emerald-600 font-medium">
+                                        <span className="flex items-center gap-1 text-emerald-600 font-medium whitespace-nowrap">
                                             <Download size={12} />
-                                            {pdf.downloadsCount} downloads
+                                            {pdf.downloadsCount} {pdf.downloadsCount === 1 ? "download" : "downloads"}
                                         </span>
                                     </div>
                                 </div>

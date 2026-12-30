@@ -52,9 +52,6 @@ export function UnitPreviewMarquee({
                 unoptimized
                 className="w-full h-auto block"
             />
-            <span className="absolute top-1.5 left-1.5 rounded bg-[#1A2B6B]/90 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-white shadow-sm">
-                p.{img.pageNumber}
-            </span>
             <span className="block px-2 py-1.5 bg-[#FFFEFA] border-t border-[#E2E8F0] font-sans text-[10.5px] font-semibold text-[#1A2B6B] truncate">
                 {img.topic}
             </span>
@@ -66,7 +63,7 @@ export function UnitPreviewMarquee({
             aria-label={`${code} Unit ${unitNum} PDF page previews`}
             className="mb-6 -mx-4 sm:-mx-6 py-3.5 sm:py-4 overflow-hidden"
         >
-            <div className="px-4 sm:px-6 mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="px-4 sm:px-6 mb-3 flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#1A2B6B] px-2.5 py-0.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-white">
                         <Sparkles size={11} aria-hidden="true" />

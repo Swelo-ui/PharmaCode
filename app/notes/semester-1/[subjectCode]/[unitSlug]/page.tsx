@@ -389,40 +389,44 @@ export default function Sem1UnitNotePage({
             {/* Subject Unit Switcher */}
             <nav
                 aria-label={`${unit.code} units`}
-                className="mb-6 flex flex-wrap items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFF] p-3"
+                className="mb-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFF] p-3.5"
             >
-                <span className="inline-flex items-center gap-1.5 font-sans text-[12px] font-bold text-[#50658A] mr-1">
-                    <Layers size={14} aria-hidden="true" />
-                    {unit.code} Units:
-                </span>
-                {siblingUnits.map((su) => {
-                    const active = su.unitNum === unit.unitNum;
-                    return (
-                        <Link
-                            key={su.unitSlug}
-                            href={getSem1UnitPath(su.codeSlug, su.unitSlug)}
-                            className={`rounded-lg px-3 py-1.5 font-sans text-[12px] font-bold transition-colors ${
-                                active
-                                    ? "bg-[#1A2B6B] text-white"
-                                    : "bg-white border border-[#CBD5E1] text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B]"
-                            }`}
-                        >
-                            Unit {su.unitNum}
-                        </Link>
-                    );
-                })}
-                <Link
-                    href={getSem1McqPath(unit.codeSlug)}
-                    className="ml-auto rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors"
-                >
-                    Practice {unit.code} MCQs →
-                </Link>
-                <Link
-                    href={`/syllabus/semester-1/${unit.syllabusSlug}/`}
-                    className="font-sans text-[12px] font-semibold text-[#3B5BDB] hover:underline"
-                >
-                    View Syllabus →
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-sans text-[12px] font-bold text-[#50658A] mr-0.5 whitespace-nowrap">
+                        <Layers size={14} aria-hidden="true" />
+                        {unit.code} Units:
+                    </span>
+                    {siblingUnits.map((su) => {
+                        const active = su.unitNum === unit.unitNum;
+                        return (
+                            <Link
+                                key={su.unitSlug}
+                                href={getSem1UnitPath(su.codeSlug, su.unitSlug)}
+                                className={`min-h-[38px] inline-flex items-center rounded-lg px-3 py-1.5 font-sans text-[12px] font-bold transition-colors whitespace-nowrap ${
+                                    active
+                                        ? "bg-[#1A2B6B] text-white"
+                                        : "bg-white border border-[#CBD5E1] text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B]"
+                                }`}
+                            >
+                                Unit {su.unitNum}
+                            </Link>
+                        );
+                    })}
+                </div>
+                <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#E2E8F0] sm:pt-0 sm:border-t-0 sm:ml-auto">
+                    <Link
+                        href={getSem1McqPath(unit.codeSlug)}
+                        className="inline-flex min-h-[38px] items-center rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap"
+                    >
+                        Practice {unit.code} MCQs →
+                    </Link>
+                    <Link
+                        href={`/syllabus/semester-1/${unit.syllabusSlug}/`}
+                        className="font-sans text-[12px] font-semibold text-[#2F4AC7] hover:underline whitespace-nowrap"
+                    >
+                        View Syllabus →
+                    </Link>
+                </div>
             </nav>
 
             {/* Scrolling Unit PDF Preview Belt (click any page -> scroll to PDF reader) */}
