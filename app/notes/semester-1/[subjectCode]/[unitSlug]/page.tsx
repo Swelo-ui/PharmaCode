@@ -10,6 +10,7 @@ import {
     getSem1Unit,
     getSem1UnitsBySubject,
     getSem1UnitPath,
+    getSem1PdfUrl,
     getAdjacentSem1Units,
     type NoteBlock,
 } from "@/lib/sem1-notes";
@@ -240,6 +241,7 @@ export default function Sem1UnitNotePage({
     if (!unit) notFound();
 
     const pagePath = getSem1UnitPath(unit.codeSlug, unit.unitSlug);
+    const pdfPublicUrl = getSem1PdfUrl(unit.pdfPath);
     const unitPreviews: UnitPreviewImage[] =
         (unitPreviewsManifest as Record<string, UnitPreviewImage[]>)[
             `${unit.codeSlug}/${unit.unitSlug}`
@@ -280,7 +282,7 @@ export default function Sem1UnitNotePage({
         description: `Unit ${unit.unitRoman} study notes PDF for ${unit.subjectName} (${unit.code}), B.Pharm Semester 1 under PCI NEP 2020.`,
         url: absUrl(pagePath),
         encodingFormat: "application/pdf",
-        contentUrl: absUrl(unit.pdfPath),
+        contentUrl: pdfPublicUrl,
         fileSize: unit.fileSize,
         numberOfPages: unit.pageCount,
         inLanguage: "en-IN",
@@ -563,7 +565,7 @@ export default function Sem1UnitNotePage({
                     code={unit.code}
                     unitNum={unit.unitNum}
                     unitTitle={unit.unitTitle}
-                    pdfPath={unit.pdfPath}
+                    pdfPath={pdfPublicUrl}
                     fileSize={unit.fileSize}
                     pageCount={unit.pageCount}
                     toc={unit.toc}

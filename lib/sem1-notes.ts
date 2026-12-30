@@ -116,6 +116,13 @@ export function getSem1SubjectsGrouped(): Sem1SubjectGroup[] {
         }));
 }
 
+export const R2_PDF_BASE = "https://pub-de1bbb62ef084ad481278bf22d924ada.r2.dev";
+
+export function getSem1PdfUrl(pdfPath: string): string {
+    if (/^https?:\/\//i.test(pdfPath)) return pdfPath;
+    return `${R2_PDF_BASE}${pdfPath.startsWith("/") ? pdfPath : `/${pdfPath}`}`;
+}
+
 export function getSem1UnitPath(codeSlug: string, unitSlug: string): string {
     return `/notes/semester-1/${codeSlug.toLowerCase()}/${unitSlug.toLowerCase()}/`;
 }
