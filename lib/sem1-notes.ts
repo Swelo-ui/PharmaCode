@@ -116,7 +116,7 @@ export function getSem1SubjectsGrouped(): Sem1SubjectGroup[] {
         }));
 }
 
-export const R2_PDF_BASE = "https://pub-de1bbb62ef084ad481278bf22d924ada.r2.dev";
+export const R2_PDF_BASE = "https://cdn.pharmacode.in";
 
 export function getSem1PdfUrl(pdfPath: string): string {
     if (/^https?:\/\//i.test(pdfPath)) return pdfPath;
