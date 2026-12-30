@@ -23,7 +23,7 @@ const PAGE_PATH = "/blog/gpat-pharmacology-quick-revision-notes/";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
-    title: "GPAT Pharmacology Quick Revision Notes (30 Pages, 10 Units, 25 MCQs) — PharmaCode",
+    title: "GPAT Pharmacology Quick Revision Notes (30 Pages, 10 Units, 25 MCQs)",
     description:
         "Complete 30-page GPAT Pharmacology Quick Revision Notes (2026 Edition): 10 high-yield units, memory mnemonics, Drug of Choice & Antidote master tables, PK formulas, and 25 solved GPAT MCQs. Unlock free via 1 in-app review.",
     alternates: { canonical: absUrl(PAGE_PATH) },
@@ -104,7 +104,7 @@ export default function GpatPharmacologyKitPage() {
                         "30-page GPAT Pharmacology rapid revision notes covering 10 high-yield units, mnemonics, DOC & Antidote master tables, and 25 solved MCQs.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-16",
-                    dateModified: "2026-12-16",
+                    dateModified: "2026-12-29",
                     imageUrl: "/images/gpat-preview/page_01.png",
                 })}
             />
@@ -130,7 +130,7 @@ export default function GpatPharmacologyKitPage() {
                 <div className="flex flex-wrap items-center gap-3 text-[12px] text-white/80 font-sans">
                     <span>Published: Dec 16, 2026</span>
                     <span>•</span>
-                    <span>Updated: Dec 16, 2026</span>
+                    <span>Updated: Dec 29, 2026</span>
                     <span>•</span>
                     <span>Reviewed by PharmaCode Editorial &amp; Academic Team</span>
                 </div>
@@ -211,10 +211,11 @@ export default function GpatPharmacologyKitPage() {
             {/* ── HIGH-YIELD ANTIDOTE & DOC MASTER TABLE ── */}
             <section className="mb-12">
                 <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
-                    Which Poisoning Antidotes are most frequently asked in GPAT?
+                    How should I revise antidote mechanisms for GPAT?
                 </h2>
                 <p className="answer-block font-sans text-[15px] text-[#334155] leading-relaxed mb-5">
-                    GPAT pharmacology questions repeatedly test specific antidotes such as N-acetylcysteine for Paracetamol (NAPQI), Flumazenil for Benzodiazepines, Naloxone for Opioids, Atropine with Pralidoxime for Organophosphates, and Physostigmine for central anticholinergic toxicity.
+                    For each example, identify the toxic agent, its effect and how the antidote changes that effect. This table is for exam revision, not a treatment guide. In suspected poisoning, seek emergency medical help immediately. Clinical decisions depend on the exposure and require professional assessment.
+                    {" "}<cite><a className="underline" href="https://www.merckmanuals.com/professional/multimedia/table/common-specific-antidotes" target="_blank" rel="noopener noreferrer">Merck Manual Professional: Common Specific Antidotes</a></cite>
                 </p>
                 <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white">
                     <table className="w-full text-left border-collapse text-[13px] sm:text-[14px]">
@@ -239,12 +240,12 @@ export default function GpatPharmacologyKitPage() {
                             <tr>
                                 <td className="p-3.5 font-semibold">Atropine / Belladonna</td>
                                 <td className="p-3.5 font-bold text-[#0F766E]">Physostigmine</td>
-                                <td className="p-3.5">Tertiary amine; crosses BBB (unlike Neostigmine)</td>
+                                <td className="p-3.5">Crosses the blood–brain barrier. Use is limited to selected cases under specialist supervision.</td>
                             </tr>
                             <tr>
-                                <td className="p-3.5 font-semibold">Cyclophosphamide (Acrolein)</td>
-                                <td className="p-3.5 font-bold text-[#0F766E]">Mesna</td>
-                                <td className="p-3.5">Prevents hemorrhagic cystitis</td>
+                                <td className="p-3.5 font-semibold">Opioids</td>
+                                <td className="p-3.5 font-bold text-[#0F766E]">Naloxone</td>
+                                <td className="p-3.5">Antagonizes opioid receptors</td>
                             </tr>
                         </tbody>
                     </table>

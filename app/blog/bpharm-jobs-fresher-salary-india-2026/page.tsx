@@ -10,7 +10,7 @@ import { BookOpen } from "lucide-react";
 const PAGE_PATH = "/blog/bpharm-jobs-fresher-salary-india-2026/";
 
 export const metadata: Metadata = {
-    title: "Jobs & Fresher Salary After B.Pharm in India (2026): PV, QA, QC & Medical Coding — PharmaCode",
+    title: "Jobs & Fresher Salary After B.Pharm in India (2026): PV, QA, QC & Medical Coding",
     description:
         "Realistic 2026 fresher salary ranges after B.Pharm in India across Pharmacovigilance (₹3.5–5.0 LPA), Quality Assurance (₹3.5–5.5 LPA), Quality Control (₹2.5–4.5 LPA) & Medical Coding (₹1.8–3.2 LPA).",
     alternates: { canonical: absUrl(PAGE_PATH) },

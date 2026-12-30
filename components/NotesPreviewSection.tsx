@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { BookOpen, ChevronLeft, ChevronRight, Lock, ShieldCheck, Smartphone } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { BookOpen, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
 import type { Sem1SubjectPreview } from "@/lib/sem1-previews";
 
 interface NotesPreviewSectionProps {
@@ -62,7 +61,7 @@ export function NotesPreviewSection({
                             </span>
                         </div>
                         <h2 className="font-display font-extrabold text-[17px] sm:text-[19px] text-[#1A2B6B] leading-snug break-words">
-                            Free {preview.subjectCode} {subjectName} Notes PDF — B.Pharm Sem {semNum} Preview
+                            {preview.subjectCode} {subjectName} — Semester {semNum} sample pages
                         </h2>
                     </div>
                 </div>
@@ -108,7 +107,7 @@ export function NotesPreviewSection({
                         <Image
                             key={currentPage.imageUrl}
                             src={currentPage.imageUrl}
-                            alt={`Free B.Pharm Semester ${semNum} Notes PDF: ${subjectName} (${preview.subjectCode}) — ${currentPage.topic}`}
+                            alt={`B.Pharm Semester ${semNum} sample page: ${subjectName} (${preview.subjectCode}) — ${currentPage.topic}`}
                             title={`${subjectName} (${preview.subjectCode}) Handwritten Notes — ${currentPage.topic}`}
                             width={1200}
                             height={1699}
@@ -229,36 +228,8 @@ export function NotesPreviewSection({
                 </h3>
                 <p className="answer-block font-sans text-[12px] sm:text-[12.5px] text-[#475569] leading-[1.6]">
                     These {totalPreview} sample pages from {preview.subjectCode} ({subjectName}) show{" "}
-                    {preview.pages.map((p) => p.topic).join(", ")}. You can read all {preview.totalSubjectPages}+
-                    pages across Units 1 to 5 of the PCI NEP 2020 syllabus free in the PharmaCode Android app.
+                    {preview.pages.map((p) => p.topic).join(", ")}. These images are a preview, not a complete PDF. You can read them here without installing the app.
                 </p>
-            </div>
-
-            {/* Locked Full Notes App Conversion Banner */}
-            <div className="px-4 sm:px-6 py-4 bg-[#1A2B6B] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="flex items-start gap-3">
-                    <div className="shrink-0 w-10 h-10 rounded-[10px] bg-white/15 flex items-center justify-center mt-0.5">
-                        <Lock size={18} className="text-[#93C5FD]" />
-                    </div>
-                    <div className="min-w-0">
-                        <p className="font-display font-extrabold text-[14px] sm:text-[15px] leading-snug">
-                            Read all {preview.totalSubjectPages}+ pages of {preview.subjectCode} (Units I to V)
-                        </p>
-                        <p className="font-sans text-[12px] text-[#CBD5E1] mt-0.5">
-                            Get all 5 unit PDFs free and offline in the PharmaCode Android app.
-                        </p>
-                    </div>
-                </div>
-
-                <a
-                    href={SITE.playStoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 min-h-[44px] px-5 py-2.5 rounded-[12px] bg-[#4C6EF5] hover:bg-[#3B5BDB] text-white font-sans text-[13px] font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
-                >
-                    <Smartphone size={16} />
-                    Get Full Notes on App
-                </a>
             </div>
         </section>
     );

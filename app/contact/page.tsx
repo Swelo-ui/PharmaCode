@@ -5,12 +5,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { CopyEmailBox } from "@/components/CopyEmailBox";
 import { breadcrumbSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
-import { Mail, Send, Clock, ShieldCheck, BookOpen, HelpCircle, Globe } from "lucide-react";
+import { Mail, Send, Clock, ShieldCheck, BookOpen, HelpCircle, Globe, Linkedin } from "lucide-react";
 
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: "Contact PharmaCode — Support, Feedback & Academic Inquiries",
+    title: "Contact Us — Support, Feedback & Academic Inquiries",
     description:
         "Contact the PharmaCode team for B.Pharm syllabus corrections, study note requests, GPAT mock test feedback, privacy/data deletion inquiries, or collaborations.",
     alternates: { canonical: absUrl("/contact/") },
@@ -134,15 +134,26 @@ export default function ContactPage() {
                             Join our official Telegram channel for daily B.Pharm Sem 1–8 PDF notes, PCI syllabus announcements, and pharma fresher career updates.
                         </p>
                     </div>
-                    <a
-                        href={SITE.telegramUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#0369A1] px-5 py-2.5 font-sans text-[13.5px] font-bold text-white shadow-sm transition-colors hover:bg-[#075985]"
-                    >
-                        <Send size={15} strokeWidth={2.4} aria-hidden="true" />
-                        Join Telegram Channel
-                    </a>
+                    <div className="flex flex-col sm:flex-row gap-2.5">
+                        <a
+                            href={SITE.telegramUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex flex-1 min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#0369A1] px-4 py-2.5 font-sans text-[13.5px] font-bold text-white shadow-sm transition-colors hover:bg-[#075985]"
+                        >
+                            <Send size={15} strokeWidth={2.4} aria-hidden="true" />
+                            Join Telegram
+                        </a>
+                        <a
+                            href={SITE.linkedInUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex flex-1 min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#0A66C2] px-4 py-2.5 font-sans text-[13.5px] font-bold text-white shadow-sm transition-colors hover:bg-[#084d94]"
+                        >
+                            <Linkedin size={15} strokeWidth={2.4} aria-hidden="true" />
+                            LinkedIn Page
+                        </a>
+                    </div>
                 </div>
             </section>
 

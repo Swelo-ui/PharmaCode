@@ -11,7 +11,7 @@ const PAGE_PATH = "/blog/cro-operations-manual/";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
-    title: "CRO Operations Manual (2026 Edition) — 100% Free Clinical Research Guide — PharmaCode",
+    title: "CRO Operations Manual (2026 Edition) — 100% Free Clinical Research Guide",
     description:
         "Free 15-chapter CRO Operations Manual covering ICH-GCP E6(R2), clinical trial phases I–IV, SIV, IMV, SDV, ALCOA+, 24-hour SAE reporting, eTMF, Close-Out Visits & 50+ CRA/CRC interview Q&As.",
     alternates: { canonical: absUrl(PAGE_PATH) },

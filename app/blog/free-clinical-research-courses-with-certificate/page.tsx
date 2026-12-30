@@ -10,7 +10,7 @@ import { BookOpen, CheckCircle2, ExternalLink } from "lucide-react";
 const PAGE_PATH = "/blog/free-clinical-research-courses-with-certificate/";
 
 export const metadata: Metadata = {
-    title: "Free Clinical Research & ICH-GCP Courses with Certificate (2026) — PharmaCode",
+    title: "Free Clinical Research & ICH-GCP Courses with Certificate (2026)",
     description:
         "Verified free online Clinical Research and ICH-GCP courses with certificates for B.Pharm and M.Pharm students: NIDA CTN GCP, Global Health Network ICH-GCP E6(R3) & Introduction to Clinical Research.",
     alternates: { canonical: absUrl(PAGE_PATH) },

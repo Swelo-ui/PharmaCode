@@ -985,14 +985,14 @@ export default function PciPassingMarksPage() {
                     Need unit-wise notes for your exams?
                 </h2>
                 <p className="font-sans text-[14.5px] text-[#475569] leading-[1.68] text-justify hyphens-auto mb-4">
-                    Download free B.Pharm PDFs, browse 5-unit breakdowns across all 8 semesters, or start with our Semester 1 study guide.
+                    Browse syllabi across eight semesters, check which notes are available online, or start with our Semester 1 study guide.
                 </p>
                 <div className="flex flex-wrap gap-2.5">
                     <Link
                         href="/notes/"
                         className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-[#1A2B6B] text-white font-display text-[13.5px] font-bold hover:bg-[#283E8E] transition-colors"
                     >
-                        Free Notes PDF
+                        Notes and previews
                     </Link>
                     <Link
                         href="/syllabus/"

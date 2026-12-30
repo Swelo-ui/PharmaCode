@@ -5,7 +5,6 @@ import { getSemesterBySlug, getAllSemesters, type Subject } from "@/lib/syllabus
 import SubjectRow from "@/components/SubjectRow";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
-import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { semesterCourseSchema, faqSchema, itemListSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import {
@@ -31,25 +30,20 @@ export async function generateMetadata({
     const canonical = absUrl(`/syllabus/semester-${sem.num}/`);
     const semSuffix = ["1st","2nd","3rd","4th","5th","6th","7th","8th"][sem.num - 1];
     return {
-        title: `B.Pharm ${semSuffix} Sem Syllabus & Notes PDF`,
-        description: `B.Pharm ${semSuffix} Sem (Semester ${sem.num}) PCI syllabus & free notes PDF — ${sem.subjects.length} subjects (${sem.credits} credits), unit-wise topics & study material.`,
+        title: `B.Pharm ${semSuffix} Semester Syllabus & Subjects`,
+        description: `Explore the B.Pharm ${semSuffix} semester PCI syllabus. Find ${sem.subjects.length} subjects, course codes, unit topics and credit requirements (${sem.credits} credits).`,
         keywords: [
-            `B.Pharm ${semSuffix} sem notes`,
-            `B.Pharm ${semSuffix} sem notes PDF`,
             `B.Pharm semester ${sem.num} syllabus`,
-            `B Pharmacy ${semSuffix} semester notes`,
-            `B Pharm ${semSuffix} sem syllabus PDF`,
             `B.Pharm semester ${sem.num} subjects list`,
-            `B.Pharm semester ${sem.num} notes PDF free download`,
             `pharmacy ${semSuffix} semester syllabus India`,
             `B.Pharm ${semSuffix} semester syllabus NEP 2020`,
             ...sem.subjects.filter(s=>s.type==="T").map(s=>`${s.code} syllabus`),
-            ...sem.subjects.filter(s=>s.type==="T").map(s=>`${s.name} notes`),
+            ...sem.subjects.map(s => `${s.name} syllabus`),
         ],
         alternates: { canonical },
         ...buildSocialMetadata({
-            title: `B.Pharm ${semSuffix} Sem Syllabus & Notes PDF | PharmaCode`,
-            description: `Complete B.Pharm Semester ${sem.num} (${sem.label}) PCI syllabus — ${sem.subjects.length} subjects, ${sem.credits} credits, unit-wise topics and free notes PDF.`,
+            title: `B.Pharm ${semSuffix} Semester Syllabus & Subjects | PharmaCode`,
+            description: `B.Pharm Semester ${sem.num} (${sem.label}) PCI syllabus: ${sem.subjects.length} subjects, ${sem.credits} credits, course codes and unit topics.`,
             path: `/syllabus/semester-${sem.num}/`,
             imageAlt: `PharmaCode B.Pharm Semester ${sem.num} Syllabus`,
         }),
@@ -104,8 +98,8 @@ export default function SemesterPage({
             a: `The theory subjects in B.Pharm Semester ${sem.num} are ${theory.map((s) => `${s.code} ${s.name}`).join(", ")}.`,
         },
         {
-            q: `Where can I download free B.Pharm Semester ${sem.num} notes PDF?`,
-            a: `You can explore complete unit-wise syllabus and access free B.Pharm ${semSuffix} semester study notes on PharmaCode and the official PharmaCode Android App on Google Play — with offline PDF support and PharmaHelper AI tutor.`,
+            q: `Where can I find study notes for B.Pharm Semester ${sem.num}?`,
+            a: `Check the Notes page for available material using your Semester ${sem.num} subject code. Some subject pages also offer sample notes. Availability varies by subject and unit.`,
         },
         {
             q: `Is the B.Pharm Semester ${sem.num} syllabus on PharmaCode aligned with PCI NEP 2020?`,
@@ -177,14 +171,13 @@ export default function SemesterPage({
                 <div className="flex items-start gap-2.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-[10px] px-3 sm:px-4 py-2.5 mb-5">
                     <Lightbulb size={15} className="shrink-0 mt-[1px] text-[#92400E]" />
                     <p className="font-sans text-[12px] sm:text-[13px] text-[#92400E] leading-[1.5]">
-                        Click any subject to expand all units with detailed topic content from the official PCI NEP 2020 syllabus
+                        Select a subject to see its course details and available unit topics.
                     </p>
                 </div>
 
-                {/* Play Store App Banner */}
-                <div className="mb-6">
-                    <PlayStoreBanner variant="compact" semesterNum={sem.num} />
-                </div>
+                <Link href="/notes/" className="mb-6 inline-flex min-h-[44px] items-center font-semibold text-primary underline">
+                    Browse available study notes
+                </Link>
 
                 {/* ── Theory Subjects ──────────────────────────── */}
                 {theory.length > 0 && (
@@ -272,7 +265,7 @@ export default function SemesterPage({
                     <p className="answer-block font-sans text-[13px] sm:text-[14px] text-[#4B5563] leading-[1.7] mb-5">
                         Under the Pharmacy Council of India (PCI) NEP 2020 framework, <strong>B.Pharm Semester {sem.num}</strong> focuses on{" "}
                         <strong>{sem.label}</strong> with <strong>{sem.credits} total credits</strong> across{" "}
-                        <strong>{sem.subjects.length} subjects</strong>. Tap any subject card above to view complete 5-unit topics, hours, course objectives, recommended textbooks, and direct Play Store app access for notes.
+                        <strong>{sem.subjects.length} subjects</strong>. Select a subject above to check its course code and credits. Where available, you can also review unit topics, teaching hours, course objectives and recommended textbooks.
                     </p>
 
                     <h3 className="font-display font-extrabold text-[15px] sm:text-[17px] text-[#1A2B6B] mb-3">

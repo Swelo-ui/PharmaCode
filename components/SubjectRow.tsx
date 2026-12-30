@@ -141,7 +141,7 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                             style={{ background: semColor }}
                         >
                             <Smartphone size={14} />
-                            {semNum === 1 ? "Get Sem 1 Free Notes on Play Store" : "Download Free Notes on Play Store App"}
+                            View PharmaCode on Google Play
                         </a>
                         {hasUnits && (
                             <Link

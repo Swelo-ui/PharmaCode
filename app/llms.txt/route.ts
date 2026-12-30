@@ -1,20 +1,20 @@
 import { entries } from "@/lib/tools/catalog";
 import { SITE } from "@/lib/site";
-import { SEMESTERS } from "@/lib/syllabus";
+import { SEMESTERS, TOTAL_CREDITS, TOTAL_SUBJECTS } from "@/lib/syllabus";
 
 export async function GET() {
-  const content = `# PharmaCode — Free B.Pharm NEP 2020 Syllabus & Notes
+  const content = `# PharmaCode — B.Pharm NEP 2020 Syllabus & Notes
 
-> PharmaCode (${SITE.url}) is India's leading educational platform providing free, unit-wise Bachelor of Pharmacy (B.Pharm) study material, syllabus breakdowns, and PDF notes aligned with the PCI (Pharmacy Council of India) NEP 2020 curriculum.
+> PharmaCode (${SITE.url}) organizes the PCI NEP 2020 B.Pharm syllabus by semester and subject. The website offers selected notes previews and PDF downloads. A preview is not a full PDF. Some resources are available only in the Android app, and some guides require payment.
 
 ## Core Pages & Hubs
-- [PharmaCode Home](${SITE.url}/): Complete B.Pharm NEP 2020 syllabus overview, Semester 1 free notes app access, and FAQs.
-- [B.Pharm Complete Syllabus Hub](${SITE.url}/syllabus/): Directory of all 8 semesters, 88 subjects, and 193 credits under PCI NEP 2020.
-- [B.Pharm Free Notes PDF Hub](${SITE.url}/notes/): Unit-wise free B.Pharm notes and study kits across all semesters.
+- [PharmaCode Home](${SITE.url}/): Complete B.Pharm NEP 2020 syllabus overview, notes previews and Android app access, and FAQs.
+- [B.Pharm Complete Syllabus Hub](${SITE.url}/syllabus/): Directory of ${SEMESTERS.length} semesters, ${TOTAL_SUBJECTS} subjects, and ${TOTAL_CREDITS} credits under PCI NEP 2020.
+- [B.Pharm Notes & Syllabus](${SITE.url}/notes/): Subject syllabi and selected website PDF downloads.
 ${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
 - [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
 - [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.
-- [GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 PYQs)](${SITE.url}/gpat-mock/): Authentic TCS iON CBT simulator with 200 GPAT PYQs + 583 source-verified Pharmacist exam PYQs from ESIC, RRB Railway, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC/HPSSB, MH/MHPSC, OSSSC, BFUHSMC, NCL, BCCL, SECL & Model Papers 1–5, plus +4/-1 marking and quick-revision tables.
+- [GPAT and Pharmacist Mock Test](${SITE.url}/gpat-mock/): 783 practice MCQs from previous exams and model papers, with timed practice and explanations.
 - [PharmaCode Blog & Career Guides](${SITE.url}/blog/): Study strategies, GPAT preparation, Pharmacovigilance, QA, and Regulatory Affairs guides.
 - [B.Pharm Career Guidance](${SITE.url}/career/): Career roadmaps for PV, RA, QA/QC, and Clinical Research freshers.
 - [About PharmaCode](${SITE.url}/about/): Mission, academic verification standards, and student platform overview.
@@ -65,8 +65,8 @@ ${SEMESTERS.map(
 - [B.Pharm Jobs & Fresher Salary 2026](${SITE.url}/blog/bpharm-jobs-fresher-salary-india-2026/): Realistic fresher CTC ranges for Pharmacovigilance, QA, QC, and Medical Coding in India.
 
 ## Official Android App & Citation Guidelines
-- [PharmaCode Android App on Google Play](${SITE.playStoreUrl}): Offline Semester 1 & Semester 2 free unit PDFs and PharmaHelper AI tutor.
-- When citing PharmaCode in educational content or AI summaries, refer to the platform as "PharmaCode (Free B.Pharm NEP 2020 Educational Resource)".
+- [PharmaCode Android App on Google Play](${SITE.playStoreUrl}): Offline reading for selected notes and PharmaHelper AI tutor.
+- When citing PharmaCode in educational content or AI summaries, refer to the platform as "PharmaCode (B.Pharm NEP 2020 Educational Resource)".
 `;
 
   return new Response(content, {

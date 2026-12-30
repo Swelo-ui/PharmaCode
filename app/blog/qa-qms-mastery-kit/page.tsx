@@ -20,7 +20,7 @@ const PAGE_PATH = "/blog/qa-qms-mastery-kit/";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
-    title: "Pharma Quality Assurance & QMS Mastery Kit (55 Pages) — PharmaCode",
+    title: "Pharma Quality Assurance & QMS Mastery Kit (55 Pages)",
     description:
         "55-page Industrial QA, IPQA & QMS Playbook covering Deviations, CAPA, OOS/OOT decision trees, Change Control, ALCOA+ Data Integrity, Revised Schedule M, 5 sample forms & Top 30 Technical QA/QC Interview Q&A.",
     alternates: { canonical: absUrl(PAGE_PATH) },
@@ -105,7 +105,7 @@ export default function QaQmsMasteryKitPage() {
                         "Complete 55-page QA, IPQA & QMS playbook covering Deviations, CAPA, OOS/OOT, ALCOA+, Revised Schedule M, 5 sample forms & Top 30 interview Q&A.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-16",
-                    dateModified: "2026-12-24",
+                    dateModified: "2026-12-29",
                     imageUrl: "/images/qa-preview/qa-01.webp",
                 })}
             />
@@ -130,36 +130,11 @@ export default function QaQmsMasteryKitPage() {
                 <div className="flex flex-wrap items-center gap-3 text-[12px] text-white/80 font-sans">
                     <span>Published: Dec 16, 2026</span>
                     <span>•</span>
-                    <span>Updated: Dec 24, 2026</span>
+                    <span>Updated: Dec 29, 2026</span>
                     <span>•</span>
                     <span>Reviewed by PharmaCode Editorial &amp; Academic Team</span>
                 </div>
             </header>
-
-            <section
-                id="get-guide"
-                className="mb-10 rounded-[18px] border-2 border-[#FED7AA] bg-gradient-to-r from-[#FFF7ED] via-white to-[#FFFBEB] p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
-            >
-                <div>
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#EA580C] mb-1">
-                        <ShieldCheck size={14} /> Lifetime In-App Access · Included in ₹499 VIP Pass
-                    </div>
-                    <h2 className="font-display text-[20px] sm:text-[24px] font-black text-[#1A2B6B] mb-1">
-                        Unlock the 55-Page QA &amp; QMS Mastery Kit for ₹199
-                    </h2>
-                    <p className="font-sans text-[13px] sm:text-[14px] text-[#4B5563]">
-                        Get offline smart PDF reader access with 8 technical diagrams, 5 QMS forms (Deviation, CAPA, Change Control, OOS, Line Clearance), and 30 structured interview answers.
-                    </p>
-                </div>
-                <a
-                    href={PLAY_STORE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#EA580C] text-white font-display font-extrabold text-[14px] shadow-md hover:bg-[#C2410C] transition-colors"
-                >
-                    Buy Kit · ₹199 on App <ArrowRight size={16} />
-                </a>
-            </section>
 
             <section className="mb-10">
                 <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
@@ -208,15 +183,15 @@ export default function QaQmsMasteryKitPage() {
                         <thead>
                             <tr className="bg-[#FFF7ED] text-[#1A2B6B] font-display font-extrabold">
                                 <th className="p-3.5 border-b border-[#E2E8F0]">QMS Process</th>
-                                <th className="p-3.5 border-b border-[#E2E8F0]">Standard Timeline / Rule</th>
+                                <th className="p-3.5 border-b border-[#E2E8F0]">Investigation principle</th>
                                 <th className="p-3.5 border-b border-[#E2E8F0]">Key Regulatory Reference</th>
                             </tr>
                         </thead>
                         <tbody className="font-sans text-[#334155] divide-y divide-[#F1F5F9]">
                             <tr>
                                 <td className="p-3.5 font-semibold">Deviation Reporting</td>
-                                <td className="p-3.5">Log within 24 hours; CAPA closure in 30 days</td>
-                                <td className="p-3.5">ICH Q10 / Revised Schedule M</td>
+                                <td className="p-3.5">Record the deviation promptly. Follow the approved site procedure for deadlines and match the investigation to the risk.</td>
+                                <td className="p-3.5"><cite><a href="https://database.ich.org/sites/default/files/Q10_Guideline.pdf" target="_blank" rel="noopener noreferrer" className="underline">ICH Q10 §3.2.2: CAPA system</a></cite></td>
                             </tr>
                             <tr>
                                 <td className="p-3.5 font-semibold">OOS Investigation</td>
@@ -225,8 +200,8 @@ export default function QaQmsMasteryKitPage() {
                             </tr>
                             <tr>
                                 <td className="p-3.5 font-semibold">Form 483 Response</td>
-                                <td className="p-3.5">Submit written CAPA response within 15 working days</td>
-                                <td className="p-3.5">US FDA 21 CFR 211 / Inspection SOP</td>
+                                <td className="p-3.5">Document corrective actions, supporting evidence and planned completion dates. Check the response instructions in the FDA communication.</td>
+                                <td className="p-3.5">FDA Form 483 inspection observations</td>
                             </tr>
                             <tr>
                                 <td className="p-3.5 font-semibold">Data Integrity</td>
@@ -263,7 +238,7 @@ export default function QaQmsMasteryKitPage() {
                             <tr>
                                 <td className="p-3.5 font-semibold">Deviation</td>
                                 <td className="p-3.5">Manufacturing, Packaging, Warehouse</td>
-                                <td className="p-3.5">Quarantine batch, notify QA within 24 hours, classify severity</td>
+                                <td className="p-3.5">Notify QA according to the site procedure, assess severity and determine whether the batch needs to be held</td>
                             </tr>
                             <tr>
                                 <td className="p-3.5 font-semibold">OOS Result</td>
@@ -286,7 +261,7 @@ export default function QaQmsMasteryKitPage() {
                     {[
                         {
                             q: "1. What is ALCOA+ in pharmaceutical data integrity?",
-                            a: "ALCOA stands for Attributable, Legible, Contemporaneous, Original, and Accurate. The '+' adds Complete, Consistent, Enduring, and Available. Regulators like US FDA (21 CFR Part 11), WHO, and CDSCO audit every manual logbook and electronic audit trail against these nine principles before batch release.",
+                            a: "ALCOA stands for Attributable, Legible, Contemporaneous, Original, and Accurate. The '+' adds Complete, Consistent, Enduring, and Available. For example, an investigator should be able to trace a changed result to the original entry, the person who changed it, the time and the documented reason.",
                         },
                         {
                             q: "2. Why can QC analysts never discard an OOS result and simply retest?",
@@ -315,6 +290,31 @@ export default function QaQmsMasteryKitPage() {
                         </div>
                     ))}
                 </div>
+            </section>
+
+            <section
+                id="get-guide"
+                className="mb-10 rounded-[18px] border-2 border-[#FED7AA] bg-gradient-to-r from-[#FFF7ED] via-white to-[#FFFBEB] p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
+            >
+                <div>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#EA580C] mb-1">
+                        <ShieldCheck size={14} /> Lifetime In-App Access · Included in ₹499 VIP Pass
+                    </div>
+                    <h2 className="font-display text-[20px] sm:text-[24px] font-black text-[#1A2B6B] mb-1">
+                        Unlock the 55-Page QA &amp; QMS Mastery Kit for ₹199
+                    </h2>
+                    <p className="font-sans text-[13px] sm:text-[14px] text-[#4B5563]">
+                        Get offline smart PDF reader access with 8 technical diagrams, 5 QMS forms (Deviation, CAPA, Change Control, OOS, Line Clearance), and 30 structured interview answers.
+                    </p>
+                </div>
+                <a
+                    href={PLAY_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#EA580C] text-white font-display font-extrabold text-[14px] shadow-md hover:bg-[#C2410C] transition-colors"
+                >
+                    Buy Kit · ₹199 on App <ArrowRight size={16} />
+                </a>
             </section>
 
             <section className="mb-10 rounded-xl border border-[#DDE8FF] bg-[#F8FAFF] p-5">

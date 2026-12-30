@@ -16,8 +16,7 @@ function ReviewCard({ review }: { review: StudentReview }) {
         aria-hidden="true"
       />
 
-      {/* 5-star rating */}
-      <div className="flex gap-1 mb-4" role="img" aria-label={`${review.rating} out of 5 stars`}>
+      {review.rating > 0 && <div className="flex gap-1 mb-4" role="img" aria-label={`${review.rating} out of 5 stars`}>
         {Array.from({ length: 5 }).map((_, idx) => {
           const filled = idx < review.rating;
           return (
@@ -32,7 +31,7 @@ function ReviewCard({ review }: { review: StudentReview }) {
             />
           );
         })}
-      </div>
+      </div>}
 
       {/* Review copy (4-line clamp) */}
       <p className="text-sm leading-relaxed mb-4 text-[#475569] line-clamp-4 font-sans text-left">
@@ -61,6 +60,7 @@ function ReviewCard({ review }: { review: StudentReview }) {
 
 export async function StudentReviewsMarquee() {
   const { row1, row2 } = await getAllStudentReviews();
+  if (!row1.length && !row2.length) return null;
 
   return (
     <section
@@ -79,7 +79,7 @@ export async function StudentReviewsMarquee() {
           What B.Pharm Students Say
         </h2>
         <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] max-w-[600px] mx-auto mb-5">
-          Trusted by pharmacy students across India for PCI NEP 2020 unit-wise notes, AI study help, and career kits.
+          Selected feedback submitted through the PharmaCode app and approved for publication. These are not Google Play ratings.
         </p>
         <a
           href={PLAY_STORE_REVIEW_URL}
@@ -129,21 +129,6 @@ export async function StudentReviewsMarquee() {
         ))}
       </div>
 
-      {/* Bottom trust / stats bar */}
-      <div className="mx-auto max-w-[1080px] px-4 mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm font-semibold text-[#475569] font-sans">
-        <div className="flex items-center gap-1.5">
-          <div className="flex gap-0.5" aria-hidden="true">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-            ))}
-          </div>
-          <span className="font-bold text-[#1A2B6B]">4.8/5 Average Rating</span>
-        </div>
-        <span className="hidden sm:inline-block h-4 w-px bg-[#CBD5E1]" aria-hidden="true" />
-        <span>500+ Pharmacy Students</span>
-        <span className="hidden sm:inline-block h-4 w-px bg-[#CBD5E1]" aria-hidden="true" />
-        <span>PCI NEP 2020 Aligned</span>
-      </div>
     </section>
   );
 }

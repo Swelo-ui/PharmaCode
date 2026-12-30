@@ -20,6 +20,16 @@ interface StaticImageEntry {
 // (No renamed files, no repeated UI assets like logo.png, favicon.*, og-image.png, or qr-payment.jpeg)
 const BLOG_IMAGE_ENTRIES: StaticImageEntry[] = [
     {
+        pagePath: "/about/",
+        images: [
+            {
+                src: "/images/himanshu-sharma-founder.jpg",
+                title: "Himanshu Sharma — Founder of PharmaCode",
+                caption: "Himanshu Sharma, B.Pharm graduate (RGPV University) and Registered Pharmacist (MP State Pharmacy Council), founder of PharmaCode",
+            },
+        ],
+    },
+    {
         pagePath: "/blog/clinical-data-management-guide/",
         images: [
             {

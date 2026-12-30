@@ -156,10 +156,8 @@ function parseFirestoreComment(doc: FirestoreDocument): StudentReview | null {
   const rawName = (fields.name?.stringValue ?? "B.Pharm Student").trim();
   const authorName = rawName || "B.Pharm Student";
   const role = (fields.role?.stringValue ?? "B.Pharm Student").trim() || "B.Pharm Student";
-  const rawRating = Number(fields.rating?.integerValue ?? 5);
-  const rating = Number.isFinite(rawRating)
-    ? Math.min(5, Math.max(1, Math.round(rawRating)))
-    : 5;
+  const rawRating = Number(fields.rating?.integerValue);
+  const rating = Number.isInteger(rawRating) && rawRating >= 1 && rawRating <= 5 ? rawRating : 0;
   const createdAt = (fields.createdAt?.stringValue ?? "").trim();
   const fullName = doc.name ?? "";
   const id = fullName.split("/").pop() || `fb_${Math.abs(authorName.length)}`;
@@ -235,8 +233,7 @@ export async function getAllStudentReviews(): Promise<{
   row1: StudentReview[];
   row2: StudentReview[];
 }> {
-  const live = await fetchApprovedFirestoreReviews();
-  const combined = [...live, ...CURATED_REVIEWS];
+  const combined = await fetchApprovedFirestoreReviews();
 
   const row1: StudentReview[] = [];
   const row2: StudentReview[] = [];

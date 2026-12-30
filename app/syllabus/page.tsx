@@ -6,15 +6,14 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
-import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
 export const metadata: Metadata = {
     title: "B.Pharm Syllabus All 8 Semesters (PCI)",
-    description: `Complete B.Pharm & B.Pharmacy PCI syllabus for all 8 semesters (${TOTAL_SUBJECTS}+ subjects, ${TOTAL_CREDITS} credits). Updated 2026 curriculum & free notes PDF.`,
+    description: `Browse the PCI B.Pharm syllabus for all 8 semesters. Find course codes, subject lists and unit topics across ${TOTAL_SUBJECTS} subjects and ${TOTAL_CREDITS} credits.`,
     keywords: [
         "B.Pharm syllabus",
         "B Pharmacy syllabus all semesters",
-        "PCI B.Pharm syllabus PDF",
+        "PCI B.Pharm syllabus",
         "B.Pharm new syllabus 2026",
         "B.Pharm syllabus NEP 2020",
         "B.Pharm 1st semester syllabus",
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
     alternates: { canonical: absUrl("/syllabus/") },
     ...buildSocialMetadata({
         title: "B.Pharm Syllabus All 8 Semesters (PCI) | PharmaCode",
-        description: `All ${TOTAL_SUBJECTS}+ PCI B.Pharm subjects across 8 semesters (${TOTAL_CREDITS} credits) with updated 2026 curriculum, Python, AI & free unit notes.`,
+        description: `Explore ${TOTAL_SUBJECTS} B.Pharm subjects across 8 semesters (${TOTAL_CREDITS} credits). Find course codes, credit requirements and unit topics.`,
         path: "/syllabus/",
         imageAlt: "PharmaCode B.Pharm PCI Syllabus All 8 Semesters",
     }),
@@ -45,8 +44,7 @@ export const metadata: Metadata = {
 const STATS: [string, string, string, string][] = [
     ["8", "Semesters", "#EEF2FF", "#4C6EF5"],
     [String(TOTAL_CREDITS), "Credits", "#F0FDF4", "#15803D"],
-    [`${TOTAL_SUBJECTS}+`, "Subjects", "#FFF7ED", "#C2410C"],
-    ["Free", "Downloads", "#FAF5FF", "#7E22CE"],
+    [String(TOTAL_SUBJECTS), "Subjects", "#FFF7ED", "#C2410C"],
 ];
 
 export default function SyllabusPage() {
@@ -69,8 +67,8 @@ export default function SyllabusPage() {
             a: "Yes, BP101T (Basics of Python Programming for Pharmaceutical Sciences) is compulsory in Semester 1 of B.Pharm NEP 2020. Python, Machine Learning (Sem 3), and AI Applications in Pharmaceutical Sciences (Sem 6) are key new-age subjects integrated throughout the curriculum.",
         },
         {
-            q: "Where can I download B.Pharm NEP 2020 notes for free?",
-            a: "PharmaCode provides free unit-wise B.Pharm & B.Pharmacy notes PDF for all 8 semesters as per the latest PCI syllabus. Browse by semester or subject on the Notes page to access PDFs and study material.",
+            q: "Where can I find B.Pharm study notes?",
+            a: "Check the Notes page for available study material. Some subject pages also include sample pages you can read online. A syllabus listing does not guarantee a downloadable PDF.",
         },
         {
             q: "What subjects are there in B.Pharm Semester 1 NEP 2020?",
@@ -87,7 +85,7 @@ export default function SyllabusPage() {
 
 
             <h1 className="fade-up mb-2.5 font-display text-[26px] sm:text-[36px] font-black text-primary leading-tight">
-                B.Pharm Complete Syllabus — PCI 8 Semesters
+                B.Pharm Syllabus — All 8 Semesters
             </h1>
             <p className="fade-up fade-up-1 mb-7 max-w-[600px] font-sans text-[14px] sm:text-[15px] text-[#6B7FA3]">
                 Latest PCI curriculum (NEP 2020 · 2026 Batch) · 8 Semesters · {TOTAL_CREDITS} Total Credits ·
@@ -108,10 +106,9 @@ export default function SyllabusPage() {
                 ))}
             </div>
 
-            {/* Play Store Sem 1 Free Notes Banner */}
-            <div className="mb-9">
-                <PlayStoreBanner variant="sem1" />
-            </div>
+            <Link href="/notes/" className="mb-6 inline-flex min-h-[44px] items-center font-semibold text-primary underline">
+                Browse available study notes
+            </Link>
 
             {/* Semester grid */}
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-12">

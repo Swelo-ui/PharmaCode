@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     metadataBase: new URL(SITE.url),
     title: {
         // Google SERP mein ye dikhega — "PharmaCode" clearly branding ke saath
-        default: "Free B.Pharm Notes PDF & PCI Syllabus | PharmaCode",
+        default: "B.Pharm Syllabus, Study Notes & GPAT Practice | PharmaCode",
         template: `%s | PharmaCode`,
     },
     description: SITE.description,
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
         siteName: "PharmaCode",
         locale: "en_IN",
         url: SITE.url,
-        title: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
+        title: "PharmaCode — B.Pharm Syllabus, Study Notes & GPAT Practice",
         description: SITE.description,
         images: [
             {
@@ -112,7 +112,7 @@ export const metadata: Metadata = {
                 url: absUrl("/og-image.png"),
                 width: 1200,
                 height: 630,
-                alt: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus India",
+                alt: "PharmaCode — B.Pharm Syllabus, Study Notes & GPAT Practice India",
                 type: "image/png",
             },
         ],
@@ -121,7 +121,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         site: "@pharmacode",
-        title: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
+        title: "PharmaCode — B.Pharm Syllabus, Study Notes & GPAT Practice",
         description: SITE.description,
         images: [absUrl("/og-image.png")],
     },

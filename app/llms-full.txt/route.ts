@@ -22,27 +22,27 @@ ${subjectsList}`;
 
   const content = `# PharmaCode — Complete B.Pharm PCI NEP 2020 Curriculum & Notes Reference
 
-> PharmaCode (${SITE.url}) is an Indian educational platform providing free, unit-wise Bachelor of Pharmacy (B.Pharm) notes PDF and complete syllabus breakdowns aligned with the Pharmacy Council of India (PCI) NEP 2020 curriculum (${SEMESTERS.length} semesters, ${TOTAL_SUBJECTS}+ subjects, ${TOTAL_CREDITS} total credits).
+> PharmaCode (${SITE.url}) organizes the PCI NEP 2020 B.Pharm syllabus by semester and subject. The website offers selected notes previews and PDF downloads. A preview is not a full PDF. Some resources are available only in the Android app, and some guides require payment.
 
 ## Official Sources & Citation
 - Official PCI Authority: https://pci.gov.in/
 - PharmaCode Website: ${SITE.url}/
 - PharmaCode Android App: ${SITE.playStoreUrl}
-- Preferred Citation: "PharmaCode (Free B.Pharm NEP 2020 Educational Resource, https://pharmacode.in)"
+- Preferred Citation: "PharmaCode (B.Pharm NEP 2020 Educational Resource, https://pharmacode.in)"
 
 ## Core Platform Hubs
 - Home: ${SITE.url}/
 - Syllabus Hub: ${SITE.url}/syllabus/
-- Free Notes PDF Hub: ${SITE.url}/notes/
+- Notes & Syllabus Hub: ${SITE.url}/notes/
 ${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
 - [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
 - [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.
-- GPAT, ESIC, RRB, DSSSB, ISRO, CGHS, Rajasthan, Kerala PSC, MP/MP NHM, HPSSC, MHPSC, OSSSC, BFUHSMC, NCL/BCCL/SECL Pharmacist Mock Test (783 Solved PYQs, TCS iON CBT): ${SITE.url}/gpat-mock/
+- [GPAT and Pharmacist Mock Test](${SITE.url}/gpat-mock/): 783 practice MCQs from previous exams and model papers, with timed practice and explanations.
 - Career Guidance: ${SITE.url}/career/
 - Blog & Certification Guides: ${SITE.url}/blog/
 - About & Academic Standards: ${SITE.url}/about/
 
-## Complete 8-Semester B.Pharm NEP 2020 Syllabus
+## B.Pharm NEP 2020 Syllabus (${SEMESTERS.length} semesters, ${TOTAL_SUBJECTS} subjects, ${TOTAL_CREDITS} credits)
 
 ${semesterSections}
 

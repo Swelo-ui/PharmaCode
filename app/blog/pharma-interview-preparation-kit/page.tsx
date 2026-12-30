@@ -11,7 +11,7 @@ const PAGE_PATH = "/blog/pharma-interview-preparation-kit/";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
-    title: "Pharma Interview Complete Preparation Kit (QA | QC | Production · 58 Pages) — PharmaCode",
+    title: "Pharma Interview Complete Preparation Kit (QA | QC | Production · 58 Pages)",
     description:
         "58-page B.Pharm Fresher Interview Handbook covering 200+ QA, QC, Production & HR Q&As, 15+ flow diagrams (granulation, OOS, HPLC, dissolution), 65+ pharma full forms, 7-day plan & 30-question self-test.",
     alternates: { canonical: absUrl(PAGE_PATH) },

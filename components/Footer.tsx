@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Smartphone, Send } from "lucide-react";
+import { Smartphone, Send, Linkedin } from "lucide-react";
 import { SEMESTERS } from "@/lib/syllabus";
 import { SITE } from "@/lib/site";
 import { entries as TOOL_ENTRIES } from "@/lib/tools/catalog";
@@ -95,6 +95,16 @@ export function Footer() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
+                        <a
+                            href={SITE.linkedInUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Follow PharmaCode on LinkedIn"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#0A66C2] px-4 py-2.5 font-sans text-[13px] font-bold text-white shadow-md transition-all hover:bg-[#084d94] active:scale-95"
+                        >
+                            <Linkedin size={15} strokeWidth={2.5} aria-hidden="true" />
+                            LinkedIn
+                        </a>
                         <a
                             href={SITE.telegramUrl}
                             target="_blank"

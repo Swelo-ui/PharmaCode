@@ -32,7 +32,7 @@ export function organizationSchema() {
         description: "Free B.Pharm study material, NEP 2020 syllabus, unit-wise notes and PDF downloads for pharmacy students in India.",
         disambiguatingDescription: "Indian B.Pharm NEP 2020 educational platform providing free unit-wise pharmacy notes and syllabus guides (distinct from the PharmaCode barcode standard).",
         sameAs: [
-            "https://www.linkedin.com/company/pharmacode-edu/",
+            SITE.linkedInUrl,
             "https://github.com/Swelo-ui",
             "https://x.com/pharmacode",
             SITE.playStoreUrl,
@@ -49,7 +49,7 @@ export function organizationSchema() {
             "BP707T Regulatory Affairs",
             "BP801T Ethical Considerations and Translational Applications of AI in Pharmacy",
             "GPAT 2027 Syllabus & Preparation",
-            "B.Pharm Semester 1 to 8 Free Notes PDF",
+            "B.Pharm Semester 1 to 8 Syllabus",
         ],
     };
 }
@@ -181,8 +181,8 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
 /* ── ItemList Schema — Notes & Semester pages ke liye ── */
 export function itemListSchema(
     items: { name: string; url: string; position: number }[],
-    name = "B.Pharm Notes PDF — All Semesters (PCI NEP 2020)",
-    description = "Free B.Pharm unit-wise notes PDF for all 8 semesters as per PCI NEP 2020 syllabus."
+    name = "B.Pharm Subject Guides (PCI NEP 2020)",
+    description = "Browse the B.Pharm syllabus by subject, with sample notes where available."
 ) {
     return {
         "@context": "https://schema.org",

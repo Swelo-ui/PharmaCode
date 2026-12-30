@@ -10,7 +10,7 @@ import { BookOpen } from "lucide-react";
 const PAGE_PATH = "/blog/bpharm-1st-semester-nep-2020-notes-study-plan/";
 
 export const metadata: Metadata = {
-    title: "BPharm 1st Semester NEP 2020: Subjects, Credits & Free Notes PDF — PharmaCode",
+    title: "BPharm 1st Semester NEP 2020: Subjects, Credits & Free Notes PDF",
     description:
         "Complete guide to B.Pharm 1st Semester under PCI NEP 2020 (21 credits): BP101T Python Programming, BP102T General Pharmacy, BP103T, BP104T HAP-I, BP105T Pharmacognosy & BP106T Analysis with free unit PDFs.",
     alternates: { canonical: absUrl(PAGE_PATH) },

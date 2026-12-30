@@ -10,7 +10,7 @@ import { BookOpen, CheckCircle2 } from "lucide-react";
 const PAGE_PATH = "/blog/pharmacist-license-registration-india-state-pharmacy-council/";
 
 export const metadata: Metadata = {
-    title: "Pharmacist Registration in India After B.Pharm (State Pharmacy Council & Documents) — PharmaCode",
+    title: "Pharmacist Registration in India After B.Pharm (State Pharmacy Council & Documents)",
     description:
         "Step-by-step guide to getting your Pharmacist License in India after B.Pharm: State Pharmacy Council portal, ₹1,000–₹5,000 fees, full document checklist, physical verification & DigiPharmed HPR.",
     alternates: { canonical: absUrl(PAGE_PATH) },

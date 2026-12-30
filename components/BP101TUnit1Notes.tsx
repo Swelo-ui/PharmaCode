@@ -213,7 +213,7 @@ export function BP101TUnit1Notes() {
             {/* Middle App-Exclusive Notice */}
             <div className="mb-7 rounded-[14px] border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="font-sans text-[13px] text-[#1E3A8A] leading-[1.6]">
-                    <strong>Full 5-Unit Handwritten PDF, Offline Reader &amp; Complete Practical Files</strong> — free on the PharmaCode App. Reading notes below cover Unit I revision points only.
+                    <strong>BP101T study materials in the Android app</strong>. The revision notes below cover Unit I and are free to read here.
                 </p>
                 <a
                     href={SITE.playStoreUrl}
@@ -339,10 +339,10 @@ print(f"{drug_name} dose: {total_dose} mg")`}</code>
             <footer className="rounded-[14px] border border-[#DDE8FF] bg-[#F8FAFF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
                     <p className="font-display text-[15px] font-extrabold text-[#1A2B6B]">
-                        Full 5-Unit Handwritten PDF, Offline Reader &amp; Complete Practical Files
+                        BP101T study materials in the Android app
                     </p>
                     <p className="font-sans text-[12.5px] text-[#475569]">
-                        Available free inside the PharmaCode App (all 251 pages of BP101T with diagrams, solved programs, and sample papers). Spot a mistake in these notes?{" "}
+                        Check the app for available units and offline reading options. Spot a mistake in these notes?{" "}
                         <Link href="/contact/" className="font-semibold text-[#2563EB] hover:underline">
                             Report it here
                         </Link>
@@ -356,7 +356,7 @@ print(f"{drug_name} dose: {total_dose} mg")`}</code>
                     className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#4C6EF5] px-5 py-2.5 font-sans text-[13px] font-bold text-white hover:bg-[#3B5BDB] transition-colors"
                 >
                     <Smartphone size={15} aria-hidden="true" />
-                    Get Full PDF in App
+                    View app on Google Play
                 </a>
             </footer>
         </section>

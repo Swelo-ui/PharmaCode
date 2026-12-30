@@ -20,17 +20,17 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
     title: {
-        absolute: "Free B.Pharm Notes PDF & PCI Syllabus | PharmaCode",
+        absolute: "B.Pharm Notes, PDF Previews & PCI Syllabus | PharmaCode",
     },
     description:
-        "Download free B.Pharm & B.Pharmacy unit-wise notes PDF for 1st to 8th sem (PCI syllabus). Pharmacology, Pharmaceutics, HAP, Med Chem & GPAT prep.",
+        "Explore the PCI B.Pharm syllabus for all 8 semesters, preview selected notes and find PDF downloads, app resources and GPAT practice questions.",
     alternates: { canonical: absUrl("/") },
     keywords: [
         "B.Pharm notes free download",
         "B.Pharm notes PDF",
         "B Pharmacy notes PDF",
         "B.Pharm syllabus PCI",
-        "pharmacy notes all semester",
+        "pharmacy syllabus by semester",
         "B.Pharm 1st semester notes PDF",
         "B.Pharm study material download",
         "PCI B Pharm notes free download",
@@ -41,10 +41,10 @@ export const metadata: Metadata = {
         "GPAT preparation notes free",
     ],
     ...buildSocialMetadata({
-        title: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
-        description: "Free unit-wise B.Pharm & B.Pharmacy PDF notes and complete 8-semester PCI syllabus (1st to 8th sem) with Python, AI & offline app support.",
+        title: "PharmaCode — B.Pharm Notes, PDF Previews & PCI Syllabus",
+        description: "Explore the PCI B.Pharm syllabus, selected notes previews, website PDF downloads and additional study resources in the PharmaCode app.",
         path: "/",
-        imageAlt: "PharmaCode — Free B.Pharm Notes PDF & PCI Syllabus",
+        imageAlt: "PharmaCode — B.Pharm Notes, PDF Previews & PCI Syllabus",
     }),
     other: {
         "article:published_time": "2026-05-01T00:00:00+05:30",
@@ -55,25 +55,25 @@ export const metadata: Metadata = {
 
 const FEATURES: [React.ElementType, string, string][] = [
     [Monitor, "Python & AI Built-In", "Dedicated pages for BP101T, BP301T, BP604T, BP703T, BP801T — the new-age subjects"],
-    [BookOpen, "Unit-wise Breakdown", "Every subject split into 5 units with topic lists — perfect for exam and class prep"],
-    [Download, "100% Free PDF Notes", "Unit-wise study material for all 8 semesters — Pharmacology, Med Chem, HAP & Python"],
-    [Search, "SEO Optimized", "Every subject has its own Google-indexed URL — find anything instantly"],
+    [BookOpen, "Unit-wise Breakdown", "Check unit titles and topics before planning your revision."],
+    [Download, "Notes & PDFs", "Preview selected notes online and look for PDF download links where available."],
+    [Search, "Subject Directory", "Browse by semester to find a subject and its course code."],
     [Building2, "Internship Guides", "Dedicated pages for Semester 4 & 6 mandatory internships with report templates"],
     [Target, "GPAT Ready", "High-weightage topics marked — aligned with GPAT 2027 preparation strategy"],
 ];
 
 const STATS = [
-    ["8", "Semesters"],
+    [String(SEMESTERS.length), "Semesters"],
     [String(TOTAL_CREDITS), "Total Credits"],
-    [`${TOTAL_SUBJECTS}+`, "Subjects"],
-    ["100%", "Free"],
+    [String(TOTAL_SUBJECTS), "Subjects"],
+    [String(SEMESTERS.flatMap((sem) => sem.subjects).filter((subject) => subject.type === "T").length), "Theory Subjects"],
 ];
 
 const TICKER_ITEMS = [
     { tag: "NEP 2020", text: "B.Pharm syllabus now integrates Python, ML and AI from Semester 1 onwards", color: "#93C5FD" },
-    { tag: "Study Tip", text: "Master unit headings first — over 60% of GPAT questions are framed from unit titles", color: "#6EE7B7" },
+    { tag: "Study Tip", text: "Use unit headings as a checklist when revising for GPAT", color: "#6EE7B7" },
     { tag: "New Subject", text: "BP604T AI Applications in Pharmaceutical Sciences — Semester 6 key subject with QSAR and drug discovery", color: "#FCA5A5" },
-    { tag: "Free Notes", text: "Unit-wise B.Pharm PDF notes for all 8 semesters — Pharmacology, HAP, Med Chem & Python", color: "#FDE68A" },
+    { tag: "Notes", text: "Preview selected notes online or check the PharmaCode app for offline reading", color: "#FDE68A" },
     { tag: "Syllabus Change", text: "PCI NEP 2020 replaces old B.Pharm curriculum — new subjects include Biostatistics, ML, AI Ethics and Startups", color: "#C4B5FD" },
     { tag: "Study Tip", text: "Pharmacovigilance BP705T carries high weightage in exit exams and pharma job interviews", color: "#6EE7B7" },
     { tag: "New Subject", text: "BP101T Python Programming — mandatory for all B.Pharm students, covers Pandas, Matplotlib and NumPy", color: "#FCA5A5" },
@@ -82,7 +82,7 @@ const TICKER_ITEMS = [
     { tag: "Syllabus Change", text: "Research Project spans Semester 7 and 8 — topic selection and literature review should begin in Semester 6", color: "#C4B5FD" },
     { tag: "New Subject", text: "BP503T Innovation and Startup Ecosystem — covers patents, BMC, MVP and Indian pharma startup landscape", color: "#FCA5A5" },
     { tag: "Study Tip", text: "Biopharmaceutics BP602T — BCS classification and IVIVC are high-yield topics for GPAT and competitive exams", color: "#6EE7B7" },
-    { tag: "Free Notes", text: "PharmaCode covers all PCI NEP 2020 subjects with unit-wise breakdown and topic-level detail", color: "#FDE68A" },
+    { tag: "Syllabus", text: "Browse PCI NEP 2020 subjects by semester and course code", color: "#FDE68A" },
     { tag: "NEP 2020", text: "BP801T AI Ethics and Translational AI — Semester 8 capstone subject covering FDA SaMD guidelines", color: "#93C5FD" },
     { tag: "Study Tip", text: "Medicinal Chemistry BP402T SAR questions — always link structure to pharmacological activity for full marks", color: "#6EE7B7" },
     { tag: "Syllabus Change", text: "Environmental Sciences and Ethics are now credit-bearing theory subjects under NEP 2020 — do not ignore them", color: "#C4B5FD" },
@@ -95,7 +95,7 @@ const HOMEPAGE_FAQS = [
     },
     {
         q: "Are the notes on PharmaCode free to download?",
-        a: "Yes! All study material, unit-wise notes, and syllabus guides on PharmaCode are 100% free to download in PDF format. We do not require any registration, login, or payments.",
+        a: "Some PDFs are free to download on the website. Look for a PDF download link. A preview shows only part of the notes. Some resources are available only in the PharmaCode app, and paid guides require a purchase.",
     },
     {
         q: "Does PharmaCode cover Python Programming for pharmacy?",
@@ -111,7 +111,7 @@ const HOMEPAGE_FAQS = [
     },
     {
         q: "Can I download notes for all 8 semesters?",
-        a: "Yes. PharmaCode offers a complete repository of free PDF notes covering all 8 semesters of the B.Pharm program under the PCI NEP 2020 curriculum.",
+        a: "No. You can browse the syllabus for all 8 semesters, but PDF downloads are available only for selected resources. Check the subject page for previews and links.",
     },
 ];
 
@@ -152,7 +152,7 @@ export default function HomePage() {
                             <div className="relative rounded-[24px] bg-white p-2 sm:p-2.5 shadow-2xl ring-4 ring-white/25">
                                 <Image
                                     src="/logo.png"
-                                    alt="PharmaCode — Free B.Pharm Notes & PCI Syllabus"
+                                    alt="PharmaCode — B.Pharm Notes & PCI Syllabus"
                                     width={92}
                                     height={92}
                                     sizes="(max-width: 640px) 78px, 96px"
@@ -165,13 +165,13 @@ export default function HomePage() {
 
                     {/* H1 */}
                     <h1 className="mb-3 font-display text-[26px] xs:text-[28px] sm:text-[40px] md:text-[48px] font-black leading-[1.12] text-white">
-                        Free B.Pharm Notes{" "}
+                        B.Pharm Notes{" "}
                         <br />
                         <span className="text-[#93C5FD]">&amp; PCI Syllabus</span>
                     </h1>
 
                     <p className="mb-2 font-sans text-[13.5px] sm:text-[16px] text-[#C7D2FE] leading-relaxed px-1 sm:px-0">
-                        Free BPharm &amp; B.Pharmacy unit-wise PDF notes for all 8 semesters · New PCI NEP 2020 curriculum (Python &amp; AI) · 100% Free
+                        Browse the PCI NEP 2020 syllabus for all 8 semesters. Preview selected notes and find PDFs you can download on the website.
                     </p>
 
                     {/* Code · Cure · Care */}
@@ -201,7 +201,7 @@ export default function HomePage() {
                             className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-sans border border-white/30 transition-all duration-200 hover:bg-white/20 active:scale-95"
                         >
                             <FileDown size={17} strokeWidth={2} />
-                            Free Notes
+                            Browse Notes
                         </Link>
                         <a
                             href={SITE.playStoreUrl}
@@ -210,7 +210,7 @@ export default function HomePage() {
                             className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#047857] text-white text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#065F46] active:scale-95"
                         >
                             <Smartphone size={17} strokeWidth={2.3} />
-                            Sem 1 Free Notes App
+                            Get the Android App
                         </a>
                     </div>
 
@@ -288,7 +288,7 @@ export default function HomePage() {
                         All 8 Semesters
                     </h2>
                     <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A]">
-                        Tap any semester to see full subjects, units and download notes
+                        Choose a semester to see its subjects, units and available study resources.
                     </p>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch mb-12">
@@ -303,7 +303,7 @@ export default function HomePage() {
                 <div className="sm:rounded-[20px] sm:bg-white sm:border sm:border-[#E8EDFF] sm:p-8 sm:shadow-sm">
                     <div className="text-center flex flex-col items-center gap-2 mb-6 sm:mb-8">
                         <h3 className="font-display text-[24px] sm:text-[30px] font-black text-primary leading-tight">
-                            Featured B.Pharm Subjects &amp; Free Notes
+                            Featured B.Pharm Subjects
                         </h3>
                         <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] max-w-[560px] mx-auto text-center">
                             Explore unit-wise PCI NEP 2020 syllabus pages for key theory subjects
@@ -343,7 +343,7 @@ export default function HomePage() {
                                         {s.name}
                                     </div>
                                     <div className="font-sans text-[11px] text-[#50658A]">
-                                        Semester {s.sem} · Free PDF Notes
+                                        Semester {s.sem} · View Syllabus
                                     </div>
                                 </div>
                             </Link>
@@ -388,7 +388,7 @@ export default function HomePage() {
                     Jump to your Semester
                 </h2>
                 <p className="fade-up fade-up-1 mb-6 font-sans text-[13px] sm:text-[15px] text-[#C7D2FE]">
-                    Tap any semester for units, notes and syllabus PDF
+                    Choose a semester to browse subjects and units.
                 </p>
                 <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
                     {SEMESTERS.map((s, i) => (
@@ -422,10 +422,10 @@ export default function HomePage() {
                         >
                             Pharmacy Council of India (PCI)
                         </a>
-                        . It spans 193 credits across 88+ subjects, adding Python programming, Machine Learning, AI in drug discovery, and mandatory internships in Semesters 4 and 6.
+                        . It spans {TOTAL_CREDITS} credits across {TOTAL_SUBJECTS} subjects, adding Python programming, Machine Learning, AI in drug discovery, and mandatory internships in Semesters 4 and 6.
                     </p>
                     <p className="mb-6 font-sans text-[13px] sm:text-[14px] leading-[1.65] text-[#50658A]">
-                        PharmaCode organizes every theory and practical subject into 5 clear units with free PDF notes, GPAT-aligned key topics, and official <cite className="not-italic font-semibold text-primary">PCI NEP 2020</cite> reference books.
+                        Browse theory and practical subjects by semester. Each subject page lists its <cite className="not-italic font-semibold text-primary">PCI NEP 2020</cite> syllabus. Selected subjects also include notes previews and study resources.
                     </p>
 
                     {/* Mobile Stacked Cards (zero clipping on Android) */}

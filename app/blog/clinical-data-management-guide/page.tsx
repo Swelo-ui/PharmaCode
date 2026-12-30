@@ -11,7 +11,7 @@ const PAGE_PATH = "/blog/clinical-data-management-guide/";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
-    title: "Clinical Data Management (CDM) Training Manual (36 Pages) — PharmaCode",
+    title: "Clinical Data Management (CDM) Training Manual (36 Pages)",
     description:
         "36-page Clinical Data Management (CDM) Training Manual covering DMP, eCRF design, CDISC (CDASH/SDTM/ADaM), edit checks, query lifecycle, SAE reconciliation, MedDRA/WHO-DD coding, RBQM & Database Lock.",
     alternates: { canonical: absUrl(PAGE_PATH) },

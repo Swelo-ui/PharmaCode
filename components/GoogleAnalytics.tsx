@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 
 const GA_MEASUREMENT_ID =
@@ -16,7 +16,6 @@ declare global {
 
 function RouteChangeTracker({ measurementId }: { measurementId: string }) {
     const pathname = usePathname();
-    const searchParams = useSearchParams();
     const isFirstRender = useRef(true);
 
     useEffect(() => {
@@ -26,12 +25,11 @@ function RouteChangeTracker({ measurementId }: { measurementId: string }) {
         }
         if (typeof window.gtag !== "function") return;
 
-        const query = searchParams?.toString();
-        const pagePath = query ? `${pathname}?${query}` : pathname;
         window.gtag("config", measurementId, {
-            page_path: pagePath,
+            page_path: pathname,
+            page_location: window.location.origin + pathname,
         });
-    }, [pathname, searchParams, measurementId]);
+    }, [pathname, measurementId]);
 
     return null;
 }
@@ -57,7 +55,8 @@ export function GoogleAnalytics() {
                     function gtag(){dataLayer.push(arguments);}
                     gtag('js', new Date());
                     gtag('config', '${GA_MEASUREMENT_ID}', {
-                        page_path: window.location.pathname
+                        page_path: window.location.pathname,
+                        page_location: window.location.origin + window.location.pathname
                     });
                 `}
             </Script>

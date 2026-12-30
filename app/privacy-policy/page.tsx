@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
                         Privacy Policy &amp; Google Play Data Safety
                     </h1>
                     <p className="mt-2 font-sans text-[13px] text-[#50658A] leading-relaxed text-left break-words">
-                        Effective Date: September 2026 · Application: PharmaCode (com.pharmacode.bpharm) · 2026 Play Store Policy Compliant
+                        Effective Date: September 2026 · Updated: 29 December 2026 · PharmaCode website and Android app
                     </p>
                 </header>
 
@@ -164,7 +164,7 @@ export default function PrivacyPolicyPage() {
                             4. Google Play Data Retention &amp; Deletion Policy
                         </h2>
                         <p className="font-sans text-[14px] text-[#475569] leading-[1.75] mb-3">
-                            In strict compliance with Google Play&apos;s 2026 User Data Deletion mandate:
+                            To request deletion of your account and associated data:
                         </p>
                         <div className="border-l-4 border-[#DC2626] bg-[#FEF2F2]/70 pl-4 pr-4 py-3.5 rounded-r-lg text-[13.5px] text-[#991B1B] font-sans space-y-2 leading-relaxed break-words">
                             <p><strong>On-Device Local Deletion:</strong> Clear chat messages directly via the trash icon in PharmaHelper, or wipe all app preferences and cached files through Android: <em>Settings &gt; Apps &gt; PharmaCode &gt; Storage &amp; Cache &gt; Clear Storage</em>.</p>
@@ -193,7 +193,7 @@ export default function PrivacyPolicyPage() {
                             To keep PharmaCode&apos;s B.Pharm syllabus, notes, and GPAT mock tests free for students, we may display advertisements served by <strong>Google AdSense</strong> and use privacy-conscious analytics (Google Analytics &amp; Vercel Analytics).
                         </p>
                         <ul className="list-disc pl-5 font-sans text-[13.5px] sm:text-[14px] text-[#475569] space-y-2 leading-[1.7]">
-                            <li>Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.</li>
+                            <li>When you visit a page that uses Google services, your browser may send Google the page URL, your IP address and browser or device identifiers. Google and other advertising partners may set or read cookies and use web beacons to deliver and measure ads, prevent fraud and understand site usage. Where permitted, ads may reflect visits to this and other websites. See <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from partner sites</a>.</li>
                             <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to PharmaCode and/or other sites on the Internet.</li>
                             <li>
                                 Users may opt out of personalized advertising at any time by visiting{" "}

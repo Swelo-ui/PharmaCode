@@ -7,12 +7,13 @@ export const SITE = {
         : "https://pharmacode.in",
     tagline: "Code • Cure • Care",
     description:
-        "Free B.Pharm & B.Pharmacy unit-wise notes PDF for all 8 semesters (1st to 8th sem PCI syllabus). Subject-wise study material, practicals & GPAT prep.",
+        "Explore the B.Pharm syllabus across eight semesters, selected notes and practical PDFs, interactive pharmacy tools and GPAT practice questions.",
     twitter: "@pharmacode",
     ogImage: "/og-image.png",
     locale: "en_IN",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm",
     telegramUrl: "https://t.me/BpharmNotesPharmaCode",
+    linkedInUrl: "https://www.linkedin.com/company/pharmacode-edu/",
 } as const;
 
 export function absUrl(path: string): string {

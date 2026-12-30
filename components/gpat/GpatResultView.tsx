@@ -220,7 +220,7 @@ export function GpatResultView({ session, onRestart }: GpatResultViewProps) {
                     <div className="flex items-center gap-2">
                         <BookOpen size={20} className="text-secondary" />
                         <h3 className="font-display text-xl font-black text-primary">
-                            Solution &amp; PYQ Explanations ({filteredIds.length})
+                            Answers &amp; Explanations ({filteredIds.length})
                         </h3>
                     </div>
                     <div className="flex flex-wrap gap-2">

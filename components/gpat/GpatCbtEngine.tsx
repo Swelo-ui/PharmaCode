@@ -452,16 +452,14 @@ export function GpatCbtEngine() {
                                     New · Key Verified
                                 </span>
                                 <span className="font-mono text-xs font-bold text-muted">
-                                    {PHARMACIST_PYQ_QUESTIONS.length} PYQs · {PHARMACIST_PYQ_QUESTIONS.length * 4} Marks
+                                    {PHARMACIST_PYQ_QUESTIONS.length} MCQs · {PHARMACIST_PYQ_QUESTIONS.length * 4} Marks
                                 </span>
                             </div>
                             <h3 className="font-display text-xl font-black text-primary">
-                                Verified Pharmacist PYQs ({PHARMACIST_PYQ_QUESTIONS.length})
+                                Pharmacist Practice MCQs ({PHARMACIST_PYQ_QUESTIONS.length})
                             </h3>
                             <p className="text-sm text-[#475569] mt-2 leading-relaxed">
-                                Audited PYQs from ESIC, RJ, Kerala PSC &amp; MP Pharmacist exams. Every
-                                answer key is cross-checked against IP, KDT &amp; Lachman with quick-revision
-                                tables on submit.
+                                Practise with past exam questions and model papers. Review explanations after submitting.
                             </p>
                         </div>
                         <button
@@ -470,7 +468,7 @@ export function GpatCbtEngine() {
                             className="mt-5 w-full min-h-[48px] rounded-xl bg-[#059669] text-white font-bold text-sm hover:bg-[#047857] transition-colors inline-flex items-center justify-center gap-2"
                         >
                             <Play size={16} fill="currentColor" />
-                            Start {PHARMACIST_PYQ_QUESTIONS.length} Pharmacist PYQs
+                            Start {PHARMACIST_PYQ_QUESTIONS.length} pharmacist MCQs
                         </button>
                     </div>
 
@@ -488,8 +486,8 @@ export function GpatCbtEngine() {
                                 All {GPAT_QUESTIONS.length} MCQs (Marathon)
                             </h3>
                             <p className="text-sm text-[#475569] mt-2 leading-relaxed">
-                                Practise all 200 GPAT PYQs plus {PHARMACIST_PYQ_QUESTIONS.length} verified
-                                Pharmacist PYQs in one timed CBT session with explanations and revision
+                                Practise all 200 GPAT questions plus {PHARMACIST_PYQ_QUESTIONS.length}
+                                pharmacist MCQs in one timed CBT session with explanations and revision
                                 tables.
                             </p>
                         </div>
@@ -507,7 +505,7 @@ export function GpatCbtEngine() {
                 {/* Subject-Wise Practice Grid */}
                 <div className="rounded-3xl bg-white border border-[#DDE6FF] shadow-card p-6">
                     <h3 className="font-display text-lg font-black text-primary mb-1">
-                        Subject-Wise GPAT PYQ Practice
+                        Subject-Wise MCQ Practice
                     </h3>
                     <p className="text-xs text-muted mb-4">
                         Focus on one GPAT subject at a time inside the same TCS iON CBT simulator.
@@ -531,7 +529,7 @@ export function GpatCbtEngine() {
                                             {sec.shortLabel}
                                         </span>
                                         <div className="text-xs text-muted mt-0.5 font-mono">
-                                            {count} PYQs · ~{count} min
+                                            {count} MCQs · ~{count} min
                                         </div>
                                     </div>
                                     <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-[#DDE6FF] text-secondary">
