@@ -1,0 +1,96 @@
+.card {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(92vw, 500px);
+    max-height: 94dvh;
+    padding: 0;
+    border: 1px solid #efce934d;
+    border-radius: 26px;
+    color: #fff4e4;
+    background: #090d20;
+    box-shadow: 0 30px 96px #02041580;
+    overscroll-behavior: contain;
+}
+.card[open] { animation: enter .55s cubic-bezier(.16,1,.3,1) both; }
+.card::backdrop { background: #030619ba; backdrop-filter: blur(6px); animation: veil .4s both; }
+.content { position: relative; overflow: hidden; border-radius: inherit; text-align: center; }
+.content button {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff6e9;
+    background: #090d205c;
+    border: 1px solid #fff4d629;
+}
+.content button:hover { background: #090d20bd; }
+.content button:focus-visible { outline: 2px solid #ffdc9e; }
+.scene {
+    position: relative;
+    aspect-ratio: 3/2;
+    background: radial-gradient(ellipse, #713854, #090d20 70%);
+    mask-image: linear-gradient(black 66%, transparent 100%);
+}
+.scene img { object-fit: cover; opacity: 0; }
+.scene[data-ready='true'] img { opacity: 1; animation: reveal 4s cubic-bezier(.17,.75,.32,1) both; }
+.scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 47%, #ffbf664f, transparent 44%);
+    animation: glow 3.8s ease-in-out 2 both;
+}
+.scene i {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffedbc;
+    box-shadow: 0 0 6px 1px #ffbc55;
+    opacity: 0;
+    animation: drift ease-in-out 2;
+}
+.copy { position: relative; margin-top: -5%; padding: 0 22px clamp(26px, 5vw, 40px); }
+.greeting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: #f7d69c;
+    font: 500 clamp(24px, 6vw, 30px)/1.6 'Nirmala UI', serif;
+    animation: enter .85s .18s both;
+}
+.greeting::before, .greeting::after {
+    content: '';
+    width: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e5bb78);
+}
+.greeting::after { transform: rotate(180deg); }
+.copy p {
+    max-width: 32ch;
+    margin: 10px auto 0;
+    font: italic clamp(19px, 4.8vw, 23px)/1.5 Georgia, serif;
+    text-wrap: balance;
+    animation: enter .85s .42s both;
+}
+@keyframes enter { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes veil { from { opacity: 0; } }
+@keyframes reveal { from { opacity: 0; transform: scale(1.18) translateY(3%); } 38% { opacity: 1; } }
+@keyframes glow { 0%, 100% { opacity: .05; } 45% { opacity: .85; } }
+@keyframes drift { 30% { opacity: .9; } 100% { opacity: 0; transform: translate(12px,-95px); } }
+@media (max-height: 490px) and (orientation: landscape) {
+    .card { width: min(94vw, 710px); }
+    .content { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .scene { height: min(88dvh, 300px); aspect-ratio: auto; mask-image: linear-gradient(90deg, black 68%, transparent); }
+    .copy { margin: 0; padding: 36px 28px 20px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .card[open], .card::backdrop, .scene[data-ready='true'] img, .scene::after, .scene i, .greeting, .copy p { animation: none; }
+}

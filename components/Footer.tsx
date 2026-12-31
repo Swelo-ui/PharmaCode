@@ -179,6 +179,10 @@ export function Footer() {
                 <p className="mt-2.5 text-center sm:text-left font-sans text-[11px] text-[#8DA2D6]">
                     As an Amazon Associate, I earn from qualifying purchases.
                 </p>
+                {/* Sarvam Shri Radharani Arpanam */}
+                <p className="mt-5 text-center font-sans text-xs leading-5 text-[#CBD6F5]">
+                    Built with gratitude — <span className="inline-block italic">Dedicated to Shri Radharani <span aria-hidden="true">🌸</span></span>
+                </p>
             </div>
         </footer>
     );

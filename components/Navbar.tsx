@@ -2,11 +2,15 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import { createGesture } from "@/lib/lotusGesture";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { clsx } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu, Send, Award, Calculator } from "lucide-react";
+
+const LotusBlessing = dynamic(() => import("./LotusBlessing"), { ssr: false });
 
 const NAV_ITEMS = [
     { href: "/", label: "Home", icon: Home },
@@ -20,6 +24,8 @@ const NAV_ITEMS = [
 export function Navbar() {
     const pathname = usePathname() || "/";
     const [menuOpen, setMenuOpen] = useState(false);
+    const [showLotus, setShowLotus] = useState(false);
+    const [registerTap] = useState(createGesture);
     const [scrolled, setScrolled] = useState(false);
 
     /* Scroll shadow */
@@ -79,7 +85,14 @@ export function Navbar() {
                 {/* Brand */}
                 <Link
                     href="/"
-                    className="btn-press flex items-center gap-0 shrink-0 min-w-0"
+                    className="btn-press flex items-center gap-0 shrink-0 min-w-0 touch-manipulation select-none"
+                    onClick={event => {
+                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                        if (registerTap(performance.now())) {
+                            event.preventDefault();
+                            setShowLotus(true);
+                        }
+                    }}
                     aria-label="PharmaCode home"
                 >
                     <Image
@@ -269,6 +282,7 @@ export function Navbar() {
                     </div>
                 </div>
             </div>
+            {showLotus && <LotusBlessing onDismiss={() => setShowLotus(false)} />}
         </>
     );
 }
