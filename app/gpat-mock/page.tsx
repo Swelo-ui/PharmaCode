@@ -18,13 +18,13 @@ import { Calendar, CheckCircle2, ShieldCheck } from "lucide-react";
 const PAGE_PATH = "/gpat-mock/";
 
 export const metadata: Metadata = {
-    title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 Practice MCQs)",
+    title: "GPAT & Pharmacist Mock Test: 783 Free MCQs",
     description:
         "Practise 783 GPAT and pharmacist recruitment MCQs from past exams and model papers. Try timed tests with +4/-1 scoring and review explanations.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: ["GPAT mock test", "pharmacist recruitment practice", "pharmacy model papers"],
     ...buildSocialMetadata({
-        title: "GPAT, ESIC, RRB, DSSSB, ISRO & State Pharmacist Mock Test (783 Practice MCQs)",
+        title: "GPAT & Pharmacist Mock Test: 783 Free MCQs | PharmaCode",
         description:
             "Practise 783 GPAT and pharmacist recruitment MCQs from past exams and model papers. Try timed tests with +4/-1 scoring and review explanations.",
         path: PAGE_PATH,

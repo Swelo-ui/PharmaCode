@@ -324,8 +324,15 @@ export default function Sem1UnitNotePage({
                       height: img.height,
                       representativeOfPage: i === 0,
                       license: absUrl("/terms/"),
+                      acquireLicensePage: absUrl("/terms/"),
                       creditText: "PharmaCode",
                       copyrightNotice: "© PharmaCode (pharmacode.in)",
+                      creator: {
+                          "@type": "Organization",
+                          "@id": absUrl("/#organization"),
+                          name: "PharmaCode",
+                          url: absUrl("/"),
+                      },
                   },
               })),
           }

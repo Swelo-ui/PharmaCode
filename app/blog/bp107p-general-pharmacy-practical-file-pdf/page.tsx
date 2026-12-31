@@ -201,9 +201,13 @@ export default function Bp107pPracticalFilePage() {
                 width: 952,
                 height: 1348,
                 representativeOfPage: i === 0,
+                license: absUrl("/terms/"),
+                acquireLicensePage: absUrl("/terms/"),
+                creditText: "PharmaCode",
                 copyrightNotice: "© PharmaCode (pharmacode.in)",
                 creator: {
                     "@type": "Organization",
+                    "@id": absUrl("/#organization"),
                     name: "PharmaCode",
                     url: absUrl("/"),
                 },

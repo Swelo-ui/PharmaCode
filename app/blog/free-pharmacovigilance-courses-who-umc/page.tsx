@@ -242,7 +242,7 @@ export default function FreePVCoursesPage() {
                     </div>
 
                     <h1 className="fade-up fade-up-1 font-display text-[24px] sm:text-[32px] md:text-[40px] font-black text-white leading-[1.2] mb-4">
-                        10 Free Pharmacovigilance Courses
+                        10 Free Pharmacovigilance Courses{" "}
                         <br />
                         <span className="text-[#93C5FD]">With Certificates</span> — WHO-UMC Platform
                     </h1>

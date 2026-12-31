@@ -130,7 +130,7 @@ export default function SemesterPage({
                         <div className="min-w-0">
                             <div className="flex items-center gap-3 mb-1.5">
                                 <h1 className="font-display font-black text-[22px] sm:text-[30px] text-[#1A2B6B] leading-tight">
-                                    Semester {sem.num}
+                                    B.Pharm {semSuffix} Semester Syllabus
                                 </h1>
                             </div>
                             <p
