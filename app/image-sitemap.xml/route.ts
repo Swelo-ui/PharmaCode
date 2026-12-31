@@ -2,6 +2,7 @@ import { SITE } from "@/lib/site";
 import { SEMESTERS } from "@/lib/syllabus";
 import { getSubjectPreview } from "@/lib/sem2-previews";
 import unitPreviewsManifest from "@/lib/sem1-unit-previews.json";
+import sem2UnitPreviewsManifest from "@/lib/sem2-unit-previews.json";
 
 function escapeXml(value: string): string {
     return value
@@ -405,7 +406,35 @@ export async function GET() {
         ].join("\n");
     });
 
-    const urlEntries = [...notesUrlEntries, ...sem1UnitImageEntries, ...blogUrlEntries].join("\n");
+    const sem2UnitImageEntries = Object.entries(
+        sem2UnitPreviewsManifest as Record<
+            string,
+            { src: string; title: string; caption: string }[]
+        >
+    ).map(([unitKey, imgs]) => {
+        const pageUrl = `${baseUrl}/notes/semester-2/${unitKey}/`;
+        const imagesXml = imgs
+            .map((img) => {
+                const imgLoc = `${baseUrl}${img.src}`;
+                return [
+                    "    <image:image>",
+                    `      <image:loc>${escapeXml(imgLoc)}</image:loc>`,
+                    `      <image:title>${escapeXml(img.title)}</image:title>`,
+                    `      <image:caption>${escapeXml(img.caption)}</image:caption>`,
+                    "    </image:image>",
+                ].join("\n");
+            })
+            .join("\n");
+
+        return [
+            "  <url>",
+            `    <loc>${escapeXml(pageUrl)}</loc>`,
+            imagesXml,
+            "  </url>",
+        ].join("\n");
+    });
+
+    const urlEntries = [...notesUrlEntries, ...sem1UnitImageEntries, ...sem2UnitImageEntries, ...blogUrlEntries].join("\n");
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

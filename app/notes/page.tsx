@@ -12,6 +12,8 @@ import { RecommendedBooks } from "@/components/RecommendedBooks";
 import { getAllAffiliateBooks } from "@/lib/affiliate-books";
 import { getSem1UnitPath } from "@/lib/sem1-notes";
 import { getSem1McqPath } from "@/lib/sem1-mcqs";
+import { getSem2UnitPath } from "@/lib/sem2-notes";
+import { getSem2McqPath } from "@/lib/sem2-mcqs";
 
 export const revalidate = 86400;
 
@@ -79,7 +81,15 @@ export default async function NotesPage() {
 
             {/* App-Exclusive Protected PDF Notice */}
             <div className="mb-6 rounded-[14px] border border-[#DBEAFE] bg-[#F8FAFF] px-4 py-3 text-center font-sans text-[13px] text-[#334155]">
-                <strong className="text-[#1A2B6B]">Where can I get PDFs?</strong> Select any Semester 1 card below for full HTML notes, our swipeable PDF reader, and 15 MCQs per subject. Other semesters currently show syllabus previews on the website and additional materials in the PharmaCode app.
+                <strong className="text-[#1A2B6B]">Where can I get PDFs?</strong> Select any{" "}
+                <Link href="/notes/semester-1/" className="font-bold text-[#1A2B6B] underline hover:text-[#4C6EF5]">
+                    Semester 1
+                </Link>{" "}
+                or{" "}
+                <Link href="/notes/semester-2/" className="font-bold text-[#047857] underline hover:text-[#065F46]">
+                    Semester 2
+                </Link>{" "}
+                card below for full HTML notes, our swipeable PDF reader, and 15 MCQs per subject. Other semesters currently show syllabus previews on the website and additional materials in the PharmaCode app.
             </div>
 
             {/* Direct Admin Verified PDFs Section */}
@@ -218,6 +228,23 @@ export default async function NotesPage() {
                                                 <Link
                                                     href={getSem1McqPath(s.code)}
                                                     className="flex min-h-[44px] items-center justify-center rounded-[10px] border px-3 py-2 text-[12px] font-bold bg-[#F8FAFF] transition-colors hover:bg-[#EEF2FF] whitespace-nowrap"
+                                                    style={{ borderColor: sem.color + "55", color: sem.color }}
+                                                >
+                                                    15 MCQs
+                                                </Link>
+                                            </div>
+                                        ) : sem.num === 2 && /^BP20[1-6]T$/i.test(s.code) ? (
+                                            <div className="flex gap-2">
+                                                <Link
+                                                    href={getSem2UnitPath(s.code, "unit-1")}
+                                                    className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] py-2 px-3 text-[12px] font-bold text-white transition-all duration-150 hover:opacity-90 hover:shadow-sm active:scale-[0.98]"
+                                                    style={{ background: sem.color }}
+                                                >
+                                                    Read Notes
+                                                </Link>
+                                                <Link
+                                                    href={getSem2McqPath(s.code)}
+                                                    className="flex min-h-[44px] items-center justify-center rounded-[10px] border px-3 py-2 text-[12px] font-bold bg-[#ECFDF5] transition-colors hover:bg-[#D1FAE5] whitespace-nowrap"
                                                     style={{ borderColor: sem.color + "55", color: sem.color }}
                                                 >
                                                     15 MCQs

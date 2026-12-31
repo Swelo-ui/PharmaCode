@@ -12,6 +12,8 @@ import { SEMESTERS } from "@/lib/syllabus";
 import { getSubjectPreview } from "@/lib/sem2-previews";
 import { getAllSem1Units, getSem1UnitPath } from "@/lib/sem1-notes";
 import { getAllSem1McqSets, getSem1McqPath } from "@/lib/sem1-mcqs";
+import { getAllSem2Units, getSem2UnitPath } from "@/lib/sem2-notes";
+import { getAllSem2McqSets, getSem2McqPath } from "@/lib/sem2-mcqs";
 
 const BASE_URL = SITE.url;
 
@@ -329,7 +331,36 @@ const sem1NoteRoutes: MetadataRoute.Sitemap = [
   })),
 ];
 
+// ─── 4c. SEM 2 UNIT NOTES & PDFs (30 Pages + 30 PDFs) ─────────
+const sem2Units = getAllSem2Units();
+const sem2NoteRoutes: MetadataRoute.Sitemap = [
+  {
+    url: `${BASE_URL}/notes/semester-2/`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  ...sem2Units.map((u) => ({
+    url: `${BASE_URL}${getSem2UnitPath(u.codeSlug, u.unitSlug)}`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  })),
+  ...sem2Units.map((u) => ({
+    url: `${BASE_URL}${u.pdfPath}`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  })),
+  ...getAllSem2McqSets().map((s) => ({
+    url: `${BASE_URL}${getSem2McqPath(s.codeSlug)}`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "weekly" as const,
+    priority: 0.92,
+  })),
+];
+
 // ─── 5. EXPORT: merge all routes ─────────────────────────────
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...staticRoutes, ...semesterRoutes, ...subjectRoutes, ...pdfRoutes, ...sem1NoteRoutes];
+  return [...staticRoutes, ...semesterRoutes, ...subjectRoutes, ...pdfRoutes, ...sem1NoteRoutes, ...sem2NoteRoutes];
 }

@@ -36,6 +36,8 @@ ${subjectsList}`;
 - Notes & Syllabus Hub: ${SITE.url}/notes/
 - Sem 1 Unit-Wise Notes Hub (BP101T–BP106T, 30 PDFs & full HTML notes): ${SITE.url}/notes/semester-1/
 - Sem 1 Rapid MCQs (90 Q&As with explanations): ${SITE.url}/notes/semester-1/bp101t/mcq/ · ${SITE.url}/notes/semester-1/bp102t/mcq/ · ${SITE.url}/notes/semester-1/bp103t/mcq/ · ${SITE.url}/notes/semester-1/bp104t/mcq/ · ${SITE.url}/notes/semester-1/bp105t/mcq/ · ${SITE.url}/notes/semester-1/bp106t/mcq/
+- Sem 2 Unit-Wise Notes Hub (BP201T–BP206T, 30 PDFs & full HTML notes): ${SITE.url}/notes/semester-2/
+- Sem 2 Rapid MCQs (90 Q&As with explanations): ${SITE.url}/notes/semester-2/bp201t/mcq/ · ${SITE.url}/notes/semester-2/bp202t/mcq/ · ${SITE.url}/notes/semester-2/bp203t/mcq/ · ${SITE.url}/notes/semester-2/bp204t/mcq/ · ${SITE.url}/notes/semester-2/bp205t/mcq/ · ${SITE.url}/notes/semester-2/bp206t/mcq/
 ${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
 - [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
 - [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.

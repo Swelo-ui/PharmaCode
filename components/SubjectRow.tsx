@@ -24,6 +24,8 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
     const tm = TYPE_META[subject.type] ?? TYPE_META.T;
     const hasUnits = subject.units.length > 0;
     const hasSem1Notes = semNum === 1 && subject.type === "T" && /^BP10[1-6]T$/i.test(subject.code);
+    const hasSem2Notes = semNum === 2 && subject.type === "T" && /^BP20[1-6]T$/i.test(subject.code);
+    const notesBasePath = hasSem1Notes ? "/notes/semester-1" : hasSem2Notes ? "/notes/semester-2" : null;
     const codeSlug = subject.code.toLowerCase();
 
     return (
@@ -121,9 +123,9 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                                         {subject.type === "T" ? `U${i + 1}` : "•"}
                                     </span>
                                     <span className="font-sans font-semibold text-[12px] sm:text-[13px] text-[#1A2B6B] leading-[1.45] flex-1">
-                                        {hasSem1Notes ? (
+                                        {notesBasePath ? (
                                             <Link
-                                                href={`/notes/semester-1/${codeSlug}/unit-${i + 1}/`}
+                                                href={`${notesBasePath}/${codeSlug}/unit-${i + 1}/`}
                                                 className="hover:text-[#4C6EF5] hover:underline"
                                             >
                                                 {unit.title}
@@ -132,9 +134,9 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                                             unit.title
                                         )}
                                     </span>
-                                    {hasSem1Notes && (
+                                    {notesBasePath && (
                                         <Link
-                                            href={`/notes/semester-1/${codeSlug}/unit-${i + 1}/`}
+                                            href={`${notesBasePath}/${codeSlug}/unit-${i + 1}/`}
                                             className="shrink-0 inline-flex items-center gap-1 rounded-md bg-[#EEF2FF] px-2 py-1 font-sans text-[10.5px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap"
                                         >
                                             <FileText size={11} aria-hidden="true" />
@@ -153,10 +155,10 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
 
                     {/* Action buttons */}
                     <div className="px-3 sm:px-4 pt-3 flex flex-col sm:flex-row gap-2">
-                        {hasSem1Notes ? (
+                        {notesBasePath ? (
                             <>
                                 <Link
-                                    href={`/notes/semester-1/${codeSlug}/unit-1/`}
+                                    href={`${notesBasePath}/${codeSlug}/unit-1/`}
                                     className="w-full sm:flex-1 min-h-[44px] py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
                                     style={{ background: semColor }}
                                 >
@@ -164,7 +166,7 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                                     Read Unit Notes &amp; PDFs
                                 </Link>
                                 <Link
-                                    href={`/notes/semester-1/${codeSlug}/mcq/`}
+                                    href={`${notesBasePath}/${codeSlug}/mcq/`}
                                     className="w-full sm:w-auto min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[10px] text-[12px] sm:text-[13px] font-bold font-sans bg-white transition-all duration-150 hover:bg-[#EEF2FF]"
                                     style={{ border: `1.5px solid ${semColor}`, color: semColor }}
                                 >

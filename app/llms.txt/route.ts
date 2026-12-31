@@ -13,6 +13,8 @@ export async function GET() {
 - [B.Pharm Notes & Syllabus](${SITE.url}/notes/): Subject syllabi and selected website PDF downloads.
 - [B.Pharm Semester 1 Notes Hub (30 Unit Pages)](${SITE.url}/notes/semester-1/): Full readable HTML notes, exam questions, in-page PDF reader, and direct downloads for BP101T–BP106T.
 - [BP101T–BP106T Semester 1 Rapid MCQs](${SITE.url}/notes/semester-1/bp102t/mcq/): 90 unit-wise MCQs with instant answers and explanations across all 6 Semester 1 theory subjects (bp101t, bp102t, bp103t, bp104t, bp105t, bp106t).
+- [B.Pharm Semester 2 Notes Hub (30 Unit Pages)](${SITE.url}/notes/semester-2/): Full readable HTML notes, exam questions, in-page PDF reader, and direct downloads for BP201T–BP206T.
+- [BP201T–BP206T Semester 2 Rapid MCQs](${SITE.url}/notes/semester-2/bp202t/mcq/): 90 unit-wise MCQs with instant answers and explanations across all 6 Semester 2 theory subjects (bp201t, bp202t, bp203t, bp204t, bp205t, bp206t).
 ${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
 - [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
 - [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.

@@ -8,6 +8,7 @@ import { entries as TOOL_ENTRIES } from "@/lib/tools/catalog";
 const RESOURCES = [
     { href: "/notes/", label: "Free Notes" },
     { href: "/notes/semester-1/", label: "Sem 1 Notes PDF" },
+    { href: "/notes/semester-2/", label: "Sem 2 Notes PDF" },
     { href: "/tools/", label: "Pharmacy Tools" },
     { href: "/blog/", label: "Blog" },
     { href: "/about/", label: "About Us" },

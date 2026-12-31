@@ -16,6 +16,8 @@ import { getBooksForSubject, resolveReferenceAffiliateLink } from "@/lib/affilia
 import { getSubjectPreview } from "@/lib/sem2-previews";
 import { getSem1UnitsBySubject, getSem1UnitPath } from "@/lib/sem1-notes";
 import { getSem1McqPath } from "@/lib/sem1-mcqs";
+import { getSem2UnitsBySubject, getSem2UnitPath } from "@/lib/sem2-notes";
+import { getSem2McqPath } from "@/lib/sem2-mcqs";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import {
@@ -103,7 +105,14 @@ export async function generateMetadata({
         subject.credits
     );
     const subjectPreview = getSubjectPreview(sem.num, subject.code);
-    const sem1UnitNotes = sem.num === 1 && subject.type === "T" ? getSem1UnitsBySubject(subject.code) : [];
+    const sem1UnitNotes =
+        subject.type === "T"
+            ? sem.num === 1
+                ? getSem1UnitsBySubject(subject.code)
+                : sem.num === 2
+                  ? getSem2UnitsBySubject(subject.code)
+                  : []
+            : [];
     const socialMeta = buildSocialMetadata({
         title: `${seoTitle} | PharmaCode`,
         description: seoDesc,
@@ -246,7 +255,17 @@ export default function SubjectPage({
     const tm = TYPE_META[subject.type] ?? TYPE_META.T;
     const canonical = absUrl(`/syllabus/semester-${sem.num}/${subject.slug}/`);
     const subjectPreview = getSubjectPreview(sem.num, subject.code);
-    const sem1UnitNotes = sem.num === 1 && subject.type === "T" ? getSem1UnitsBySubject(subject.code) : [];
+    const sem1UnitNotes =
+        subject.type === "T"
+            ? sem.num === 1
+                ? getSem1UnitsBySubject(subject.code)
+                : sem.num === 2
+                  ? getSem2UnitsBySubject(subject.code)
+                  : []
+            : [];
+    const getUnitPath = sem.num === 2 ? getSem2UnitPath : getSem1UnitPath;
+    const getMcqPath = sem.num === 2 ? getSem2McqPath : getSem1McqPath;
+    const notesHubHref = sem.num === 2 ? "/notes/semester-2/" : "/notes/semester-1/";
 
     /* Total lecture hours from units */
     const totalHours = subject.units
@@ -426,7 +445,7 @@ export default function SubjectPage({
                     {sem1UnitNotes.length > 0 ? (
                         <>
                             <Link
-                                href={getSem1UnitPath(sem1UnitNotes[0].codeSlug, sem1UnitNotes[0].unitSlug)}
+                                href={getUnitPath(sem1UnitNotes[0].codeSlug, sem1UnitNotes[0].unitSlug)}
                                 className="flex-1 min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-white text-[14px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
                                 style={{ background: sem.color }}
                             >
@@ -434,7 +453,7 @@ export default function SubjectPage({
                                 Read {subject.code} Notes (All 5 Units)
                             </Link>
                             <Link
-                                href={getSem1McqPath(subject.code)}
+                                href={getMcqPath(subject.code)}
                                 className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-5 rounded-[14px] text-[14px] font-bold font-sans bg-white transition-all duration-150 hover:bg-[#EEF2FF]"
                                 style={{ border: `1.5px solid ${sem.color}`, color: sem.color }}
                             >
@@ -499,16 +518,16 @@ export default function SubjectPage({
                                 {subject.code} Unit-Wise Notes &amp; PDFs (All 5 Units)
                             </h2>
                             <Link
-                                href={getSem1McqPath(subject.code)}
+                                href={getMcqPath(subject.code)}
                                 className="rounded-lg border border-[#C7D2FE] bg-white px-2.5 py-1 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] transition-colors"
                             >
                                 Practice MCQs →
                             </Link>
                             <Link
-                                href="/notes/semester-1/"
+                                href={notesHubHref}
                                 className="font-sans text-[12px] font-bold text-[#3B5BDB] hover:underline"
                             >
-                                All Sem 1 Notes →
+                                All Sem {sem.num} Notes →
                             </Link>
                         </div>
                         <p className="font-sans text-[13px] text-[#334155] mb-3.5">
@@ -518,7 +537,7 @@ export default function SubjectPage({
                             {sem1UnitNotes.map((u) => (
                                 <Link
                                     key={u.unitSlug}
-                                    href={getSem1UnitPath(u.codeSlug, u.unitSlug)}
+                                    href={getUnitPath(u.codeSlug, u.unitSlug)}
                                     className="rounded-xl border border-[#DBEAFE] bg-white px-3.5 py-2.5 hover:border-[#4C6EF5] hover:shadow-sm transition-all"
                                 >
                                     <div className="flex items-center justify-between gap-2 text-[11px]">
