@@ -57,7 +57,7 @@ export function Footer() {
     return (
         <footer className="bg-[#0F1D5C] text-white">
             {/* ── Main content ─────────────────────────────── */}
-            <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-12 pb-8">
+            <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-12">
                 {/* ── Brand & CTA top row ──────────────────────── */}
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#1E3280] pb-8 mb-8">
                     <div className="space-y-3 max-w-[460px]">
@@ -131,23 +131,54 @@ export function Footer() {
                 {/* ── Links grid ───────────────────────────────── */}
                 <nav
                     aria-label="Footer"
-                    className="mb-10 grid grid-cols-2 items-start gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-[0.75fr_0.95fr_1.45fr_1.2fr_1.65fr] lg:gap-x-6"
+                    className="mb-8 grid grid-cols-2 items-start gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-[0.75fr_0.95fr_1.45fr_1.45fr] lg:gap-x-8"
                 >
-                    {FOOTER_GROUPS.map(({ title, links }, groupIndex) => {
-                        const isLast = groupIndex === FOOTER_GROUPS.length - 1;
-                        return (
-                            <div
-                                key={title}
-                                className={`min-w-0 ${isLast ? "col-span-2 lg:col-span-1" : ""}`}
-                            >
-                                <h2 className="mb-3 font-display text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#E0E7FF]">
+                    {/* Semesters */}
+                    <div className="min-w-0">
+                        <h2 className="mb-2.5 font-display text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#E0E7FF]">
+                            {FOOTER_GROUPS[0].title}
+                        </h2>
+                        <ul className="grid grid-cols-1 gap-0.5 lg:gap-1">
+                            {FOOTER_GROUPS[0].links.map(({ href, label }) => (
+                                <li key={href} className="min-w-0">
+                                    <Link
+                                        href={href}
+                                        className="flex min-h-[44px] lg:min-h-0 lg:py-1.5 items-center rounded font-sans text-[13.5px] leading-5 text-[#B8C7E8] transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                                    >
+                                        {label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Resources */}
+                    <div className="min-w-0">
+                        <h2 className="mb-2.5 font-display text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#E0E7FF]">
+                            {FOOTER_GROUPS[1].title}
+                        </h2>
+                        <ul className="grid grid-cols-1 gap-0.5 lg:gap-1">
+                            {FOOTER_GROUPS[1].links.map(({ href, label }) => (
+                                <li key={href} className="min-w-0">
+                                    <Link
+                                        href={href}
+                                        className="flex min-h-[44px] lg:min-h-0 lg:py-1.5 items-center rounded font-sans text-[13.5px] leading-5 text-[#B8C7E8] transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                                    >
+                                        {label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Key Subjects + Career Guides stacked to eliminate desktop gap */}
+                    <div className="col-span-2 grid min-w-0 grid-cols-2 gap-x-6 gap-y-8 md:col-span-1 md:grid-cols-1 md:gap-y-7">
+                        {[FOOTER_GROUPS[2], FOOTER_GROUPS[3]].map(({ title, links }) => (
+                            <div key={title} className="min-w-0">
+                                <h2 className="mb-2.5 font-display text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#E0E7FF]">
                                     {title}
                                 </h2>
-                                <ul
-                                    className={`grid gap-0.5 lg:gap-1 ${
-                                        isLast ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1" : "grid-cols-1"
-                                    }`}
-                                >
+                                <ul className="grid grid-cols-1 gap-0.5 lg:gap-1">
                                     {links.map(({ href, label }) => (
                                         <li key={href} className="min-w-0">
                                             <Link
@@ -160,29 +191,63 @@ export function Footer() {
                                     ))}
                                 </ul>
                             </div>
-                        );
-                    })}
+                        ))}
+                    </div>
+
+                    {/* Free Pharmacy Tools */}
+                    <div className="col-span-2 min-w-0 md:col-span-3 lg:col-span-1">
+                        <h2 className="mb-2.5 font-display text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#E0E7FF]">
+                            {FOOTER_GROUPS[4].title}
+                        </h2>
+                        <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-1 lg:gap-1">
+                            {FOOTER_GROUPS[4].links.map(({ href, label }) => (
+                                <li key={href} className="min-w-0">
+                                    <Link
+                                        href={href}
+                                        className="flex min-h-[44px] lg:min-h-0 lg:py-1.5 items-center rounded font-sans text-[13.5px] leading-5 text-[#B8C7E8] transition-colors duration-150 hover:text-white hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                                    >
+                                        {label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </nav>
 
                 {/* ── Divider ──────────────────────────────────── */}
-                <div className="h-px bg-[#1E3280] mb-5" />
+                <div className="h-px bg-[#1E3280] mb-4" />
 
                 {/* ── Bottom bar ───────────────────────────────── */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-                    <p className="font-sans text-[12px] text-[#A5B4DC]">
-                        © 2026 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
-                    </p>
-                    <p className="font-sans text-[12px] text-[#A5B4DC]">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-2.5 text-center md:text-left">
+                    <div className="space-y-1">
+                        <p className="font-sans text-[12px] leading-5 text-[#A5B4DC]">
+                            © 2026 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
+                        </p>
+                        <p className="font-sans text-[11px] leading-4 text-[#8DA2D6]">
+                            As an Amazon Associate, I earn from qualifying purchases.
+                        </p>
+                    </div>
+                    <p className="font-sans text-[12px] leading-5 text-[#A5B4DC] md:text-right shrink-0">
                         Verified by PharmaCode Academic Desk · For Pharmacy Students in India
                     </p>
                 </div>
-                <p className="mt-2.5 text-center sm:text-left font-sans text-[11px] text-[#8DA2D6]">
-                    As an Amazon Associate, I earn from qualifying purchases.
-                </p>
+
                 {/* Sarvam Shri Radharani Arpanam */}
-                <p className="mt-5 text-center font-sans text-xs leading-5 text-[#CBD6F5]">
-                    Built with gratitude — <span className="inline-block italic">Dedicated to Shri Radharani <span aria-hidden="true">🌸</span></span>
-                </p>
+                <div className="mt-4 flex items-center justify-center gap-3 border-t border-[#1E3280]/70 pt-3.5 text-center">
+                    <span
+                        className="hidden sm:block h-px w-10 bg-gradient-to-r from-transparent to-[#F7D69C]/45"
+                        aria-hidden="true"
+                    />
+                    <p className="font-sans text-[12px] leading-5 tracking-[0.01em] text-[#CBD6F5]">
+                        Built with gratitude —{" "}
+                        <span className="italic font-medium text-[#F7D69C]">Dedicated to Shri Radharani</span>{" "}
+                        <span aria-hidden="true">🌸</span>
+                    </p>
+                    <span
+                        className="hidden sm:block h-px w-10 bg-gradient-to-l from-transparent to-[#F7D69C]/45"
+                        aria-hidden="true"
+                    />
+                </div>
             </div>
         </footer>
     );
