@@ -284,7 +284,7 @@ function PreviewSlideCard({ slide, isDuplicate = false }: { slide: BeltSlide; is
                 <span
                     className={`absolute top-2 left-2 z-20 rounded-[6px] px-2 py-0.5 font-mono text-[10px] font-bold text-white ${badgeColor}`}
                 >
-                    {slide.code} · p.{slide.pdfPageNumber}
+                    {slide.code}{slide.kind === "practical" ? ` · p.${slide.pdfPageNumber}` : " · Sample"}
                 </span>
                 {isPractical && (
                     <span className="absolute top-2 right-2 z-20 rounded-[6px] bg-[#1A2B6B]/85 px-1.5 py-0.5 font-sans text-[9px] font-bold uppercase tracking-wide text-white">
@@ -320,30 +320,30 @@ export function NotesPreviewMarquee() {
                 <div className="flex flex-col items-center">
                     <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold bg-[#EEF2FF] text-[#3B5BDB] border border-[#C7D2FE] mb-2.5 font-sans">
                         <BookOpen size={12} />
-                        Semester 1 &amp; 2 Notes + Practicals Preview
+                        Semester 1 &amp; 2 Theory Notes
                     </div>
                     <h2
                         id="sem1-notes-belt-heading"
                         className="font-display text-[26px] sm:text-[34px] font-black text-[#1A2B6B] leading-tight"
                     >
-                        Free B.Pharm Notes &amp; Practical Files Preview
+                        Free B.Pharm Notes &amp; Semester 1 Practical Files
                     </h2>
                     <p className="font-sans text-[14px] sm:text-[15px] text-[#50658A] mt-2 max-w-[660px] mx-auto text-center">
-                        Handwritten diagrams, botanical plates, anatomy charts, and exam-ready theory aligned with the PCI NEP 2020 syllabus. Tap any card to preview Sem 1, Sem 2 notes or lab manuals free.
+                        Read unit-wise notes, download free PDFs and practise MCQs for the first two semesters. The illustrated samples below are separate from the downloadable theory notes.
                     </p>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-2.5 mt-1">
                     <Link
-                        href="/syllabus/semester-1/"
+                        href="/notes/semester-1/"
                         className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[12px] bg-white border border-[#C7D2FE] px-5 py-2.5 text-[13px] font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] hover:border-[#4C6EF5] transition-colors shrink-0 font-sans"
                     >
                         Browse Sem 1
                         <ArrowRight size={14} className="text-[#3B5BDB]" />
                     </Link>
                     <Link
-                        href="/syllabus/semester-2/"
-                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[12px] bg-[#10B981] hover:bg-[#059669] px-5 py-2.5 text-[13px] font-bold text-white transition-colors shrink-0 font-sans"
+                        href="/notes/semester-2/"
+                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[12px] bg-[#047857] hover:bg-[#065F46] px-5 py-2.5 text-[13px] font-bold text-white transition-colors shrink-0 font-sans"
                     >
                         Browse Sem 2
                         <ArrowRight size={14} />
@@ -401,7 +401,7 @@ export function NotesPreviewMarquee() {
 
             <div className="mx-auto max-w-[1080px] px-4 sm:px-8 mt-5 flex items-center justify-center gap-2 text-[11.5px] sm:text-[12px] font-semibold text-[#64748B] font-sans">
                 <ShieldCheck size={14} className="text-[#10B981] shrink-0" />
-                <span>Diagram-rich Sem 1 &amp; Sem 2 notes + Practical manuals · Hover to pause · Full offline PDFs on Google Play</span>
+                <span>Sem 1 &amp; Sem 2 theory notes · Sem 1 lab manuals · Hover to pause</span>
             </div>
         </section>
     );

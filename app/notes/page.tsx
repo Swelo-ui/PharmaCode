@@ -18,13 +18,13 @@ import { getSem2McqPath } from "@/lib/sem2-mcqs";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: "B.Pharm Notes, PDF Downloads & Syllabus by Semester",
-    description: "Browse the B.Pharm syllabus by semester, preview selected notes and find website PDF downloads. Check the PharmaCode app for additional materials.",
+    title: "B.Pharm Notes PDF: Free Sem 1 & 2 Downloads",
+    description: "Read free B.Pharm Semester 1 and 2 notes for the 2026–27 PCI NEP 2020 syllabus. Download unit PDFs, practise MCQs or browse other semesters by subject.",
     keywords: ["B.Pharm notes", "B.Pharmacy PDF downloads", "B.Pharm notes preview", "PCI NEP 2020 syllabus"],
     alternates: { canonical: absUrl("/notes/") },
     ...buildSocialMetadata({
-        title: "B.Pharm Notes, PDFs & Syllabus by Semester | PharmaCode",
-        description: "Browse subject syllabi, selected notes previews and website PDF downloads. Additional resources are available in the PharmaCode app.",
+        title: "B.Pharm Notes PDF: Free Sem 1 & 2 Downloads | PharmaCode",
+        description: "Read free B.Pharm Semester 1 and 2 notes for the 2026–27 PCI NEP 2020 syllabus. Download unit PDFs, practise MCQs or browse other semesters by subject.",
         path: "/notes/",
         imageAlt: "PharmaCode B.Pharm Notes and Syllabus",
     }),
@@ -65,32 +65,34 @@ export default async function NotesPage() {
                 B.Pharm Notes &amp; Syllabus by Semester
             </h1>
             <p className="fade-up fade-up-1 mb-4 font-sans text-[13px] sm:text-[14px] text-[#6B7FA3]">
-                Choose your semester to see subjects and units. Notes previews and PDF downloads vary by subject.
+                Read free theory notes for the 2026–27 PCI syllabus (NEP 2020), or choose a semester to check your course codes and topics.
             </p>
             <div className="mb-7 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                 {SEMESTERS.map((sem) => (
                     <Link
                         key={sem.num}
                         href={`/syllabus/semester-${sem.num}/`}
-                        className="flex min-h-[40px] items-center justify-center rounded-lg border border-[#DBEAFE] bg-[#F8FAFF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] hover:bg-[#EEF2FF] transition-colors whitespace-nowrap"
+                        className="flex min-h-[44px] items-center justify-center rounded-lg border border-[#DBEAFE] bg-[#F8FAFF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] hover:bg-[#EEF2FF] transition-colors whitespace-nowrap"
                     >
                         Sem {sem.num} Syllabus
                     </Link>
                 ))}
             </div>
 
-            {/* App-Exclusive Protected PDF Notice */}
-            <div className="mb-6 rounded-[14px] border border-[#DBEAFE] bg-[#F8FAFF] px-4 py-3 text-center font-sans text-[13px] text-[#334155]">
-                <strong className="text-[#1A2B6B]">Where can I get PDFs?</strong> Select any{" "}
-                <Link href="/notes/semester-1/" className="font-bold text-[#1A2B6B] underline hover:text-[#4C6EF5]">
-                    Semester 1
-                </Link>{" "}
-                or{" "}
-                <Link href="/notes/semester-2/" className="font-bold text-[#047857] underline hover:text-[#065F46]">
-                    Semester 2
-                </Link>{" "}
-                card below for full HTML notes, our swipeable PDF reader, and 15 MCQs per subject. Other semesters currently show syllabus previews on the website and additional materials in the PharmaCode app.
-            </div>
+            <section className="mb-8" aria-labelledby="web-notes">
+                <h2 id="web-notes" className="font-display text-xl font-black text-primary">Which B.Pharm notes can I download for free?</h2>
+                <p className="answer-block mt-2 mb-4 text-sm leading-relaxed text-slate-700">
+                    Semester 1 and Semester 2 theory notes are free to read and download without signing in or installing the app. Choose a subject to find its unit PDFs, exam questions and MCQs. For later semesters, check the syllabus pages for available previews.
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                    {[1, 2].map((semester) => (
+                        <Link key={semester} href={`/notes/semester-${semester}/`}
+                            className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold text-white ${semester === 1 ? "bg-primary hover:bg-[#0F1D5C]" : "bg-[#047857] hover:bg-[#065F46]"}`}>
+                            <BookOpen size={16} aria-hidden="true" /> Semester {semester} notes &amp; PDFs
+                        </Link>
+                    ))}
+                </div>
+            </section>
 
             {/* Direct Admin Verified PDFs Section */}
             {adminPdfs && adminPdfs.length > 0 && (
@@ -238,14 +240,14 @@ export default async function NotesPage() {
                                                 <Link
                                                     href={getSem2UnitPath(s.code, "unit-1")}
                                                     className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[10px] py-2 px-3 text-[12px] font-bold text-white transition-all duration-150 hover:opacity-90 hover:shadow-sm active:scale-[0.98]"
-                                                    style={{ background: sem.color }}
+                                                    style={{ background: "#047857" }}
                                                 >
                                                     Read Notes
                                                 </Link>
                                                 <Link
                                                     href={getSem2McqPath(s.code)}
                                                     className="flex min-h-[44px] items-center justify-center rounded-[10px] border px-3 py-2 text-[12px] font-bold bg-[#ECFDF5] transition-colors hover:bg-[#D1FAE5] whitespace-nowrap"
-                                                    style={{ borderColor: sem.color + "55", color: sem.color }}
+                                                    style={{ borderColor: sem.color + "55", color: "#065F46" }}
                                                 >
                                                     15 MCQs
                                                 </Link>

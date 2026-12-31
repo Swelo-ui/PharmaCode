@@ -92,7 +92,7 @@ export function Footer() {
                         </div>
                         <p className="font-sans text-[13.5px] text-[#B4C4E8] leading-[1.6]">
                             India&apos;s first B.Pharm NEP 2020 syllabus platform — unit-wise notes,
-                            AI subjects, and free Sem 1 PDF resources for pharmacy students.
+                            AI subjects, and free Sem 1 and Sem 2 PDF resources for pharmacy students.
                         </p>
                     </div>
 

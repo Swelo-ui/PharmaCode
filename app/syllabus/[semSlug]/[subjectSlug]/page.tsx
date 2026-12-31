@@ -1,4 +1,5 @@
 // app/syllabus/[semSlug]/[subjectSlug]/page.tsx
+import { getSubjectNotesCopy } from "@/lib/subject-notes-copy";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -95,15 +96,6 @@ export async function generateMetadata({
     if (!subject) return {};
     const canonical = absUrl(`/syllabus/semester-${sem.num}/${subject.slug}/`);
     const semSuffix = ["1st","2nd","3rd","4th","5th","6th","7th","8th"][sem.num - 1];
-    const seoTitle = buildSubjectSeoTitle(subject.code, subject.name, sem.num);
-    const seoDesc = buildSubjectSeoDescription(
-        subject.code,
-        subject.name,
-        subject.units.length,
-        sem.num,
-        semSuffix,
-        subject.credits
-    );
     const subjectPreview = getSubjectPreview(sem.num, subject.code);
     const sem1UnitNotes =
         subject.type === "T"
@@ -113,6 +105,11 @@ export async function generateMetadata({
                   ? getSem2UnitsBySubject(subject.code)
                   : []
             : [];
+    const notesCopy = getSubjectNotesCopy(sem.num, subject, sem1UnitNotes);
+    const seoTitle = notesCopy?.title ?? buildSubjectSeoTitle(subject.code, subject.name, sem.num);
+    const seoDesc = notesCopy?.description ?? buildSubjectSeoDescription(
+        subject.code, subject.name, subject.units.length, sem.num, semSuffix, subject.credits
+    );
     const socialMeta = buildSocialMetadata({
         title: `${seoTitle} | PharmaCode`,
         description: seoDesc,
@@ -263,6 +260,7 @@ export default function SubjectPage({
                   ? getSem2UnitsBySubject(subject.code)
                   : []
             : [];
+    const notesCopy = getSubjectNotesCopy(sem.num, subject, sem1UnitNotes);
     const getUnitPath = sem.num === 2 ? getSem2UnitPath : getSem1UnitPath;
     const getMcqPath = sem.num === 2 ? getSem2McqPath : getSem1McqPath;
     const notesHubHref = sem.num === 2 ? "/notes/semester-2/" : "/notes/semester-1/";
@@ -328,7 +326,10 @@ export default function SubjectPage({
                 ? `Recommended references for ${subject.code} include ${subject.references.slice(0, 2).join("; ")}.`
                 : `Students should refer to official PCI NEP 2020 standard textbooks and university reference lists for ${subject.code}.`,
         },
-        {
+        notesCopy ? {
+            q: `Do I need the PharmaCode app to read ${subject.code} PDFs?`,
+            a: `No. Open any of the five ${subject.code} unit links on this page to read the notes and PDF in your browser. The Google Play link is for the optional Android app. The sample illustrations are separate from the unit PDFs.`,
+        } : {
             q: `Where can I find study notes for ${subject.code}?`,
             a: subjectPreview
                 ? `Select Preview Notes to read sample pages for ${subject.code} ${subjectPreview.unitLabel}. Check the Notes page for other available material.`
@@ -342,7 +343,7 @@ export default function SubjectPage({
         ? {
               "@context": "https://schema.org",
               "@type": "ItemList",
-              name: `${subject.code} ${subject.name} Sample Notes Preview Pages`,
+              name: `${subject.code} ${subject.name} Study Illustrations`,
               itemListElement: subjectPreview.pages.map((p, idx) => ({
                   "@type": "ListItem",
                   position: idx + 1,
@@ -352,7 +353,7 @@ export default function SubjectPage({
                       url: `${canonical}#notes-preview`,
                       name: `B.Pharm Sem ${sem.num} sample notes: ${subject.name} (${subject.code}) — ${p.topic}`,
                       caption: `${subject.name} (${subject.code}) notes preview: ${p.topic}`,
-                      description: `Sample page for ${subject.name} (${subject.code}, ${subjectPreview.unitLabel}): ${p.topic}.`,
+                      description: `Study illustration for ${subject.name} (${subject.code}): ${p.topic}.`,
                       encodingFormat: "image/webp",
                       width: 1200,
                       height: 1699,
@@ -430,12 +431,12 @@ export default function SubjectPage({
                         className="font-display font-black text-[22px] sm:text-[26px] text-[#1A2B6B] leading-[1.2] mb-2"
                         style={{ wordBreak: "break-word" }}
                     >
-                        {subject.name}
+                        {notesCopy?.heading ?? subject.name}
                     </h1>
 
                     {/* Description line */}
                     <p className="font-sans text-[13px] text-[#6B7FA3] leading-[1.6]">
-                        Course outline for {subject.code} under the PCI B.Pharm NEP 2020 curriculum
+                        {notesCopy ? "2026–27 syllabus and unit-wise PDFs" : `Course outline for ${subject.code}`} under the PCI B.Pharm NEP 2020 curriculum
                         {` (Semester ${sem.num} — ${sem.label})`}.
                     </p>
                 </div>
@@ -450,7 +451,7 @@ export default function SubjectPage({
                                 style={{ background: sem.color }}
                             >
                                 <BookOpen size={16} />
-                                Read {subject.code} Notes (All 5 Units)
+                                Read {subject.code} Notes{notesCopy && " (All 5 Units)"}
                             </Link>
                             <Link
                                 href={getMcqPath(subject.code)}
@@ -515,8 +516,11 @@ export default function SubjectPage({
                     <section className="mb-6 rounded-[16px] border border-[#C7D2FE] bg-gradient-to-br from-[#EEF2FF] via-white to-[#F0FDF4] p-5 shadow-sm">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <h2 className="font-display text-[17px] sm:text-[19px] font-black text-[#1A2B6B]">
-                                {subject.code} Unit-Wise Notes &amp; PDFs (All 5 Units)
+                                {notesCopy?.question ?? `${subject.code} Unit-Wise Notes & PDFs`}
                             </h2>
+                            <p className="answer-block w-full font-sans text-[13px] text-[#334155]">
+                                {notesCopy?.answer ?? "Choose a unit to read the available study material."}
+                            </p>
                             <Link
                                 href={getMcqPath(subject.code)}
                                 className="rounded-lg border border-[#C7D2FE] bg-white px-2.5 py-1 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] transition-colors"
@@ -530,9 +534,6 @@ export default function SubjectPage({
                                 All Sem {sem.num} Notes →
                             </Link>
                         </div>
-                        <p className="font-sans text-[13px] text-[#334155] mb-3.5">
-                            Read full HTML study notes, exam practice questions, and open the in-page PDF reader directly on PharmaCode — no Google Drive redirects.
-                        </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                             {sem1UnitNotes.map((u) => (
                                 <Link

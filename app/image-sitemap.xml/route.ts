@@ -336,7 +336,7 @@ export async function GET() {
                 .map((p) => {
                     const imgLoc = `${baseUrl}${p.imageUrl}`;
                     const imgTitle = `Free B.Pharm Sem ${sem.num} Notes: ${sub.name} (${sub.code}) — ${p.topic}`;
-                    const imgCaption = `B.Pharm Semester ${sem.num} ${sub.name} (${sub.code}) handwritten notes PDF preview: ${p.topic} (PCI NEP 2020 new syllabus)`;
+                    const imgCaption = `B.Pharm Semester ${sem.num} ${sub.name} (${sub.code}) study notes illustration: ${p.topic} (PCI NEP 2020 new syllabus)`;
                     return [
                         "    <image:image>",
                         `      <image:loc>${escapeXml(imgLoc)}</image:loc>`,

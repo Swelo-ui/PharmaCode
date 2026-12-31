@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import pymupdf
+from note_headings import normalize_heading
 
 SRC_ROOT = os.path.expanduser(r"~/Documents/pharmacode notes/Semester 2/Website Sem 2")
 DEST_PDF_DIR = r"h:\PharmaCode\public\pdfs\sem-2"
@@ -314,6 +315,7 @@ def extract_page_blocks(page, page_idx: int):
             heading = txt.title() if len(txt) > 3 else txt
             for acr in ACRONYMS:
                 heading = re.sub(rf"\b{acr.title()}\b", acr, heading)
+            heading = normalize_heading(heading)
             last_y = y0
             continue
 

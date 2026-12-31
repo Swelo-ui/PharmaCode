@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getUnitAnswer, unitSearchTitle } from "@/lib/unit-answers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -47,12 +48,13 @@ export async function generateMetadata({
     if (!unit) return {};
 
     const path = getSem1UnitPath(unit.codeSlug, unit.unitSlug);
-    const title = `${unit.code} Unit ${unit.unitNum} Notes PDF: ${unit.unitTitle}`;
-    const description = `Read ${unit.code} (${unit.subjectShortName}) Unit ${unit.unitNum}: ${unit.unitTitle} notes online and download the ${unit.pageCount}-page PCI NEP 2020 PDF (${unit.fileSize}). Includes tables & exam questions.`;
+    const title = unitSearchTitle(unit);
+    const cover = (unitPreviewsManifest as Record<string, UnitPreviewImage[]>)[`${unit.codeSlug}/${unit.unitSlug}`]?.[0];
+    const description = `${unit.code} Unit ${unit.unitNum}: ${unit.unitTitle}. Read online or download the free ${unit.pageCount}-page B.Pharm PDF (PCI NEP 2020, 2026–27).`;
 
     return {
-        title: title.length > 62 ? `${unit.code} Unit ${unit.unitNum}: ${unit.unitTitle.slice(0, 38)}… Notes` : title,
-        description: description.slice(0, 158),
+        title: { absolute: title },
+        description,
         keywords: [
             `${unit.code} unit ${unit.unitNum} notes`,
             `${unit.code} unit ${unit.unitNum} pdf`,
@@ -63,9 +65,12 @@ export async function generateMetadata({
         alternates: { canonical: absUrl(path) },
         ...buildSocialMetadata({
             title: `${unit.code} Unit ${unit.unitNum} Notes — ${unit.unitTitle} | PharmaCode`,
-            description: description.slice(0, 158),
+            description,
             path,
-            imageAlt: `${unit.code} Unit ${unit.unitNum} ${unit.unitTitle} Notes`,
+            type: "article",
+            imagePath: cover?.src,
+            imageSize: cover,
+            imageAlt: cover?.alt ?? title,
         }),
     };
 }
@@ -241,6 +246,7 @@ export default function Sem1UnitNotePage({
     if (!unit) notFound();
 
     const pagePath = getSem1UnitPath(unit.codeSlug, unit.unitSlug);
+    const { question, answer } = getUnitAnswer(unit.code, unit.unitNum);
     const pdfPublicUrl = getSem1PdfUrl(unit.pdfPath);
     const unitPreviews: UnitPreviewImage[] =
         (unitPreviewsManifest as Record<string, UnitPreviewImage[]>)[
@@ -262,7 +268,7 @@ export default function Sem1UnitNotePage({
         {
             q: `What topics are covered in ${unit.code} Unit ${unit.unitNum} (${unit.unitTitle})?`,
             a: unit.toc.length > 0
-                ? `${unit.code} Unit ${unit.unitNum} covers ${unit.toc.join(", ")} as prescribed in the PCI NEP 2020 B.Pharm Semester 1 syllabus.`
+                ? `${unit.code} Unit ${unit.unitNum} covers ${unit.toc.filter(topic => !/^exam practice/i.test(topic)).join(", ")}.`
                 : `${unit.code} Unit ${unit.unitNum} (${unit.unitTitle}) covers ${unit.sections.map((s) => s.heading).slice(0, 6).join(", ")} across ${unit.pageCount} formatted PDF pages.`,
         },
         {
@@ -335,7 +341,7 @@ export default function Sem1UnitNotePage({
                     url: pagePath,
                     imageUrl: unitPreviews[0] ? absUrl(unitPreviews[0].src) : absUrl("/og-image.png"),
                     datePublished: "2026-12-30",
-                    dateModified: "2026-12-30",
+                    dateModified: "2026-12-31",
                 })}
             />
             <JsonLd data={faqSchema(faqs)} />
@@ -354,7 +360,7 @@ export default function Sem1UnitNotePage({
                         Semester 1 · Unit {unit.unitNum} ({unit.unitRoman})
                     </span>
                     <span className="rounded-md bg-[#F0FDF4] px-2.5 py-0.5 font-sans text-[11.5px] font-bold text-[#166534]">
-                        PCI NEP 2020
+                        PCI NEP 2020 · 2026–27
                     </span>
                 </div>
 
@@ -362,8 +368,9 @@ export default function Sem1UnitNotePage({
                     {unit.code} Unit {unit.unitNum}: {unit.unitTitle} Notes
                 </h1>
 
+                <h2 className="mt-3 font-display text-[17px] font-extrabold text-[#1A2B6B]">{question}</h2>
                 <p className="answer-block mt-3 font-sans text-[14.5px] sm:text-[15.5px] text-left text-[#334155] leading-[1.7]">
-                    These are complete B.Pharm Semester 1 study notes for <strong>{unit.subjectName} ({unit.code}) — Unit {unit.unitRoman}: {unit.unitTitle}</strong>, aligned with the official PCI NEP 2020 syllabus. Read all {unit.sections.length} structured topic sections, tables, and exam questions below, or open the {unit.pageCount}-page formatted PDF directly on this page.
+                    {answer}
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] font-sans text-[#64748B]">
@@ -404,7 +411,7 @@ export default function Sem1UnitNotePage({
                             <Link
                                 key={su.unitSlug}
                                 href={getSem1UnitPath(su.codeSlug, su.unitSlug)}
-                                className={`min-h-[38px] inline-flex items-center rounded-lg px-3 py-1.5 font-sans text-[12px] font-bold transition-colors whitespace-nowrap ${
+                                className={`min-h-[44px] inline-flex items-center rounded-lg px-3 py-1.5 font-sans text-[12px] font-bold transition-colors whitespace-nowrap ${
                                     active
                                         ? "bg-[#1A2B6B] text-white"
                                         : "bg-white border border-[#CBD5E1] text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B]"
@@ -418,7 +425,7 @@ export default function Sem1UnitNotePage({
                 <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#E2E8F0] sm:pt-0 sm:border-t-0 sm:ml-auto">
                     <Link
                         href={getSem1McqPath(unit.codeSlug)}
-                        className="inline-flex min-h-[38px] items-center rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap"
+                        className="inline-flex min-h-[44px] items-center rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors whitespace-nowrap"
                     >
                         Practice {unit.code} MCQs →
                     </Link>
@@ -562,6 +569,7 @@ export default function Sem1UnitNotePage({
             {/* Embedded In-Page PDF Reader & Direct Download */}
             <div className="mt-8">
                 <Sem1PdfReaderClient
+                    key={unit.pdfPath}
                     code={unit.code}
                     unitNum={unit.unitNum}
                     unitTitle={unit.unitTitle}
@@ -661,14 +669,14 @@ export default function Sem1UnitNotePage({
 
             {/* Editorial Attribution */}
             <p className="mt-5 font-sans text-[12px] text-[#64748B]">
-                Reviewed by{" "}
+                Published by{" "}
                 <Link href="/about/#editorial-process" className="font-semibold text-[#1A2B6B] hover:underline">
-                    PharmaCode Academic Desk
+                    PharmaCode
                 </Link>{" "}
-                · Aligned with{" "}
+                · Syllabus reference:{" "}
                 <cite>
                     <a
-                        href="https://www.pci.nic.in/"
+                        href="https://pci.gov.in/documents/1455/B.Pharm_Syllabus_2026-_NEP2020_compressed.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline hover:text-[#1A2B6B]"
@@ -676,7 +684,7 @@ export default function Sem1UnitNotePage({
                         PCI NEP 2020 B.Pharm Curriculum
                     </a>
                 </cite>{" "}
-                · Last updated 30 December 2026.
+                · Published <time dateTime="2026-12-30">30 December 2026</time>. Updated <time dateTime="2026-12-31">31 December 2026</time>.
             </p>
 
             {books.length > 0 && (

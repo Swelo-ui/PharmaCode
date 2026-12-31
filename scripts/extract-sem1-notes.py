@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import pymupdf
+from note_headings import normalize_heading
 
 SRC_ROOT = os.path.expanduser(r"~/Documents/pharmacode notes/Semester 1/Website Sem 1")
 DEST_PDF_DIR = r"h:\PharmaCode\public\pdfs\sem-1"
@@ -308,6 +309,7 @@ def extract_page_blocks(page, page_idx: int):
             # Keep common acronyms uppercase
             for acr in ("IP", "BP", "USP", "API", "APIS", "PK", "PD", "ADR", "ADRS", "CNS", "PNS", "ANS", "CVS", "ECG", "WHO", "PCI", "IPC", "CDSCO", "HPLC", "UV", "IR", "IDE", "IDES", "CSV", "QC", "QA", "GMP", "DNA", "RNA", "ATP", "BMI", "NFI", "EDTA", "TLC", "HPTLC", "GI"):
                 heading = re.sub(rf"\b{acr.title()}\b", acr, heading)
+            heading = normalize_heading(heading)
             last_y = y0
             continue
 

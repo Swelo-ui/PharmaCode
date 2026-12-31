@@ -31,6 +31,7 @@ export function buildSocialMetadata(params: {
     path: string;
     imagePath?: string;
     imageAlt?: string;
+    imageSize?: { width: number; height: number };
     type?: "website" | "article";
 }) {
     const url = absUrl(params.path);
@@ -50,8 +51,8 @@ export function buildSocialMetadata(params: {
             images: [
                 {
                     url: imageUrl,
-                    width: 1200,
-                    height: 630,
+                    width: params.imageSize?.width ?? 1200,
+                    height: params.imageSize?.height ?? 630,
                     alt,
                 },
             ],

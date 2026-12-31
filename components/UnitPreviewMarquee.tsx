@@ -40,18 +40,23 @@ export function UnitPreviewMarquee({
             title={`Scroll to read ${code} Unit ${unitNum} PDF — ${img.topic}`}
             className="relative shrink-0 w-[148px] sm:w-[190px] rounded-xl overflow-hidden border border-[#CBD5E1]/90 bg-white shadow-sm hover:border-[#4C6EF5] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
         >
-            <Image
-                src={img.src}
-                alt={isClone ? "" : img.alt}
-                title={isClone ? undefined : img.title}
-                width={img.width}
-                height={img.height}
-                sizes="(max-width: 640px) 148px, 190px"
-                loading={!isClone && idx < 4 ? "eager" : "lazy"}
-                decoding="async"
-                unoptimized
-                className="w-full h-auto block"
-            />
+            {isClone ? (
+                <span aria-hidden="true" className="block w-full bg-cover"
+                    style={{ aspectRatio: `${img.width} / ${img.height}`, backgroundImage: `url("${img.src}")` }} />
+            ) : (
+                <Image
+                    src={img.src}
+                    alt={img.alt}
+                    title={img.title}
+                    width={img.width}
+                    height={img.height}
+                    sizes="(max-width: 640px) 148px, 190px"
+                    loading={idx < 4 ? "eager" : "lazy"}
+                    decoding="async"
+                    unoptimized
+                    className="w-full h-auto block"
+                />
+            )}
             <span className="block px-2 py-1.5 bg-[#FFFEFA] border-t border-[#E2E8F0] font-sans text-[10.5px] font-semibold text-[#1A2B6B] truncate">
                 {img.topic}
             </span>
@@ -70,7 +75,7 @@ export function UnitPreviewMarquee({
                         PDF Preview
                     </span>
                     <span className="font-sans text-[12px] sm:text-[12.5px] font-semibold text-[#334155] truncate">
-                        {code} Unit {unitNum} — First {images.length} of {totalPages} pages
+                        {code} Unit {unitNum} — {images.length} previews · {totalPages} pages
                     </span>
                 </div>
                 <a

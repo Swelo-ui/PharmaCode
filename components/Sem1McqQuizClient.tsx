@@ -41,7 +41,7 @@ export function Sem1McqQuizClient({ subjectCode, items }: Sem1McqQuizClientProps
                         <div className="font-mono text-[11.5px] font-bold uppercase tracking-wider text-[#3730A3]">
                             {subjectCode} Interactive Quiz
                         </div>
-                        <div className="font-display text-[17px] sm:text-[19px] font-black text-[#1A2B6B]">
+                        <div role="status" className="font-display text-[17px] sm:text-[19px] font-black text-[#1A2B6B]">
                             Score: {correctCount} / {visibleItems.length}{" "}
                             <span className="font-sans text-[13px] font-semibold text-[#64748B]">
                                 ({answeredCount} answered · {pct}%)
@@ -51,8 +51,9 @@ export function Sem1McqQuizClient({ subjectCode, items }: Sem1McqQuizClientProps
                     <div className="flex flex-wrap gap-2">
                         <button
                             type="button"
+                            aria-pressed={revealAll}
                             onClick={() => setRevealAll((v) => !v)}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] transition-colors"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] transition-colors"
                         >
                             {revealAll ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
                             {revealAll ? "Hide Answers" : "Show All Answers"}
@@ -60,7 +61,7 @@ export function Sem1McqQuizClient({ subjectCode, items }: Sem1McqQuizClientProps
                         <button
                             type="button"
                             onClick={handleReset}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-sans text-[12px] font-bold text-[#475569] hover:border-[#EF4444] hover:text-[#DC2626] transition-colors"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-sans text-[12px] font-bold text-[#475569] hover:border-[#EF4444] hover:text-[#DC2626] transition-colors"
                         >
                             <RotateCcw size={14} aria-hidden="true" />
                             Reset
@@ -80,8 +81,9 @@ export function Sem1McqQuizClient({ subjectCode, items }: Sem1McqQuizClientProps
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Filter MCQs by unit">
                     <button
                         type="button"
+                        aria-pressed={unitFilter === "all"}
                         onClick={() => setUnitFilter("all")}
-                        className={`min-h-[36px] rounded-lg px-3 py-1 font-sans text-[12px] font-bold transition-colors ${
+                        className={`min-h-[44px] rounded-lg px-3 py-1 font-sans text-[12px] font-bold transition-colors ${
                             unitFilter === "all"
                                 ? "bg-[#1A2B6B] text-white"
                                 : "bg-white border border-[#CBD5E1] text-[#334155] hover:border-[#4C6EF5]"
@@ -95,8 +97,9 @@ export function Sem1McqQuizClient({ subjectCode, items }: Sem1McqQuizClientProps
                             <button
                                 key={u}
                                 type="button"
+                                aria-pressed={unitFilter === u}
                                 onClick={() => setUnitFilter(u)}
-                                className={`min-h-[36px] rounded-lg px-3 py-1 font-sans text-[12px] font-bold transition-colors ${
+                                className={`min-h-[44px] rounded-lg px-3 py-1 font-sans text-[12px] font-bold transition-colors ${
                                     unitFilter === u
                                         ? "bg-[#1A2B6B] text-white"
                                         : "bg-white border border-[#CBD5E1] text-[#334155] hover:border-[#4C6EF5]"
@@ -168,7 +171,7 @@ export function Sem1McqQuizClient({ subjectCode, items }: Sem1McqQuizClientProps
                                             key={optIdx}
                                             type="button"
                                             onClick={() => handleSelect(q.id, optIdx)}
-                                            disabled={isAnswered}
+                                            disabled={showOutcome}
                                             className={`min-h-[46px] flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left font-sans text-[13px] font-medium transition-colors ${cls}`}
                                         >
                                             <span className="shrink-0 flex h-6 w-6 items-center justify-center rounded-full border border-current/25 bg-white/80 font-mono text-[11px] font-bold">

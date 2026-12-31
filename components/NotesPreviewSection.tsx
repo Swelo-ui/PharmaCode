@@ -57,7 +57,7 @@ export function NotesPreviewSection({
                             </span>
                             <span className="inline-flex items-center gap-1 font-sans text-[11px] font-semibold text-[#1A2B6B]">
                                 <ShieldCheck size={13} className="text-[#10B981] shrink-0" />
-                                {totalPreview} Best Diagram &amp; Theory Pages ({preview.totalUnitPages} pages in Unit 1)
+                                {totalPreview} sample diagrams and study pages
                             </span>
                         </div>
                         <h2 className="font-display font-extrabold text-[17px] sm:text-[19px] text-[#1A2B6B] leading-snug break-words">
@@ -108,7 +108,7 @@ export function NotesPreviewSection({
                             key={currentPage.imageUrl}
                             src={currentPage.imageUrl}
                             alt={`B.Pharm Semester ${semNum} sample page: ${subjectName} (${preview.subjectCode}) — ${currentPage.topic}`}
-                            title={`${subjectName} (${preview.subjectCode}) Handwritten Notes — ${currentPage.topic}`}
+                            title={`${subjectName} (${preview.subjectCode}) Study Notes — ${currentPage.topic}`}
                             width={1200}
                             height={1699}
                             sizes="(max-width: 768px) 95vw, 740px"
@@ -130,7 +130,7 @@ export function NotesPreviewSection({
                             aria-hidden="true"
                             className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-20 rounded-[8px] bg-[#1A2B6B]/85 backdrop-blur-sm px-2.5 py-1 text-[10px] font-mono font-bold text-white tracking-wide pointer-events-none"
                         >
-                            {preview.subjectCode} · PDF p.{currentPage.pdfPageNumber} ({activeIndex + 1}/{totalPreview})
+                            {preview.subjectCode} · Sample {activeIndex + 1} of {totalPreview}
                         </div>
                     </div>
 
@@ -197,7 +197,7 @@ export function NotesPreviewSection({
                                     <div className="relative aspect-[3/4] w-full bg-[#F1F5F9] overflow-hidden">
                                         <Image
                                             src={p.imageUrl}
-                                            alt={`B.Pharm Sem ${semNum} ${subjectName} (${preview.subjectCode}) handwritten notes: ${p.topic}`}
+                                            alt={`B.Pharm Sem ${semNum} ${subjectName} (${preview.subjectCode}) study notes: ${p.topic}`}
                                             title={`${subjectName} (${preview.subjectCode}) Notes — ${p.topic}`}
                                             width={240}
                                             height={340}
@@ -211,7 +211,7 @@ export function NotesPreviewSection({
                                     </div>
                                     <div className="px-2 py-1.5 bg-white border-t border-[#F0F4FF]">
                                         <p className="font-mono text-[10px] font-bold text-[#1A2B6B] truncate">
-                                            {p.label} · p.{p.pdfPageNumber}
+                                            Sample {idx + 1}
                                         </p>
                                     </div>
                                 </button>
@@ -227,8 +227,8 @@ export function NotesPreviewSection({
                     What is included in {preview.subjectCode} {preview.unitLabel} sample notes?
                 </h3>
                 <p className="answer-block font-sans text-[12px] sm:text-[12.5px] text-[#475569] leading-[1.6]">
-                    These {totalPreview} sample pages from {preview.subjectCode} ({subjectName}) show{" "}
-                    {preview.pages.map((p) => p.topic).join(", ")}. These images are a preview, not a complete PDF. You can read them here without installing the app.
+                    These {totalPreview} illustrations for {preview.subjectCode} ({subjectName}) show{" "}
+                    {preview.pages.map((p) => p.topic).join(", ")}. These illustrations are separate from the downloadable unit notes. You can read them here without installing the app.
                 </p>
             </div>
         </section>

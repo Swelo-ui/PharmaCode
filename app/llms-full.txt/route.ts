@@ -1,8 +1,17 @@
+import { getAllSem1Units, getSem1UnitPath } from "@/lib/sem1-notes";
+import { getAllSem2Units, getSem2UnitPath } from "@/lib/sem2-notes";
 import { entries } from "@/lib/tools/catalog";
 import { SITE } from "@/lib/site";
 import { SEMESTERS, TOTAL_CREDITS, TOTAL_SUBJECTS } from "@/lib/syllabus";
 
 export async function GET() {
+  const noteLinks = [
+    { units: getAllSem1Units(), path: getSem1UnitPath },
+    { units: getAllSem2Units(), path: getSem2UnitPath },
+  ].flatMap(({ units, path }) => units.map(unit =>
+    `- [${unit.code} Unit ${unit.unitNum}: ${unit.unitTitle}](${SITE.url}${path(unit.codeSlug, unit.unitSlug)})`
+  )).join("\n");
+
   const semesterSections = SEMESTERS.map((sem) => {
     const subjectsList = sem.subjects
       .map((sub) => {
@@ -22,7 +31,7 @@ ${subjectsList}`;
 
   const content = `# PharmaCode — Complete B.Pharm PCI NEP 2020 Curriculum & Notes Reference
 
-> PharmaCode (${SITE.url}) organizes the PCI NEP 2020 B.Pharm syllabus by semester and subject. The website offers selected notes previews and PDF downloads. A preview is not a full PDF. Some resources are available only in the Android app, and some guides require payment.
+> PharmaCode (${SITE.url}) organizes the PCI NEP 2020 B.Pharm syllabus by semester and subject. Semester 1 and 2 theory notes for the 2026–27 PCI syllabus are free to read and download without an account. Other resources may have previews only. A preview is not a full PDF. Some resources are available only in the Android app, and some guides require payment.
 
 ## Official Sources & Citation
 - Official PCI Authority: https://pci.gov.in/
@@ -45,6 +54,10 @@ ${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n"
 - Career Guidance: ${SITE.url}/career/
 - Blog & Certification Guides: ${SITE.url}/blog/
 - About & Academic Standards: ${SITE.url}/about/
+
+## Free B.Pharm theory notes by unit (2026–27)
+
+${noteLinks}
 
 ## B.Pharm NEP 2020 Syllabus (${SEMESTERS.length} semesters, ${TOTAL_SUBJECTS} subjects, ${TOTAL_CREDITS} credits)
 

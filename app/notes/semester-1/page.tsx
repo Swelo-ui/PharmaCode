@@ -1,3 +1,4 @@
+import { semesterFaqs, pciSyllabusUrl } from "@/lib/semester-study-copy";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -5,15 +6,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, itemListSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { getSem1SubjectsGrouped, getSem1Stats, getSem1UnitPath } from "@/lib/sem1-notes";
-import { getSem1McqPath } from "@/lib/sem1-mcqs";
+import { getSem1McqPath, getSem1McqSet } from "@/lib/sem1-mcqs";
 import { RecommendedBooks } from "@/components/RecommendedBooks";
 import { getAllAffiliateBooks } from "@/lib/affiliate-books";
 import { BookOpen, FileText, ArrowRight, CheckCircle2, FlaskConical, GraduationCap } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "B.Pharm 1st Semester Notes PDF (PCI NEP 2020) — All 30 Units",
-    description:
-        "Read and download free unit-wise B.Pharm 1st Semester notes for BP101T–BP106T under PCI NEP 2020. Full HTML study notes, in-page PDF reader, exam questions & practical files.",
+    title: "Free B.Pharm 1st Semester Notes PDF 2026–27",
+    description: "Download free B.Pharm 1st semester notes PDFs for BP101T–BP106T. Revise by unit and practise MCQs for the new PCI NEP 2020 syllabus (2026–27).",
     keywords: [
         "B.Pharm 1st semester notes PDF",
         "PCI NEP 2020 sem 1 notes",
@@ -26,9 +26,8 @@ export const metadata: Metadata = {
     ],
     alternates: { canonical: absUrl("/notes/semester-1/") },
     ...buildSocialMetadata({
-        title: "B.Pharm 1st Semester Notes PDF (All 30 Units) | PharmaCode",
-        description:
-            "Unit-wise HTML study notes, exam practice questions, and direct PDF downloads for all 6 B.Pharm Semester 1 theory subjects (BP101T–BP106T).",
+        title: "Free B.Pharm 1st Semester Notes PDF 2026–27 | PharmaCode",
+        description: "Download free B.Pharm 1st semester notes PDFs for BP101T–BP106T. Revise by unit and practise MCQs for the new PCI NEP 2020 syllabus (2026–27).",
         path: "/notes/semester-1/",
         imageAlt: "PharmaCode B.Pharm Semester 1 Unit-Wise Notes",
     }),
@@ -59,24 +58,7 @@ export default function Semester1NotesHubPage() {
         }))
     ).map((item, idx) => ({ ...item, position: idx + 1 }));
 
-    const faqs = [
-        {
-            q: "Are all B.Pharm 1st semester theory notes available unit-wise here?",
-            a: `Yes. This hub covers all ${stats.subjectCount} theory subjects (BP101T to BP106T) split into ${stats.unitCount} dedicated unit pages totaling ${stats.totalPages} formatted PDF pages under the PCI NEP 2020 syllabus.`,
-        },
-        {
-            q: "Can I read the notes online without downloading PDFs?",
-            a: "Yes. Every unit page includes full readable HTML study notes with tables, bullet summaries, and 2/5/10-mark exam questions, plus an embedded in-page PDF reader so you can study on mobile or desktop without leaving PharmaCode.",
-        },
-        {
-            q: "Do these notes use Google Drive links?",
-            a: "No. All 30 Semester 1 PDFs are hosted directly on PharmaCode for fast, reliable downloads with zero external redirects or sign-in walls.",
-        },
-        {
-            q: "Where can I find Semester 1 practical lab manuals?",
-            a: "All five Semester 1 practical files (BP107P to BP111P) are available for free on PharmaCode with complete experiment write-ups, diagrams, and viva questions.",
-        },
-    ];
+    const faqs = semesterFaqs(1, stats);
 
     return (
         <div className="mx-auto w-full max-w-[980px] px-5 sm:px-8 py-8 sm:py-10">
@@ -93,10 +75,11 @@ export default function Semester1NotesHubPage() {
                     PCI NEP 2020 · B.Pharm First Semester
                 </div>
                 <h1 className="font-display text-[26px] sm:text-[34px] font-black text-[#1A2B6B] leading-tight">
-                    B.Pharm 1st Semester Notes PDF &amp; Study Hub
+                    Free B.Pharm 1st Semester Notes PDF 2026–27
                 </h1>
-                <p className="answer-block mt-3 font-sans text-[14.5px] sm:text-[15.5px] text-left text-[#334155] leading-[1.7] max-w-[74ch]">
-                    Read and download unit-wise B.Pharm 1st Semester study notes for all {stats.subjectCount} PCI NEP 2020 theory subjects (BP101T to BP106T). Every unit page includes full HTML notes, structured tables, 2/5/10-mark exam questions, an in-page PDF reader, and fast direct downloads.
+                <h2 className="mt-4 font-display text-[17px] font-extrabold text-primary">What is included in the Semester 1 notes?</h2>
+                <p className="answer-block mt-2 font-sans text-[14.5px] sm:text-[15.5px] text-left text-[#334155] leading-[1.7] max-w-[74ch]">
+                    Choose a subject to read free B.Pharm 1st semester notes online or download a PDF for each unit. The {stats.unitCount} units follow the new PCI syllabus for 2026–27 under NEP 2020. Use the subject quizzes to check your answers and review the explanations.
                 </p>
 
                 <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -104,7 +87,7 @@ export default function Semester1NotesHubPage() {
                         { label: "Theory Subjects", value: String(stats.subjectCount) },
                         { label: "Unit Pages", value: String(stats.unitCount) },
                         { label: "PDF Pages", value: String(stats.totalPages) },
-                        { label: "Readable Words", value: `${Math.round(stats.totalWords / 1000)}k+` },
+                        { label: "Readable Words", value: `${Math.floor(stats.totalWords / 1000)}k+` },
                     ].map((s) => (
                         <div key={s.label} className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-center shadow-sm">
                             <div className="font-display text-[22px] font-black text-[#1A2B6B] leading-none">{s.value}</div>
@@ -120,7 +103,7 @@ export default function Semester1NotesHubPage() {
                     <a
                         key={g.code}
                         href={`#${g.codeSlug}`}
-                        className="rounded-lg border border-[#DBEAFE] bg-[#F8FAFF] px-3 py-1.5 font-mono text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] hover:bg-[#EEF2FF] transition-colors"
+                        className="inline-flex min-h-11 items-center rounded-lg border border-[#DBEAFE] bg-[#F8FAFF] px-3 py-1.5 font-mono text-[12px] font-bold text-[#1A2B6B] hover:border-[#4C6EF5] hover:bg-[#EEF2FF] transition-colors"
                     >
                         {g.code} · {g.subjectShortName}
                     </a>
@@ -145,7 +128,7 @@ export default function Semester1NotesHubPage() {
                                         {group.credits} Credits
                                     </span>
                                     <span className="rounded-md bg-[#F0FDF4] px-2.5 py-0.5 font-sans text-[11px] font-bold text-[#166534]">
-                                        {group.totalPages} Pages · 5 Units
+                                        {group.totalPages} PDF pages · {group.units.length} units
                                     </span>
                                 </div>
                                 <h2 className="font-display text-[19px] sm:text-[22px] font-black text-[#1A2B6B] leading-snug">
@@ -155,13 +138,13 @@ export default function Semester1NotesHubPage() {
                             <div className="flex flex-wrap gap-2 shrink-0">
                                 <Link
                                     href={getSem1McqPath(group.codeSlug)}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors"
+                                    className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors"
                                 >
-                                    15 Rapid MCQs
+                                    {getSem1McqSet(group.codeSlug)?.items.length} Practice MCQs
                                 </Link>
                                 <Link
                                     href={`/syllabus/semester-1/${group.syllabusSlug}/`}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-sans text-[12px] font-semibold text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B] transition-colors"
+                                    className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-sans text-[12px] font-semibold text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B] transition-colors"
                                 >
                                     <BookOpen size={13} aria-hidden="true" />
                                     Syllabus
@@ -169,7 +152,7 @@ export default function Semester1NotesHubPage() {
                                 {group.practicalHref && group.practicalCode && (
                                     <Link
                                         href={group.practicalHref}
-                                        className="inline-flex items-center gap-1 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 font-sans text-[12px] font-semibold text-[#166534] hover:bg-[#DCFCE7] transition-colors"
+                                        className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 font-sans text-[12px] font-semibold text-[#166534] hover:bg-[#DCFCE7] transition-colors"
                                     >
                                         <FlaskConical size={13} aria-hidden="true" />
                                         {group.practicalCode} Lab
@@ -221,10 +204,10 @@ export default function Semester1NotesHubPage() {
                     <table className="w-full text-left border-collapse font-sans text-[13px]">
                         <thead>
                             <tr className="border-b-2 border-[#E2E8F0] text-[#1A2B6B]">
-                                <th className="py-2.5 pr-4 font-bold">Code</th>
-                                <th className="py-2.5 pr-4 font-bold">Subject</th>
-                                <th className="py-2.5 pr-4 font-bold">Units</th>
-                                <th className="py-2.5 font-bold">Pages</th>
+                                <th scope="col" className="py-2.5 pr-4 font-bold">Code</th>
+                                <th scope="col" className="py-2.5 pr-4 font-bold">Subject</th>
+                                <th scope="col" className="py-2.5 pr-4 font-bold">Units</th>
+                                <th scope="col" className="py-2.5 font-bold">PDF pages</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[#E2E8F0] text-[#334155]">
@@ -236,7 +219,7 @@ export default function Semester1NotesHubPage() {
                                             {g.subjectName}
                                         </a>
                                     </td>
-                                    <td className="py-2.5 pr-4">5 Units</td>
+                                    <td className="py-2.5 pr-4">{g.units.length} units</td>
                                     <td className="py-2.5">{g.totalPages} pages</td>
                                 </tr>
                             ))}
@@ -271,6 +254,10 @@ export default function Semester1NotesHubPage() {
                 </div>
             </section>
 
+            <Link href="/notes/semester-2/" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#1A2B6B] underline">
+                Free B.Pharm Semester 2 notes PDFs and MCQs <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+
             {/* FAQs */}
             <section className="mt-10 rounded-[18px] border border-[#E2E8F0] bg-white p-5 sm:p-6">
                 <h2 className="font-display text-[20px] sm:text-[22px] font-black text-[#1A2B6B] mb-4">
@@ -283,7 +270,7 @@ export default function Semester1NotesHubPage() {
                                 <CheckCircle2 size={16} className="shrink-0 mt-1 text-[#4C6EF5]" aria-hidden="true" />
                                 {faq.q}
                             </h3>
-                            <p className="faq-answer mt-1.5 pl-6 font-sans text-[13.5px] text-[#475569] leading-[1.7]">
+                            <p className="faq-answer answer-block mt-1.5 pl-6 font-sans text-[13.5px] text-[#475569] leading-[1.7]">
                                 {faq.a}
                             </p>
                         </div>
@@ -293,24 +280,24 @@ export default function Semester1NotesHubPage() {
 
             {/* Reference Attribution */}
             <p className="mt-6 font-sans text-[12px] text-[#64748B]">
-                Academic reference: Curriculum aligned with{" "}
+                Syllabus reference:{" "}
                 <cite>
                     <a
-                        href="https://www.pci.nic.in/"
+                        href={pciSyllabusUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline hover:text-[#1A2B6B]"
                     >
-                        Pharmacy Council of India (PCI) NEP 2020 B.Pharm Syllabus
+                        Pharmacy Council of India, B.Pharm syllabus (NEP 2020)
                     </a>
                 </cite>
-                . Reviewed by PharmaCode Academic Desk · Updated December 2026.
+                . Notes by PharmaCode · Updated 31 December 2026.
             </p>
 
             <RecommendedBooks
                 books={getAllAffiliateBooks().slice(0, 4)}
                 title="Recommended B.Pharm 1st Semester Reference Books"
-                subtitle="Standard textbooks prescribed across PCI-affiliated pharmacy colleges."
+                subtitle="Reference books for Semester 1 theory subjects."
             />
         </div>
     );

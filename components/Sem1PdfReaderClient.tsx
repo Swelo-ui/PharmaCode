@@ -15,6 +15,7 @@ import {
     Smartphone,
     Loader2,
 } from "lucide-react";
+import { localNotePdf } from "@/lib/note-pdf";
 import { SITE } from "@/lib/site";
 
 interface Sem1PdfReaderClientProps {
@@ -36,6 +37,8 @@ export function Sem1PdfReaderClient({
     pageCount,
     toc,
 }: Sem1PdfReaderClientProps) {
+    const fallbackPath = localNotePdf(pdfPath);
+    const [useLocalCopy, setUseLocalCopy] = useState(false);
     const [readerOpen, setReaderOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -62,21 +65,22 @@ export function Sem1PdfReaderClient({
                 pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
                 // Primary: Cloudflare R2 CDN (zero Vercel egress).
-                // Automatic fallback: same-origin /pdfs/sem-1/... if a user's local DNS/ISP blocks cdn.pharmacode.in.
+                // The same public PDF is available locally for both semesters.
                 let doc: PDFDocumentProxy;
                 try {
                     const task = pdfjs.getDocument({ url: pdfPath });
                     doc = await task.promise;
                 } catch (primaryErr) {
-                    const fallbackPath = pdfPath.includes("/pdfs/sem-1/")
-                        ? pdfPath.slice(pdfPath.indexOf("/pdfs/sem-1/"))
-                        : null;
-                    if (!fallbackPath || fallbackPath === pdfPath) throw primaryErr;
+                    if (!fallbackPath || cancelled) throw primaryErr;
+                    setUseLocalCopy(true);
                     const fallbackTask = pdfjs.getDocument({ url: fallbackPath });
                     doc = await fallbackTask.promise;
                 }
 
-                if (cancelled) return;
+                if (cancelled) {
+                    void doc.destroy();
+                    return;
+                }
                 pdfDocRef.current = doc;
                 setTotalPages(doc.numPages);
                 setCurrentPage(1);
@@ -92,7 +96,12 @@ export function Sem1PdfReaderClient({
         return () => {
             cancelled = true;
         };
-    }, [readerOpen, pdfPath]);
+    }, [readerOpen, pdfPath, fallbackPath]);
+
+    useEffect(() => () => {
+        void pdfDocRef.current?.destroy();
+        pdfDocRef.current = null;
+    }, [pdfPath]);
 
     // Render active page to HiDPI canvas
     useEffect(() => {
@@ -123,8 +132,7 @@ export function Sem1PdfReaderClient({
 
                 canvas.width = Math.floor(viewport.width * dpr);
                 canvas.height = Math.floor(viewport.height * dpr);
-                canvas.style.width = `${Math.floor(viewport.width)}px`;
-                canvas.style.height = `${Math.floor(viewport.height)}px`;
+                // CSS tracks the available width; the backing bitmap retains its HiDPI resolution.
 
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 const task = page.render({ canvasContext: ctx, viewport });
@@ -163,7 +171,7 @@ export function Sem1PdfReaderClient({
         touchStartXRef.current = null;
         touchStartYRef.current = null;
         // Horizontal swipe threshold (ignore vertical page scrolling)
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (zoom <= 1 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
             if (dx < 0) goNext();
             else goPrev();
         }
@@ -190,6 +198,7 @@ export function Sem1PdfReaderClient({
                         </div>
                         <button
                             type="button"
+                            aria-expanded={readerOpen}
                             onClick={() => setReaderOpen((v) => !v)}
                             className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#1A2B6B] shadow-sm hover:bg-[#EEF2FF] transition-colors"
                         >
@@ -257,7 +266,7 @@ export function Sem1PdfReaderClient({
                             ref={containerRef}
                             onTouchStart={handleTouchStart}
                             onTouchEnd={handleTouchEnd}
-                            className="bg-[#EEF2F6] p-0 sm:p-5 overflow-x-auto flex flex-col items-center min-h-[380px] justify-center touch-pan-y select-none"
+                            className={`bg-[#EEF2F6] p-0 sm:p-5 overflow-x-auto flex flex-col min-h-[380px] justify-center select-none ${zoom > 1 ? "items-start touch-auto" : "items-center touch-pan-y"}`}
                         >
                             {loading && (
                                 <div className="flex flex-col items-center gap-2 py-16 text-[#475569]">
@@ -273,6 +282,8 @@ export function Sem1PdfReaderClient({
                             {!loading && !error && (
                                 <canvas
                                     ref={canvasRef}
+                                    style={{ width: `${zoom * 100}%`, height: "auto" }}
+                                    aria-label={`${code} Unit ${unitNum}, page ${currentPage} of ${totalPages}`}
                                     className="rounded-none sm:rounded-lg shadow-none sm:shadow-md bg-white max-w-none block"
                                 />
                             )}
@@ -340,7 +351,9 @@ export function Sem1PdfReaderClient({
                         </p>
                     </div>
                     <a
-                        href={pdfPath}
+                        href={useLocalCopy && fallbackPath ? fallbackPath : pdfPath}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         download={`${code}-Unit-${unitNum}-${unitTitle.replace(/[^a-zA-Z0-9]+/g, "-")}.pdf`}
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1A2B6B] px-4 py-2.5 font-sans text-[13px] font-bold text-white hover:bg-[#243B8F] transition-colors"
                     >

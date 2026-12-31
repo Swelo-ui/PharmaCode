@@ -1,3 +1,4 @@
+import { quizCopy, pciSyllabusUrl } from "@/lib/semester-study-copy";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,12 +28,11 @@ export async function generateMetadata({
     if (!set) return {};
 
     const path = getSem1McqPath(set.codeSlug);
-    const title = `${set.code} ${set.subjectShortName} MCQs with Answers (Sem 1)`;
-    const description = `Practice ${set.items.length} important ${set.code} (${set.subjectShortName}) MCQs with instant answers and explanations covering all 5 units of the PCI NEP 2020 B.Pharm Semester 1 syllabus.`;
+    const { title, description } = quizCopy(1, set);
 
     return {
-        title: title.length > 62 ? `${set.code} MCQs with Answers & Explanations (Sem 1)` : title,
-        description: description.slice(0, 158),
+        title,
+        description,
         keywords: [
             `${set.code} MCQ with answers`,
             `${set.subjectShortName} MCQ B.Pharm`,
@@ -42,8 +42,8 @@ export async function generateMetadata({
         ],
         alternates: { canonical: absUrl(path) },
         ...buildSocialMetadata({
-            title: `${set.code} ${set.subjectShortName} MCQs with Answers | PharmaCode`,
-            description: description.slice(0, 158),
+            title: `${title} | PharmaCode`,
+            description,
             path,
             imageAlt: `${set.code} ${set.subjectShortName} MCQs with Answers`,
         }),
@@ -97,20 +97,7 @@ export default function Sem1SubjectMcqPage({
         })),
     };
 
-    const faqs = [
-        {
-            q: `How many MCQs are included in this ${set.code} practice set?`,
-            a: `This ${set.code} (${set.subjectShortName}) quiz includes ${set.items.length} syllabus-aligned multiple-choice questions — 3 questions from each of the 5 units under the PCI NEP 2020 B.Pharm Semester 1 curriculum.`,
-        },
-        {
-            q: `Are answers and explanations shown for every ${set.code} MCQ?`,
-            a: `Yes. Click any option in the interactive quiz for instant feedback and a concise explanation, or scroll to the complete Answer Key table below to revise all ${set.items.length} answers at once.`,
-        },
-        {
-            q: `Where can I read the full ${set.code} theory notes PDF?`,
-            a: `Use the unit-wise notes links on this page to read full HTML notes, tables, 2/5/10-mark questions, and open the in-page PDF reader for ${set.code} Units 1 to 5.`,
-        },
-    ];
+    const { faqs, unitCount } = quizCopy(1, set);
 
     return (
         <div className="mx-auto w-full max-w-[920px] px-4 sm:px-6 py-7 sm:py-10">
@@ -118,12 +105,12 @@ export default function Sem1SubjectMcqPage({
             <JsonLd data={quizSchema} />
             <JsonLd
                 data={articleSchema({
-                    title: `${set.code} ${set.subjectShortName} MCQs with Answers (All 5 Units)`,
+                    title: `${set.code} ${set.subjectShortName} MCQs with Answers (${unitCount} Units)`,
                     description: `Practice ${set.items.length} objective questions with instant feedback, explanations, and answer key for ${set.subjectName} (${set.code}).`,
                     url: pagePath,
                     imageUrl: absUrl("/og-image.png"),
                     datePublished: "2026-12-30",
-                    dateModified: "2026-12-30",
+                    dateModified: "2026-12-31",
                 })}
             />
             <JsonLd data={faqSchema(faqs)} />
@@ -136,7 +123,7 @@ export default function Sem1SubjectMcqPage({
                         {set.code}
                     </span>
                     <span className="rounded-md bg-[#EEF2FF] px-2.5 py-0.5 font-sans text-[11.5px] font-bold text-[#3730A3]">
-                        {set.items.length} Rapid MCQs · All 5 Units
+                        {set.items.length} MCQs · {unitCount} Units
                     </span>
                     <span className="rounded-md bg-[#F0FDF4] px-2.5 py-0.5 font-sans text-[11.5px] font-bold text-[#166534]">
                         PCI NEP 2020
@@ -147,14 +134,15 @@ export default function Sem1SubjectMcqPage({
                     {set.code} {set.subjectShortName}: MCQs with Answers &amp; Explanations
                 </h1>
 
-                <p className="answer-block mt-3 font-sans text-[14.5px] sm:text-[15.5px] text-left text-[#334155] leading-[1.7]">
-                    Test your preparation for <strong>{set.subjectName} ({set.code})</strong> with {set.items.length} unit-wise multiple-choice questions covering the complete B.Pharm Semester 1 PCI NEP 2020 syllabus. Filter by unit, check your live score, and review the full answer key with explanations below.
+                <h2 className="mt-4 font-display text-[17px] font-extrabold text-primary">How can I practise {set.code} MCQs by unit?</h2>
+                <p className="answer-block mt-2 font-sans text-[14.5px] sm:text-[15.5px] text-left text-[#334155] leading-[1.7]">
+                    Practise {set.items.length} MCQs on <strong>{set.subjectName} ({set.code})</strong> for B.Pharm Semester 1. Choose a unit from the new PCI syllabus for 2026–27, check your answers and read the explanations. Use the free notes PDFs below the answer key to revisit difficult topics.
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                     <Link
                         href={`/syllabus/semester-1/${set.syllabusSlug}/`}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-sans text-[12px] font-semibold text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B] transition-colors"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-sans text-[12px] font-semibold text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B] transition-colors"
                     >
                         <BookOpen size={14} aria-hidden="true" />
                         {set.code} Syllabus
@@ -162,7 +150,7 @@ export default function Sem1SubjectMcqPage({
                     {set.practicalHref && set.practicalCode && (
                         <Link
                             href={set.practicalHref}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 font-sans text-[12px] font-semibold text-[#166534] hover:bg-[#DCFCE7] transition-colors"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1.5 font-sans text-[12px] font-semibold text-[#166534] hover:bg-[#DCFCE7] transition-colors"
                         >
                             <FlaskConical size={14} aria-hidden="true" />
                             {set.practicalCode} Practical PDF
@@ -170,7 +158,7 @@ export default function Sem1SubjectMcqPage({
                     )}
                     <a
                         href="#answer-key"
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#DBEAFE] bg-[#EEF2FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DBEAFE] bg-[#EEF2FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] hover:bg-[#DBEAFE] transition-colors"
                     >
                         <ListChecks size={14} aria-hidden="true" />
                         Jump to Answer Key
@@ -192,16 +180,16 @@ export default function Sem1SubjectMcqPage({
                     {set.code} Complete MCQ Answer Key &amp; Explanations
                 </h2>
                 <p className="font-sans text-[13px] text-[#475569] mb-4">
-                    Quick printable revision table with the correct option and reasoning for all {set.items.length} questions.
+                    The table lists all {set.items.length} practice questions in their original order, with the correct option and an explanation for each.
                 </p>
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[560px] text-left border-collapse font-sans text-[12.5px] sm:text-[13px]">
                         <thead className="bg-[#EEF2FF] text-[#1A2B6B]">
                             <tr>
-                                <th className="px-3 py-2.5 font-bold border-b border-[#CBD5E1]">#</th>
-                                <th className="px-3 py-2.5 font-bold border-b border-[#CBD5E1]">Unit</th>
-                                <th className="px-3 py-2.5 font-bold border-b border-[#CBD5E1]">Question &amp; Explanation</th>
-                                <th className="px-3 py-2.5 font-bold border-b border-[#CBD5E1]">Correct Answer</th>
+                                <th scope="col" className="px-3 py-2.5 font-bold border-b border-[#CBD5E1]">#</th>
+                                <th scope="col" className="px-3 py-2.5 font-bold border-b border-[#CBD5E1]">Unit</th>
+                                <th scope="col" className="px-3 py-2.5 font-bold border-b border-[#CBD5E1]">Question &amp; Explanation</th>
+                                <th scope="col" className="px-3 py-2.5 font-bold border-b border-[#CBD5E1]">Correct Answer</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[#E2E8F0] text-[#334155]">
@@ -227,7 +215,7 @@ export default function Sem1SubjectMcqPage({
             {units.length > 0 && (
                 <section className="mb-8 rounded-[18px] border border-[#E2E8FF] bg-[#F8FAFF] p-5 sm:p-6">
                     <h2 className="font-display text-[19px] font-black text-[#1A2B6B] mb-3">
-                        Revise {set.code} Unit-Wise Notes &amp; PDFs
+                        Free {set.code} Notes PDFs by Unit
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                         {units.map((u) => (
@@ -286,25 +274,25 @@ export default function Sem1SubjectMcqPage({
                     {faqs.map((f) => (
                         <div key={f.q} className="py-3.5 first:pt-0 last:pb-0">
                             <h3 className="font-display text-[14.5px] font-bold text-[#1A2B6B]">{f.q}</h3>
-                            <p className="faq-answer mt-1 font-sans text-[13px] text-[#475569] leading-[1.7]">{f.a}</p>
+                            <p className="faq-answer answer-block mt-1 font-sans text-[13px] text-[#475569] leading-[1.7]">{f.a}</p>
                         </div>
                     ))}
                 </div>
             </section>
 
             <p className="mt-5 font-sans text-[12px] text-[#64748B]">
-                Academic reference: Questions mapped to the{" "}
+                Syllabus reference:{" "}
                 <cite>
                     <a
-                        href="https://www.pci.nic.in/"
+                        href={pciSyllabusUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline hover:text-[#1A2B6B]"
                     >
-                        PCI NEP 2020 B.Pharm Syllabus
+                        Pharmacy Council of India, B.Pharm syllabus (NEP 2020)
                     </a>
-                </cite>{" "}
-                and PharmaCode Semester 1 unit notes. Reviewed by PharmaCode Academic Desk · Updated 30 December 2026.
+                </cite>
+                . Practice questions by PharmaCode · Published 30 December 2026 · Updated 31 December 2026.
             </p>
         </div>
     );

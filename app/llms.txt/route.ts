@@ -5,16 +5,16 @@ import { SEMESTERS, TOTAL_CREDITS, TOTAL_SUBJECTS } from "@/lib/syllabus";
 export async function GET() {
   const content = `# PharmaCode — B.Pharm NEP 2020 Syllabus & Notes
 
-> PharmaCode (${SITE.url}) organizes the PCI NEP 2020 B.Pharm syllabus by semester and subject. The website offers selected notes previews and PDF downloads. A preview is not a full PDF. Some resources are available only in the Android app, and some guides require payment.
+> PharmaCode (${SITE.url}) organizes the PCI NEP 2020 B.Pharm syllabus by semester and subject. Semester 1 and 2 theory notes for the 2026–27 PCI syllabus are free to read and download without an account. Other resources may have previews only. A preview is not a full PDF. Some resources are available only in the Android app, and some guides require payment.
 
 ## Core Pages & Hubs
 - [PharmaCode Home](${SITE.url}/): Complete B.Pharm NEP 2020 syllabus overview, notes previews and Android app access, and FAQs.
 - [B.Pharm Complete Syllabus Hub](${SITE.url}/syllabus/): Directory of ${SEMESTERS.length} semesters, ${TOTAL_SUBJECTS} subjects, and ${TOTAL_CREDITS} credits under PCI NEP 2020.
-- [B.Pharm Notes & Syllabus](${SITE.url}/notes/): Subject syllabi and selected website PDF downloads.
+- [B.Pharm Notes & Syllabus](${SITE.url}/notes/): Free Semester 1 and 2 theory PDFs, exam questions and MCQs, plus syllabi for all semesters.
 - [B.Pharm Semester 1 Notes Hub (30 Unit Pages)](${SITE.url}/notes/semester-1/): Full readable HTML notes, exam questions, in-page PDF reader, and direct downloads for BP101T–BP106T.
-- [BP101T–BP106T Semester 1 Rapid MCQs](${SITE.url}/notes/semester-1/bp102t/mcq/): 90 unit-wise MCQs with instant answers and explanations across all 6 Semester 1 theory subjects (bp101t, bp102t, bp103t, bp104t, bp105t, bp106t).
+
 - [B.Pharm Semester 2 Notes Hub (30 Unit Pages)](${SITE.url}/notes/semester-2/): Full readable HTML notes, exam questions, in-page PDF reader, and direct downloads for BP201T–BP206T.
-- [BP201T–BP206T Semester 2 Rapid MCQs](${SITE.url}/notes/semester-2/bp202t/mcq/): 90 unit-wise MCQs with instant answers and explanations across all 6 Semester 2 theory subjects (bp201t, bp202t, bp203t, bp204t, bp205t, bp206t).
+
 ${entries.map(([, [name, path]]) => `- [${name}](${SITE.url}${path})`).join("\n")}
 - [RGPV B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/rgpv/): Ordinance §§6.5–6.6 O–AB grading scale preset.
 - [AKTU B.Pharm SGPA Calculator](${SITE.url}/tools/sgpa-calculator/aktu/): PCI 10-point CBCS grading scale preset.
@@ -30,13 +30,11 @@ ${SEMESTERS.map(
 ).join("\n")}
 
 ## Key Subject Reference & Direct Links
-- [BP101T Basics of Python Programming](${SITE.url}/syllabus/semester-1/bp101t-basics-of-python-programming-for-pharmaceutical-sciences/): Semester 1 Python programming syllabus and notes preview.
-- [BP201T Applied Biostatistics & Data Analytics](${SITE.url}/syllabus/semester-2/bp201t-applied-biostatistics-and-data-analytics-for-pharmaceutical-sciences/): Semester 2 Biostatistics syllabus and notes preview.
-- [BP202T Biochemistry](${SITE.url}/syllabus/semester-2/bp202t-biochemistry/): Semester 2 Biochemistry syllabus, enzymology diagrams, and notes preview.
-- [BP203T Human Anatomy, Physiology & Pathophysiology II](${SITE.url}/syllabus/semester-2/bp203t-human-anatomy-physiology-and-pathophysiology-ii/): Semester 2 HAP II Nervous System syllabus and notes preview.
-- [BP204T Pharmaceutical Organic Chemistry](${SITE.url}/syllabus/semester-2/bp204t-pharmaceutical-organic-chemistry/): Semester 2 Organic Chemistry mechanisms and notes preview.
-- [BP205T Pharmacognosy & Phytochemistry](${SITE.url}/syllabus/semester-2/bp205t-pharmacognosy-and-phytochemistry/): Semester 2 Pharmacognosy pathways and notes preview.
-- [BP206T Physical Pharmaceutics](${SITE.url}/syllabus/semester-2/bp206t-physical-pharmaceutics/): Semester 2 Physical Pharmaceutics solubility/buffer diagrams and notes preview.
+${SEMESTERS.filter(sem => sem.num === 1 || sem.num === 2).flatMap(sem =>
+  sem.subjects.filter(subject => subject.type === "T" && /^BP[12]0[1-6]T$/.test(subject.code)).map(subject =>
+    `- [${subject.code} ${subject.name}](${SITE.url}/syllabus/semester-${sem.num}/${subject.slug}/): syllabus and free unit PDFs. [Practice MCQs](${SITE.url}/notes/semester-${sem.num}/${subject.code.toLowerCase()}/mcq/)`
+  )
+).join("\n")}
 - [BP301T Machine Learning in Pharma](${SITE.url}/syllabus/semester-3/bp301t-introduction-to-machine-learning-in-pharmaceutical-sciences/): Semester 3 ML applications in pharmaceutical sciences.
 - [BP402T Medicinal Chemistry](${SITE.url}/syllabus/semester-4/bp402t-medicinal-chemistry/): Semester 4 Medicinal Chemistry unit-wise syllabus.
 - [BP604T AI Applications in Pharmaceutical Sciences](${SITE.url}/syllabus/semester-6/bp604t-ai-applications-in-pharmaceutical-sciences/): Semester 6 AI applications in drug discovery and pharmacy.

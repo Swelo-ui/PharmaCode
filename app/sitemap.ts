@@ -53,7 +53,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   },
   {
     url: `${BASE_URL}/notes/`,
-    lastModified: buildDate,
+    lastModified: new Date("2026-12-31"),
     changeFrequency: "weekly",
     priority: 0.9,
   },
@@ -261,7 +261,7 @@ const subjectRoutes: MetadataRoute.Sitemap = SEMESTERS.flatMap((sem) =>
       const preview = getSubjectPreview(sem.num, sub.code);
       return {
         url: `${BASE_URL}/syllabus/semester-${sem.num}/${sub.slug}/`,
-        lastModified: preview ? new Date(sem.num === 2 ? "2026-12-22" : "2026-12-18") : buildDate,
+        lastModified: preview ? new Date("2026-12-31") : buildDate,
         changeFrequency: "monthly" as const,
         priority: 0.80,
       };
@@ -307,13 +307,13 @@ const sem1Units = getAllSem1Units();
 const sem1NoteRoutes: MetadataRoute.Sitemap = [
   {
     url: `${BASE_URL}/notes/semester-1/`,
-    lastModified: new Date("2026-12-30"),
+    lastModified: new Date("2026-12-31"),
     changeFrequency: "weekly",
     priority: 0.95,
   },
   ...sem1Units.map((u) => ({
     url: `${BASE_URL}${getSem1UnitPath(u.codeSlug, u.unitSlug)}`,
-    lastModified: new Date("2026-12-30"),
+    lastModified: new Date("2026-12-31"),
     changeFrequency: "monthly" as const,
     priority: 0.9,
   })),
@@ -325,7 +325,7 @@ const sem1NoteRoutes: MetadataRoute.Sitemap = [
   })),
   ...getAllSem1McqSets().map((s) => ({
     url: `${BASE_URL}${getSem1McqPath(s.codeSlug)}`,
-    lastModified: new Date("2026-12-30"),
+    lastModified: new Date("2026-12-31"),
     changeFrequency: "weekly" as const,
     priority: 0.92,
   })),
