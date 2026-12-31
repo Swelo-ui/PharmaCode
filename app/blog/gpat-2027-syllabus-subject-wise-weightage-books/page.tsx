@@ -12,22 +12,25 @@ import { ArrowRight, BookOpen } from "lucide-react";
 const PAGE_PATH = "/blog/gpat-2027-syllabus-subject-wise-weightage-books/";
 
 export const metadata: Metadata = {
-    title: "GPAT 2027 Syllabus, Marks Weightage & Best Books",
+    title: "NBEMS GPAT 2027 Syllabus PDF, Weightage & Free Mock Test",
     description:
-        "NBEMS GPAT 2027 pattern: 125 MCQs, 500 marks (+4/-1). Exact subject weightage (60.8% in 2 subjects), best books, and free 783-MCQ mock test.",
+        "Official NBEMS GPAT 2027 pattern (125 MCQs, 500 marks, +4/-1): subject-wise weightage (304 marks in 2 subjects!), best books & free 783-MCQ CBT mock test.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "GPAT 2027 syllabus",
         "GPAT subject wise weightage",
         "GPAT exam pattern 125 questions 500 marks",
         "best books for GPAT preparation",
+        "nbems gpat 2027",
+        "gpat 2027 syllabus pdf download",
+        "gpat syllabus 2027 official website",
         "NBEMS GPAT syllabus PDF",
         "BPharm GPAT preparation guide",
     ],
     ...buildSocialMetadata({
-        title: "GPAT 2027 Syllabus, Marks Weightage & Best Books | PharmaCode",
+        title: "NBEMS GPAT 2027 Syllabus PDF, Weightage & Free Mock Test | PharmaCode",
         description:
-            "NBEMS GPAT 2027 marking scheme (+4/-1), exact question split (38/38/28/10/11), standard textbooks, and free timed CBT mock test.",
+            "Official NBEMS GPAT 2027 marking scheme (+4/-1), exact question split (38/38/28/10/11), best textbooks & free timed CBT mock test.",
         path: PAGE_PATH,
         imageAlt: "GPAT 2027 Syllabus and Subject-Wise Weightage",
         type: "article",

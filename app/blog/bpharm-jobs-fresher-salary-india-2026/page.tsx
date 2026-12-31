@@ -10,9 +10,9 @@ import { BookOpen } from "lucide-react";
 const PAGE_PATH = "/blog/bpharm-jobs-fresher-salary-india-2026/";
 
 export const metadata: Metadata = {
-    title: "Jobs & Fresher Salary After B.Pharm in India (2026): PV, QA, QC & Medical Coding",
+    title: "B.Pharm Fresher Salary 2026: PV, QA, QC & Coding Table",
     description:
-        "Realistic 2026 fresher salary ranges after B.Pharm in India across Pharmacovigilance (₹3.5–5.0 LPA), Quality Assurance (₹3.5–5.5 LPA), Quality Control (₹2.5–4.5 LPA) & Medical Coding (₹1.8–3.2 LPA).",
+        "Real 2026 B.Pharm fresher CTC in India: QA ₹3.5–5.5 LPA, PV ₹3.5–5 LPA, QC ₹2.5–4.5 LPA & Medical Coding ₹1.8–3.2 LPA — plus top hiring pharma companies.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "B.Pharm fresher salary in India 2026",
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
         "medical coding salary for B.Pharm freshers",
     ],
     ...buildSocialMetadata({
-        title: "Jobs & Fresher Salary After B.Pharm in India (2026)",
+        title: "B.Pharm Fresher Salary 2026: PV, QA, QC & Coding Table | PharmaCode",
         description:
-            "Honest fresher CTC comparison across Pharmacovigilance, QA, QC, and Medical Coding for B.Pharm graduates in India.",
+            "Real 2026 B.Pharm fresher CTC comparison across Pharmacovigilance, QA, QC, and Medical Coding in India with top hiring companies.",
         path: PAGE_PATH,
         imageAlt: "Jobs and Fresher Salary After B.Pharm in India 2026",
         type: "article",
@@ -86,7 +86,7 @@ export default function BpharmSalary2026Page() {
                         "Realistic fresher salary comparison across Pharmacovigilance, QA, QC, and Medical Coding for B.Pharm graduates in India.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-17",
-                    dateModified: "2026-12-17",
+                    dateModified: "2026-12-31",
                     imageUrl: "/og-image.png",
                 })}
             />
@@ -105,7 +105,7 @@ export default function BpharmSalary2026Page() {
                     A lot of career blogs quote inflated numbers that leave final-year students disappointed during campus placements. Starting pay in pharma depends heavily on your city (Hyderabad, Bengaluru, Mumbai, Pune vs Tier-2 plants) and whether you enter corporate drug safety or plant operations. Here are realistic 2026 fresher ranges.
                 </p>
                 <p className="font-sans text-[12px] text-[#64748B]">
-                    Published: Dec 17, 2026 · Updated: Dec 17, 2026
+                    Published: Dec 17, 2026 · Updated: Dec 31, 2026
                 </p>
             </header>
 

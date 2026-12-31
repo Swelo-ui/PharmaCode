@@ -68,6 +68,10 @@ ${semesterSections}
 - [Pharmacovigilance Interview Preparation Kit](${SITE.url}/blog/pharmacovigilance-interview-preparation-kit/): 44-page guide covering ICSR case processing, MedDRA coding, WHO-UMC causality, and PV interview Q&A.
 - [10 Free Pharmacovigilance Courses (WHO-UMC)](${SITE.url}/blog/free-pharmacovigilance-courses-who-umc/): Free certified pharmacovigilance training courses from Uppsala Monitoring Centre.
 - [Free Pharmaceutical Quality Assurance (QA) Course](${SITE.url}/blog/free-pharmaceutical-quality-assurance-certification/): Free QA certification covering GMP, ALCOA+, IPQC, CAPA, and Audits.
+- [5 Free Regulatory & GCP Courses With Real Certificate (2026)](${SITE.url}/blog/free-regulatory-affairs-courses-with-certificate/): 5 verified ₹0 certificates (TGHN ICH GCP E6(R3), GCLP, Data Management, Clinical Research, WHO-UMC) with step-by-step claim instructions, plus honest fee check on FDA CDERLearn, SWAYAM-NPTEL (CDSCO/CDSA), Alison, and OpenWHO.
+- [BP101T Python Notes, Lab Programs & Free PDF](${SITE.url}/blog/bp101t-basics-of-python-programming-notes-lab-programs-pdf/): Unit-wise PCI 2026 NEP Python guide (Units I–V) with runnable pharmaceutical programs (dosage, BMI, NumPy, Pandas, Matplotlib), viva Q&A, and free unit PDF links.
+- [BP201T Applied Biostatistics & Data Analytics Guide](${SITE.url}/blog/bp201t-applied-biostatistics-data-analytics-guide/): Semester 2 PCI 2026 NEP guide (Units I–V) with Normal/Binomial/Poisson table, p-value and Type I/II error reality checks, and SciPy/Statsmodels Python code.
+- [NBEMS GPAT 2027 Exam Pattern, Negative Marking Math & Free Mock Test](${SITE.url}/blog/nbems-gpat-2027-exam-pattern-marking-scheme-mock-test/): CBT format (125 MCQs, 500 marks, +4/-1), time-bound sections, expected-value guessing math, score scenarios, and free timed 783-MCQ mock test.
 
 ## Official PCI B.Pharm Syllabus 2026 (NEP 2020) — Verified Regulation Guides
 > Primary Source: https://pci.gov.in/documents/1455/B.Pharm_Syllabus_2026-_NEP2020_compressed.pdf (358 pages, proposed from academic year 2026–27). Compiled and simplified for students by PharmaCode (${SITE.url}).

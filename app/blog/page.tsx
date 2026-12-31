@@ -43,6 +43,42 @@ const POSTS: {
     isNew?: boolean;
 }[] = [
     {
+        tag: "🎯 NBEMS GPAT 2027",
+        title: "NBEMS GPAT 2027 Exam Pattern, Negative Marking Math & Free Mock Test",
+        date: "Dec 2026",
+        color: "#4C6EF5",
+        bg: "linear-gradient(135deg, #EEF2FF, #DBEAFE, #F0F4FF)",
+        href: "/blog/nbems-gpat-2027-exam-pattern-marking-scheme-mock-test/",
+        isNew: true,
+    },
+    {
+        tag: "📊 BP201T · Semester 2",
+        title: "BP201T Applied Biostatistics & Data Analytics: Guide & Reality Checks",
+        date: "Dec 2026",
+        color: "#059669",
+        bg: "linear-gradient(135deg, #ECFDF5, #D1FAE5, #F0F4FF)",
+        href: "/blog/bp201t-applied-biostatistics-data-analytics-guide/",
+        isNew: true,
+    },
+    {
+        tag: "📋 Regulatory & GCP · ₹0 Certs",
+        title: "5 Free Regulatory & GCP Courses With Real Certificate (2026)",
+        date: "Dec 2026",
+        color: "#059669",
+        bg: "linear-gradient(135deg, #ECFDF5, #DBEAFE, #EEF2FF)",
+        href: "/blog/free-regulatory-affairs-courses-with-certificate/",
+        isNew: true,
+    },
+    {
+        tag: "🐍 BP101T · Python Guide",
+        title: "BP101T Python Notes, Lab Programs & Free PDF (PCI 2026 NEP)",
+        date: "Dec 2026",
+        color: "#4C6EF5",
+        bg: "linear-gradient(135deg, #EEF2FF, #DBEAFE, #F0F4FF)",
+        href: "/blog/bp101t-basics-of-python-programming-notes-lab-programs-pdf/",
+        isNew: true,
+    },
+    {
         tag: "🧪 BP111P · Free Lab PDF",
         title: "BP111P Inorganic & Analytical Chemistry Practical File PDF (40 Pages)",
         date: "Dec 2026",

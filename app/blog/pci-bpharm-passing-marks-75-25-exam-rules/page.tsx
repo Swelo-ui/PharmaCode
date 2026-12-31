@@ -11,9 +11,9 @@ const PCI_PDF_URL =
     "https://pci.gov.in/documents/1455/B.Pharm_Syllabus_2026-_NEP2020_compressed.pdf";
 
 export const metadata: Metadata = {
-    title: "B.Pharm Passing Marks: 50% Rule (75+25 vs 40+60)",
+    title: "B.Pharm Passing Marks Out of 75, 100 & 50 (PCI Rules)",
     description:
-        "Need 50% total to pass B.Pharm: 37.5/75, 50/100, or 25/50. Compare the 2026 NEP 40+60 split with old 75+25, attendance marks, and backlog rules.",
+        "Exact PCI passing marks out of 75 (37.5), 100 (50), and 50 (25) — compare 2026 NEP 40+60 vs old 75+25, attendance slabs, sessional retake & backlog table.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "PCI B.Pharm passing marks",
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
         "B.Pharm 193 credits syllabus 2026",
     ],
     ...buildSocialMetadata({
-        title: "B.Pharm Passing Marks: 50% Rule (75+25 vs 40+60) | PharmaCode",
+        title: "B.Pharm Passing Marks Out of 75, 100 & 50 (PCI Rules) | PharmaCode",
         description:
-            "Need 50% total to pass B.Pharm (37.5/75, 50/100, 25/50). Official PCI 2026 NEP 40+60 vs old 75+25 rules, attendance slabs, and backlog examples.",
+            "Exact PCI passing marks out of 75 (37.5), 100 (50), and 50 (25). Compare 2026 NEP 40+60 vs old 75+25, attendance slabs & backlog table.",
         path: PAGE_PATH,
         imageAlt: "PCI B.Pharm Passing Marks and Exam Rules 2026 NEP 2020 vs 75+25 Pattern",
         type: "article",

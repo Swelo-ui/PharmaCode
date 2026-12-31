@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
+import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { breadcrumbSchema, faqSchema, articleSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
 import { Smartphone } from "lucide-react";
@@ -595,6 +596,10 @@ export default function FreePVCoursesPage() {
                     ))}
                 </div>
             </section>
+
+            <div className="mt-10">
+                <PlayStoreBanner />
+            </div>
         </div>
     );
 }

@@ -10,9 +10,9 @@ import { AlertCircle, BookOpen, CheckCircle2 } from "lucide-react";
 const PAGE_PATH = "/blog/pharmacist-license-registration-india-state-pharmacy-council/";
 
 export const metadata: Metadata = {
-    title: "Pharmacist Registration After B.Pharm (2026 Guide)",
+    title: "Pharmacist Registration India 2026: Fees & SPC Checklist",
     description:
-        "How to get your pharmacist license in India after B.Pharm: 7 online State Council steps, document list, Rs 1,000-5,000 fees, and DigiPharmed HPR.",
+        "Apply for your pharmacist license after B.Pharm: State Pharmacy Council fees (Rs 1,000–5,000), 7-step online process, document checklist & DigiPharmed HPR.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "pharmacist registration process in India after B.Pharm",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
         "pharmacist registration without 500 hours training",
     ],
     ...buildSocialMetadata({
-        title: "Pharmacist Registration After B.Pharm (2026 Guide) | PharmaCode",
+        title: "Pharmacist Registration India 2026: Fees & SPC Checklist | PharmaCode",
         description:
-            "7 online State Pharmacy Council steps, exact document checklist, Rs 1,000-5,000 fees, B.Pharm vs D.Pharm rules, and DigiPharmed HPR setup.",
+            "7 online State Pharmacy Council steps, exact document checklist, Rs 1,000–5,000 fees, B.Pharm vs D.Pharm rules & DigiPharmed HPR setup.",
         path: PAGE_PATH,
         imageAlt: "Pharmacist License Registration Process After B.Pharm",
         type: "article",

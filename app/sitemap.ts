@@ -172,6 +172,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.9,
   },
   {
+    url: `${BASE_URL}/blog/free-regulatory-affairs-courses-with-certificate/`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
     url: `${BASE_URL}/blog/gpat-2027-syllabus-subject-wise-weightage-books/`,
     lastModified: new Date("2026-12-31"),
     changeFrequency: "weekly",
@@ -182,6 +188,24 @@ const staticRoutes: MetadataRoute.Sitemap = [
     lastModified: new Date("2026-12-17"),
     changeFrequency: "weekly",
     priority: 0.9,
+  },
+  {
+    url: `${BASE_URL}/blog/bp101t-basics-of-python-programming-notes-lab-programs-pdf/`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
+    url: `${BASE_URL}/blog/bp201t-applied-biostatistics-data-analytics-guide/`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
+    url: `${BASE_URL}/blog/nbems-gpat-2027-exam-pattern-marking-scheme-mock-test/`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "weekly",
+    priority: 0.95,
   },
   {
     url: `${BASE_URL}/blog/bp107p-general-pharmacy-practical-file-pdf/`,
