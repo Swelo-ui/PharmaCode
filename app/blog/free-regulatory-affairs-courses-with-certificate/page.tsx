@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { GuideHero } from "@/components/GuideHero";
+import { CopyCodeBlock } from "@/components/CopyCodeBlock";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
     breadcrumbSchema,
@@ -353,12 +354,15 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                     <p className="font-sans text-[14px] text-[#475569] mb-3">
                         Skip giant certificate badges and write two tight lines showing what you actually learned:
                     </p>
-                    <pre className="p-4 rounded-xl bg-[#0F172A] text-[#E2E8F0] font-mono text-[12.5px] leading-relaxed overflow-x-auto">
-{`CERTIFICATIONS
+                    <CopyCodeBlock
+                        title="Resume Certifications Template"
+                        code={`CERTIFICATIONS
 • ICH GCP E6(R3) Investigator Site Training — The Global Health Network (Score: 90%+)
 • Introduction to Good Clinical Laboratory Practice (GCLP) — TGHN
 • Drug Safety & ADR Reporting Basics — WHO Uppsala Monitoring Centre (UMC)`}
-                    </pre>
+                        accentColor="#059669"
+                        label="Copy"
+                    />
                 </section>
 
                 <section id="interview">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { GuideHero } from "@/components/GuideHero";
+import { CopyCodeBlock } from "@/components/CopyCodeBlock";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
     breadcrumbSchema,
@@ -466,17 +467,12 @@ export default function Bp201tBiostatisticsGuidePage() {
                     </p>
                     <div className="space-y-5">
                         {PYTHON_EXAMPLES.map((prog) => (
-                            <div key={prog.title} className="rounded-2xl border border-[#DDE6FF] bg-white shadow-sm overflow-hidden">
-                                <div className="p-4 border-b border-[#F1F5F9]">
-                                    <h3 className="font-display text-[16px] font-bold text-[#1A2B6B] flex items-center gap-2">
-                                        <Terminal className="w-4 h-4 text-[#059669] shrink-0" />
-                                        {prog.title}
-                                    </h3>
-                                </div>
-                                <pre className="p-4 bg-[#0F172A] text-[#E2E8F0] font-mono text-[12.5px] leading-relaxed overflow-x-auto">
-                                    <code>{prog.code}</code>
-                                </pre>
-                            </div>
+                            <CopyCodeBlock
+                                key={prog.title}
+                                title={prog.title}
+                                code={prog.code}
+                                accentColor="#059669"
+                            />
                         ))}
                     </div>
                 </section>
