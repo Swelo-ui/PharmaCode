@@ -4584,7 +4584,7 @@ const SEM8: Subject[] = [
     [
         "Understand the scientific and technological foundations of advanced and novel drug delivery systems, including their classification, design rationale, materials, and formulation development challenges.",
         "Examine the role of polymers, lipids, and excipients in formulating biodegradable, targeted, and controlled-release drug delivery systems.",
-        "Study specialized drug delivery routes such as oral, mucosal, transdermal, ocular, parenteral and drug carriers including and their impact on therapeutic efficacy.",
+        "Study specialized drug delivery routes such as oral, mucosal, transdermal, ocular, parenteral and drug carriers and their impact on therapeutic efficacy.",
         "Apply principles of Quality by Design (QbD), preclinical evaluation, and regulatory science to assess NDDS development and clinical translation.",
         "Explore the emerging field of precision medicine, including its genetic, molecular, and technological underpinnings relevant to pharmacy.",
     ],

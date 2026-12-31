@@ -50,25 +50,34 @@ function truncateAtWord(text: string, maxLen: number): string {
 
 function buildSubjectSeoTitle(code: string, name: string, semNum: number): string {
     const withSem = `${code} ${name} Syllabus (Sem ${semNum})`;
-    if (withSem.length <= 45) return withSem;
+    if (withSem.length <= 54) return withSem;
     const plain = `${code} ${name} Syllabus`;
-    if (plain.length <= 45) return plain;
-    const maxNameLen = Math.max(12, 45 - code.length - " Syllabus".length - 1);
-    return `${code} ${truncateAtWord(name, maxNameLen)} Syllabus`;
+    if (plain.length <= 58) return plain;
+    const bare = `${code} ${name}`;
+    if (bare.length <= 62) return bare;
+    const maxNameLen = Math.max(16, 56 - code.length - 1);
+    return `${code} ${truncateAtWord(name, maxNameLen)}`;
 }
 
 function buildSubjectSeoDescription(
     code: string,
     name: string,
     unitCount: number,
+    semNum: number,
     semSuffix: string,
     credits: number
 ): string {
     const units = unitCount ? `, ${unitCount} ${unitCount === 1 ? "unit" : "units"}` : "";
-    const tail = ` syllabus for B.Pharm ${semSuffix} semester (${credits} credits${units}). View the PCI course outline on PharmaCode.`;
-    const full = `${code} ${name}${tail}`;
-    if (full.length <= 155) return full;
-    const maxNameLen = Math.max(20, 155 - code.length - 1 - tail.length);
+    const candidates = [
+        `${code} ${name} syllabus for B.Pharm ${semSuffix} semester (${credits} credits${units}). View the PCI course outline on PharmaCode.`,
+        `${code} ${name} — B.Pharm ${semSuffix} sem syllabus (${credits} credits${units}). PCI NEP 2020 outline on PharmaCode.`,
+        `${code} ${name} — B.Pharm Sem ${semNum} syllabus (${credits} credits${units}) under PCI NEP 2020.`,
+    ];
+    for (const c of candidates) {
+        if (c.length <= 158) return c;
+    }
+    const tail = ` — B.Pharm Sem ${semNum} syllabus (${credits} credits${units}).`;
+    const maxNameLen = Math.max(20, 158 - code.length - 1 - tail.length);
     return `${code} ${truncateAtWord(name, maxNameLen)}${tail}`;
 }
 
@@ -89,6 +98,7 @@ export async function generateMetadata({
         subject.code,
         subject.name,
         subject.units.length,
+        sem.num,
         semSuffix,
         subject.credits
     );
@@ -631,6 +641,14 @@ export default function SubjectPage({
                                 >
                                     Preview Sample Pages
                                 </Link>
+                                {subject.code === "BP111P" && (
+                                    <Link
+                                        href="/tools/titration-simulator/"
+                                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] border border-[#10B981]/40 bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#047857] hover:bg-[#ECFDF5] transition-colors"
+                                    >
+                                        Try Virtual Titration Lab
+                                    </Link>
+                                )}
                             </div>
                         </section>
                     );

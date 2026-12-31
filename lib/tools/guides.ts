@@ -113,7 +113,7 @@ export const guides: Record<Tool, ToolGuide> = {
 
   titration: {
     h1: "Interactive Virtual Titration Simulator & Curve Lab",
-    seoTitle: "Virtual Titration Simulator Online Free · Acid-Base & Redox Lab",
+    seoTitle: "Virtual Titration Simulator · Acid-Base & Redox Lab",
     badge: "VOLUMETRIC ANALYSIS · BP111P VIRTUAL LAB",
     keywords: [
       "titration simulator online free",
