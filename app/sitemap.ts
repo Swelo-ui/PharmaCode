@@ -171,7 +171,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   },
   {
     url: `${BASE_URL}/blog/gpat-2027-syllabus-subject-wise-weightage-books/`,
-    lastModified: new Date("2026-12-17"),
+    lastModified: new Date("2026-12-31"),
     changeFrequency: "weekly",
     priority: 0.9,
   },
@@ -225,13 +225,13 @@ const staticRoutes: MetadataRoute.Sitemap = [
   },
   {
     url: `${BASE_URL}/blog/pci-bpharm-passing-marks-75-25-exam-rules/`,
-    lastModified: new Date("2026-12-22"),
+    lastModified: new Date("2026-12-31"),
     changeFrequency: "weekly",
     priority: 0.9,
   },
   {
     url: `${BASE_URL}/blog/pharmacist-license-registration-india-state-pharmacy-council/`,
-    lastModified: new Date("2026-12-17"),
+    lastModified: new Date("2026-12-31"),
     changeFrequency: "weekly",
     priority: 0.9,
   },

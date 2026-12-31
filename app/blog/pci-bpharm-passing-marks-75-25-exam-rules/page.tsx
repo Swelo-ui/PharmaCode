@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbSchema, articleSchema, faqSchema } from "@/lib/schema";
+import { breadcrumbSchema, articleSchema, faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 
@@ -11,9 +11,9 @@ const PCI_PDF_URL =
     "https://pci.gov.in/documents/1455/B.Pharm_Syllabus_2026-_NEP2020_compressed.pdf";
 
 export const metadata: Metadata = {
-    title: "PCI B.Pharm Passing Marks & Exam Rules: 2026 NEP (40+60) vs Old (75+25)",
+    title: "B.Pharm Passing Marks: 50% Rule (75+25 vs 40+60)",
     description:
-        "Simple, student-friendly guide to PCI B.Pharm passing marks and exam rules from the official 2026 NEP 2020 PDF. Covers the new 40+60 pattern, old 75+25 rule, 50% pass mark, attendance, sessional tests, backlog rules, and CGPA to percentage.",
+        "Need 50% total to pass B.Pharm: 37.5/75, 50/100, or 25/50. Compare the 2026 NEP 40+60 split with old 75+25, attendance marks, and backlog rules.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "PCI B.Pharm passing marks",
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
         "B.Pharm 193 credits syllabus 2026",
     ],
     ...buildSocialMetadata({
-        title: "PCI B.Pharm Passing Marks & Exam Rules: 2026 NEP (40+60) vs Old (75+25)",
+        title: "B.Pharm Passing Marks: 50% Rule (75+25 vs 40+60) | PharmaCode",
         description:
-            "Every PCI B.Pharm rule explained in plain English with easy examples: new 40+60 marks split, old 75+25 rule, attendance marks, paper format, grades, and backlog rules.",
+            "Need 50% total to pass B.Pharm (37.5/75, 50/100, 25/50). Official PCI 2026 NEP 40+60 vs old 75+25 rules, attendance slabs, and backlog examples.",
         path: PAGE_PATH,
         imageAlt: "PCI B.Pharm Passing Marks and Exam Rules 2026 NEP 2020 vs 75+25 Pattern",
         type: "article",
@@ -314,12 +314,12 @@ export default function PciPassingMarksPage() {
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
-                    title: "PCI B.Pharm Passing Marks & Exam Rules: 2026 NEP (40+60) vs Old (75+25)",
+                    title: "B.Pharm Passing Marks: 50% Rule (75+25 vs 40+60)",
                     description:
-                        "Every PCI B.Pharm exam rule explained in simple English using the official 2026 NEP 2020 syllabus PDF: 40+60 vs 75+25 pattern, passing marks, attendance, paper format, backlog rules, and CGPA.",
+                        "Need 50% total to pass B.Pharm (37.5/75, 50/100, 25/50). Official PCI 2026 NEP 40+60 vs old 75+25 rules, attendance slabs, and backlog examples.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-17",
-                    dateModified: "2026-12-22",
+                    dateModified: "2026-12-31",
                     reviewedBy: "PharmaCode Academic Editorial Board",
                     citations: [PCI_PDF_URL, "https://www.pci.nic.in/"],
                     about: [
@@ -339,6 +339,14 @@ export default function PciPassingMarksPage() {
                     imageUrl: "/og-image.png",
                 })}
             />
+            <JsonLd
+                data={webPageSpeakableSchema(
+                    PAGE_PATH,
+                    ["h1", ".article-summary", ".answer-block"],
+                    "2026-12-17T00:00:00+05:30",
+                    "2026-12-31T00:00:00+05:30"
+                )}
+            />
             <JsonLd data={faqSchema(FAQS)} />
 
             <Breadcrumb items={breadcrumbs} />
@@ -355,7 +363,7 @@ export default function PciPassingMarksPage() {
                     Before every semester exam, seniors and WhatsApp groups share ten different numbers for passing marks. One says 30 out of 75, another says 35, and now the new 2026 NEP 2020 syllabus has changed the whole marks split too. This guide explains every single PCI rule in plain English, with simple examples you can check in two seconds.
                 </p>
                 <p className="font-sans text-[12.5px] text-[#6B7FA3] text-left leading-relaxed">
-                    Published Dec 17, 2026 · Updated Dec 22, 2026 · Source: Official PCI B.Pharm Syllabus 2026 (NEP 2020) PDF · By PharmaCode Editorial Team
+                    Published Dec 17, 2026 · Updated Dec 31, 2026 · Source: Official PCI B.Pharm Syllabus 2026 (NEP 2020) PDF · By PharmaCode Editorial Team
                 </p>
 
                 <dl className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-[#F1F5F9]">
@@ -979,6 +987,58 @@ export default function PciPassingMarksPage() {
                 </p>
             </section>
 
+            {/* 8. REALITY CHECKS */}
+            <section className="mb-11">
+                <h2 className="font-display text-[21px] sm:text-[24px] font-extrabold text-[#1A2B6B] mb-3 text-left leading-snug">
+                    Reality checks before you enter the exam hall
+                </h2>
+                <p className={`${PROSE} mb-4`}>
+                    Most blog posts repeat the PCI rulebook word for word. Here is what actually trips students up during semester exams:
+                </p>
+                <div className="space-y-2.5">
+                    <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4">
+                        <h3 className="font-display text-[15px] font-bold text-[#92400E] mb-1">
+                            1. Your university circular beats WhatsApp screenshots
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#451A03] leading-[1.65]">
+                            PCI sets the 50% combined minimum, but some state universities keep their own extra minimum for the final theory paper. Check your own university&apos;s exam notice before calculating your &ldquo;safe&rdquo; score.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15px] font-bold text-[#1A2B6B] mb-1">
+                            2. Internal marks act like insurance
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-[1.65]">
+                            Scoring 32 out of 40 in college means you only need 18 out of 60 in the final paper to pass. Missing sessionals or dropping below 75% attendance puts almost all pressure on one exam day.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15px] font-bold text-[#1A2B6B] mb-1">
+                            3. A 4-credit theory paper moves your SGPA twice as much
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-[1.65]">
+                            Putting equal study time into a 2-credit elective and a 4-credit core paper is a common mistake. A low grade in a 4-credit subject pulls your semester average down far more.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15px] font-bold text-[#1A2B6B] mb-1">
+                            4. Never skip the back-paper form while waiting for revaluation
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-[1.65]">
+                            Revaluation results often arrive after supplementary exam registration closes. If you are short by 1–5 marks, apply for revaluation if you want, but watch the back-paper deadline so you do not lose a full semester cycle.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                        <h3 className="font-display text-[15px] font-bold text-[#1A2B6B] mb-1">
+                            5. Backlogs affect more than Semester VIII
+                        </h3>
+                        <p className="font-sans text-[14px] text-[#475569] leading-[1.65]">
+                            Even when your college promotes you, many campus placements and M.Pharm admission rounds ask for zero active backlogs at the time of application.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
             {/* STUDY LINKS */}
             <section className="mb-11 rounded-xl border border-[#E2E8F0] bg-[#F8FAFF] p-5 sm:p-6">
                 <h2 className="font-display text-[18px] sm:text-[19px] font-extrabold text-[#1A2B6B] mb-2 text-left">
@@ -1005,6 +1065,12 @@ export default function PciPassingMarksPage() {
                         className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD5E1] bg-white text-[#1A2B6B] font-display text-[13.5px] font-bold hover:bg-[#F1F5F9] transition-colors"
                     >
                         D.Pharm Lateral Entry
+                    </Link>
+                    <Link
+                        href="/tools/sgpa-calculator/"
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-[#CBD5E1] bg-white text-[#1A2B6B] font-display text-[13.5px] font-bold hover:bg-[#F1F5F9] transition-colors"
+                    >
+                        SGPA Calculator
                     </Link>
                     <Link
                         href="/blog/bpharm-mandatory-internship-240-hours-research-project-guide/"
