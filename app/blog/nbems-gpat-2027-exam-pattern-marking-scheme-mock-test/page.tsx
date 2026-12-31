@@ -222,7 +222,15 @@ export default function NbemsGpat2027PatternPage() {
                     <p className="answer-block font-sans text-[15px] text-[#334155] leading-relaxed bg-white border border-[#DDE6FF] border-l-4 border-l-[#4C6EF5] p-5 rounded-r-2xl shadow-sm mb-5">
                         NBEMS GPAT is a 3-hour (180-minute) Computer-Based Test in English with 125 MCQs totaling 500 marks. Each correct answer adds +4 marks, each wrong answer deducts 1 mark (-1), and unattempted questions score 0. The exam enforces time-bound sections, so you cannot revisit earlier sections once their timer ends.
                     </p>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF] bg-white shadow-sm">
+                    <div className="sm:hidden space-y-2.5">
+                        {PATTERN_TABLE.map((row) => (
+                            <div key={row.item} className="rounded-2xl border border-[#DDE6FF] bg-white p-4 shadow-sm">
+                                <p className="font-sans text-[11.5px] font-bold uppercase tracking-wide text-[#4C6EF5] mb-0.5">{row.item}</p>
+                                <p className="font-sans text-[14px] font-semibold text-[#1A2B6B]">{row.value}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#F0F4FF] text-[#1A2B6B] text-[13px] font-display">
@@ -273,7 +281,19 @@ export default function NbemsGpat2027PatternPage() {
                     <p className="font-sans text-[14.5px] text-[#475569] mb-4">
                         Formula: <code>Expected Score = (P_right × 4) - (P_wrong × 1)</code>.
                     </p>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF] bg-white shadow-sm mb-6">
+                    <div className="sm:hidden space-y-2.5 mb-5">
+                        {GUESS_MATH.map((row) => (
+                            <div key={row.scenario} className="rounded-2xl border border-[#D1FAE5] bg-white p-4 shadow-sm">
+                                <div className="flex items-start justify-between gap-2 mb-1">
+                                    <p className="font-display text-[14.5px] font-bold text-[#1A2B6B]">{row.scenario}</p>
+                                    <span className="shrink-0 rounded-full bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[12px] font-bold text-[#059669]">{row.expected}</span>
+                                </div>
+                                <p className="font-sans text-[12.5px] text-[#64748B] mb-1">{row.odds}</p>
+                                <p className="font-sans text-[13px] text-[#334155]">{row.advice}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm mb-6 overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#ECFDF5] text-[#1A2B6B] text-[13px] font-display">
@@ -296,7 +316,18 @@ export default function NbemsGpat2027PatternPage() {
                         </table>
                     </div>
 
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF] bg-white shadow-sm">
+                    <div className="sm:hidden space-y-2.5">
+                        {SCORE_SCENARIOS.map((s) => (
+                            <div key={s.strategy} className="rounded-2xl border border-[#DDE6FF] bg-white p-4 shadow-sm flex items-center justify-between gap-3">
+                                <div>
+                                    <p className="font-display text-[14.5px] font-bold text-[#1A2B6B]">{s.strategy}</p>
+                                    <p className="font-sans text-[12.5px] text-[#475569]">{s.attempted} · {s.split}</p>
+                                </div>
+                                <span className="shrink-0 rounded-full bg-[#EEF2FF] px-3 py-1 font-mono text-[12.5px] font-bold text-[#4C6EF5]">{s.netScore}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#F8FAFC] text-[#1A2B6B] text-[13px] font-display">
@@ -324,7 +355,15 @@ export default function NbemsGpat2027PatternPage() {
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
                         Subject-Wise Silly Error Traps That Cost Easy Marks
                     </h2>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF] bg-white shadow-sm">
+                    <div className="sm:hidden space-y-2.5">
+                        {SUBJECT_TRAPS.map((t) => (
+                            <div key={t.subject} className="rounded-2xl border border-[#DDE6FF] bg-white p-4 shadow-sm">
+                                <p className="font-display text-[14.5px] font-bold text-[#1A2B6B] mb-1">{t.subject}</p>
+                                <p className="font-sans text-[13px] text-[#475569]">{t.trap}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#F0F4FF] text-[#1A2B6B] text-[13px] font-display">

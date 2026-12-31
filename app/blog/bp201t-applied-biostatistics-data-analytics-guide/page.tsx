@@ -345,7 +345,16 @@ export default function Bp201tBiostatisticsGuidePage() {
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
                         4 Measurement Scales in Pharmaceutical Data (Unit I)
                     </h2>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF] bg-white shadow-sm">
+                    <div className="sm:hidden space-y-2.5">
+                        {DATA_SCALES.map((s) => (
+                            <div key={s.scale} className="rounded-2xl border border-[#D1FAE5] bg-white p-4 shadow-sm">
+                                <p className="font-display text-[15px] font-bold text-[#059669] mb-1">{s.scale}</p>
+                                <p className="font-sans text-[13px] text-[#334155] mb-1">{s.meaning}</p>
+                                <p className="font-sans text-[12.5px] text-[#475569]"><strong className="text-[#1A2B6B]">Example:</strong> {s.pharmaExample}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#ECFDF5] text-[#1A2B6B] text-[13px] font-display">
@@ -374,7 +383,19 @@ export default function Bp201tBiostatisticsGuidePage() {
                     <p className="answer-block font-sans text-[14.5px] text-[#334155] leading-relaxed mb-4">
                         Use the Normal distribution for continuous lab measurements like tablet weights or blood glucose, the Binomial distribution for fixed clinical trials with two outcomes (improved or not improved), and the Poisson distribution for rare event counts such as serious adverse drug reactions per 10,000 prescriptions.
                     </p>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF] bg-white shadow-sm mb-6">
+                    <div className="sm:hidden space-y-2.5 mb-6">
+                        {DISTRIBUTIONS.map((d) => (
+                            <div key={d.dist} className="rounded-2xl border border-[#DDE6FF] bg-white p-4 shadow-sm">
+                                <div className="flex items-start justify-between gap-2 mb-1">
+                                    <p className="font-display text-[15px] font-bold text-[#1A2B6B]">{d.dist}</p>
+                                    <span className="shrink-0 rounded-full bg-[#F0F4FF] px-2.5 py-0.5 font-sans text-[11px] font-bold text-[#4C6EF5]">{d.dataType}</span>
+                                </div>
+                                <p className="font-sans text-[13px] text-[#334155] mb-1"><strong className="text-[#1A2B6B]">Use:</strong> {d.pharmaUse}</p>
+                                <p className="font-sans text-[12.5px] text-[#475569]"><strong className="text-[#059669]">Clue:</strong> {d.quickClue}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm mb-6 overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#F0F4FF] text-[#1A2B6B] text-[13px] font-display">
@@ -400,7 +421,16 @@ export default function Bp201tBiostatisticsGuidePage() {
                     <h3 className="font-display text-[17px] font-bold text-[#1A2B6B] mb-2">
                         Sampling Techniques Comparison (Unit III)
                     </h3>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF] bg-white shadow-sm">
+                    <div className="sm:hidden space-y-2.5">
+                        {SAMPLING_METHODS.map((m) => (
+                            <div key={m.method} className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+                                <p className="font-display text-[15px] font-bold text-[#1A2B6B] mb-1">{m.method}</p>
+                                <p className="font-sans text-[13px] text-[#334155] mb-1">{m.how}</p>
+                                <p className="font-sans text-[12.5px] text-[#B45309]"><strong>Risk:</strong> {m.risk}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#F8FAFC] text-[#1A2B6B] text-[13px] font-display">

@@ -434,7 +434,18 @@ export default function Bp101tPythonGuidePage() {
                     <p className="answer-block font-sans text-[15px] text-[#334155] leading-relaxed bg-[#ECFDF5] border border-[#A7F3D0] border-l-4 border-l-[#10B981] p-4 rounded-r-2xl mb-4">
                         Because BP101T is a 2-credit theory course, it carries 50 total marks: 20 internal marks and 30 end-semester external marks (1.5-hour paper). Students need a combined 50% (25 out of 50) to pass the subject under PCI 2026 NEP-2020 rules.
                     </p>
-                    <div className="overflow-x-auto rounded-2xl border border-[#DDE6FF] bg-white shadow-sm">
+                    <div className="sm:hidden space-y-2.5">
+                        {MARKS_SPLIT.map((row) => (
+                            <div key={row.component} className="rounded-2xl border border-[#DDE6FF] bg-white p-4 shadow-sm">
+                                <div className="flex items-start justify-between gap-2 mb-1">
+                                    <p className="font-display text-[14.5px] font-bold text-[#1A2B6B]">{row.component}</p>
+                                    <span className="shrink-0 rounded-full bg-[#EEF2FF] px-2.5 py-0.5 font-mono text-[12px] font-bold text-[#4C6EF5]">{row.marks}</span>
+                                </div>
+                                <p className="font-sans text-[13px] text-[#475569]">{row.note}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#F0F4FF] text-[#1A2B6B] text-[13px] font-display">
@@ -491,7 +502,16 @@ export default function Bp101tPythonGuidePage() {
                         <AlertTriangle className="w-5 h-5 text-[#F59E0B] shrink-0" />
                         5 Common Python Errors Beginners Hit (And Fast Fixes)
                     </h2>
-                    <div className="overflow-x-auto rounded-2xl border border-[#FDE68A] bg-white shadow-sm">
+                    <div className="sm:hidden space-y-2.5">
+                        {COMMON_ERRORS.map((e) => (
+                            <div key={e.error} className="rounded-2xl border border-[#FDE68A] bg-white p-4 shadow-sm">
+                                <p className="font-mono text-[13.5px] font-bold text-[#B45309] mb-1">{e.error}</p>
+                                <p className="font-sans text-[13px] text-[#475569] mb-1"><strong className="text-[#1A2B6B]">Cause:</strong> {e.cause}</p>
+                                <p className="font-sans text-[13px] text-[#334155]"><strong className="text-[#059669]">Fix:</strong> {e.fix}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#FDE68A] bg-white shadow-sm overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#FFFBEB] text-[#1A2B6B] text-[13px] font-display">

@@ -323,7 +323,19 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                         <AlertTriangle className="w-5 h-5 text-[#F59E0B] shrink-0" />
                         Popular RA Portals That Do NOT Give a Free Certificate
                     </h2>
-                    <div className="overflow-x-auto rounded-2xl border border-[#FDE68A] bg-white shadow-sm">
+                    <div className="sm:hidden space-y-2.5">
+                        {NO_FREE_CERT_TABLE.map((row) => (
+                            <div key={row.platform} className="rounded-2xl border border-[#FDE68A] bg-white p-4 shadow-sm">
+                                <p className="font-display text-[15px] font-bold text-[#1A2B6B] mb-1">{row.platform}</p>
+                                <div className="flex flex-wrap gap-2 mb-2">
+                                    <span className="rounded-full bg-[#F0F4FF] px-2.5 py-0.5 font-sans text-[11.5px] font-semibold text-[#1A2B6B]">{row.learningCost}</span>
+                                    <span className="rounded-full bg-[#FFFBEB] border border-[#FDE68A] px-2.5 py-0.5 font-sans text-[11.5px] font-bold text-[#B45309]">{row.certStatus}</span>
+                                </div>
+                                <p className="font-sans text-[13px] text-[#334155] leading-relaxed">{row.verdict}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="hidden sm:block rounded-2xl border border-[#FDE68A] bg-white shadow-sm overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-[#FFFBEB] text-[#1A2B6B] text-[13px] font-display">

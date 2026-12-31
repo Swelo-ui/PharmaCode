@@ -36,7 +36,7 @@ const BANNER_CONTENT: Record<Exclude<BannerVariant, "compact">, BannerContent> =
             "Get all 30 Semester 1 unit-wise PDFs (BP101T–BP106T) free offline, full 8-semester PCI NEP 2020 syllabus, and instant doubts with PharmaHelper AI in English or Hinglish.",
         pills: [
             { code: "BP101T", label: "Python" },
-            { code: "BP102T", label: "General Pharmacy" },
+            { code: "BP102T", label: "Gen. Pharm" },
             { code: "BP103T", label: "Psychology" },
             { code: "BP104T", label: "HAP-I" },
             { code: "BP105T", label: "Pharmacognosy" },
