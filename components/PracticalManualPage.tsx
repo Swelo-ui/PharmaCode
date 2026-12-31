@@ -67,7 +67,9 @@ export function PracticalManualPage(p: PracticalManualProps) {
     const driveDownloadUrl = `https://drive.google.com/uc?export=download&id=${p.driveFileId}`;
     const apiDownloadUrl = `/api/pdfs/download/?id=${p.apiPdfId}`;
     const directPdfUrl = p.localPdfPath ? p.localPdfPath : apiDownloadUrl;
-    const directPdfAbsUrl = p.localPdfPath ? absUrl(p.localPdfPath) : driveDownloadUrl;
+    const directPdfAbsUrl = p.localPdfPath
+        ? (/^https?:\/\//i.test(p.localPdfPath) ? p.localPdfPath : absUrl(p.localPdfPath))
+        : driveDownloadUrl;
     const published = p.datePublished || "2026-12-23";
 
     const breadcrumbs = [

@@ -268,41 +268,9 @@ const subjectRoutes: MetadataRoute.Sitemap = SEMESTERS.flatMap((sem) =>
     })
 );
 
-// ─── 4. DIRECT PRACTICAL PDFs (for Google PDF Badge & SERP) ──
-const pdfRoutes: MetadataRoute.Sitemap = [
-  {
-    url: `${BASE_URL}/pdfs/bp107p-general-pharmacy-practical-file-pci-2026.pdf`,
-    lastModified: new Date("2026-12-24"),
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-  {
-    url: `${BASE_URL}/pdfs/bp108p-healthcare-psychology-communication-practical-file-pci-2026.pdf`,
-    lastModified: new Date("2026-12-24"),
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-  {
-    url: `${BASE_URL}/pdfs/bp109p-happ-1-practical-file-pci-2026.pdf`,
-    lastModified: new Date("2026-12-24"),
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-  {
-    url: `${BASE_URL}/pdfs/bp110p-pharmacognosy-practical-file-pci-2026.pdf`,
-    lastModified: new Date("2026-12-24"),
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-  {
-    url: `${BASE_URL}/pdfs/bp111p-inorganic-analytical-chemistry-practical-file-pci-2026.pdf`,
-    lastModified: new Date("2026-12-24"),
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-];
-
-// ─── 4b. SEM 1 UNIT NOTES & PDFs (30 Pages + 30 PDFs) ─────────
+// ─── 4b. SEM 1 UNIT NOTES & MCQs (30 Pages + MCQs) ───────────
+// Note: PDF binaries are served directly from Cloudflare R2 (cdn.pharmacode.in)
+// with 301 permanent redirects from /pdfs/*.pdf to preserve SEO & backlinks.
 const sem1Units = getAllSem1Units();
 const sem1NoteRoutes: MetadataRoute.Sitemap = [
   {
@@ -317,12 +285,6 @@ const sem1NoteRoutes: MetadataRoute.Sitemap = [
     changeFrequency: "monthly" as const,
     priority: 0.9,
   })),
-  ...sem1Units.map((u) => ({
-    url: `${BASE_URL}${u.pdfPath}`,
-    lastModified: new Date("2026-12-30"),
-    changeFrequency: "monthly" as const,
-    priority: 0.85,
-  })),
   ...getAllSem1McqSets().map((s) => ({
     url: `${BASE_URL}${getSem1McqPath(s.codeSlug)}`,
     lastModified: new Date("2026-12-31"),
@@ -331,7 +293,7 @@ const sem1NoteRoutes: MetadataRoute.Sitemap = [
   })),
 ];
 
-// ─── 4c. SEM 2 UNIT NOTES & PDFs (30 Pages + 30 PDFs) ─────────
+// ─── 4c. SEM 2 UNIT NOTES & MCQs (30 Pages + MCQs) ───────────
 const sem2Units = getAllSem2Units();
 const sem2NoteRoutes: MetadataRoute.Sitemap = [
   {
@@ -346,12 +308,6 @@ const sem2NoteRoutes: MetadataRoute.Sitemap = [
     changeFrequency: "monthly" as const,
     priority: 0.9,
   })),
-  ...sem2Units.map((u) => ({
-    url: `${BASE_URL}${u.pdfPath}`,
-    lastModified: new Date("2026-12-31"),
-    changeFrequency: "monthly" as const,
-    priority: 0.85,
-  })),
   ...getAllSem2McqSets().map((s) => ({
     url: `${BASE_URL}${getSem2McqPath(s.codeSlug)}`,
     lastModified: new Date("2026-12-31"),
@@ -362,5 +318,5 @@ const sem2NoteRoutes: MetadataRoute.Sitemap = [
 
 // ─── 5. EXPORT: merge all routes ─────────────────────────────
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...staticRoutes, ...semesterRoutes, ...subjectRoutes, ...pdfRoutes, ...sem1NoteRoutes, ...sem2NoteRoutes];
+  return [...staticRoutes, ...semesterRoutes, ...subjectRoutes, ...sem1NoteRoutes, ...sem2NoteRoutes];
 }

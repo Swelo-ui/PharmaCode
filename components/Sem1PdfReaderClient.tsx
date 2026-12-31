@@ -15,7 +15,6 @@ import {
     Smartphone,
     Loader2,
 } from "lucide-react";
-import { localNotePdf } from "@/lib/note-pdf";
 import { SITE } from "@/lib/site";
 
 interface Sem1PdfReaderClientProps {
@@ -37,8 +36,6 @@ export function Sem1PdfReaderClient({
     pageCount,
     toc,
 }: Sem1PdfReaderClientProps) {
-    const fallbackPath = localNotePdf(pdfPath);
-    const [useLocalCopy, setUseLocalCopy] = useState(false);
     const [readerOpen, setReaderOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -64,18 +61,9 @@ export function Sem1PdfReaderClient({
                 const pdfjs = await import("pdfjs-dist");
                 pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
-                // Primary: Cloudflare R2 CDN (zero Vercel egress).
-                // The same public PDF is available locally for both semesters.
-                let doc: PDFDocumentProxy;
-                try {
-                    const task = pdfjs.getDocument({ url: pdfPath });
-                    doc = await task.promise;
-                } catch (primaryErr) {
-                    if (!fallbackPath || cancelled) throw primaryErr;
-                    setUseLocalCopy(true);
-                    const fallbackTask = pdfjs.getDocument({ url: fallbackPath });
-                    doc = await fallbackTask.promise;
-                }
+                // Serve PDFs directly from Cloudflare R2 CDN (zero Vercel storage & egress).
+                const task = pdfjs.getDocument({ url: pdfPath });
+                const doc = await task.promise;
 
                 if (cancelled) {
                     void doc.destroy();
@@ -96,7 +84,7 @@ export function Sem1PdfReaderClient({
         return () => {
             cancelled = true;
         };
-    }, [readerOpen, pdfPath, fallbackPath]);
+    }, [readerOpen, pdfPath]);
 
     useEffect(() => () => {
         void pdfDocRef.current?.destroy();
@@ -351,7 +339,7 @@ export function Sem1PdfReaderClient({
                         </p>
                     </div>
                     <a
-                        href={useLocalCopy && fallbackPath ? fallbackPath : pdfPath}
+                        href={pdfPath}
                         target="_blank"
                         rel="noopener noreferrer"
                         download={`${code}-Unit-${unitNum}-${unitTitle.replace(/[^a-zA-Z0-9]+/g, "-")}.pdf`}

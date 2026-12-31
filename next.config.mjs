@@ -29,6 +29,11 @@ const nextConfig = {
                 destination: "/terms/",
                 permanent: true,
             },
+            {
+                source: "/pdfs/:path*.pdf",
+                destination: "https://cdn.pharmacode.in/pdfs/:path*.pdf",
+                permanent: true,
+            },
         ];
     },
     async rewrites() {

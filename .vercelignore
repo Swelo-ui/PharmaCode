@@ -1,0 +1,5 @@
+# PDFs are served from Cloudflare R2 (https://cdn.pharmacode.in/pdfs/*)
+# with 301 permanent redirects configured in next.config.mjs.
+# Excluded from Vercel deployments to save ~107.64 MB per build.
+# Local files remain on disk for preview generation scripts & backup.
+public/pdfs

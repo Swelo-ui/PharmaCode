@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { breadcrumbSchema, articleSchema, faqSchema } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
+import { R2_PDF_BASE } from "@/lib/sem1-notes";
 import {
     Download,
     ExternalLink,
@@ -20,7 +21,7 @@ import {
 } from "lucide-react";
 
 const PAGE_PATH = "/blog/bp107p-general-pharmacy-practical-file-pdf/";
-const LOCAL_PDF_PATH = "/pdfs/bp107p-general-pharmacy-practical-file-pci-2026.pdf";
+const LOCAL_PDF_PATH = `${R2_PDF_BASE}/pdfs/bp107p-general-pharmacy-practical-file-pci-2026.pdf`;
 const BP107P_SYLLABUS_URL = "/syllabus/semester-1/bp107p-general-pharmacy-practical/";
 
 const PREVIEW_IMAGES = [
@@ -146,7 +147,7 @@ export default function Bp107pPracticalFilePage() {
             "Free 42-page A4 handwritten-style practical file covering all 16 official PCI B.Pharm 2026 NEP-2020 BP107P experiments, dispensing labels, sieve table, Student Record & Certificate page, and one-page viva cheat sheet.",
         url: absUrl(PAGE_PATH),
         encodingFormat: "application/pdf",
-        contentUrl: absUrl(LOCAL_PDF_PATH),
+        contentUrl: LOCAL_PDF_PATH,
         fileSize: "5.64 MB",
         numberOfPages: 42,
         inLanguage: "en-IN",
