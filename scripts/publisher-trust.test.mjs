@@ -50,3 +50,17 @@ test('founder profile leads with the name and a short biography instead of a CV'
   assert.match(section, /<h2[^>]*>Himanshu Sharma<\/h2>/);
   assert.ok(section.includes('Our founder') && !section.includes('<dl'));
 });
+test('syllabus bibliography stays separate from sponsored book recommendations', () => {
+  const page = text('app/syllabus/[semSlug]/[subjectSlug]/page.tsx');
+  assert.ok(!page.includes('resolveReferenceAffiliateLink') && !page.includes('>URL:</span>'));
+  assert.ok(page.includes('alternates: { canonical }') && page.includes('<RecommendedBooks'));
+  assert.ok(page.includes('href={sourceUrl}'));
+});
+test('Amazon tracking is explained in the privacy notice', () => {
+  assert.ok(text('app/privacy-policy/page.tsx').includes('Amazon Associates'));
+});
+test('each bibliography link labels only its own URL', () => {
+  assert.ok(!text('lib/syllabus.ts').includes('intro.ht ml'));
+  const page = text('app/syllabus/[semSlug]/[subjectSlug]/page.tsx');
+  assert.match(page, /href=\{sourceUrl\}[^>]*>\s*\{sourceUrl\}/);
+});

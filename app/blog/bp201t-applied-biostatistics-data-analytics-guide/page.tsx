@@ -33,9 +33,9 @@ const BP101T_BLOG_URL =
     "/blog/bp101t-basics-of-python-programming-notes-lab-programs-pdf/";
 
 export const metadata: Metadata = {
-    title: "BP201T Biostatistics & Data Analytics Guide (PCI 2026 NEP)",
+    title: "BP201T Applied Biostatistics: Worked Examples & Python",
     description:
-        "Deep BP201T Applied Biostatistics guide (Units I–V): data scales, Bayes screening example, Normal vs Poisson, p-value reality checks, Python SciPy/Statsmodels code & free PDFs.",
+        "Study BP201T with a worked screening example, probability distributions, sampling methods, p-values and Python exercises.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "BP201T applied biostatistics and data analytics notes",
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
         "PCI NEP 2020 semester 2 BP201T syllabus",
     ],
     ...buildSocialMetadata({
-        title: "BP201T Biostatistics & Data Analytics Guide (PCI 2026 NEP) | PharmaCode",
+        title: "BP201T Applied Biostatistics: Worked Examples & Python | PharmaCode",
         description:
-            "Unit-wise BP201T notes with data scales, Bayes theorem math, Normal/Binomial/Poisson table, mentor reality checks on p-values, and runnable pharma Python code.",
+            "Study BP201T with a worked screening example, probability distributions, sampling methods, p-values and Python exercises.",
         path: PAGE_PATH,
         imageAlt:
             "BP201T Applied Biostatistics and Data Analytics for Pharmaceutical Sciences Guide",
@@ -107,23 +107,23 @@ const DISTRIBUTIONS = [
     },
     {
         dist: "Binomial",
-        dataType: "Discrete (2 outcomes)",
-        pharmaUse: "Patient responder vs non-responder in a clinical trial arm",
+        dataType: "Discrete count (0 to n)",
+        pharmaUse: "Number of responders among n independent patients with the same response probability",
         quickClue: "Fixed number of independent patients (n) with success probability (p)",
     },
     {
         dist: "Poisson",
-        dataType: "Discrete (rare counts)",
+        dataType: "Discrete count",
         pharmaUse: "Rare adverse drug reactions (ADRs) per 10,000 prescriptions",
-        quickClue: "Low probability event occurring over a fixed time or population",
+        quickClue: "Independent events at a constant average rate over a fixed interval",
     },
 ];
 
 const SAMPLING_METHODS = [
-    { method: "Simple Random", how: "Every patient has an equal chance of selection", risk: "Small samples may miss rare subgroups" },
+    { method: "Simple Random", how: "Every sample of the specified size has the same chance of selection", risk: "Small samples may miss rare subgroups" },
     { method: "Stratified Random", how: "Split by age/sex/severity first, then sample each group", risk: "Requires accurate baseline metadata" },
-    { method: "Systematic", how: "Select every k-th patient arriving at a clinic", risk: "Bias if appointments follow a repeating cycle" },
-    { method: "Cluster", how: "Sample whole hospitals or wards at once", risk: "Higher sampling error than simple random" },
+    { method: "Systematic", how: "After a random start, select every k-th patient arriving at a clinic", risk: "Bias if appointments follow a repeating cycle" },
+    { method: "Cluster", how: "Sample whole hospitals or wards at once", risk: "Similarities within clusters can increase sampling error" },
 ];
 
 const REALITY_CHECKS = [
@@ -133,7 +133,7 @@ const REALITY_CHECKS = [
     },
     {
         title: "2. p < 0.05 does NOT mean a drug is clinically important",
-        body: "This is the single biggest trap students fall into during vivas and research projects. A p-value below 0.05 only tells you that the observed difference would be unlikely if the null hypothesis (no real difference) were true. With 20,000 patients, a blood pressure drop of 0.8 mmHg can easily give p = 0.01, yet no cardiologist will care. Always report the confidence interval and actual effect size alongside p.",
+        body: "Assuming the null hypothesis and model assumptions hold, the p-value is the probability of a test statistic at least as extreme as the one observed. A small p-value does not tell you how large or clinically important the effect is. Examine the effect estimate and confidence interval.",
     },
     {
         title: "3. High Pearson r never proves causation",
@@ -141,7 +141,7 @@ const REALITY_CHECKS = [
     },
     {
         title: "4. Type I vs Type II error in drug safety terms",
-        body: "Type I error (alpha, usually 0.05) is a false positive: approving an ineffective drug because random chance looked good. Type II error (beta) is a false negative: rejecting a genuinely useful drug because your trial sample was too small to detect its effect. Examiners prefer this clinical comparison over dry textbook definitions.",
+        body: "A Type I error means rejecting a true null hypothesis. A Type II error means failing to reject a false one. For a test of no difference in mean response, those errors correspond to detecting a difference that is not there or missing one that is.",
     },
 ];
 
@@ -164,8 +164,8 @@ print("Skewness:", round(weights_mg.skew(), 2))`,
 control_bp_drop = [4.2, 5.1, 3.8, 4.9, 5.5, 4.0]
 drug_bp_drop = [11.4, 12.1, 10.6, 13.0, 11.8, 12.5]
 
-t_stat, p_val = stats.ttest_ind(drug_bp_drop, control_bp_drop)
-print(f"t-statistic: {t_stat:.3f}, p-value: {p_val:.6f}")
+t_stat, p_val = stats.ttest_ind(drug_bp_drop, control_bp_drop, equal_var=False)
+print(f"t-statistic: {t_stat:.3f}, p-value: {p_val:.4g}")
 
 if p_val < 0.05:
     print("Statistically significant difference at alpha = 0.05.")
@@ -180,6 +180,7 @@ import numpy as np
 dose_mg = np.array([10, 20, 40, 60, 80, 100])
 response = np.array([12.1, 21.8, 39.5, 58.2, 74.0, 89.4])
 
+print("Pearson r:", np.corrcoef(dose_mg, response)[0, 1])
 X = sm.add_constant(dose_mg)
 model = sm.OLS(response, X).fit()
 print(model.summary().tables[1])`,
@@ -193,23 +194,23 @@ const FAQS = [
     },
     {
         q: "How many marks do you need to pass BP201T?",
-        a: "As a 2-credit theory course under PCI 2026 NEP-2020, BP201T carries 50 total marks: 20 internal and 30 external marks (1.5-hour paper). You need a combined 50% (25 out of 50) to pass.",
+        a: "Check the BP201T row and passing criteria in your university’s assessment scheme for your admission year, including any separate minimum marks.",
     },
     {
         q: "Is BP201T only math formulas or do you need Python?",
-        a: "Both appear in exams, with strong focus on interpretation and reading Python output (NumPy, Pandas, SciPy, Statsmodels, Scikit-learn). Understanding what a p-value, CI, or skewness number means protects your marks in case-based questions.",
+        a: "Use both. Calculate a mean by hand, reproduce it in Python and explain what happens when you add an outlier.",
     },
     {
         q: "What is the difference between odds ratio and correlation in BP201T?",
         a: "Pearson correlation (r) measures the strength and direction of a linear link between two continuous variables (e.g., dose and plasma level). Odds ratio measures how strongly a binary exposure (drug use) links to a binary outcome (ADR) in clinical risk analysis.",
     },
     {
-        q: "Why do rare diseases give low Positive Predictive Value even with a 95% accurate test?",
-        a: "Because of Bayes' theorem: when disease prevalence is very low (e.g., 1%), false positives from the huge healthy group outnumber true positives from the tiny diseased group.",
+        q: "Why can positive predictive value be low at 95% sensitivity and specificity?",
+        a: "At 1% prevalence, the group without the condition is 99 times larger than the group with it. Even a 5% false-positive rate produces more false positives than true positives in this example.",
     },
     {
         q: "Do D.Pharm lateral entry students have to clear BP201T?",
-        a: "Yes. Under PCI 2026 NEP-2020 lateral entry rules, D.Pharm graduates entering Semester III complete BP201T (2 credits) as a mandatory bridge course in Semester IV.",
+        a: "Check the bridge-course requirements for your university and admission year.",
     },
 ];
 
@@ -225,9 +226,9 @@ export default function Bp201tBiostatisticsGuidePage() {
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
-                    title: "BP201T Biostatistics & Data Analytics Guide (PCI 2026 NEP)",
+                    title: "BP201T Applied Biostatistics: Worked Examples & Python",
                     description:
-                        "Complete Semester 2 BP201T guide with data scales, Bayes theorem clinical screening example, Normal/Binomial/Poisson table, p-value reality checks, and SciPy/Statsmodels code.",
+                        "Study BP201T with a worked screening example, probability distributions, sampling methods, p-values and Python exercises.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-31",
                     dateModified: "2026-12-31",
@@ -255,8 +256,8 @@ export default function Bp201tBiostatisticsGuidePage() {
                 titleHighlight="& Data Analytics"
                 titleHighlightColor="#A7F3D0"
                 titleLine3="Deep Study Guide & Reality Checks"
-                summary="Biostatistics is the Semester 2 subject most students memorize blindly and regret during M.Pharm projects and Clinical Research interviews. This guide covers all 5 official PCI units, worked Bayes screening math, sampling methods, 4 mentor reality checks, and runnable Python snippets."
-                metaLine="Written & reviewed by PharmaCode Academic Team · Updated Dec 31, 2026 · Aligned with official PCI NEP 2020 syllabus"
+                summary="Why can a test with 95% sensitivity and specificity have a positive predictive value of just 16%? Work through the numbers, then practice sampling, hypothesis testing and regression in Python."
+                metaLine="By PharmaCode · Updated Dec 31, 2026"
                 features={[
                     { icon: Layers, label: "5 Official PCI Units", color: "#A7F3D0" },
                     { icon: AlertCircle, label: "4 Reality Checks", color: "#FCD34D" },
@@ -276,7 +277,7 @@ export default function Bp201tBiostatisticsGuidePage() {
                 ]}
             />
 
-            <main className="mx-auto max-w-[960px] px-4 sm:px-8 py-8 sm:py-12 space-y-12">
+            <article className="mx-auto max-w-[960px] px-4 sm:px-8 py-8 sm:py-12 space-y-12">
                 <section id="overview">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
                         What is BP201T in B.Pharm 2nd Semester?
@@ -321,7 +322,7 @@ export default function Bp201tBiostatisticsGuidePage() {
 
                 <section>
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-4">
-                        BP201T Unit-Wise Roadmap (30 Hours, 50 Marks)
+                        BP201T Unit-Wise Roadmap (30 Hours)
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {UNITS.map((u) => (
@@ -457,22 +458,22 @@ export default function Bp201tBiostatisticsGuidePage() {
                         Worked Bayes&apos; Theorem Example (Why Diagnostic Tests Mislead)
                     </h2>
                     <p className="font-sans text-[14.5px] text-[#334155] leading-relaxed mb-3">
-                        Suppose a rapid screening test for a rare condition has <strong>95% sensitivity</strong> and <strong>95% specificity</strong>, and <strong>1% of people</strong> actually have the condition (prevalence = 0.01). Out of 1,000 screened patients:
+                        Suppose a rapid screening test for a rare condition has <strong>95% sensitivity</strong> and <strong>95% specificity</strong>, and <strong>1% of people</strong> actually have the condition (prevalence = 0.01). For 10,000 people, the expected counts are:
                     </p>
                     <ul className="list-disc pl-5 space-y-1.5 font-sans text-[14px] text-[#334155] mb-3">
-                        <li>10 truly have the disease → about <strong>9.5 test positive</strong> (true positives).</li>
-                        <li>990 are healthy → 5% still test positive = <strong>49.5 false positives</strong>.</li>
-                        <li>Total positive tests = 9.5 + 49.5 = <strong>59</strong>.</li>
+                        <li>100 have the condition → <strong>95 test positive</strong> (true positives).</li>
+                        <li>9,900 do not have the condition → 5% still test positive = <strong>495 false positives</strong>.</li>
+                        <li>Total positive tests = 95 + 495 = <strong>590</strong>.</li>
                     </ul>
                     <p className="font-sans text-[14.5px] text-[#1A2B6B] bg-[#F0F4FF] rounded-xl p-4">
-                        Probability you actually have the condition given a positive test = <strong>9.5 / 59 ≈ 16.1%</strong>. That single calculation is why clinicians confirm rare positive screens with a second, more specific test.
+                        In this example, the positive predictive value is <strong>95 / 590 ≈ 16.1%</strong>. The result depends on prevalence as well as sensitivity and specificity.
                     </p>
                 </section>
 
                 <section id="reality-checks">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-4 flex items-center gap-2">
                         <AlertCircle className="w-5 h-5 text-[#F59E0B] shrink-0" />
-                        4 Mentor Reality Checks (Where Students Lose Marks in Vivas)
+                        Four Statistical Interpretation Mistakes
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {REALITY_CHECKS.map((item) => (
@@ -552,7 +553,7 @@ export default function Bp201tBiostatisticsGuidePage() {
                 </section>
 
                 <PlayStoreBanner />
-            </main>
+            </article>
         </div>
     );
 }

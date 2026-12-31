@@ -28,9 +28,9 @@ const SYLLABUS_BLOG_URL = "/blog/gpat-2027-syllabus-subject-wise-weightage-books
 const PHARMACOLOGY_NOTES_URL = "/blog/gpat-pharmacology-quick-revision-notes/";
 
 export const metadata: Metadata = {
-    title: "NBEMS GPAT 2027 Exam Pattern, Marks & Free Mock Test",
+    title: "GPAT 2027 Preparation: Mock Test, Pacing & Scoring Examples",
     description:
-        "NBEMS GPAT 2027 CBT rules: 125 MCQs, 500 marks (+4/-1), 36-min section pacing, guessing math, subject error traps, 30-day mock sprint & free 783-MCQ mock test.",
+        "Prepare for GPAT 2027 with an illustrative +4/−1 scoring model, timed practice and mock questions. Confirm exam rules in the NBEMS bulletin.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "nbems gpat 2027",
@@ -42,11 +42,11 @@ export const metadata: Metadata = {
         "gpat 30 day mock test plan",
     ],
     ...buildSocialMetadata({
-        title: "NBEMS GPAT 2027 Exam Pattern, Marks & Free Mock Test | PharmaCode",
+        title: "GPAT 2027 Preparation: Mock Test, Pacing & Scoring Examples | PharmaCode",
         description:
-            "Real mentor breakdown of NBEMS GPAT 2027: 500-mark (+4/-1) scoring math, 86-second pacing rule, subject error traps, 30-day sprint & free timed CBT practice.",
+            "Prepare for GPAT 2027 with an illustrative +4/−1 scoring model, timed practice and mock questions. Confirm exam rules in the NBEMS bulletin.",
         path: PAGE_PATH,
-        imageAlt: "NBEMS GPAT 2027 Exam Pattern, Negative Marking Math and Free Mock Test",
+        imageAlt: "GPAT 2027 practice scoring examples",
         type: "article",
     }),
 };
@@ -64,7 +64,7 @@ const PATTERN_TABLE = [
 const PACING_GUIDE = [
     { phase: "First 20 min", action: "Clear direct recall MCQs you know instantly", target: "~15–16 questions" },
     { phase: "Next 12 min", action: "Solve short numericals & genuine 50/50 eliminations", target: "~6–8 questions" },
-    { phase: "Final 4 min", action: "Re-check flagged 'NOT / EXCEPT' traps before lock", target: "Save 4–8 marks" },
+    { phase: "Final 4 min", action: "Re-check flagged 'NOT / EXCEPT' traps before lock", target: "Review flagged items" },
 ];
 
 const GUESS_MATH = [
@@ -72,26 +72,26 @@ const GUESS_MATH = [
         scenario: "Random guess (0 options eliminated)",
         odds: "25% right / 75% wrong",
         expected: "+0.25 marks",
-        advice: "Pure coin flip with heavy downside. Skip unless far below cutoff.",
+        advice: "Positive average, but three of four options are wrong.",
     },
     {
         scenario: "Eliminate 1 wrong option (1 of 3)",
         odds: "33.3% right / 66.7% wrong",
         expected: "+0.67 marks",
-        advice: "Borderline positive. Use only with partial concept recall.",
+        advice: "Assumes one incorrect choice was eliminated correctly.",
     },
     {
         scenario: "Eliminate 2 wrong options (50/50)",
         odds: "50% right / 50% wrong",
         expected: "+1.50 marks",
-        advice: "Worth attempting. Over 20 such questions, you average +30 marks.",
+        advice: "Expected gain over 20 such guesses: 30 marks. Actual results vary.",
     },
 ];
 
 const SCORE_SCENARIOS = [
-    { strategy: "Safe & accurate", attempted: "90 / 125", split: "72 right, 18 wrong", netScore: "270 / 500" },
-    { strategy: "Balanced smart guessing", attempted: "105 / 125", split: "76 right, 29 wrong", netScore: "275 / 500" },
-    { strategy: "Blind 125/125 attempt", attempted: "125 / 125", split: "65 right, 60 wrong", netScore: "200 / 500" },
+    { strategy: "90 attempted", attempted: "90 / 125", split: "72 right, 18 wrong", netScore: "270 / 500" },
+    { strategy: "105 attempted", attempted: "105 / 125", split: "76 right, 29 wrong", netScore: "275 / 500" },
+    { strategy: "All attempted", attempted: "125 / 125", split: "65 right, 60 wrong", netScore: "200 / 500" },
 ];
 
 const SUBJECT_TRAPS = [
@@ -111,43 +111,43 @@ const SPRINT_PLAN = [
 
 const REALITY_CHECKS = [
     {
-        title: "1. Old YouTube strategy fails under NBEMS time-bound sections",
-        body: "Before NBEMS introduced time-bound sections, toppers told students to finish easy Pharmacology first, then jump back to Chemistry calculations at the end. In the NBEMS CBT format, once a section timer ends, you cannot return or jump ahead. Practicing with untimed PDFs gives false comfort; always practice against a strict timer.",
+        title: "1. Practice with a timer",
+        body: "Try a timed block without returning to earlier blocks. Check the current bulletin for actual navigation rules.",
     },
     {
         title: "2. Negative marking is not a reason to freeze completely",
-        body: "Plenty of coaching reels scare students into skipping every uncertain question. Check the math above: when you eliminate two wrong options and face a genuine 50/50, skipping costs you +1.50 expected marks per question. Skip blind guesses, not informed eliminations.",
+        body: "With four equally likely options and +4/−1 scoring, random guessing averages +0.25 marks. Eliminating two incorrect choices raises this to +1.50. Neither outcome is guaranteed.",
     },
     {
-        title: "3. Nobody needs 400+ marks to clear GPAT",
-        body: "Online ads flash extreme outlier scores. In reality, steady accuracy around 72 to 80 correct answers with controlled negatives builds a very competitive score without burning out on obscure textbook corners.",
+        title: "3. Practice scores are not qualifying cutoffs",
+        body: "Track correct, incorrect and skipped answers separately. Use published results for the relevant year and category when checking qualification.",
     },
 ];
 
 const FAQS = [
     {
         q: "How many marks and questions are in NBEMS GPAT 2027?",
-        a: "GPAT has 125 multiple-choice questions for 500 marks in a 3-hour (180-minute) Computer-Based Test in English. Always verify the latest official bulletin on natboard.edu.in before your exam cycle.",
+        a: "Check the NBEMS GPAT 2027 bulletin for the official count and marks. This practice model uses 125 questions for 500 marks.",
     },
     {
         q: "What is the negative marking formula in GPAT?",
-        a: "Each correct answer awards +4 marks, each wrong answer deducts 1 mark (-1), and unattempted questions score 0. Total score = (Correct × 4) - (Wrong × 1).",
+        a: "In this practice model, multiply correct answers by four and subtract one for each incorrect answer. Skipped questions score zero.",
     },
     {
         q: "How much time do you get per question in NBEMS GPAT?",
-        a: "With 180 minutes for 125 questions, you average 86 seconds per MCQ. On a 5-section split of 25 questions, each section gets about 36 minutes.",
+        a: "In this example, with 180 minutes for 125 questions, you average 86 seconds per MCQ. On a 5-section split of 25 questions, each section gets about 36 minutes.",
     },
     {
         q: "Can you go back to a previous section in NBEMS GPAT?",
-        a: "No. Under NBEMS's time-bound sectional CBT design, candidates must complete each section inside its timer and cannot revisit earlier sections.",
+        a: "Check the current NBEMS instructions. In this drill, treat each section as closed once its timer ends.",
     },
     {
         q: "Should I attempt all 125 questions in GPAT?",
-        a: "Not blindly. Attempting 125 questions with weak guesses can drag a 260-mark accuracy base down to 200. Attempt questions you know confidently plus genuine 50/50 eliminations.",
+        a: "Answer confident questions first. For the example scoring model, guessing has positive expected value when your chance of being correct exceeds 20%.",
     },
     {
         q: "Where can I take a free GPAT CBT mock test without paying?",
-        a: "PharmaCode provides a free, timed GPAT and Pharmacist CBT mock test with 783 practice MCQs and explanations. No subscription is required.",
+        a: "Follow the mock test link above for PharmaCode practice questions. This is independent practice, not an official NBEMS test.",
     },
 ];
 
@@ -155,7 +155,7 @@ export default function NbemsGpat2027PatternPage() {
     const breadcrumbs = [
         { name: "Home", href: "/" },
         { name: "Blog", href: "/blog/" },
-        { name: "NBEMS GPAT 2027 Pattern & Mock Test", href: PAGE_PATH },
+        { name: "GPAT 2027 Preparation", href: PAGE_PATH },
     ];
 
     return (
@@ -163,9 +163,9 @@ export default function NbemsGpat2027PatternPage() {
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
-                    title: "NBEMS GPAT 2027 Exam Pattern, Marks & Free Mock Test",
+                    title: "GPAT 2027 Preparation: Mock Test, Pacing & Scoring Examples",
                     description:
-                        "Practical guide to NBEMS GPAT 2027 CBT: 125 MCQs, 500 marks (+4/-1), 36-minute section pacing, guessing math, subject error traps, and free 783-MCQ mock practice.",
+                        "Prepare for GPAT 2027 with an illustrative +4/−1 scoring model, timed practice and mock questions. Confirm exam rules in the NBEMS bulletin.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-31",
                     dateModified: "2026-12-31",
@@ -187,19 +187,19 @@ export default function NbemsGpat2027PatternPage() {
                 gradient="linear-gradient(135deg, #0F172A 0%, #1A2B6B 50%, #3B82F6 100%)"
                 orbColorA="#93C5FD"
                 orbColorB="#FCD34D"
-                badgeLabel="NBEMS GPAT 2027 · Free CBT Mock"
+                badgeLabel="Independent GPAT Practice"
                 badgeIcon={Target}
-                titleLine1="NBEMS GPAT 2027"
-                titleHighlight="Exam Pattern, Marks"
+                titleLine1="GPAT 2027 Preparation"
+                titleHighlight="Mock Test, Pacing"
                 titleHighlightColor="#93C5FD"
                 titleLine3="& Negative Marking Math"
-                summary="Well-prepared B.Pharm students lose 30 to 50 marks every year simply by misreading the NBEMS time-bound section clock or guessing blindly under the +4/-1 rule. Here is the exact exam pattern, 36-minute pacing blueprint, guessing math, and free 783-MCQ CBT mock test."
-                metaLine="Written & reviewed by PharmaCode Academic Team · Updated Dec 31, 2026 · Always cross-check natboard.edu.in"
+                summary="Prepare for GPAT 2027 with an illustrative +4/−1 scoring model, timed practice and mock questions. Confirm exam rules in the NBEMS bulletin."
+                metaLine="By PharmaCode · Updated Dec 31, 2026"
                 features={[
                     { icon: Layers, label: "125 MCQs · 500 Marks", color: "#93C5FD" },
                     { icon: Clock, label: "86 sec / Question", color: "#FCD34D" },
                     { icon: Calculator, label: "+4 / -1 Guessing Math", color: "#6EE7B7" },
-                    { icon: Target, label: "Free 783-MCQ Mock", color: "#F9A8D4" },
+                    { icon: Target, label: "Practice Mock", color: "#F9A8D4" },
                 ]}
                 primaryCta={{ label: "Start Free Timed GPAT Mock", href: MOCK_URL }}
                 secondaryCta={{ label: "GPAT Score Calculator", href: CALC_URL }}
@@ -214,13 +214,13 @@ export default function NbemsGpat2027PatternPage() {
                 ]}
             />
 
-            <main className="mx-auto max-w-[960px] px-4 sm:px-8 py-8 sm:py-12 space-y-12">
+            <article className="mx-auto max-w-[960px] px-4 sm:px-8 py-8 sm:py-12 space-y-12">
                 <section id="pattern">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
-                        What is the NBEMS GPAT 2027 exam pattern and marking scheme?
+                        What exam pattern does this GPAT practice plan use?
                     </h2>
                     <p className="answer-block font-sans text-[15px] text-[#334155] leading-relaxed bg-white border border-[#DDE6FF] border-l-4 border-l-[#4C6EF5] p-5 rounded-r-2xl shadow-sm mb-5">
-                        NBEMS GPAT is a 3-hour (180-minute) Computer-Based Test in English with 125 MCQs totaling 500 marks. Each correct answer adds +4 marks, each wrong answer deducts 1 mark (-1), and unattempted questions score 0. The exam enforces time-bound sections, so you cannot revisit earlier sections once their timer ends.
+                        This practice model uses 125 questions in 180 minutes, with four marks for a correct answer, minus one for an incorrect answer and zero for a skipped question. These are practice assumptions, not confirmed GPAT 2027 rules. Check the NBEMS information bulletin for your exam cycle.
                     </p>
                     <div className="sm:hidden space-y-2.5">
                         {PATTERN_TABLE.map((row) => (
@@ -259,7 +259,7 @@ export default function NbemsGpat2027PatternPage() {
 
                 <section id="pacing">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
-                        36-Minute Pacing Blueprint (Per 25-Question Section)
+                        Sample 36-Minute Drill (Per 25-Question Section)
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {PACING_GUIDE.map((p) => (
@@ -368,7 +368,7 @@ export default function NbemsGpat2027PatternPage() {
                             <thead>
                                 <tr className="bg-[#F0F4FF] text-[#1A2B6B] text-[13px] font-display">
                                     <th className="py-3 px-4 border-b border-[#DDE6FF]">Subject Area</th>
-                                    <th className="py-3 px-4 border-b border-[#DDE6FF]">Most Common -1 Mistake</th>
+                                    <th className="py-3 px-4 border-b border-[#DDE6FF]">Example Mistake</th>
                                 </tr>
                             </thead>
                             <tbody className="text-[13.5px] text-[#334155]">
@@ -386,7 +386,7 @@ export default function NbemsGpat2027PatternPage() {
                 <section id="reality">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-4 flex items-center gap-2">
                         <AlertTriangle className="w-5 h-5 text-[#F59E0B] shrink-0" />
-                        3 Reality Checks Every GPAT Aspirant Needs to Hear
+                        Three Tips for Timed Practice
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {REALITY_CHECKS.map((item) => (
@@ -418,7 +418,7 @@ export default function NbemsGpat2027PatternPage() {
                             <div>
                                 <Clock className="w-5 h-5 text-[#93C5FD] mb-2" />
                                 <p className="font-display font-black text-[17px]">Free Timed GPAT Mock Test</p>
-                                <p className="font-sans text-[12.5px] text-[#CBD5E1] mt-1">783 practice MCQs with explanations.</p>
+                                <p className="font-sans text-[12.5px] text-[#CBD5E1] mt-1">Practice MCQs with explanations.</p>
                             </div>
                             <span className="inline-flex items-center gap-1 text-[13px] font-bold text-[#93C5FD] mt-3">
                                 Start Mock Test <ArrowRight className="w-4 h-4" />
@@ -476,7 +476,7 @@ export default function NbemsGpat2027PatternPage() {
                 </section>
 
                 <PlayStoreBanner />
-            </main>
+            </article>
         </div>
     );
 }

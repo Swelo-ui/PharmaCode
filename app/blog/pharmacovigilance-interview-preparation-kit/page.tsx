@@ -18,7 +18,7 @@ import {
 export const metadata: Metadata = {
     title: "Pharmacovigilance Complete Guide & Interview Preparation Kit — 44 Pages PDF",
     description:
-        "Get the complete Pharmacovigilance Interview Preparation Kit by PharmaCode — 44-page structured PDF covering PV fundamentals, ICSR, MedDRA, causality assessment, signal detection, PSUR, GVP, HR & technical interview Q&A, case studies and revision cheat sheet.",
+        "Preview the paid Pharmacovigilance Interview Preparation Kit for Android — 44-page structured PDF covering PV fundamentals, ICSR, MedDRA, causality assessment, signal detection, PSUR, GVP, HR & technical interview Q&A, case studies and revision cheat sheet.",
     alternates: { canonical: absUrl("/blog/pharmacovigilance-interview-preparation-kit/") },
     keywords: [
         "pharmacovigilance interview preparation",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     ],
     ...buildSocialMetadata({
         title: "Pharmacovigilance Complete Guide & Interview Preparation Kit — PharmaCode",
-        description: "44-page structured PDF covering PV fundamentals to interview preparation. Built for B.Pharm/M.Pharm students & freshers.",
+        description: "Preview the paid 44-page Android guide covering PV fundamentals and interview preparation. Built for B.Pharm/M.Pharm students & freshers.",
         path: "/blog/pharmacovigilance-interview-preparation-kit/",
         imagePath: "/blog/pv-kit/pharmacode-services.jpeg",
         imageAlt: "PharmaCode PV Guide",
@@ -130,13 +130,6 @@ const FEATURES = [
     { icon: Award, label: "Structured Format", color: "#06B6D4" },
 ];
 
-/* ── How to buy steps ── */
-const STEPS = [
-    { num: "1", title: "Scan the QR Code", desc: "Use any UPI app — GPay, PhonePe, Paytm, BHIM or any other." },
-    { num: "2", title: "Pay ₹99", desc: "Standard price (₹79 launch price for LinkedIn Followers)." },
-    { num: "3", title: "Send Screenshot", desc: "Email the payment screenshot to the address shown below." },
-    { num: "4", title: "Receive Your PDF", desc: "You'll receive the complete 44-page guide on your email within hours." },
-];
 
 export default function PVKitBlogPage() {
     const breadcrumbs = [
@@ -427,7 +420,7 @@ export default function PVKitBlogPage() {
                         },
                         {
                             q: "How can I access the complete 44-page PV Interview Kit?",
-                            a: "Download the official PharmaCode Android App from Google Play Store to unlock all Pharmacovigilance interview guides, free Semester 1 notes, and PharmaHelper AI study assistance directly on your phone.",
+                            a: "The full 44-page kit requires a purchase or an eligible VIP Pass in the PharmaCode Android app. Check the price in the app before paying. The sample pages on this website are free.",
                         },
                         {
                             q: "Does PharmaCode also include free B.Pharm notes?",

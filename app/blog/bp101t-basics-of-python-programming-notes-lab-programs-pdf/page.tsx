@@ -35,9 +35,9 @@ const BP201T_BLOG_URL =
     "/blog/bp201t-applied-biostatistics-data-analytics-guide/";
 
 export const metadata: Metadata = {
-    title: "BP101T Python Notes, Lab Programs & PDF (PCI 2026 NEP)",
+    title: "BP101T Python Notes, Lab Programs & Free Unit PDFs",
     description:
-        "Deep BP101T Basics of Python Programming guide (Units I–V): marks breakdown, 4 runnable pharma scripts, debugging table, expected exam questions, viva Q&A & free PDF links.",
+        "Practice BP101T with four Python programs, debugging tips, viva questions and unit PDF links for B.Pharm Semester 1.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "BP101T notes pdf",
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
         "Pandas Matplotlib pharmaceutical dataset example",
     ],
     ...buildSocialMetadata({
-        title: "BP101T Python Notes, Lab Programs & PDF (PCI 2026 NEP) | PharmaCode",
+        title: "BP101T Python Notes, Lab Programs & Free Unit PDFs | PharmaCode",
         description:
-            "Unit-wise BP101T guide with runnable pharmaceutical Python programs, debugging fixes for PCB students, exam questions, viva Q&A, and free PDF links.",
+            "Practice BP101T with four Python programs, debugging tips, viva questions and unit PDF links for B.Pharm Semester 1.",
         path: PAGE_PATH,
         imageAlt:
             "BP101T Basics of Python Programming for Pharmaceutical Sciences Notes and Lab Programs",
@@ -66,21 +66,21 @@ const UNITS = [
         hours: "6 hrs",
         title: "Introduction to Python Programming",
         focus: "IDEs (Jupyter, PyCharm, VS Code), variables, data types, type casting, operators, I/O, strings, pip libraries.",
-        examTip: "Often tested via short notes on IDE advantages over Notepad and int() vs float() casting.",
+        examTip: "Compare int() and float() on numeric strings such as 12 and 12.5.",
     },
     {
         unit: "Unit II",
         hours: "6 hrs",
         title: "Control Structures & Functions",
         focus: "if/elif/else, nested conditions, for/while loops, break/continue, functions, dosage & BMI calculator programs.",
-        examTip: "Very high chance of a code-writing question asking for a dosage or BMI function.",
+        examTip: "Write a function that checks for invalid inputs before dividing.",
     },
     {
         unit: "Unit III",
         hours: "6 hrs",
         title: "Data Structures & File Handling",
         focus: "Lists, tuples, dictionaries, slicing, NumPy arrays, CSV read/write, structured healthcare datasets.",
-        examTip: "List vs tuple mutability and dictionary key-value lookups repeat almost every semester.",
+        examTip: "Try updating a list and a tuple, then look up a dictionary key.",
     },
     {
         unit: "Unit IV",
@@ -98,14 +98,6 @@ const UNITS = [
     },
 ];
 
-const MARKS_SPLIT = [
-    { component: "Attendance (90–100% slab)", marks: "2 / 5", note: "Minimum 75% required to sit exams" },
-    { component: "Continuous Activities / Assignments", marks: "5", note: "Lab record, quizzes, mini-scripts" },
-    { component: "Internal Sessional Tests (avg of 2)", marks: "10", note: "Conducted during the semester" },
-    { component: "End-Semester External Theory", marks: "30", note: "1.5-hour written exam" },
-    { component: "Total & Combined Passing Rule", marks: "50 (25 to pass)", note: "50% combined under PCI 2026 NEP" },
-];
-
 const COMMON_ERRORS = [
     {
         error: "IndentationError",
@@ -114,7 +106,7 @@ const COMMON_ERRORS = [
     },
     {
         error: "TypeError: unsupported operand",
-        cause: "Multiplying raw input() text directly by a dose without converting it.",
+        cause: "Multiplying raw input() text by a floating-point value.",
         fix: "Wrap input with float(input(...)) or int(input(...)) first.",
     },
     {
@@ -136,10 +128,10 @@ const COMMON_ERRORS = [
 
 const EXAM_PROGRAMS = [
     {
-        title: "1. Modular Dosage & BMI Calculator (Unit II)",
-        why: "Directly named in the PCI BP101T Unit II syllabus and a favorite internal sessional question.",
-        code: `def calculate_dose(weight_kg: float, dose_mg_per_kg: float) -> float:
-    return round(weight_kg * dose_mg_per_kg, 2)
+        title: "1. Solute Mass & BMI Calculator (Unit II)",
+        why: "Practice defining a function, checking its inputs and returning a result.",
+        code: `def solution_mass(concentration_mg_ml: float, volume_ml: float) -> float:
+    return round(concentration_mg_ml * volume_ml, 2)
 
 def calculate_bmi(weight_kg: float, height_m: float) -> tuple[float, str]:
     bmi = round(weight_kg / (height_m ** 2), 2)
@@ -154,7 +146,7 @@ def calculate_bmi(weight_kg: float, height_m: float) -> tuple[float, str]:
     return bmi, category
 
 w = 65.0
-print("Weight-based Dose (10 mg/kg):", calculate_dose(w, 10), "mg")
+print("Solute mass (mg):", solution_mass(2.5, 10))
 print("BMI Result:", calculate_bmi(w, 1.72))`,
     },
     {
@@ -250,7 +242,7 @@ const FAQS = [
     },
     {
         q: "Do I need a laptop to practice BP101T Python programs?",
-        a: "A laptop helps during exams prep, but you can run every single BP101T script free on an Android phone browser using Google Colab without installing Python locally.",
+        a: "A laptop makes editing easier, but you can also try a browser notebook such as Google Colab on a phone.",
     },
     {
         q: "Where can I download free BP101T Python notes PDF for all 5 units?",
@@ -258,11 +250,11 @@ const FAQS = [
     },
     {
         q: "How many marks is BP101T worth in the PCI 2026 NEP exam pattern?",
-        a: "As a 2-credit theory course under PCI 2026 NEP-2020, BP101T carries 50 total marks: 20 internal marks and 30 external marks (1.5-hour paper), with a 50% combined passing rule (25/50).",
+        a: "Check the assessment scheme for your admission year. Look for the internal and external marks and any separate minimum for each component.",
     },
     {
         q: "Do D.Pharm lateral entry students also have to study BP101T?",
-        a: "Yes. Under PCI 2026 NEP-2020 lateral entry rules, D.Pharm graduates entering Semester III must complete BP101T (2 credits) as a mandatory bridge course.",
+        a: "Check your university’s bridge-course list for your admission year before registering.",
     },
 ];
 
@@ -278,9 +270,9 @@ export default function Bp101tPythonGuidePage() {
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
-                    title: "BP101T Python Notes, Lab Programs & PDF (PCI 2026 NEP)",
+                    title: "BP101T Python Notes, Lab Programs & Free Unit PDFs",
                     description:
-                        "Complete unit-wise BP101T guide with runnable pharma Python programs, debugging fixes, marks split, exam questions, viva Q&A, and free PDF links.",
+                        "Practice BP101T with four Python programs, debugging tips, viva questions and unit PDF links for B.Pharm Semester 1.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-31",
                     dateModified: "2026-12-31",
@@ -308,8 +300,8 @@ export default function Bp101tPythonGuidePage() {
                 titleHighlight="Notes, Lab Programs"
                 titleHighlightColor="#93C5FD"
                 titleLine3="& Free Unit-Wise PDFs"
-                summary="Built for B.Pharm 1st semester students coming from a PCB background. Covers all 5 official PCI units (30 hours, 2 credits), runnable pharmaceutical Python scripts, common beginner errors, expected exam questions, and direct free PDF links."
-                metaLine="Written & reviewed by PharmaCode Academic Team · Updated Dec 31, 2026 · Aligned with official PCI NEP 2020 syllabus"
+                summary="Built for B.Pharm 1st semester students coming from a PCB background. Covers all 5 official PCI units (30 hours, 2 credits), runnable pharmaceutical Python scripts, common beginner errors, practice questions, and direct free PDF links."
+                metaLine="By PharmaCode · Updated Dec 31, 2026"
                 features={[
                     { icon: Layers, label: "5 Official PCI Units", color: "#93C5FD" },
                     { icon: Terminal, label: "4 Runnable Scripts", color: "#6EE7B7" },
@@ -321,7 +313,7 @@ export default function Bp101tPythonGuidePage() {
                 toc={[
                     { id: "overview", label: "Overview" },
                     { id: "syllabus", label: "5-Unit Breakdown" },
-                    { id: "marks", label: "Marks Split" },
+                    { id: "marks", label: "Assessment" },
                     { id: "programs", label: "Python Programs" },
                     { id: "errors", label: "Common Errors" },
                     { id: "viva", label: "Viva & Exam Q&A" },
@@ -329,7 +321,7 @@ export default function Bp101tPythonGuidePage() {
                 ]}
             />
 
-            <main className="mx-auto max-w-[960px] px-4 sm:px-8 py-8 sm:py-12 space-y-12">
+            <article className="mx-auto max-w-[960px] px-4 sm:px-8 py-8 sm:py-12 space-y-12">
                 <section id="overview">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
                         What is BP101T in B.Pharm 1st Semester?
@@ -429,44 +421,13 @@ export default function Bp101tPythonGuidePage() {
 
                 <section id="marks">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
-                        What is the passing mark for BP101T under PCI 2026 NEP?
+                        How do I check the passing mark for BP101T?
                     </h2>
                     <p className="answer-block font-sans text-[15px] text-[#334155] leading-relaxed bg-[#ECFDF5] border border-[#A7F3D0] border-l-4 border-l-[#10B981] p-4 rounded-r-2xl mb-4">
-                        Because BP101T is a 2-credit theory course, it carries 50 total marks: 20 internal marks and 30 end-semester external marks (1.5-hour paper). Students need a combined 50% (25 out of 50) to pass the subject under PCI 2026 NEP-2020 rules.
+                        Find BP101T in the assessment scheme for your admission year. Check the internal assessment and end-semester columns, then read the passing rules for each component. A combined score alone may not tell you whether you have met the minimum in both.
                     </p>
-                    <div className="sm:hidden space-y-2.5">
-                        {MARKS_SPLIT.map((row) => (
-                            <div key={row.component} className="rounded-2xl border border-[#DDE6FF] bg-white p-4 shadow-sm">
-                                <div className="flex items-start justify-between gap-2 mb-1">
-                                    <p className="font-display text-[14.5px] font-bold text-[#1A2B6B]">{row.component}</p>
-                                    <span className="shrink-0 rounded-full bg-[#EEF2FF] px-2.5 py-0.5 font-mono text-[12px] font-bold text-[#4C6EF5]">{row.marks}</span>
-                                </div>
-                                <p className="font-sans text-[13px] text-[#475569]">{row.note}</p>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="hidden sm:block rounded-2xl border border-[#DDE6FF] bg-white shadow-sm overflow-hidden">
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="bg-[#F0F4FF] text-[#1A2B6B] text-[13px] font-display">
-                                    <th className="py-3 px-4 border-b border-[#DDE6FF]">Component</th>
-                                    <th className="py-3 px-4 border-b border-[#DDE6FF]">Marks</th>
-                                    <th className="py-3 px-4 border-b border-[#DDE6FF]">Key Rule</th>
-                                </tr>
-                            </thead>
-                            <tbody className="text-[13.5px] text-[#334155]">
-                                {MARKS_SPLIT.map((row) => (
-                                    <tr key={row.component} className="border-b border-[#F1F5F9] last:border-0">
-                                        <td className="py-3 px-4 font-semibold text-[#1A2B6B]">{row.component}</td>
-                                        <td className="py-3 px-4 font-mono font-bold text-[#4C6EF5] whitespace-nowrap">{row.marks}</td>
-                                        <td className="py-3 px-4">{row.note}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
                     <p className="font-sans text-[13.5px] text-[#475569] mt-3">
-                        Want the full 40+60 vs legacy 75+25 comparison? Read our{" "}
+                        For an overview of assessment formats, see our{" "}
                         <Link
                             href="/blog/pci-bpharm-passing-marks-75-25-exam-rules/"
                             className="font-semibold text-[#4C6EF5] hover:underline"
@@ -479,10 +440,10 @@ export default function Bp101tPythonGuidePage() {
 
                 <section id="programs">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-2">
-                        4 Must-Know Python Programs for BP101T Exams
+                        4 Python Programs for BP101T Practice
                     </h2>
                     <p className="font-sans text-[14.5px] text-[#475569] mb-5">
-                        Every script runs directly in Google Colab (even on Android Chrome), Jupyter Notebook, or VS Code. Change the numbers and predict the output before you run it.
+                        Try these examples in a Python 3.9+ notebook with NumPy, pandas and Matplotlib installed. Change one input and predict the output before running each cell.
                     </p>
                     <div className="space-y-5">
                         {EXAM_PROGRAMS.map((prog) => (
@@ -542,7 +503,7 @@ export default function Bp101tPythonGuidePage() {
                     <div className="rounded-2xl border border-[#DDE6FF] bg-white p-5 sm:p-6 shadow-sm">
                         <ol className="space-y-3 text-[14.5px] text-[#334155] leading-relaxed list-decimal pl-5">
                             <li><strong>Day 1 (Unit I):</strong> Open Google Colab or Jupyter Notebook; practice variables, <code>int()</code>/<code>float()</code> casting, and string slicing.</li>
-                            <li><strong>Day 2 (Unit II):</strong> Type the BMI and dosage functions from scratch without copy-pasting.</li>
+                            <li><strong>Day 2 (Unit II):</strong> Type the BMI and solute mass functions from scratch without copy-pasting.</li>
                             <li><strong>Day 3 (Unit III):</strong> Compare lists, tuples, and dictionaries using drug names; run basic NumPy scaling.</li>
                             <li><strong>Day 4 (Unit IV):</strong> Load a small CSV into Pandas and memorize outputs of <code>head()</code>, <code>tail()</code>, <code>info()</code>, and <code>describe()</code>.</li>
                             <li><strong>Day 5 (Unit V):</strong> Plot an oral vs IV curve and one dissolution profile in Matplotlib with title, axes, and legend.</li>
@@ -553,11 +514,11 @@ export default function Bp101tPythonGuidePage() {
 
                 <section id="viva">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-4">
-                        Expected Long-Answer &amp; Viva Questions
+                        Practice Long-Answer &amp; Viva Questions
                     </h2>
                     <div className="rounded-2xl border border-[#DDE6FF] bg-white p-5 sm:p-6 shadow-sm mb-5">
                         <h3 className="font-display text-[17px] font-bold text-[#1A2B6B] mb-3">
-                            5 High-Probability University Exam Questions
+                            5 Written Practice Questions
                         </h3>
                         <ul className="space-y-2 text-[14px] text-[#334155] leading-relaxed list-disc pl-5">
                             {LONG_QUESTIONS.map((q) => (
@@ -626,7 +587,7 @@ export default function Bp101tPythonGuidePage() {
 
                     <h3 className="font-display text-[15px] font-bold text-[#1A2B6B] mb-2 flex items-center gap-1.5">
                         <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                        Verified Official References
+                        References
                     </h3>
                     <ul className="list-disc pl-5 space-y-1.5 font-sans text-[13.5px] text-[#475569]">
                         <li>
@@ -657,7 +618,7 @@ export default function Bp101tPythonGuidePage() {
                 </section>
 
                 <PlayStoreBanner />
-            </main>
+            </article>
         </div>
     );
 }

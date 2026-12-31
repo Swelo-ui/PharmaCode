@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = {
     title: "Regulatory Affairs (RA) Complete Guide — From Dossier to Drug Approval",
     description:
-        "Get the complete Regulatory Affairs guide by PharmaCode — 20-section structured PDF covering CDSCO, CTD, eCTD, NDA, MAA, career roadmap and interview preparation. Built for B.Pharm, M.Pharm, Pharm.D students and freshers.",
+        "Preview the paid Regulatory Affairs guide for Android — Preview the paid 20-section Android guide covering CDSCO, CTD, eCTD, NDA, MAA, careers and interviews. Built for B.Pharm, M.Pharm, Pharm.D students and freshers.",
     alternates: { canonical: absUrl("/blog/regulatory-affairs-complete-guide/") },
     keywords: [
         "regulatory affairs guide PDF",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     ],
     ...buildSocialMetadata({
         title: "Regulatory Affairs (RA) Complete Guide — PharmaCode",
-        description: "20-section structured PDF covering CDSCO, CTD, eCTD, NDA, MAA, career roadmap and interview preparation. Built for pharmacy students & freshers.",
+        description: "Preview the paid 20-section Android guide covering CDSCO, CTD, eCTD, NDA, MAA, careers and interviews. Built for pharmacy students & freshers.",
         path: "/blog/regulatory-affairs-complete-guide/",
         imagePath: "https://res.cloudinary.com/dhf7udqhi/image/upload/v1788238873/48909edc-90b9-4e4f-ae81-64c3dd81a507.png",
         imageAlt: "PharmaCode RA Complete Guide",
@@ -284,7 +284,7 @@ const FAQS = [
     },
     {
         q: "How can I access the complete RA Guide PDF?",
-        a: "Download the official PharmaCode Android App from Google Play Store to access the RA Complete Guide, career preparation kits, free Semester 1 notes, and PharmaHelper AI study assistance.",
+        a: "The complete RA guide requires a purchase or an eligible VIP Pass in the PharmaCode Android app. Check the current price in the app. The sample pages on this website are free.",
     },
     {
         q: "Does PharmaCode also include free B.Pharm notes?",
@@ -418,7 +418,7 @@ export default function RAGuidePage() {
                                     </a>
                                 </div>
                                 <p className="font-sans text-[12px] text-white/75">
-                                    Access RA Complete Guide + Free B.Pharm Sem 1 Notes on Android
+                                    Paid RA Complete Guide + Free B.Pharm Sem 1 Notes on Android
                                 </p>
                             </div>
 

@@ -44,7 +44,7 @@ const POSTS: {
 }[] = [
     {
         tag: "🎯 NBEMS GPAT 2027",
-        title: "NBEMS GPAT 2027 Exam Pattern, Negative Marking Math & Free Mock Test",
+        title: "GPAT 2027 Preparation: Mock Test, Pacing & Scoring Examples",
         date: "Dec 2026",
         color: "#4C6EF5",
         bg: "linear-gradient(135deg, #EEF2FF, #DBEAFE, #F0F4FF)",
@@ -53,7 +53,7 @@ const POSTS: {
     },
     {
         tag: "📊 BP201T · Semester 2",
-        title: "BP201T Applied Biostatistics & Data Analytics: Guide & Reality Checks",
+        title: "BP201T Applied Biostatistics: Worked Examples & Python",
         date: "Dec 2026",
         color: "#059669",
         bg: "linear-gradient(135deg, #ECFDF5, #D1FAE5, #F0F4FF)",
@@ -61,8 +61,8 @@ const POSTS: {
         isNew: true,
     },
     {
-        tag: "📋 Regulatory & GCP · ₹0 Certs",
-        title: "5 Free Regulatory & GCP Courses With Real Certificate (2026)",
+        tag: "📋 Regulatory & GCP · Course Guide",
+        title: "5 Regulatory Affairs & GCP Study Options: Fees and Certificates",
         date: "Dec 2026",
         color: "#059669",
         bg: "linear-gradient(135deg, #ECFDF5, #DBEAFE, #EEF2FF)",
@@ -71,7 +71,7 @@ const POSTS: {
     },
     {
         tag: "🐍 BP101T · Python Guide",
-        title: "BP101T Python Notes, Lab Programs & Free PDF (PCI 2026 NEP)",
+        title: "BP101T Python Notes, Lab Programs & Free Unit PDFs",
         date: "Dec 2026",
         color: "#4C6EF5",
         bg: "linear-gradient(135deg, #EEF2FF, #DBEAFE, #F0F4FF)",
@@ -179,7 +179,7 @@ const POSTS: {
     },
     {
         tag: "📊 GPAT 2027 Guide",
-        title: "GPAT 2027 Syllabus, Subject-Wise Weightage & Standard Books (NBEMS Blueprint)",
+        title: "GPAT 2027 Preparation: 2026 NBEMS Blueprint, Weightage & Books",
         date: "Dec 2026",
         color: "#4338CA",
         bg: "linear-gradient(135deg, #EEF2FF, #E0E7FF, #F5F3FF)",

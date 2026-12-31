@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
                         Privacy Policy &amp; Google Play Data Safety
                     </h1>
                     <p className="mt-2 font-sans text-[13px] text-[#50658A] leading-relaxed text-left break-words">
-                        Effective Date: September 2026 · Updated: 29 December 2026 · PharmaCode website and Android app
+                        Effective Date: September 2026 · Updated: 31 December 2026 · PharmaCode website and Android app
                     </p>
                 </header>
 
@@ -193,6 +193,7 @@ export default function PrivacyPolicyPage() {
                             To keep PharmaCode&apos;s B.Pharm syllabus, notes, and GPAT mock tests free for students, we may display advertisements served by <strong>Google AdSense</strong> and use privacy-conscious analytics (Google Analytics &amp; Vercel Analytics).
                         </p>
                         <ul className="list-disc pl-5 font-sans text-[13.5px] sm:text-[14px] text-[#475569] space-y-2 leading-[1.7]">
+                            <li><strong>Amazon Associates:</strong> Some book and study supply links include our affiliate identifier. If you follow one, Amazon may use cookies and device information to attribute a qualifying purchase to PharmaCode. We may earn a commission at no extra cost to you. See the <a href="https://www.amazon.in/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" target="_blank" rel="noopener noreferrer" className="underline">Amazon India Privacy Notice</a>.</li>
                             <li>When you visit a page that uses Google services, your browser may send Google the page URL, your IP address and browser or device identifiers. Google and other advertising partners may set or read cookies and use web beacons to deliver and measure ads, prevent fraud and understand site usage. Where permitted, ads may reflect visits to this and other websites. See <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from partner sites</a>.</li>
                             <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to PharmaCode and/or other sites on the Internet.</li>
                             <li>

@@ -113,7 +113,7 @@ const SEM1: Subject[] = [
         "Enable students to visualize and interpret pharmaceutical data.",
     ],
     [
-        "Weiss, C.J., 2017. Scientific Computing for Chemists with Python. Available at: https://weisscharlesj.github.io/SciCompforChemists/notebooks/introduction/intro.ht ml",
+        "Weiss, C.J., 2017. Scientific Computing for Chemists with Python. Available at: https://weisscharlesj.github.io/SciCompforChemists/notebooks/introduction/intro.html",
         "Perkovic, L., 2015. Introduction to Computing Using Python: An Application Development Focus. 2nd ed. Hoboken: Wiley.",
         "Sweigart, A., 2025. Automate the Boring Stuff with Python. 3rd ed. Available at: https://automatetheboringstuff.com/",
         "W3Schools, n.d. Python Tutorial. Available at: https://www.w3schools.com/python/",

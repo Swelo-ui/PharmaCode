@@ -28,37 +28,27 @@ const PV_COURSES_URL = "/blog/free-pharmacovigilance-courses-who-umc/";
 const CR_COURSES_URL = "/blog/free-clinical-research-courses-with-certificate/";
 
 export const metadata: Metadata = {
-    title: "5 Free Regulatory & GCP Courses With Real Certificate (2026)",
+    title: "5 Regulatory Affairs & GCP Study Options: Fees and Certificates",
     description:
-        "Verified ₹0 PDF certificates only: TGHN ICH GCP E6(R3), GCLP, Data Management, Clinical Research & WHO-UMC. Includes CV bullets, interview Q&A, plus FDA/NPTEL/Alison fee check.",
+        "Compare five regulatory and clinical research study options, check certificate terms and fees, and learn how to list completed training on a CV.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
-        "free regulatory affairs courses with certificate",
-        "free ICH GCP E6 R3 certificate course",
-        "GCLP free online course with certificate",
-        "WHO UMC free certificate courses",
-        "pharmaceutical regulatory compliance free certificate",
-        "CDSCO NPTEL regulatory affairs certificate fee",
-        "OpenWHO certificate update 2026",
         "B.Pharm regulatory affairs fresher resume",
     ],
     ...buildSocialMetadata({
-        title: "5 Free Regulatory & GCP Courses With Real Certificate (2026) | PharmaCode",
+        title: "5 Regulatory Affairs & GCP Study Options: Fees and Certificates | PharmaCode",
         description:
-            "5 verified pharma compliance courses that genuinely issue a ₹0 certificate, CV wording guide, interview Q&A, and fee check on FDA CDERLearn, CDSCO/NPTEL, Alison & OpenWHO.",
+            "Compare five regulatory and clinical research study options, check certificate terms and fees, and learn how to list completed training on a CV.",
         path: PAGE_PATH,
-        imageAlt: "5 Free Regulatory, GCP, GCLP and Drug Safety Courses With Verified Certificates",
+        imageAlt: "Regulatory affairs and GCP training options",
         type: "article",
     }),
 };
 
-const REAL_FREE_CERTIFICATES = [
+const STUDY_OPTIONS = [
     {
         name: "1. ICH Good Clinical Practice (GCP) E6(R3) Training",
         provider: "The Global Health Network (TGHN)",
-        duration: "8 modules (~180 min)",
-        passScore: "80% on final quiz",
-        certificateCost: "₹0 (Free printable PDF)",
         url: "https://globalhealthtrainingcentre.tghn.org/",
         whatYouLearn: [
             "Latest ICH E6(R3) principles for designing, conducting, recording, and reporting human trials",
@@ -66,14 +56,11 @@ const REAL_FREE_CERTIFICATES = [
             "Data integrity and inspection readiness expectations required for regulatory submissions",
         ],
         howToGet:
-            "Create a free TGHN account, finish all 8 self-paced modules, score 80% or higher on the final assessment, and download your certificate directly from your profile dashboard.",
+            "Check the E6 revision and whether your institution accepts this training.",
     },
     {
         name: "2. Introduction to Good Clinical Laboratory Practice (GCLP)",
         provider: "The Global Health Network (TGHN)",
-        duration: "60 to 120 min",
-        passScore: "80% on final quiz",
-        certificateCost: "₹0 (Free printable PDF)",
         url: "https://globalhealthtrainingcentre.tghn.org/",
         whatYouLearn: [
             "Regulatory expectations for laboratories handling clinical trial biological samples",
@@ -81,44 +68,35 @@ const REAL_FREE_CERTIFICATES = [
             "How GCLP protects sample reliability before data goes into regulatory dossiers",
         ],
         howToGet:
-            "Enroll with your free TGHN account under Study Implementation & Operations, complete the module, pass the quiz with 80%+, and download the PDF certificate immediately.",
+            "Check whether the laboratory module includes a graded assessment.",
     },
     {
         name: "3. Introduction to Data Management for Clinical Research Studies",
         provider: "The Global Health Network (TGHN)",
-        duration: "Self-paced module",
-        passScore: "80% on final quiz",
-        certificateCost: "₹0 (Free printable PDF)",
         url: "https://globalhealthtrainingcentre.tghn.org/",
         whatYouLearn: [
             "Secure data handling and compliance throughout the clinical data lifecycle",
-            "Maintaining traceable, error-checked datasets that regulators accept during review",
+            "Maintaining traceable, error-checked datasets for regulatory review",
             "Practical roles and responsibilities between site staff and data managers",
         ],
         howToGet:
-            "Complete the self-paced eLearning lessons on TGHN, score 80% or above on the quiz, and save the generated certificate for your CV or LinkedIn.",
+            "Look for exercises on identifying discrepancies and documenting corrections.",
     },
     {
         name: "4. Introduction to Clinical Research",
         provider: "The Global Health Network (TGHN)",
-        duration: "1 module (~45 min)",
-        passScore: "80% on final quiz",
-        certificateCost: "₹0 (Free printable PDF)",
         url: "https://globalhealthtrainingcentre.tghn.org/",
         whatYouLearn: [
             "Why and how clinical studies are carried out under ethical and regulatory oversight",
             "Core study designs, informed consent, and patient protection fundamentals",
-            "Good quick starter certificate if you are in B.Pharm 2nd or 3rd year",
+            "How ethics review protects study participants",
         ],
         howToGet:
-            "Open the course on TGHN, read the single module (~45 min), pass the short quiz at 80%+, and download your certificate free.",
+            "Check the prerequisites and whether completion is recorded in your profile.",
     },
     {
         name: "5. Drug Safety & Pharmacovigilance Basics",
         provider: "WHO-UMC (Uppsala Monitoring Centre)",
-        duration: "Bite-sized self-paced modules",
-        passScore: "Module completion & assessment",
-        certificateCost: "₹0 (Free certificate of completion)",
         url: "https://learning.who-umc.org/main_catalog",
         whatYouLearn: [
             "Adverse drug reaction (ADR) reporting workflows and post-marketing drug safety",
@@ -126,22 +104,22 @@ const REAL_FREE_CERTIFICATES = [
             "Signal detection fundamentals relevant to both PV and Regulatory Affairs teams",
         ],
         howToGet:
-            "Sign up for a free account on the WHO-UMC learning catalog, pick introductory pharmacovigilance modules, complete each quiz, and download your completion certificates.",
+            "Check individual module terms; access and certificates can vary across the catalogue.",
     },
 ];
 
-const NO_FREE_CERT_TABLE = [
+const PLATFORM_TERMS = [
     {
         platform: "US FDA CDERLearn & SBIA Learn",
-        learningCost: "100% free",
+        learningCost: "Free resources",
         certStatus: "No generic resume diploma",
         verdict: "Use for real IND, NDA, ANDA & cGMP knowledge directly from the FDA.",
     },
     {
         platform: "SWAYAM–NPTEL (CDSCO / CDSA)",
-        learningCost: "100% free",
-        certStatus: "~₹1,000 paid proctored exam",
-        verdict: "Best Indian RA syllabus (NDCT Rules 2019, SUGAM, CTRI, Medical Devices/IVDs).",
+        learningCost: "Free resources",
+        certStatus: "Check the current exam fee",
+        verdict: "Look for a current course on Indian clinical trial regulations.",
     },
     {
         platform: "Alison (Pharma & Validation)",
@@ -151,7 +129,7 @@ const NO_FREE_CERT_TABLE = [
     },
     {
         platform: "OpenWHO",
-        learningCost: "100% free",
+        learningCost: "Free resources",
         certStatus: "No certificates issued anymore",
         verdict: "OpenWHO removed registration and certificates; use only for reference videos.",
     },
@@ -178,12 +156,12 @@ const INTERVIEW_QA = [
 
 const FAQS = [
     {
-        q: "Which free courses actually give a ₹0 Regulatory & GCP certificate in 2026?",
-        a: "The Global Health Network (TGHN) issues free printable PDF certificates (80%+ quiz score) for ICH GCP E6(R3), GCLP, Data Management for Clinical Research, and Introduction to Clinical Research. WHO-UMC also issues free completion certificates for its introductory pharmacovigilance modules.",
+        q: "How do I check if a course includes a free certificate?",
+        a: "Check the provider’s course page for eligibility, assessment rules and a separate certificate fee. If the terms are unclear, contact the provider before enrolling.",
     },
     {
-        q: "Is there any 100% free certificate course specifically for CTD/eCTD dossier writing?",
-        a: "Not from official regulators. Bodies like US FDA CDERLearn and WHO publish free study material on drug review and CTD basics, while structured Indian regulatory courses like SWAYAM-NPTEL (CDSCO/CDSA) charge around ₹1,000 for the proctored certificate exam.",
+        q: "Does free CTD/eCTD training include a certificate?",
+        a: "Check each course individually. Free study materials do not necessarily include a graded exam or a certificate.",
     },
     {
         q: "Why did people say OpenWHO gives free certificates earlier?",
@@ -195,7 +173,7 @@ const FAQS = [
     },
     {
         q: "What should a B.Pharm fresher put on a resume for Regulatory Affairs?",
-        a: "Pair 2 or 3 real ₹0 certificates (ICH GCP E6(R3), GCLP, and a WHO-UMC drug safety module) with genuine interview knowledge of CTD/eCTD Modules 1 to 5, NDA vs ANDA, NDCT Rules 2019, and CDSCO SUGAM workflows.",
+        a: "List only completed courses. Include the exact course title, provider, date and one task you can explain in an interview.",
     },
 ];
 
@@ -203,7 +181,7 @@ export default function FreeRegulatoryAffairsCoursesPage() {
     const breadcrumbs = [
         { name: "Home", href: "/" },
         { name: "Blog", href: "/blog/" },
-        { name: "Free Regulatory & GCP Certificates (2026)", href: PAGE_PATH },
+        { name: "Regulatory & GCP Training", href: PAGE_PATH },
     ];
 
     return (
@@ -211,9 +189,9 @@ export default function FreeRegulatoryAffairsCoursesPage() {
             <JsonLd data={breadcrumbSchema(breadcrumbs)} />
             <JsonLd
                 data={articleSchema({
-                    title: "5 Free Regulatory & GCP Courses With Real Certificate (2026)",
+                    title: "5 Regulatory Affairs & GCP Study Options: Fees and Certificates",
                     description:
-                        "Verified list of 5 pharma compliance, ICH GCP, GCLP, and drug safety courses that genuinely issue a ₹0 certificate, plus CV bullets, interview Q&A, and a fee check on popular RA portals.",
+                        "Compare five regulatory and clinical research study options, check certificate terms and fees, and learn how to list completed training on a CV.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-31",
                     dateModified: "2026-12-31",
@@ -235,24 +213,24 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                 gradient="linear-gradient(135deg, #0B2545 0%, #134E4A 52%, #059669 100%)"
                 orbColorA="#6EE7B7"
                 orbColorB="#93C5FD"
-                badgeLabel="Verified ₹0 Certificates · Regulatory & Compliance"
+                badgeLabel="Regulatory Affairs & Compliance"
                 badgeIcon={Award}
-                titleLine1="5 Free Regulatory & GCP Courses"
-                titleHighlight="With Real ₹0 PDF Certificates"
+                titleLine1="5 Regulatory & GCP Study Options"
+                titleHighlight="Certificate Requirements"
                 titleHighlightColor="#A7F3D0"
-                titleLine3="Plus Honest Fee Reality Check"
-                summary="If a blog promises a free certificate, you should actually download a PDF without pulling out a card. Here are five verified compliance, GCP, GCLP, and drug safety courses that give real ₹0 certificates, plus CV wording, interview Q&A, and a transparent fee check on FDA, NPTEL/CDSCO, Alison, and OpenWHO."
-                metaLine="Written & verified by PharmaCode Academic Team · Updated Dec 31, 2026 · Checked against official portals"
+                titleLine3="& Fees to Check"
+                summary="Compare five regulatory and clinical research study options, check certificate terms and fees, and learn how to list completed training on a CV."
+                metaLine="By PharmaCode · Updated Dec 31, 2026"
                 features={[
-                    { icon: Award, label: "5 Verified ₹0 Certs", color: "#A7F3D0" },
-                    { icon: AlertTriangle, label: "No Hidden Paywalls", color: "#FCD34D" },
+                    { icon: Award, label: "5 Study Options", color: "#A7F3D0" },
+                    { icon: AlertTriangle, label: "Fee Checklist", color: "#FCD34D" },
                     { icon: FileCheck, label: "Resume Bullet Format", color: "#93C5FD" },
                     { icon: ShieldCheck, label: "Interview Q&A", color: "#F9A8D4" },
                 ]}
-                primaryCta={{ label: "See 5 Verified Free Courses", href: "#verified-courses" }}
+                primaryCta={{ label: "Compare Study Options", href: "#verified-courses" }}
                 secondaryCta={{ label: "Read Full RA Guide", href: RA_GUIDE_URL }}
                 toc={[
-                    { id: "verified-courses", label: "5 Free Certificates" },
+                    { id: "verified-courses", label: "Study Options" },
                     { id: "not-free", label: "Fee Reality Check" },
                     { id: "resume", label: "Resume Format" },
                     { id: "interview", label: "Interview Q&A" },
@@ -260,38 +238,31 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                 ]}
             />
 
-            <main className="mx-auto max-w-[960px] px-4 sm:px-8 py-8 sm:py-12 space-y-12">
+            <article className="mx-auto max-w-[960px] px-4 sm:px-8 py-8 sm:py-12 space-y-12">
                 <section>
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-3">
-                        Which free pharma regulatory courses give a real certificate without paying?
+                        How can I check whether a course includes a free certificate?
                     </h2>
                     <p className="answer-block font-sans text-[15px] text-[#334155] leading-relaxed bg-white border border-[#A7F3D0] border-l-4 border-l-[#10B981] p-5 rounded-r-2xl shadow-sm">
-                        Five courses reliably issue a ₹0 downloadable certificate after completion: The Global Health Network (TGHN) offers four free certificates (ICH GCP E6(R3), GCLP, Data Management for Clinical Research, and Introduction to Clinical Research at 80%+ quiz score), and WHO-UMC offers free completion certificates on introductory pharmacovigilance modules.
+                        Check the current course listing for three separate costs: access to lessons, the assessment and the certificate itself. A free course may charge for the exam or document. If the provider does not state the terms, ask before enrolling or adding the course to your CV.
                     </p>
                 </section>
 
                 <section id="verified-courses" className="space-y-5">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B]">
-                        5 Courses With Verified ₹0 Certificates
+                        Five Topics to Explore in Provider Catalogues
                     </h2>
-                    {REAL_FREE_CERTIFICATES.map((course) => (
+                    {STUDY_OPTIONS.map((course) => (
                         <div key={course.name} className="p-5 sm:p-6 rounded-2xl border border-[#DDE6FF] bg-white shadow-sm">
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <span className="font-sans text-[12px] font-bold text-[#4C6EF5] uppercase tracking-wide">
                                     {course.provider}
-                                </span>
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] text-[12px] font-bold">
-                                    {course.certificateCost}
                                 </span>
                             </div>
 
                             <h3 className="font-display text-[18px] font-bold text-[#1A2B6B] mb-2">
                                 {course.name}
                             </h3>
-                            <p className="font-sans text-[13px] text-[#64748B] mb-3">
-                                Duration: <strong className="text-[#334155]">{course.duration}</strong> · Pass Requirement:{" "}
-                                <strong className="text-[#334155]">{course.passScore}</strong>
-                            </p>
 
                             <ul className="space-y-1.5 mb-4">
                                 {course.whatYouLearn.map((item) => (
@@ -303,7 +274,7 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                             </ul>
 
                             <p className="font-sans text-[13.5px] text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5 leading-relaxed mb-4">
-                                <strong className="text-[#1A2B6B]">How to claim your certificate:</strong> {course.howToGet}
+                                <strong className="text-[#1A2B6B]">What to check:</strong> {course.howToGet}
                             </p>
 
                             <a
@@ -312,7 +283,7 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                                 rel="noopener noreferrer"
                                 className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1A2B6B] text-white text-[13.5px] font-semibold hover:bg-[#23388A] transition-colors"
                             >
-                                Start Free &amp; Get Certificate <ExternalLink className="w-3.5 h-3.5" />
+                                Visit provider catalogue <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                         </div>
                     ))}
@@ -321,10 +292,10 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                 <section id="not-free">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-2 flex items-center gap-2">
                         <AlertTriangle className="w-5 h-5 text-[#F59E0B] shrink-0" />
-                        Popular RA Portals That Do NOT Give a Free Certificate
+                        Course Access and Certificate Terms to Check
                     </h2>
                     <div className="sm:hidden space-y-2.5">
-                        {NO_FREE_CERT_TABLE.map((row) => (
+                        {PLATFORM_TERMS.map((row) => (
                             <div key={row.platform} className="rounded-2xl border border-[#FDE68A] bg-white p-4 shadow-sm">
                                 <p className="font-display text-[15px] font-bold text-[#1A2B6B] mb-1">{row.platform}</p>
                                 <div className="flex flex-wrap gap-2 mb-2">
@@ -346,7 +317,7 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                                 </tr>
                             </thead>
                             <tbody className="text-[13.5px] text-[#334155]">
-                                {NO_FREE_CERT_TABLE.map((row) => (
+                                {PLATFORM_TERMS.map((row) => (
                                     <tr key={row.platform} className="border-b border-[#FEF3C7] last:border-0">
                                         <td className="py-3 px-4 font-semibold text-[#1A2B6B]">{row.platform}</td>
                                         <td className="py-3 px-4 whitespace-nowrap">{row.learningCost}</td>
@@ -369,9 +340,8 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                     <CopyCodeBlock
                         title="Resume Certifications Template"
                         code={`CERTIFICATIONS
-• ICH GCP E6(R3) Investigator Site Training — The Global Health Network (Score: 90%+)
-• Introduction to Good Clinical Laboratory Practice (GCLP) — TGHN
-• Drug Safety & ADR Reporting Basics — WHO Uppsala Monitoring Centre (UMC)`}
+• [Exact completed course title] — [Provider], [Month and year]
+  [Task you completed or skill you practiced]`}
                         accentColor="#059669"
                         label="Copy"
                     />
@@ -379,7 +349,7 @@ export default function FreeRegulatoryAffairsCoursesPage() {
 
                 <section id="interview">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-4">
-                        4 Interview Questions Recruiters Ask After Seeing These Certificates
+                        4 Practice Interview Questions
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {INTERVIEW_QA.map((item) => (
@@ -441,7 +411,7 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                 <section className="rounded-2xl border border-[#DDE6FF] bg-white p-5 sm:p-6 shadow-sm">
                     <h2 className="font-display text-[16px] font-bold text-[#1A2B6B] mb-2 flex items-center gap-1.5">
                         <ShieldCheck className="w-4 h-4 text-[#10B981]" />
-                        Official Sources Verified
+                        Provider Links
                     </h2>
                     <ul className="list-disc pl-5 space-y-1.5 font-sans text-[13.5px] text-[#475569]">
                         <li><cite>The Global Health Network</cite>: <a href="https://globalhealthtrainingcentre.tghn.org/" target="_blank" rel="noopener noreferrer" className="text-[#4C6EF5] hover:underline">Global Health Training Centre</a></li>
@@ -453,7 +423,7 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                 </section>
 
                 <PlayStoreBanner />
-            </main>
+            </article>
         </div>
     );
 }

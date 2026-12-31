@@ -12,9 +12,9 @@ import { ArrowRight, BookOpen } from "lucide-react";
 const PAGE_PATH = "/blog/gpat-2027-syllabus-subject-wise-weightage-books/";
 
 export const metadata: Metadata = {
-    title: "NBEMS GPAT 2027 Syllabus PDF, Weightage & Free Mock Test",
+    title: "GPAT 2027 Prep: Subject Weightage, Books & Free Mock Test",
     description:
-        "Official NBEMS GPAT 2027 pattern (125 MCQs, 500 marks, +4/-1): subject-wise weightage (304 marks in 2 subjects!), best books & free 783-MCQ CBT mock test.",
+        "Plan GPAT 2027 revision using the 2026 NBEMS pattern, subject-wise marks, recommended books and a free bank of 783 GPAT and pharmacist practice questions.",
     alternates: { canonical: absUrl(PAGE_PATH) },
     keywords: [
         "GPAT 2027 syllabus",
@@ -22,15 +22,15 @@ export const metadata: Metadata = {
         "GPAT exam pattern 125 questions 500 marks",
         "best books for GPAT preparation",
         "nbems gpat 2027",
-        "gpat 2027 syllabus pdf download",
+        "GPAT 2027 preparation books",
         "gpat syllabus 2027 official website",
-        "NBEMS GPAT syllabus PDF",
+        "NBEMS GPAT subject distribution",
         "BPharm GPAT preparation guide",
     ],
     ...buildSocialMetadata({
-        title: "NBEMS GPAT 2027 Syllabus PDF, Weightage & Free Mock Test | PharmaCode",
+        title: "GPAT 2027 Prep: Subject Weightage, Books & Free Mock Test | PharmaCode",
         description:
-            "Official NBEMS GPAT 2027 marking scheme (+4/-1), exact question split (38/38/28/10/11), best textbooks & free timed CBT mock test.",
+            "GPAT 2027 preparation using the 2026 NBEMS marking scheme (+4/-1), question split (38/38/28/10/11), best textbooks & free timed CBT mock test.",
         path: PAGE_PATH,
         imageAlt: "GPAT 2027 Syllabus and Subject-Wise Weightage",
         type: "article",
@@ -84,16 +84,16 @@ const BOOKS = [
 
 const FAQS = [
     {
-        q: "Who conducts GPAT and what is the negative marking rule?",
-        a: "The National Board of Examinations in Medical Sciences (NBEMS) conducts GPAT as a 3-hour computer-based test of 125 MCQs for 500 marks. Each correct answer gives +4 marks, and each wrong answer deducts 1 mark (-1).",
+        q: "Who conducted GPAT 2026 and what was the negative marking rule?",
+        a: "The National Board of Examinations in Medical Sciences (NBEMS) conducted GPAT 2026 as a 3-hour computer-based test of 125 MCQs for 500 marks. Each correct answer gives +4 marks, and each wrong answer deducts 1 mark (-1).",
     },
     {
-        q: "Which two subjects carry over 60% of GPAT marks?",
+        q: "Which two subject groups carried over 60% of GPAT 2026 marks?",
         a: "Pharmaceutical Chemistry (38 questions, 152 marks) and Pharmaceutics (38 questions, 152 marks) together make up 304 out of 500 marks, or 60.8% of the paper. Adding Pharmacology (28 questions, 112 marks) covers 83.2% of the exam.",
     },
     {
         q: "Who is eligible to sit for GPAT 2027?",
-        a: "Graduates with a Bachelor's degree in Pharmacy (4 years after 10+2, including lateral entry) and final-year B.Pharm students whose results are declared before M.Pharm admission counseling are eligible. Check the official NBEMS bulletin for exact dates.",
+        a: "Check the eligibility section of the NBEMS GPAT 2027 information bulletin for qualifying degrees, eligible years of study and result deadlines. Do not assume the previous cycle’s cutoffs apply.",
     },
     {
         q: "Where can I practice free GPAT mock tests online?",
@@ -119,7 +119,7 @@ export default function Gpat2027WeightagePage() {
                 data={articleSchema({
                     title: "GPAT 2027 Syllabus, Marks Weightage & Best Books",
                     description:
-                        "NBEMS GPAT 2027 marking scheme (+4/-1), exact question split (38/38/28/10/11), standard textbooks, and free timed CBT mock test.",
+                        "GPAT 2027 preparation using the 2026 NBEMS marking scheme (+4/-1), question split (38/38/28/10/11), standard textbooks, and free timed CBT mock test.",
                     url: PAGE_PATH,
                     datePublished: "2026-12-17",
                     dateModified: "2026-12-31",
@@ -154,13 +154,13 @@ export default function Gpat2027WeightagePage() {
 
             <header className="mt-5 mb-8 pb-6 border-b border-[#E2E8F0]">
                 <span className="inline-block px-3 py-1 rounded-full bg-[#EEF2FF] text-[#4338CA] text-[11px] font-bold uppercase tracking-wider mb-3">
-                    GPAT 2027 · NBEMS Exam Pattern
+                    GPAT 2027 Prep · 2026 NBEMS Pattern
                 </span>
                 <h1 className="font-display text-[26px] sm:text-[36px] font-black text-[#1A2B6B] leading-tight mb-3">
                     GPAT 2027 Syllabus, Subject-Wise Weightage &amp; Best Books
                 </h1>
                 <p className="font-sans text-[15px] text-[#475569] leading-[1.7] mb-3">
-                    Most students lose months reading low-weightage chapters first because they never check the actual NBEMS marks split. Out of 500 marks, just two subjects carry 304 marks (60.8%). Use this breakdown to put your study hours where they pay off most.
+                    In the 2026 NBEMS blueprint, Pharmaceutical Chemistry and Pharmaceutics, including allied subjects, accounted for 304 of 500 marks (60.8%). Use this split to plan revision, then check the GPAT 2027 information bulletin for changes.
                 </p>
                 <p className="font-sans text-[12.5px] text-[#64748B]">
                     Published: Dec 17, 2026 · Updated: Dec 31, 2026 · Reviewed by PharmaCode Academic Editorial Board
@@ -188,10 +188,10 @@ export default function Gpat2027WeightagePage() {
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[24px] font-black text-[#1A2B6B] mb-3">
-                    What is the official GPAT exam pattern and marking scheme?
+                    What was the GPAT 2026 exam pattern and marking scheme?
                 </h2>
                 <p className="answer-block font-sans text-[15px] text-[#334155] leading-[1.7] bg-[#F8FAFF] border-l-4 border-[#4338CA] p-4 rounded-r-xl">
-                    GPAT is a 180-minute computer-based exam conducted by NBEMS with 125 multiple-choice questions worth 500 marks. Each right answer earns +4 marks, each wrong answer deducts 1 mark (−1), and unattempted questions score 0.
+                    NBEMS set GPAT 2026 as a 180-minute computer-based test with 125 multiple-choice questions worth 500 marks. Each correct answer earned 4 marks, each incorrect answer cost 1 mark, and unanswered questions scored zero. Check the 2027 bulletin before using these rules on exam day.
                 </p>
             </section>
 
@@ -222,7 +222,7 @@ export default function Gpat2027WeightagePage() {
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[24px] font-black text-[#1A2B6B] mb-4">
-                    Subject-wise questions and marks distribution
+                    GPAT 2026 subject-wise questions and marks distribution
                 </h2>
 
                 {/* Mobile cards (no horizontal scroll) */}
@@ -315,18 +315,18 @@ export default function Gpat2027WeightagePage() {
 
             <section className="mb-10">
                 <h2 className="font-display text-[21px] sm:text-[24px] font-black text-[#1A2B6B] mb-3">
-                    Reality checks from actual GPAT preparation
+                    How should you practise for GPAT?
                 </h2>
                 <p className="font-sans text-[14.5px] text-[#475569] leading-[1.65] mb-4">
-                    Short, practical notes that save months of wasted study:
+                    Use your mock test results to adjust your study plan:
                 </p>
                 <div className="space-y-2.5">
                     <div className="rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] p-4">
                         <h3 className="font-display text-[15px] font-bold text-[#1E3A8A] mb-1">
-                            1. Blind guessing destroys ranks under +4 / −1
+                            1. Track the cost of wrong answers
                         </h3>
                         <p className="font-sans text-[14px] text-[#1E293B] leading-[1.65]">
-                            With −1 per wrong answer, wild guesses on 30 uncertain questions can easily erase 20–30 marks from topics you knew well. Only attempt a question when you can realistically rule out at least two options.
+                            Under +4 / −1 scoring, four wrong answers cancel one correct answer. Mark uncertain answers during practice, then check which errors came from guessing and which came from gaps in your notes.
                         </p>
                     </div>
                     <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
@@ -334,7 +334,7 @@ export default function Gpat2027WeightagePage() {
                             2. You do not need to master 100% of the syllabus
                         </h3>
                         <p className="font-sans text-[14px] text-[#475569] leading-[1.65]">
-                            Pharmaceutics, Pharmaceutical Chemistry, and Pharmacology hold 416 out of 500 marks (83.2%). Knowing those three deeply scores far higher than skimming every chapter once.
+                            Pharmaceutics, Pharmaceutical Chemistry and Pharmacology, including allied subjects, accounted for 416 of 500 marks (83.2%) in the 2026 blueprint. Reserve time for the other 84 marks too.
                         </p>
                     </div>
                     <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
@@ -350,7 +350,7 @@ export default function Gpat2027WeightagePage() {
                             4. Practice 3-hour screen stamina before exam day
                         </h3>
                         <p className="font-sans text-[14px] text-[#475569] leading-[1.65]">
-                            Reading 125 MCQs on a monitor for 180 minutes causes tired mistakes around question 85–110. Run timed CBT mock tests in one sitting so your pace holds up to the final question.
+                            Try a timed practice paper in one sitting. Compare your accuracy in the first and last sections to see whether you need to adjust your pace.
                         </p>
                     </div>
                 </div>
@@ -395,7 +395,7 @@ export default function Gpat2027WeightagePage() {
                     <li>
                         <cite className="not-italic font-semibold">National Board of Examinations in Medical Sciences (NBEMS):</cite>{" "}
                         <a href="https://natboard.edu.in/" target="_blank" rel="noopener noreferrer" className="text-[#4338CA] hover:underline">
-                            natboard.edu.in — Official GPAT Information Bulletin
+                            NBEMS portal — select GPAT and the relevant exam year
                         </a>
                     </li>
                     <li>
