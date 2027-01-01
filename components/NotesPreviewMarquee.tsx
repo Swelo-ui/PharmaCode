@@ -276,7 +276,8 @@ function PreviewSlideCard({ slide, isDuplicate = false }: { slide: BeltSlide; is
                     height={311}
                     sizes="(max-width: 640px) 184px, 220px"
                     unoptimized
-                    loading={isDuplicate || isPractical ? "lazy" : "eager"}
+                    loading="lazy"
+                    fetchPriority="low"
                     draggable={false}
                     className="w-full h-full object-cover object-top pointer-events-none select-none transition-transform duration-300 group-hover/card:scale-[1.03]"
                 />
@@ -313,6 +314,7 @@ export function NotesPreviewMarquee() {
     return (
         <section
             aria-labelledby="sem1-notes-belt-heading"
+            style={{ contentVisibility: "auto", containIntrinsicSize: "auto 940px" }}
             onContextMenu={(e) => e.preventDefault()}
             className="py-10 sm:py-14 bg-[#F8FAFF] border-y border-[#E8EDFF] overflow-hidden print:hidden"
         >

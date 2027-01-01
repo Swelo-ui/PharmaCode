@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArticleFormula } from "@/components/ArticleFormula";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
@@ -249,6 +250,10 @@ export default function UvSpectroscopyManualPage() {
                     ))}
                 </div>
             </section>
+
+            <ArticleFormula kind="molarity" />
+            <ArticleFormula kind="dilution" />
+            <ArticleFormula kind="beer" />
 
             {/* ── WOODWARD-FIESER & BEER-LAMBERT REFERENCE TABLE ── */}
             <section className="mb-12">

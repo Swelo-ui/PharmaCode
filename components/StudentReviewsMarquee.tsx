@@ -1,5 +1,5 @@
 import React from "react";
-import { Star, Quote, ExternalLink, MessageSquarePlus } from "lucide-react";
+import { Quote, ExternalLink, MessageSquarePlus } from "lucide-react";
 import { getAllStudentReviews, type StudentReview } from "@/lib/reviews";
 
 export type { StudentReview };
@@ -17,20 +17,10 @@ function ReviewCard({ review }: { review: StudentReview }) {
       />
 
       {review.rating > 0 && <div className="flex gap-1 mb-4" role="img" aria-label={`${review.rating} out of 5 stars`}>
-        {Array.from({ length: 5 }).map((_, idx) => {
-          const filled = idx < review.rating;
-          return (
-            <Star
-              key={idx}
-              aria-hidden="true"
-              className={`h-4 w-4 ${
-                filled
-                  ? "fill-yellow-400 text-yellow-400"
-                  : "fill-gray-200 text-gray-200"
-              }`}
-            />
-          );
-        })}
+        <span aria-hidden="true" className="tracking-widest leading-4 text-yellow-400">
+          {"★".repeat(Math.min(5, Math.round(review.rating)))}
+          <span className="text-gray-200">{"★".repeat(Math.max(0, 5 - Math.round(review.rating)))}</span>
+        </span>
       </div>}
 
       {/* Review copy (4-line clamp) */}
@@ -65,6 +55,7 @@ export async function StudentReviewsMarquee() {
   return (
     <section
       aria-labelledby="student-reviews-heading"
+      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 840px" }}
       className="py-14 sm:py-16 bg-[#F8FAFF] border-y border-[#E8EDFF] overflow-hidden"
     >
       {/* Top centered header */}

@@ -1,6 +1,9 @@
+import { GUIDES } from './guides';
+import { index } from './catalog-data';
+import { rank } from './match';
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Search, BookOpen, FileText, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { SEMESTERS } from "@/lib/syllabus";
 import { absUrl } from "@/lib/site";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -13,66 +16,13 @@ export const metadata: Metadata = {
     robots: { index: false, follow: true },
 };
 
-const GUIDES = [
-    {
-        title: "Regulatory Affairs (RA) Complete Guide",
-        description: "20-section guide covering CDSCO, DCGI, CTD, eCTD, NDA, ANDA, and RA interviews.",
-        href: "/blog/regulatory-affairs-complete-guide/",
-        tag: "Career Guide",
-    },
-    {
-        title: "Pharmacovigilance Interview Preparation Kit",
-        description: "ICSR processing, MedDRA coding, WHO-UMC causality scale, and 15+ interview Q&A.",
-        href: "/blog/pharmacovigilance-interview-preparation-kit/",
-        tag: "PV Kit",
-    },
-    {
-        title: "10 Free Pharmacovigilance Courses (WHO-UMC)",
-        description: "Free online Pharmacovigilance & Drug Safety courses with verified certificates.",
-        href: "/blog/free-pharmacovigilance-courses-who-umc/",
-        tag: "Free Courses",
-    },
-    {
-        title: "Free Pharmaceutical Quality Assurance (QA) Course",
-        description: "Master GMP, ALCOA+, IPQC, CAPA, and Audits with free certification.",
-        href: "/blog/free-pharmaceutical-quality-assurance-certification/",
-        tag: "Free Certification",
-    },
-];
-
 export default function SearchPage({
     searchParams,
 }: {
     searchParams?: { q?: string };
 }) {
-    const rawQuery = (searchParams?.q || "").trim();
-    const query = rawQuery.toLowerCase();
-
-    const matchedSubjects = query
-        ? SEMESTERS.flatMap((sem) =>
-              sem.subjects
-                  .filter((sub) => {
-                      const inCode = sub.code.toLowerCase().includes(query);
-                      const inName = sub.name.toLowerCase().includes(query);
-                      const inUnits = sub.units.some(
-                          (u) =>
-                              u.title.toLowerCase().includes(query) ||
-                              u.topics.some((t) => t.toLowerCase().includes(query))
-                      );
-                      return inCode || inName || inUnits;
-                  })
-                  .map((sub) => ({ sem, sub }))
-          )
-        : [];
-
-    const matchedGuides = query
-        ? GUIDES.filter(
-              (g) =>
-                  g.title.toLowerCase().includes(query) ||
-                  g.description.toLowerCase().includes(query) ||
-                  g.tag.toLowerCase().includes(query)
-          )
-        : GUIDES;
+    const rawQuery = typeof searchParams?.q === 'string' ? searchParams.q.trim().slice(0, 100) : '';
+    const results = rank(index, rawQuery);
 
     return (
         <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
@@ -84,7 +34,7 @@ export default function SearchPage({
                 </h1>
                 <p className="font-sans text-[14px] text-[#6B7FA3]">
                     Search by subject name, course code (e.g. <code className="font-mono text-primary">BP101T</code>,{" "}
-                    <code className="font-mono text-primary">BP604T</code>), unit topic, or career guide.
+                    <code className="font-mono text-primary">BP604T</code>), unit topic, notes, MCQs, tools or blog posts.
                 </p>
 
                 <form action="/search/" method="get" className="mt-5 flex flex-col sm:flex-row gap-2.5">
@@ -100,6 +50,8 @@ export default function SearchPage({
                             id="site-search-input"
                             type="search"
                             name="q"
+                            key={rawQuery}
+                            maxLength={100}
                             defaultValue={rawQuery}
                             placeholder="Try: Python, Pharmacology, BP101T, Pharmacovigilance..."
                             className="w-full min-h-[44px] rounded-[12px] border border-[#DDE8FF] bg-white pl-10 pr-4 py-2.5 font-sans text-[14px] text-primary placeholder:text-[#6B7FA3]/70 focus:border-[#4C6EF5] focus:outline-none focus:ring-2 focus:ring-[#4C6EF5]/20"
@@ -114,76 +66,19 @@ export default function SearchPage({
                 </form>
             </header>
 
-            {query ? (
-                <div className="space-y-8">
-                    <section>
-                        <h2 className="font-display text-[18px] font-extrabold text-primary mb-3 flex items-center gap-2">
-                            <BookOpen size={18} className="text-[#4C6EF5]" />
-                            Syllabus Subjects ({matchedSubjects.length})
-                        </h2>
-                        {matchedSubjects.length > 0 ? (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {matchedSubjects.map(({ sem, sub }) => (
-                                    <Link
-                                        key={`${sem.num}-${sub.code}`}
-                                        href={`/syllabus/semester-${sem.num}/${sub.slug}/`}
-                                        className="rounded-[14px] border border-[#DDE8FF] bg-white p-4 transition-all hover:border-[#4C6EF5] hover:shadow-sm"
-                                    >
-                                        <div className="flex items-center justify-between gap-2 mb-1.5">
-                                            <span className="font-mono text-[12px] font-bold text-[#4C6EF5] bg-[#EEF2FF] px-2.5 py-0.5 rounded-full">
-                                                {sub.code}
-                                            </span>
-                                            <span className="font-sans text-[12px] font-semibold text-[#6B7FA3]">
-                                                Semester {sem.num} · {sub.credits} Cr
-                                            </span>
-                                        </div>
-                                        <div className="font-display text-[15px] font-extrabold text-primary leading-snug">
-                                            {sub.name}
-                                        </div>
-                                    </Link>
-                                ))}
-                            </div>
-                        ) : (
-                            <p className="rounded-[14px] border border-[#DDE8FF] bg-white p-5 font-sans text-[14px] text-[#6B7FA3]">
-                                No subjects matched &ldquo;{rawQuery}&rdquo;. Try browsing all{" "}
-                                <Link href="/syllabus/" className="font-bold text-[#4C6EF5] underline">
-                                    8 Semesters
-                                </Link>{" "}
-                                or{" "}
-                                <Link href="/notes/" className="font-bold text-[#4C6EF5] underline">
-                                    Free Notes PDF Hub
-                                </Link>
-                                .
-                            </p>
-                        )}
-                    </section>
-
-                    {matchedGuides.length > 0 && (
-                        <section>
-                            <h2 className="font-display text-[18px] font-extrabold text-primary mb-3 flex items-center gap-2">
-                                <FileText size={18} className="text-[#4C6EF5]" />
-                                Career &amp; Certification Guides ({matchedGuides.length})
-                            </h2>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {matchedGuides.map((g) => (
-                                    <Link
-                                        key={g.href}
-                                        href={g.href}
-                                        className="rounded-[14px] border border-[#DDE8FF] bg-white p-4 transition-all hover:border-[#4C6EF5]"
-                                    >
-                                        <span className="inline-block font-sans text-[11px] font-bold uppercase tracking-wider text-[#4C6EF5] mb-1">
-                                            {g.tag}
-                                        </span>
-                                        <div className="font-display text-[15px] font-extrabold text-primary mb-1">
-                                            {g.title}
-                                        </div>
-                                        <p className="font-sans text-[13px] text-[#6B7FA3]">{g.description}</p>
-                                    </Link>
-                                ))}
-                            </div>
-                        </section>
-                    )}
-                </div>
+            {rawQuery ? (
+                <section>
+                    <h2 className="font-display text-lg font-bold text-primary mb-3">{results.length} results for “{rawQuery}”</h2>
+                    {!results.length && <p>Try a shorter subject name or browse the <Link href="/syllabus/" className="underline">syllabus</Link>.</p>}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        {results.map(row => (
+                            <Link prefetch={false} key={row.href} href={row.href} className="rounded-xl border border-[#DDE8FF] bg-white p-4 text-primary hover:border-secondary">
+                                <span className="block text-xs text-[#3B5BDB] font-bold">{row.kind} {row.code}</span>
+                                <strong>{row.title}</strong>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
             ) : (
                 <section>
                     <h2 className="font-display text-[18px] font-extrabold text-primary mb-3">

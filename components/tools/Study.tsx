@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Activity,
+  Atom,
+  Network,
   ArrowRight,
   Beaker,
   BookOpen,
@@ -36,6 +38,8 @@ const ICONS: Record<Exclude<Tool, "hub">, typeof Calculator> = {
   cgpa: GraduationCap,
   dictionary: BookOpen,
   viva: Layers,
+  knowledgeMap: Network,
+  periodicTable: Atom,
 };
 
 const CATEGORIES = ["All", "Laboratory", "Exam prep", "Grades", "Study"];
@@ -79,7 +83,7 @@ export function Hub() {
       <div className="space-y-3">
         <Field
           text
-          label="Search calculators, abbreviations and viva"
+          label="Search all pharmacy tools"
           placeholder="Try UV-Vis, GPAT, SGPA, HPLC, viva..."
           value={q}
           set={set}

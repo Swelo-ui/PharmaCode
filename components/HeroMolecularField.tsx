@@ -38,7 +38,9 @@ export function HeroMolecularField() {
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // Touch devices animate a single composited layer instead of redrawing the full canvas.
+        const preference = window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)");
+        let reducedMotion = preference.matches;
 
         let width = 0;
         let height = 0;
@@ -59,7 +61,7 @@ export function HeroMolecularField() {
             const rect = parent.getBoundingClientRect();
             width = Math.max(1, Math.floor(rect.width));
             height = Math.max(1, Math.floor(rect.height));
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            dpr = Math.min(window.devicePixelRatio || 1, reducedMotion ? 1 : 1.5);
 
             canvas.width = Math.floor(width * dpr);
             canvas.height = Math.floor(height * dpr);
@@ -279,7 +281,18 @@ export function HeroMolecularField() {
             else stopLoop();
         };
 
+        const syncMotion = () => {
+            reducedMotion = preference.matches;
+            pointer.active = false;
+            strength = 0;
+            if (reducedMotion) stopLoop();
+            else startLoop();
+            initScene();
+            drawFrame(performance.now());
+        };
+        preference.addEventListener("change", syncMotion);
         const resizeObserver = new ResizeObserver(() => {
+            if (parent.clientWidth === width && parent.clientHeight === height) return;
             initScene();
             if (reducedMotion) drawFrame(0);
         });
@@ -305,6 +318,7 @@ export function HeroMolecularField() {
 
         return () => {
             stopLoop();
+            preference.removeEventListener("change", syncMotion);
             resizeObserver.disconnect();
             intersectionObserver.disconnect();
             parent.removeEventListener("pointermove", handlePointerMove);
@@ -317,7 +331,7 @@ export function HeroMolecularField() {
         <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            className="hero-molecules pointer-events-none absolute inset-0 h-full w-full"
         />
     );
 }

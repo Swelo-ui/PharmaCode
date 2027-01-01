@@ -1,4 +1,5 @@
 import React from "react";
+import motion from "@/components/StudyMotion.module.css";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -15,6 +16,7 @@ import { HomepageFaqs } from "@/components/HomepageFaqs";
 import { HeroMolecularField } from "@/components/HeroMolecularField";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { StudentReviewsMarquee } from "@/components/StudentReviewsMarquee";
+import { ContinueLearning } from "@/components/ReadingHistory";
 import { NotesPreviewMarquee } from "@/components/NotesPreviewMarquee";
 
 export const revalidate = 3600;
@@ -159,7 +161,7 @@ export default function HomePage() {
                     </div>
 
                     {/* Logo */}
-                    <div className="mb-4 flex justify-center">
+                    <div className={`${motion.mascot} mb-4 flex justify-center`}>
                         <div className="relative">
                             <div className="relative rounded-[24px] bg-white p-2 sm:p-2.5 shadow-2xl ring-4 ring-white/25">
                                 <Image
@@ -200,17 +202,17 @@ export default function HomePage() {
                     </div>
 
                     {/* CTA Buttons */}
-                    <div className="flex flex-col xs:flex-row flex-wrap justify-center gap-2.5 sm:gap-3 mb-7 sm:mb-9 px-2 xs:px-0">
+                    <div className={`${motion.actions} flex flex-col xs:flex-row flex-wrap justify-center gap-2.5 sm:gap-3 mb-7 sm:mb-9 px-2 xs:px-0`}>
                         <Link
                             href="/syllabus/"
-                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-[14px] bg-white text-primary text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#EEF2FF] active:scale-95"
+                            className="flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-[14px] bg-white text-primary text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#EEF2FF] active:scale-95"
                         >
                             <BookMarked size={17} strokeWidth={2.5} />
                             Explore Syllabus
                         </Link>
                         <Link
                             href="/notes/"
-                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-sans border border-white/30 transition-all duration-200 hover:bg-white/20 active:scale-95"
+                            className="flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-white/10 text-white text-[14px] sm:text-[15px] font-semibold font-sans border border-white/30 transition-all duration-200 hover:bg-white/20 active:scale-95"
                         >
                             <FileDown size={17} strokeWidth={2} />
                             Browse Notes
@@ -219,7 +221,7 @@ export default function HomePage() {
                             href={SITE.playStoreUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-press ripple-container flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#047857] text-white text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#065F46] active:scale-95"
+                            className="flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#047857] text-white text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#065F46] active:scale-95"
                         >
                             <Smartphone size={17} strokeWidth={2.3} />
                             Get the Android App
@@ -292,6 +294,7 @@ export default function HomePage() {
 
             {/* ── SEM 1 NOTES SLIDING PREVIEW BELT ─────────────── */}
             <NotesPreviewMarquee />
+            <ContinueLearning />
 
             {/* ── SEMESTER GRID ────────────────────────────────── */}
             <section className="mx-auto w-full max-w-[1080px] px-5 sm:px-8 py-10 sm:py-12">

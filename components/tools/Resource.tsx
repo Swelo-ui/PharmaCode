@@ -19,13 +19,13 @@ import {
   webPageSpeakableSchema,
 } from "@/lib/schema";
 import { absUrl, buildSocialMetadata } from "@/lib/site";
-import { catalog, entries, type Tool } from "@/lib/tools/catalog";
-import { guides } from "@/lib/tools/guides";
+import { catalog, entries } from "@/lib/tools/catalog";
+import { guides, type GuidedTool } from "@/lib/tools/guides";
 
 const DATE_PUBLISHED = "2026-12-24";
-const DATE_MODIFIED = "2026-12-28";
 
-export function metadataFor(id: Tool): Metadata {
+
+export function metadataFor(id: GuidedTool): Metadata {
   const [, path, , description] = catalog[id];
   const guide = guides[id];
   return {
@@ -46,11 +46,13 @@ export function Resource({
   id,
   children,
 }: {
-  id: Tool;
+  id: GuidedTool;
   children: React.ReactNode;
 }) {
   const [name, path, , description] = catalog[id];
   const guide = guides[id];
+  const DATE_MODIFIED = id === "hub" ? "2027-01-01" : "2026-12-28";
+  const modifiedLabel = id === "hub" ? "1 January 2027" : "28 December 2026";
   const crumbs = [
     { name: "Home", href: "/" },
     ...(id === "hub" ? [] : [{ name: "Tools", href: "/tools/" }]),
@@ -179,7 +181,7 @@ export function Resource({
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-[#93C5FD]" aria-hidden />
               Updated{" "}
-              <time dateTime={DATE_MODIFIED}>28 December 2026</time>
+              <time dateTime={DATE_MODIFIED}>{modifiedLabel}</time>
             </span>
           </div>
         </div>
@@ -372,7 +374,7 @@ export function Resource({
           </Link>{" "}
           · Published{" "}
           <time dateTime={DATE_PUBLISHED}>24 December 2026</time> · Last updated{" "}
-          <time dateTime={DATE_MODIFIED}>28 December 2026</time>. Educational
+          <time dateTime={DATE_MODIFIED}>{modifiedLabel}</time>. Educational
           study tool only — not medical advice.
         </p>
       </section>

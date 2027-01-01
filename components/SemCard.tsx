@@ -1,6 +1,9 @@
-import Link from "next/link";
+import { MagneticLink } from "./MagneticLink";
+import motion from "./StudyMotion.module.css";
 import type { Semester } from "@/lib/syllabus";
-import { Star } from "lucide-react";
+import { Star, FlaskConical, Microscope, Atom, Pill, Dna, BrainCircuit, Stethoscope, GraduationCap } from "lucide-react";
+
+const illustrations = [FlaskConical, Microscope, Atom, Pill, Dna, BrainCircuit, Stethoscope, GraduationCap];
 
 interface SemCardProps {
     sem: Semester;
@@ -18,6 +21,7 @@ const SEM_ACCESSIBLE_TEXT: Record<number, string> = {
 };
 
 export function SemCard({ sem }: SemCardProps) {
+    const Illustration = illustrations[sem.num - 1] ?? FlaskConical;
     const tCount = sem.subjects.filter((s) => s.type === "T").length;
     const pCount = sem.subjects.filter((s) => s.type === "P").length;
     const hasI = sem.subjects.some((s) => s.type === "I");
@@ -26,9 +30,9 @@ export function SemCard({ sem }: SemCardProps) {
     const accessibleText = SEM_ACCESSIBLE_TEXT[sem.num] ?? sem.color;
 
     return (
-        <Link
+        <MagneticLink
             href={`/syllabus/semester-${sem.num}/`}
-            className="lift ripple-container flex flex-col h-full rounded-[16px] sm:rounded-[18px] border-[1.5px] border-[#E8EDFF] bg-white p-3.5 sm:p-[16px] active:scale-[0.97]"
+            className="flex flex-col h-full rounded-[16px] sm:rounded-[18px] border-[1.5px] border-[#E8EDFF] bg-white p-3.5 sm:p-[16px]"
             style={
                 {
                     ["--sem-bg" as string]: sem.bg,
@@ -41,7 +45,7 @@ export function SemCard({ sem }: SemCardProps) {
             <div className="mb-2.5 sm:mb-3 flex items-center justify-between gap-1.5">
                 <span
                     className="flex h-9 w-9 sm:h-[40px] sm:w-[40px] shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] font-display text-[15px] sm:text-[17px] font-extrabold text-white shadow-sm"
-                    style={{ background: sem.color }}
+                    style={{ background: accessibleText }}
                 >
                     {sem.num}
                 </span>
@@ -51,6 +55,10 @@ export function SemCard({ sem }: SemCardProps) {
                 >
                     {sem.credits} Cr
                 </span>
+            </div>
+
+            <div className={motion.art} style={{ color: accessibleText }} aria-hidden="true">
+                <Illustration aria-hidden="true" size={34} strokeWidth={1.7} />
             </div>
 
             {/* Title + label */}
@@ -99,6 +107,6 @@ export function SemCard({ sem }: SemCardProps) {
                     </div>
                 )}
             </div>
-        </Link>
+        </MagneticLink>
     );
 }

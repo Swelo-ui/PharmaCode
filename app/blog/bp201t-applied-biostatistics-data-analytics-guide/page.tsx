@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { ArticleFormula } from "@/components/ArticleFormula";
 import { GuideHero } from "@/components/GuideHero";
 import { CopyCodeBlock } from "@/components/CopyCodeBlock";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
@@ -484,6 +485,8 @@ export default function Bp201tBiostatisticsGuidePage() {
                         ))}
                     </div>
                 </section>
+
+                <ArticleFormula kind="stats" />
 
                 <section id="python">
                     <h2 className="font-display text-[22px] sm:text-[26px] font-black text-[#1A2B6B] mb-2">

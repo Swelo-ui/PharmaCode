@@ -1,0 +1,59 @@
+.card { min-width: 0; }
+.card:is(:hover, :focus-visible) {
+    border-color: var(--sem-color);
+    box-shadow: 0 8px 22px rgba(26,43,107,.12);
+}
+.card:focus-visible, .copy:focus-visible, .actions > a:focus-visible {
+    outline: 3px solid #1a2b6b;
+    outline-offset: 3px;
+}
+.actions > a:focus-visible { outline-color: white; }
+.art {
+    display: grid;
+    place-items: center;
+    height: 56px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 28% 32%, var(--sem-color) 2px, transparent 3px),
+        radial-gradient(circle at 74% 65%, var(--sem-color) 3px, transparent 4px),
+        radial-gradient(circle at 50% 50%, white 21px, transparent 22px), var(--sem-bg);
+}
+.answer { display: grid; grid-template-rows: 1fr; }
+.answer[aria-hidden="true"] { grid-template-rows: 0fr; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .actions > a:active { transform: none; }
+    .actions > a, .copy { transition: none; }
+}
+@keyframes breathe {
+    50% { transform: translateY(-4px) rotate(-2deg); }
+}
+@keyframes confirm {
+    50% { transform: scale(1.25) rotate(-8deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .mascot > div { animation: breathe 2.4s ease-in-out 2; }
+    .mascot img, .art svg, .actions svg { transition: transform .22s ease-out; }
+    .answer { transition: grid-template-rows .24s ease, opacity .18s ease; }
+    .copy[data-copied="true"] svg { animation: confirm .3s ease-out; }
+    .card, .copy, .actions > a { transition: transform .18s ease-out, background-color .18s, box-shadow .18s, border-color .18s; }
+    .card:active, .copy:active, .actions > a:active { transform: scale(.97); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .card:hover:not(:active) { transform: perspective(850px) translate(var(--pull-x, 0px), var(--pull-y, 0px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        background-image: radial-gradient(140px at var(--light-x, 50%) var(--light-y, 0%), var(--sem-bg), transparent); }
+    .card:hover .art svg { transform: rotate(-8deg) scale(1.1); }
+    .mascot > div:hover img { transform: rotate(5deg) scale(1.09); }
+    .actions > a:hover svg { transform: translateY(-2px) rotate(-6deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mascot > div::before, .mascot > div::after {
+        position: absolute; top: 35%; opacity: 0; font: bold 16px monospace;
+        pointer-events: none; transition: transform .28s ease, opacity .2s;
+    }
+    .mascot > div::before { content: "</>"; left: 0; color: #93c5fd; }
+    .mascot > div::after { content: "H₂O"; right: 0; color: #6ee7b7; }
+    .mascot > div:is(:hover,:active)::before { transform: translate(-150%, -8px) rotate(-8deg); opacity: 1; }
+    .mascot > div:is(:hover,:active)::after { transform: translate(150%, 8px) rotate(8deg); opacity: 1; }
+}

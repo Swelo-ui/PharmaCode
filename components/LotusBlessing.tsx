@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import styles from "./LotusBlessing.module.css";
 
-// Sarvam Shri Radharani Arpanam
 export default function LotusBlessing({ onDismiss }: { onDismiss: () => void }) {
     const ref = useRef<HTMLDialogElement>(null);
     const [ready, setReady] = useState(false);
@@ -14,7 +13,7 @@ export default function LotusBlessing({ onDismiss }: { onDismiss: () => void }) 
     }, []);
 
     return (
-        <dialog ref={ref} className={styles.card} aria-labelledby="lotus-message"
+        <dialog ref={ref} className={styles.card} aria-labelledby="lotus-message" aria-describedby="lotus-dedication"
             onClose={event => { if (!event.currentTarget.open) onDismiss(); }}
             onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
             <div className={styles.content}>
@@ -32,6 +31,9 @@ export default function LotusBlessing({ onDismiss }: { onDismiss: () => void }) 
                 <div className={styles.copy}>
                     <div className={styles.greeting} lang="hi">राधे राधे</div>
                     <p id="lotus-message" lang="hi-Latn">Shri Ji ki kripa se aapki padhai aur bhavishya ujjwal ho 🌸</p>
+                    <small id="lotus-dedication" lang="sa-Latn" className="mt-4 block text-sm text-[#f7d69c]">
+                        Sarvam Shri Radharani Arpanam
+                    </small>
                 </div>
             </div>
         </dialog>

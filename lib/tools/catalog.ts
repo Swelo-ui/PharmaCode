@@ -73,6 +73,18 @@ export const catalog = {
     "Study",
     "Search sourced pharmacy abbreviations with full forms, definitions, practical examples and interview context.",
   ],
+  knowledgeMap: [
+    "B.Pharm Knowledge Map",
+    "/tools/knowledge-map/",
+    "Study",
+    "Explore the syllabus by semester, find related notes and quizzes, and track your study progress on this device.",
+  ],
+  periodicTable: [
+    "Interactive Periodic Table",
+    "/tools/periodic-table/",
+    "Study",
+    "Find elements by symbol, name or atomic number, compare their properties and explore electron shells.",
+  ],
   viva: [
     "Pharmacy Viva Questions",
     "/viva-questions/",
@@ -99,5 +111,7 @@ export const TOOL_TAGS: Record<Exclude<Tool, "hub">, string[]> = {
   sgpa: ["NEP 2020", "RGPV", "AKTU"],
   cgpa: ["All Semesters", "10-Point Scale"],
   dictionary: ["PV · QA · QC", "RA · PK", "Sourced"],
+  knowledgeMap: ["Syllabus", "Study progress"],
+  periodicTable: ["118 elements", "Electron shells"],
   viva: ["3D Flashcards", "Exam Mode", "Local Progress"],
 };

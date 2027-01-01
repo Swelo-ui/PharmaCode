@@ -44,7 +44,9 @@ const intPharm: [string, string] = [
   "https://digicollections.net/phint/pdf/b.2019/6.1.307.Pyridoxine-hydrochloride-%28Pyridoxini-hydrochloridum%29.pdf",
 ];
 
-export const guides: Record<Tool, ToolGuide> = {
+export type GuidedTool = Exclude<Tool, "knowledgeMap" | "periodicTable">;
+
+export const guides: Record<GuidedTool, ToolGuide> = {
   hub: {
     h1: "Free Pharmacy Tools, Calculators & Study Resources",
     seoTitle: "Free Pharmacy Tools & Calculators for B.Pharm & GPAT",
@@ -63,7 +65,7 @@ export const guides: Record<Tool, ToolGuide> = {
       "pharmacy viva questions",
     ],
     summary:
-      "Twelve free pharmacy tools built for B.Pharm practicals, GPAT prep, and QC lab practice. Run the 3D HPLC & animated titration simulators, calculate dilutions with live tube diagrams, solve UV-Vis and molarity numericals, check GPAT +4/−1 marks, compute SGPA or CGPA, search sourced abbreviations, and practise viva flashcards with no login.",
+      "Explore the B.Pharm knowledge map and compare elements in the periodic table. Run the 3D HPLC & animated titration simulators, calculate dilutions with live tube diagrams, solve UV-Vis and molarity numericals, check GPAT +4/−1 marks, compute SGPA or CGPA, search sourced abbreviations, and practise viva flashcards with no login.",
     stepsTitle: "How to choose the right pharmacy tool",
     steps: [
       "Open the 3D Virtual HPLC Simulator to practise pump priming, C18/C8 column fitting, gradient runs, and fault diagnosis.",
@@ -97,7 +99,7 @@ export const guides: Record<Tool, ToolGuide> = {
       },
       {
         q: "Are these B.Pharm calculators completely free without login?",
-        a: "Yes. All twelve tools on PharmaCode are free and work without an account. Calculations run directly in your browser, so they stay fast on mobile data too.",
+        a: "Yes. All tools on PharmaCode are free and work without an account. Calculations run directly in your browser, so they stay fast on mobile data too.",
       },
       {
         q: "Do these tools work well on Android mobile phones?",

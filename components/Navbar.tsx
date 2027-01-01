@@ -10,6 +10,7 @@ import { clsx } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu, Send, Award, Calculator } from "lucide-react";
 
+const Palette = dynamic(() => import("@/app/search/Palette"), { ssr: false });
 const LotusBlessing = dynamic(() => import("./LotusBlessing"), { ssr: false });
 
 const NAV_ITEMS = [
@@ -28,6 +29,36 @@ export function Navbar() {
     const [registerTap] = useState(createGesture);
     const [scrolled, setScrolled] = useState(false);
 
+    const [searchOpen, setSearchOpen] = useState(false);
+    const links = useRef<HTMLDivElement>(null);
+    const indicator = useRef<HTMLSpanElement>(null);
+
+    useEffect(() => {
+        const shortcut = (event: KeyboardEvent) => {
+            if (!(event.metaKey || event.ctrlKey) || event.altKey || event.key.toLowerCase() !== "k" || event.isComposing) return;
+            event.preventDefault();
+            if (event.repeat) return;
+            setMenuOpen(false);
+            setSearchOpen(value => !value);
+        };
+        window.addEventListener("keydown", shortcut);
+        return () => window.removeEventListener("keydown", shortcut);
+    }, []);
+
+    useEffect(() => {
+        const bar = links.current!;
+        const line = indicator.current!;
+        const update = () => {
+            const active = bar.querySelector<HTMLElement>('[aria-current="page"]');
+            line.style.width = `${active?.offsetWidth ?? 0}px`;
+            line.style.transform = `translateX(${active?.offsetLeft ?? 0}px)`;
+        };
+        update();
+        const observer = new ResizeObserver(update);
+        observer.observe(bar);
+        return () => observer.disconnect();
+    }, [pathname]);
+
     /* Scroll shadow */
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 4);
@@ -36,7 +67,7 @@ export function Navbar() {
     }, []);
 
     /* Close drawer on route change */
-    useEffect(() => { setMenuOpen(false); }, [pathname]);
+    useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [pathname]);
 
     const toggleRef = useRef<HTMLButtonElement>(null);
     /* Escape key */
@@ -68,14 +99,14 @@ export function Navbar() {
     }, [menuOpen]);
 
     const isActive = (href: string) =>
-        href === "/" ? pathname === "/" : pathname.startsWith(href);
+        href === "/" ? pathname === "/" : pathname === href.slice(0, -1) || pathname.startsWith(href);
 
     return (
         <>
             {/* ── NAV BAR ──────────────────────────────────────── */}
             <nav
                 className={clsx(
-                    "sticky top-0 z-50 flex h-[68px] items-center justify-between px-5 sm:px-7 transition-all duration-300",
+                    "sticky top-0 z-50 flex h-[68px] items-center justify-between px-5 sm:px-7 motion-safe:transition-all duration-300",
                     scrolled
                         ? "bg-white border-b border-[#E0E8FF] shadow-sm"
                         : "bg-white border-b border-[#E0E8FF]",
@@ -124,15 +155,17 @@ export function Navbar() {
                 </Link>
 
                 {/* Desktop links */}
-                <div className="hidden lg:flex items-center gap-0.5">
+                <div ref={links} className="relative hidden lg:flex items-center gap-0.5">
+                    <span aria-hidden="true" ref={indicator} className="absolute bottom-0 left-0 h-0.5 rounded-full bg-secondary motion-safe:transition-[transform,width] motion-safe:duration-300" />
                     {NAV_ITEMS.map(({ href, label }) => {
                         const active = isActive(href);
                         return (
                             <Link
                                 key={href}
+                                aria-current={isActive(href) ? "page" : undefined}
                                 href={href}
                                 className={clsx(
-                                    "rounded-[9px] px-[13px] min-h-[44px] py-2 text-[13px] transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap",
+                                    "rounded-[9px] px-[13px] min-h-[44px] py-2 text-[13px] motion-safe:transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap",
                                     active
                                         ? "bg-[#EEF2FF] font-bold text-[#3B5BDB]"
                                         : "font-semibold text-[#475569] hover:bg-[#F4F6FF] hover:text-primary",
@@ -149,15 +182,25 @@ export function Navbar() {
                     })}
                     <Link
                         href="/search/"
-                        aria-label="Search B.Pharm subjects and notes"
-                        title="Search subjects & notes"
+                        prefetch={false}
+                        aria-haspopup="dialog"
+                        aria-keyshortcuts="Control+k Meta+k"
+                        onClick={event => {
+                            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                            event.preventDefault();
+                            setMenuOpen(false);
+                            setSearchOpen(true);
+                        }}
+                        aria-label="Search PharmaCode"
+                        title="Search PharmaCode (Ctrl or Cmd + K)"
                         className="ml-1 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-[#475569] transition-colors hover:bg-[#F4F6FF] hover:text-primary"
                     >
                         <Search size={17} strokeWidth={2.2} />
+                        <kbd className="ml-2 hidden text-xs xl:inline">Ctrl K</kbd>
                     </Link>
                     <Link
                         href="/notes/"
-                        className="btn-press ml-2 flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-[#DDE6FF] bg-[#F0F4FF] px-3.5 py-2 text-[13px] font-bold text-primary transition-all duration-200 hover:bg-[#E0E8FF] active:scale-95"
+                        className="btn-press ml-2 flex min-h-[44px] items-center gap-1.5 rounded-[10px] border border-[#DDE6FF] bg-[#F0F4FF] px-3.5 py-2 text-[13px] font-bold text-primary motion-safe:transition-all duration-200 hover:bg-[#E0E8FF] active:scale-95"
                     >
                         <Download size={14} strokeWidth={2.5} />
                         Notes
@@ -166,7 +209,7 @@ export function Navbar() {
                         href={SITE.playStoreUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-press ml-1.5 flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-primary px-4 py-2 text-[13px] font-bold text-white transition-all duration-200 hover:bg-[#16245A] hover:shadow-md active:scale-95"
+                        className="btn-press ml-1.5 flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-primary px-4 py-2 text-[13px] font-bold text-white motion-safe:transition-all duration-200 hover:bg-[#16245A] hover:shadow-md active:scale-95"
                     >
                         <Smartphone size={14} strokeWidth={2.5} />
                         Get App
@@ -174,10 +217,19 @@ export function Navbar() {
                 </div>
 
                 {/* Mobile controls */}
-                <div className="flex lg:hidden items-center gap-1">
+                <div className="flex lg:hidden items-center gap-2">
                     <Link
                         href="/search/"
-                        aria-label="Search B.Pharm subjects and notes"
+                        prefetch={false}
+                        aria-haspopup="dialog"
+                        aria-keyshortcuts="Control+k Meta+k"
+                        onClick={event => {
+                            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                            event.preventDefault();
+                            setMenuOpen(false);
+                            setSearchOpen(true);
+                        }}
+                        aria-label="Search PharmaCode"
                         className="flex items-center justify-center w-11 h-11 rounded-[10px] text-[#50658A] hover:bg-[#EEF2FF] hover:text-primary transition-colors"
                     >
                         <Search size={19} strokeWidth={2.2} />
@@ -191,10 +243,10 @@ export function Navbar() {
                         aria-controls="mobile-navigation"
                         className="btn-press flex items-center justify-center w-11 h-11 rounded-[10px] transition-colors duration-200 hover:bg-[#EEF2FF] active:bg-[#E0E8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4C6EF5]"
                     >
-                        <span className={clsx("transition-all duration-200", menuOpen ? "rotate-90 opacity-0 absolute" : "rotate-0 opacity-100")}>
+                        <span className={clsx("motion-safe:transition-all duration-200", menuOpen ? "rotate-90 opacity-0 absolute" : "rotate-0 opacity-100")}>
                             <Menu size={20} strokeWidth={2} className="text-primary" />
                         </span>
-                        <span className={clsx("transition-all duration-200", menuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0 absolute")}>
+                        <span className={clsx("motion-safe:transition-all duration-200", menuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0 absolute")}>
                             <X size={20} strokeWidth={2} className="text-primary" />
                         </span>
                     </button>
@@ -205,26 +257,28 @@ export function Navbar() {
             {/* Backdrop */}
             <div
                 className={clsx(
-                    "fixed inset-x-0 bottom-0 top-[68px] z-40 lg:hidden transition-all duration-300",
+                    "fixed inset-x-0 bottom-0 top-[68px] z-40 lg:hidden motion-safe:transition-all duration-300",
                     menuOpen ? "bg-black/30 pointer-events-auto" : "bg-transparent pointer-events-none",
                 )}
                 onClick={() => setMenuOpen(false)}
                 aria-hidden="true"
             />
 
-            <div id="mobile-navigation" hidden={!menuOpen}
-                className="fixed top-[68px] right-0 z-40 w-full max-w-[420px] max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain lg:hidden bg-white border-b border-[#E0E8FF] shadow-xl sm:rounded-bl-2xl"
+            <div id="mobile-navigation" aria-hidden={!menuOpen}
+                style={{ visibility: menuOpen ? "visible" : "hidden", transform: menuOpen ? "none" : "translateY(-12px)", opacity: menuOpen ? 1 : 0 }}
+                className="motion-safe:transition-[opacity,transform,visibility] motion-safe:duration-200 fixed top-[68px] right-0 z-40 w-full max-w-[420px] max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain lg:hidden bg-white border-b border-[#E0E8FF] shadow-xl sm:rounded-bl-2xl"
                 onClick={(event) => {
                     if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
                 }}
             >
-                <div className="px-4 py-3 flex flex-col gap-1 pb-[max(12px,env(safe-area-inset-bottom))]">
+                <div className="px-4 py-3 flex flex-col gap-2 pb-[max(12px,env(safe-area-inset-bottom))]">
                     {NAV_ITEMS.map(({ href, label, icon: Icon }, i) => (
                         <Link
                             key={href}
+                                aria-current={isActive(href) ? "page" : undefined}
                             href={href}
                             className={clsx(
-                                "flex items-center gap-3 px-4 py-3.5 rounded-[12px] text-[15px] font-sans transition-all duration-150 active:scale-[0.98]",
+                                "flex items-center gap-3 px-4 py-3.5 rounded-[12px] text-[15px] font-sans motion-safe:transition-all duration-150 active:scale-[0.98]",
                                 isActive(href)
                                     ? "font-bold bg-[#EEF2FF] text-[#3B5BDB]"
                                     : "font-medium text-primary active:bg-[#F4F6FF]",
@@ -282,6 +336,7 @@ export function Navbar() {
                     </div>
                 </div>
             </div>
+            {searchOpen && <Palette dismiss={() => setSearchOpen(false)} />}
             {showLotus && <LotusBlessing onDismiss={() => setShowLotus(false)} />}
         </>
     );
