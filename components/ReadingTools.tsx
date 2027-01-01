@@ -216,9 +216,14 @@ function Reader({ rawPath }: { rawPath: string }) {
               className="relative h-1.5 w-full bg-[#EEF2FF]"
             >
               <div
-                className="h-full bg-gradient-to-r from-[#3B5BDB] via-[#047857] to-[#BE123C] motion-safe:transition-[width] duration-150"
+                className="relative h-full bg-gradient-to-r from-[#4C6EF5] via-[#10B981] to-[#F43F5E] motion-safe:transition-[width] duration-150"
                 style={{ width: `${percent}%` }}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#4C6EF5] via-[#10B981] to-[#F43F5E] blur-[4px] opacity-70"
+                />
+              </div>
               <div
                 className="pointer-events-none absolute -top-[24px] motion-safe:transition-[left] duration-150"
                 style={{ left: `clamp(6px, calc(${percent}% - 14px), calc(100% - 34px))` }}
