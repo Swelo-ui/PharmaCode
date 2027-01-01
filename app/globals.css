@@ -547,3 +547,39 @@ img {
   }
   .hero-molecules { animation: molecular-drift 12s ease-in-out infinite alternate; }
 }
+
+/* ─── Running Student Scroll Progress Icon ─────────────── */
+.student-leg-front,
+.student-leg-back,
+.student-arm-front,
+.student-arm-back,
+.student-body {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes student-stride-a {
+    0%, 100% { transform: rotate(-22deg); }
+    50% { transform: rotate(24deg); }
+  }
+  @keyframes student-stride-b {
+    0%, 100% { transform: rotate(24deg); }
+    50% { transform: rotate(-22deg); }
+  }
+  @keyframes student-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.4px); }
+  }
+  .student-running .student-body {
+    animation: student-bob 0.34s ease-in-out infinite;
+  }
+  .student-running .student-leg-front,
+  .student-running .student-arm-back {
+    animation: student-stride-a 0.34s ease-in-out infinite;
+  }
+  .student-running .student-leg-back,
+  .student-running .student-arm-front {
+    animation: student-stride-b 0.34s ease-in-out infinite;
+  }
+}

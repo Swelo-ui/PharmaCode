@@ -50,8 +50,8 @@ export default function Explorer() {
       <button onClick={() => {setQuery('');setCategory('');setPinned(null);setSelected(elements[10]);}}>Reset</button>
     </div>
     <p role="status">{matches.length} of 118 elements. {current ? `Selected: ${current.name}.` : 'Try another search or reset the filters.'} {pinned && `Pinned: ${pinned.name}.`}</p>
-    {current && <button onClick={() => setPinned(pinned ? null : current)}>
-      {pinned ? 'End comparison' : `Compare ${current.name} with…`}
+    {current && <button type="button" className={styles.compareBtn} onClick={() => setPinned(pinned ? null : current)}>
+      {pinned ? 'End comparison' : `Compare ${current.name} with another element`}
     </button>}
     {pinned && pinned === current && <p>Choose another element below or search by name.</p>}
     <div className={styles.profiles}>

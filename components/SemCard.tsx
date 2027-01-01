@@ -9,17 +9,6 @@ interface SemCardProps {
     sem: Semester;
 }
 
-const SEM_ACCESSIBLE_TEXT: Record<number, string> = {
-    1: "#1E40AF",
-    2: "#065F46",
-    3: "#92400E",
-    4: "#9D174D",
-    5: "#5B21B6",
-    6: "#155E75",
-    7: "#9A3412",
-    8: "#9F1239",
-};
-
 export function SemCard({ sem }: SemCardProps) {
     const Illustration = illustrations[sem.num - 1] ?? FlaskConical;
     const tCount = sem.subjects.filter((s) => s.type === "T").length;
@@ -27,7 +16,6 @@ export function SemCard({ sem }: SemCardProps) {
     const hasI = sem.subjects.some((s) => s.type === "I");
     const hasRP = sem.subjects.some((s) => s.type === "RP");
     const highlights = sem.subjects.filter((s) => s.highlight).slice(0, 2);
-    const accessibleText = SEM_ACCESSIBLE_TEXT[sem.num] ?? sem.color;
 
     return (
         <MagneticLink
@@ -45,19 +33,19 @@ export function SemCard({ sem }: SemCardProps) {
             <div className="mb-2.5 sm:mb-3 flex items-center justify-between gap-1.5">
                 <span
                     className="flex h-9 w-9 sm:h-[40px] sm:w-[40px] shrink-0 items-center justify-center rounded-[10px] sm:rounded-[12px] font-display text-[15px] sm:text-[17px] font-extrabold text-white shadow-sm"
-                    style={{ background: accessibleText }}
+                    style={{ background: sem.color }}
                 >
                     {sem.num}
                 </span>
                 <span
                     className="rounded-full px-2 sm:px-2.5 py-[3px] font-display text-[10.5px] sm:text-[11px] font-extrabold whitespace-nowrap"
-                    style={{ background: sem.badge, color: accessibleText }}
+                    style={{ background: sem.badge, color: sem.color }}
                 >
                     {sem.credits} Cr
                 </span>
             </div>
 
-            <div className={motion.art} style={{ color: accessibleText }} aria-hidden="true">
+            <div className={motion.art} style={{ color: sem.color }} aria-hidden="true">
                 <Illustration aria-hidden="true" size={34} strokeWidth={1.7} />
             </div>
 
@@ -67,7 +55,7 @@ export function SemCard({ sem }: SemCardProps) {
             </div>
             <div
                 className="mb-2.5 sm:mb-3 text-[11px] font-semibold leading-[1.35]"
-                style={{ color: accessibleText }}
+                style={{ color: sem.color }}
             >
                 {sem.label}
             </div>
