@@ -24,6 +24,7 @@ interface HexRing {
     alpha: number;
 }
 
+const BRAND = ["#93C5FD", "#6EE7B7", "#FCA5A5"];
 const NODE_COLORS = ["#93C5FD", "#6EE7B7", "#C7D2FE", "#BAE6FD"];
 
 export function HeroMolecularField() {
@@ -48,6 +49,11 @@ export function HeroMolecularField() {
         let nodes: Node[] = [];
         let rings: HexRing[] = [];
         const pointer = { x: -9999, y: -9999, active: false };
+
+        let strength = 0;
+        let rotation = 0;
+        let lastMove = 0;
+        let lastFrame = 0;
 
         const initScene = () => {
             const rect = parent.getBoundingClientRect();
@@ -115,22 +121,12 @@ export function HeroMolecularField() {
         const drawFrame = (time: number) => {
             ctx.clearRect(0, 0, width, height);
 
-            // Subtle interactive spotlight around pointer
-            if (pointer.active) {
-                const glow = ctx.createRadialGradient(
-                    pointer.x,
-                    pointer.y,
-                    0,
-                    pointer.x,
-                    pointer.y,
-                    190
-                );
-                glow.addColorStop(0, "rgba(147, 197, 253, 0.18)");
-                glow.addColorStop(0.45, "rgba(110, 231, 183, 0.07)");
-                glow.addColorStop(1, "rgba(76, 110, 245, 0)");
-                ctx.fillStyle = glow;
-                ctx.fillRect(0, 0, width, height);
-            }
+            const elapsed = Math.min(50, time - lastFrame);
+            lastFrame = time;
+            strength = Math.max(0, Math.min(1, strength + elapsed / (pointer.active ? 180 : -350)));
+            const motion = Math.max(0, 1 - (time - lastMove) / 360);
+            rotation += motion * elapsed * 0.002;
+            const radius = 18 + 9 * strength;
 
             // Faint drifting benzene hexagons
             for (const ring of rings) {
@@ -180,20 +176,54 @@ export function HeroMolecularField() {
                     }
                 }
 
-                // Luminous bond lines to mouse cursor
-                if (pointer.active) {
+                // Pull nearby particles visually toward the closest bond, without changing their drift.
+                if (strength > 0) {
                     const dx = a.x - pointer.x;
                     const dy = a.y - pointer.y;
-                    const d = Math.sqrt(dx * dx + dy * dy);
-                    if (d < 165) {
-                        const opacity = (1 - d / 165) * 0.42;
-                        ctx.strokeStyle = `rgba(110, 231, 183, ${opacity})`;
-                        ctx.beginPath();
-                        ctx.moveTo(a.x, a.y);
-                        ctx.lineTo(pointer.x, pointer.y);
-                        ctx.stroke();
-                    }
+                    const distance = Math.hypot(dx, dy);
+                    if (distance >= 150) continue;
+                    const step = Math.PI / 3;
+                    const vertex = Math.round((Math.atan2(dy, dx) - rotation) / step);
+                    const angle = rotation + vertex * step;
+                    const x = pointer.x + radius * Math.cos(angle);
+                    const y = pointer.y + radius * Math.sin(angle);
+                    const pull = (1 - distance / 150) * strength;
+                    ctx.strokeStyle = BRAND[(vertex + 6) % 3];
+                    ctx.globalAlpha = pull * 0.65;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(x, y);
+                    ctx.stroke();
+                    ctx.fillStyle = ctx.strokeStyle;
+                    ctx.beginPath();
+                    ctx.arc(a.x + (x - a.x) * pull, a.y + (y - a.y) * pull, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
                 }
+            }
+
+            if (strength > 0) {
+                ctx.save();
+                ctx.translate(pointer.x, pointer.y);
+                ctx.rotate(rotation);
+                ctx.globalAlpha = strength;
+                ctx.strokeStyle = "rgba(219,234,254,0.58)";
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const angle = i * Math.PI / 3;
+                    ctx.lineTo(radius * Math.cos(angle), radius * Math.sin(angle));
+                }
+                ctx.closePath();
+                ctx.stroke();
+                for (const color of BRAND) {
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.arc(radius, 0, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.rotate(2 * Math.PI / 3);
+                }
+                ctx.restore();
             }
 
             // Glowing molecular nodes
@@ -213,7 +243,7 @@ export function HeroMolecularField() {
                 rafId = 0;
                 return;
             }
-            drawFrame(time);
+            if (time - lastFrame >= 1000 / 45) drawFrame(time);
             rafId = window.requestAnimationFrame(tick);
         };
 
@@ -231,7 +261,8 @@ export function HeroMolecularField() {
         };
 
         const handlePointerMove = (e: PointerEvent) => {
-            if (e.pointerType !== "mouse") return;
+            if (reducedMotion || e.pointerType !== "mouse") return;
+            lastMove = performance.now();
             const rect = parent.getBoundingClientRect();
             pointer.x = e.clientX - rect.left;
             pointer.y = e.clientY - rect.top;
