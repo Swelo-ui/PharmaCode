@@ -357,10 +357,12 @@ export default function SubjectPage({
                       height: 1699,
                       representativeOfPage: idx === 0,
                       license: absUrl("/terms/"),
+                      acquireLicensePage: absUrl("/terms/"),
                       creditText: "PharmaCode",
                       copyrightNotice: "© PharmaCode (pharmacode.in)",
                       creator: {
                           "@type": "Organization",
+                          "@id": absUrl("/#organization"),
                           name: "PharmaCode",
                           url: absUrl("/"),
                       },
