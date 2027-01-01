@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { List, Share2, Clock } from 'lucide-react';
+import { List, Share2, Clock, Bookmark } from 'lucide-react';
 import { anchor, minutes, progress, readingRoute } from './reading';
+import { readingPath, progress as historyProgress, type Reading } from '@/lib/reading-history';
+import { writeReadingHistory } from './ReadingHistory';
 
 export default function ReadingTools() {
   const path = usePathname();
-  return path && readingRoute(path) ? <Reader key={path} /> : null;
+  return path && readingRoute(path) ? <Reader key={path} rawPath={path} /> : null;
 }
 
 function RunningStudent({ running }: { running: boolean }) {
@@ -17,11 +19,9 @@ function RunningStudent({ running }: { running: boolean }) {
       viewBox="0 0 36 36"
       className={`h-7 w-7 shrink-0 overflow-visible drop-shadow-xs ${running ? 'student-running' : ''}`}
     >
-      {/* School backpack */}
       <g className="student-body">
         <rect x="7" y="13" width="8" height="10" rx="2.5" fill="#4C6EF5" stroke="#1A2B6B" strokeWidth="1.6" />
         <path d="M9 17h4" stroke="#93C5FD" strokeWidth="1.4" strokeLinecap="round" />
-        {/* Back leg */}
         <path
           className="student-leg-back"
           d="M17 22l-4 7l-3 1"
@@ -31,7 +31,6 @@ function RunningStudent({ running }: { running: boolean }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Back arm */}
         <path
           className="student-arm-back"
           d="M17 15l-4 3l-2-2"
@@ -41,9 +40,7 @@ function RunningStudent({ running }: { running: boolean }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Torso / Shirt */}
         <rect x="14" y="12.5" width="7.5" height="10" rx="3" fill="#10B981" stroke="#1A2B6B" strokeWidth="1.6" />
-        {/* Front leg */}
         <path
           className="student-leg-front"
           d="M18 22l4 5l3 3"
@@ -53,17 +50,12 @@ function RunningStudent({ running }: { running: boolean }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Shoes */}
         <circle cx="10" cy="30" r="1.4" fill="#DC2626" className="student-leg-back" />
         <circle cx="25" cy="30" r="1.4" fill="#DC2626" className="student-leg-front" />
-        {/* Head */}
         <circle cx="19" cy="7.5" r="4.8" fill="#FDE68A" stroke="#1A2B6B" strokeWidth="1.6" />
-        {/* Hair / Cap accent */}
         <path d="M14.5 7.2c.6-3.2 4.5-4.4 7.7-2.6c.7.4 1.3 1 1.6 1.8" fill="#1A2B6B" />
-        {/* Eye & Smile */}
         <circle cx="21.4" cy="7.8" r="0.85" fill="#1A2B6B" />
         <path d="M20.3 9.7c.9.5 1.7.4 2.3-.1" fill="none" stroke="#1A2B6B" strokeWidth="1.1" strokeLinecap="round" />
-        {/* Front arm */}
         <path
           className="student-arm-front"
           d="M19 15.5l4.5 1.5l2-2.5"
@@ -78,13 +70,15 @@ function RunningStudent({ running }: { running: boolean }) {
   );
 }
 
-function Reader() {
+function Reader({ rawPath }: { rawPath: string }) {
+  const canonicalPath = readingPath(rawPath);
   const [sections, setSections] = useState<{ id: string; title: string }[]>([]);
   const [time, setTime] = useState(0);
   const [percent, setPercent] = useState(0);
   const [active, setActive] = useState('');
   const [message, setMessage] = useState('');
   const [scrolling, setScrolling] = useState(false);
+  const [savedItem, setSavedItem] = useState<Reading | undefined>();
   const menu = useRef<HTMLDetailsElement>(null);
   const scrollTimer = useRef<number | undefined>(undefined);
 
@@ -108,10 +102,34 @@ function Reader() {
     });
     setSections(targets.map(({ title, id }) => ({ title, id })));
     setTime(minutes((article as HTMLElement).innerText));
+
+    // Silent local reading history & bookmark resume (no top bar gap!)
+    if (canonicalPath) {
+      const pageTitle = main.querySelector('h1')?.innerText.replace(/\s+/g, ' ').trim() || document.title;
+      const current = writeReadingHistory({ path: canonicalPath, title: pageTitle })?.find(row => row.path === canonicalPath);
+      setSavedItem(current);
+      if (location.hash === '#reading-resume' && current && current.percent > 0) {
+        const distance = main.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+        if (distance > 0) window.scrollTo({ top: distance * current.percent / 100, behavior: 'instant' });
+      }
+    }
+
     const initial = targets.find(({ id }) => `#${encodeURIComponent(id)}` === location.hash);
     initial?.node.scrollIntoView({ behavior: 'instant' });
 
     let frame = 0;
+    let saveTimer: number | undefined;
+    let pendingHistory: number | undefined;
+
+    function flushHistory() {
+      window.clearTimeout(saveTimer);
+      saveTimer = undefined;
+      if (!canonicalPath || pendingHistory === undefined) return;
+      const rows = writeReadingHistory({ path: canonicalPath, percent: pendingHistory });
+      pendingHistory = undefined;
+      if (rows) setSavedItem(rows.find(row => row.path === canonicalPath));
+    }
+
     function measure() {
       frame = 0;
       const rect = article.getBoundingClientRect();
@@ -123,6 +141,12 @@ function Reader() {
       }
       setActive(current);
       setPercent(value);
+
+      if (canonicalPath) {
+        const distance = main!.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+        pendingHistory = historyProgress(window.scrollY, distance);
+        if (saveTimer === undefined) saveTimer = window.setTimeout(flushHistory, 350);
+      }
     }
     function schedule() {
       setScrolling(true);
@@ -135,18 +159,31 @@ function Reader() {
     observer.observe(main);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    window.addEventListener('pagehide', flushHistory);
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      window.removeEventListener('pagehide', flushHistory);
       cancelAnimationFrame(frame);
       window.clearTimeout(scrollTimer.current);
+      flushHistory();
       for (const { node, original, margin } of targets) {
         if (!original) node.removeAttribute('id');
         node.style.scrollMarginTop = margin;
       }
     };
-  }, []);
+  }, [canonicalPath]);
+
+  function toggleBookmark() {
+    if (!canonicalPath || !savedItem) return;
+    const next = writeReadingHistory({ path: canonicalPath, saved: !savedItem.saved });
+    if (next) {
+      const updated = next.find(row => row.path === canonicalPath);
+      setSavedItem(updated);
+      setMessage(updated?.saved ? 'Bookmarked on this device' : 'Bookmark removed');
+    }
+  }
 
   async function share(id: string) {
     const url = location.origin + location.pathname + (id ? `#${encodeURIComponent(id)}` : '');
@@ -170,7 +207,6 @@ function Reader() {
         <>
           <div className="h-[68px]" aria-hidden="true" />
           <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DDE6FF] bg-white/95 backdrop-blur-md text-[#1A2B6B] shadow-[0_-6px_24px_rgba(26,43,107,0.10)]">
-            {/* Running student progress track along top edge of bottom dock */}
             <div
               role="progressbar"
               aria-label="Reading progress"
@@ -183,7 +219,6 @@ function Reader() {
                 className="h-full bg-gradient-to-r from-[#4C6EF5] via-[#06B6D4] to-[#10B981] motion-safe:transition-[width] duration-150"
                 style={{ width: `${percent}%` }}
               />
-              {/* Safe horizontal clamp keeps the student icon 100% inside viewport on Android & desktop */}
               <div
                 className="pointer-events-none absolute -top-[24px] motion-safe:transition-[left] duration-150"
                 style={{ left: `clamp(6px, calc(${percent}% - 14px), calc(100% - 34px))` }}
@@ -192,7 +227,7 @@ function Reader() {
               </div>
             </div>
 
-            <div className="relative mx-auto flex h-12 max-w-5xl items-center justify-between gap-2 px-3 sm:px-5 text-xs sm:text-sm font-bold">
+            <div className="relative mx-auto flex h-12 max-w-5xl items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-5 text-xs sm:text-sm font-bold">
               <details
                 ref={menu}
                 onBlur={event => {
@@ -241,7 +276,7 @@ function Reader() {
                 </nav>
               </details>
 
-              <span className="inline-flex items-center gap-1 text-[#50658A]">
+              <span className="inline-flex items-center gap-1 text-[#50658A] whitespace-nowrap">
                 <Clock size={14} className="text-[#4C6EF5]" aria-hidden="true" />
                 {Math.ceil(time * (100 - percent) / 100)} min<span className="hidden sm:inline"> left</span>
               </span>
@@ -250,14 +285,39 @@ function Reader() {
                 {percent}%
               </span>
 
-              <button
-                type="button"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 text-[#1A2B6B] hover:bg-[#F0F4FF]"
-                onClick={() => share('')}
-              >
-                <Share2 size={15} className="text-[#4C6EF5]" aria-hidden="true" />
-                <span className="hidden xs:inline">Share</span>
-              </button>
+              <div className="flex items-center gap-0.5">
+                {canonicalPath && (
+                  <button
+                    type="button"
+                    disabled={!savedItem}
+                    aria-pressed={!!savedItem?.saved}
+                    aria-label={savedItem?.saved ? 'Remove bookmark' : 'Bookmark this page'}
+                    onClick={toggleBookmark}
+                    className={`inline-flex min-h-[44px] min-w-[40px] items-center justify-center gap-1.5 rounded-lg px-2 transition-colors ${
+                      savedItem?.saved
+                        ? 'text-[#3B5BDB] bg-[#EEF2FF]'
+                        : 'text-[#1A2B6B] hover:bg-[#F0F4FF]'
+                    }`}
+                  >
+                    <Bookmark
+                      size={15}
+                      className={savedItem?.saved ? 'fill-[#3B5BDB] text-[#3B5BDB]' : 'text-[#4C6EF5]'}
+                      aria-hidden="true"
+                    />
+                    <span className="hidden sm:inline">{savedItem?.saved ? 'Saved' : 'Save'}</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  aria-label="Share this page"
+                  className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center gap-1.5 rounded-lg px-2 text-[#1A2B6B] hover:bg-[#F0F4FF]"
+                  onClick={() => share('')}
+                >
+                  <Share2 size={15} className="text-[#4C6EF5]" aria-hidden="true" />
+                  <span className="hidden sm:inline">Share</span>
+                </button>
+              </div>
               <span role="status" className="sr-only">{message}</span>
             </div>
           </div>
