@@ -221,7 +221,7 @@ export function Footer() {
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-2.5 text-center md:text-left">
                     <div className="space-y-1">
                         <p className="font-sans text-[12px] leading-5 text-[#A5B4DC]">
-                            © 2026 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
+                            © 2027 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
                         </p>
                         <p className="font-sans text-[11px] leading-4 text-[#8DA2D6]">
                             As an Amazon Associate, I earn from qualifying purchases.

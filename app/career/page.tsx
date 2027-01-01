@@ -78,6 +78,18 @@ export default function CareerPage() {
                     >
                         Free Study Notes
                     </Link>
+                    <Link
+                        href="/blog/pharma-interview-preparation-kit/"
+                        className="w-full xs:w-auto px-5 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-sans font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center"
+                    >
+                        Interview Prep Kit
+                    </Link>
+                    <Link
+                        href="/blog/free-clinical-research-courses-with-certificate/"
+                        className="w-full xs:w-auto px-5 py-3 rounded-[12px] bg-white/10 text-white border border-white/25 font-sans font-semibold text-[13px] sm:text-[14px] hover:bg-white/20 transition-all flex items-center justify-center"
+                    >
+                        Free Clinical Research Courses
+                    </Link>
                 </div>
             </div>
 
@@ -192,7 +204,7 @@ export default function CareerPage() {
             <div className="mb-10 sm:mb-12">
                 <div className="text-center flex flex-col items-center gap-2 mb-6 sm:mb-8">
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4338CA] text-[10px] font-bold uppercase tracking-wider">
-                        2026 Edition · In-App Kits
+                        Updated for 2027 · In-App Kits
                     </span>
                     <h2 className="font-display text-[22px] sm:text-[30px] font-black text-[#1A2B6B]">
                         Exam &amp; Practical Training Manuals

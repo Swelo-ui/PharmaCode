@@ -320,15 +320,28 @@ export default function HomePage() {
                         {[
                             { sem: 1, code: "BP101T", name: "Basics of Python Programming", slug: "bp101t-basics-of-python-programming-for-pharmaceutical-sciences" },
                             { sem: 1, code: "BP104T", name: "Human Anatomy & Physiology I", slug: "bp104t-human-anatomy-physiology-and-pathophysiology-i" },
+                            { sem: 1, code: "BP107P", name: "General Pharmacy (Practical)", slug: "bp107p-general-pharmacy-practical" },
                             { sem: 2, code: "BP202T", name: "Biochemistry", slug: "bp202t-biochemistry" },
                             { sem: 3, code: "BP301T", name: "Machine Learning in Pharma", slug: "bp301t-introduction-to-machine-learning-in-pharmaceutical-sciences" },
+                            { sem: 3, code: "BP306T", name: "Pharmaceutical Dosage Forms I", slug: "bp306t-pharmaceutical-dosage-forms-i" },
+                            { sem: 3, code: "BP307T", name: "Pharmaceutical Engineering", slug: "bp307t-pharmaceutical-engineering" },
                             { sem: 4, code: "BP402T", name: "Medicinal Chemistry", slug: "bp402t-medicinal-chemistry" },
+                            { sem: 4, code: "BP403T", name: "Pharmaceutical Biotechnology", slug: "bp403t-pharmaceutical-biotechnology" },
+                            { sem: 4, code: "BP411I", name: "Internship I (Mandatory)", slug: "bp411i-internship-i-mandatory" },
                             { sem: 5, code: "BP505T", name: "Pharmaceutical QA", slug: "bp505t-pharmaceutical-quality-assurance" },
                             { sem: 6, code: "BP602T", name: "Biopharmaceutics & PK", slug: "bp602t-biopharmaceutics-and-pharmacokinetics" },
+                            { sem: 6, code: "BP603T", name: "Intellectual Property Rights", slug: "bp603t-intellectual-property-rights" },
                             { sem: 6, code: "BP604T", name: "AI Applications in Pharma", slug: "bp604t-ai-applications-in-pharmaceutical-sciences" },
+                            { sem: 6, code: "BP605T", name: "Pharmaceutical Analysis", slug: "bp605t-pharmaceutical-analysis" },
+                            { sem: 6, code: "BP612I", name: "Internship II (Mandatory)", slug: "bp612i-internship-ii-mandatory" },
+                            { sem: 7, code: "BP701T", name: "Biostatistics & Research Methodology", slug: "bp701t-biostatistics-research-methodology" },
+                            { sem: 7, code: "BP703T", name: "AI in Clinical Applications", slug: "bp703t-ai-in-clinical-applications" },
+                            { sem: 7, code: "BP704T", name: "Modern Analytical Techniques", slug: "bp704t-modern-analytical-techniques" },
                             { sem: 7, code: "BP705T", name: "Pharmacovigilance", slug: "bp705t-pharmacovigilance" },
+                            { sem: 7, code: "BP706T", name: "Pharmacy Practice", slug: "bp706t-pharmacy-practice" },
                             { sem: 7, code: "BP707T", name: "Regulatory Affairs", slug: "bp707t-regulatory-affairs" },
                             { sem: 8, code: "BP801T", name: "AI Ethics & Translational AI", slug: "bp801t-ethical-considerations-and-translational-applications-of-ai-in-pharmacy" },
+                            { sem: 8, code: "BP802T", name: "Clinical Pharmacotherapeutics", slug: "bp802t-clinical-pharmacotherapeutics" },
                         ].map((s) => (
                             <Link
                                 key={s.code}
@@ -348,6 +361,58 @@ export default function HomePage() {
                                 </div>
                             </Link>
                         ))}
+                    </div>
+                </div>
+
+                {/* ── QUICK STUDY HUBS, TOOLS & PRACTICAL GUIDES ── */}
+                <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="rounded-[18px] bg-white border border-[#E0E8FF] p-5 shadow-xs">
+                        <h3 className="font-display text-[17px] font-black text-primary mb-2">
+                            Free Practical Files (Sem 1)
+                        </h3>
+                        <p className="font-sans text-[12.5px] text-[#50658A] mb-3.5 leading-relaxed">
+                            Print-ready A4 practical manuals aligned with the PCI NEP 2020 syllabus.
+                        </p>
+                        <ul className="space-y-2 text-[13px] font-semibold">
+                            <li><Link href="/blog/bp107p-general-pharmacy-practical-file-pdf/" className="text-[#3B5BDB] hover:underline">BP107P General Pharmacy Manual →</Link></li>
+                            <li><Link href="/blog/bp108p-healthcare-psychology-communication-practical-file-pdf/" className="text-[#3B5BDB] hover:underline">BP108P Healthcare Psychology Manual →</Link></li>
+                            <li><Link href="/blog/bp109p-happ-1-practical-file-pdf/" className="text-[#3B5BDB] hover:underline">BP109P HAPP-I Practical File →</Link></li>
+                            <li><Link href="/blog/bp110p-pharmacognosy-practical-file-pdf/" className="text-[#3B5BDB] hover:underline">BP110P Pharmacognosy Manual →</Link></li>
+                            <li><Link href="/blog/bp111p-inorganic-analytical-chemistry-practical-file-pdf/" className="text-[#3B5BDB] hover:underline">BP111P Inorganic Chemistry Manual →</Link></li>
+                        </ul>
+                    </div>
+
+                    <div className="rounded-[18px] bg-white border border-[#E0E8FF] p-5 shadow-xs">
+                        <h3 className="font-display text-[17px] font-black text-primary mb-2">
+                            Pharmacy Tools &amp; Notes
+                        </h3>
+                        <p className="font-sans text-[12.5px] text-[#50658A] mb-3.5 leading-relaxed">
+                            Interactive lab simulators, university SGPA calculators, and free semester notes.
+                        </p>
+                        <ul className="space-y-2 text-[13px] font-semibold">
+                            <li><Link href="/tools/" className="text-[#3B5BDB] hover:underline">All Pharmacy Calculators &amp; Simulators →</Link></li>
+                            <li><Link href="/tools/sgpa-calculator/aktu/" className="text-[#3B5BDB] hover:underline">AKTU B.Pharm SGPA Calculator →</Link></li>
+                            <li><Link href="/tools/sgpa-calculator/rgpv/" className="text-[#3B5BDB] hover:underline">RGPV B.Pharm SGPA Calculator →</Link></li>
+                            <li><Link href="/notes/semester-1/" className="text-[#3B5BDB] hover:underline">Semester 1 Free Notes PDF →</Link></li>
+                            <li><Link href="/notes/semester-2/" className="text-[#3B5BDB] hover:underline">Semester 2 Free Notes PDF →</Link></li>
+                        </ul>
+                    </div>
+
+                    <div className="rounded-[18px] bg-white border border-[#E0E8FF] p-5 shadow-xs">
+                        <h3 className="font-display text-[17px] font-black text-primary mb-2">
+                            Career, GPAT &amp; Manuals
+                        </h3>
+                        <p className="font-sans text-[12.5px] text-[#50658A] mb-3.5 leading-relaxed">
+                            Placement kits, free certificate courses, and quick revision guides.
+                        </p>
+                        <ul className="space-y-2 text-[13px] font-semibold">
+                            <li><Link href="/career/" className="text-[#3B5BDB] hover:underline">B.Pharm Career Guidance Hub →</Link></li>
+                            <li><Link href="/blog/gpat-pharmacology-quick-revision-notes/" className="text-[#3B5BDB] hover:underline">GPAT Pharmacology Revision Notes →</Link></li>
+                            <li><Link href="/blog/uv-visible-ir-spectroscopy-practical-manual/" className="text-[#3B5BDB] hover:underline">UV-Visible-IR Spectroscopy Manual →</Link></li>
+                            <li><Link href="/blog/pharma-interview-preparation-kit/" className="text-[#3B5BDB] hover:underline">Pharma Interview Preparation Kit →</Link></li>
+                            <li><Link href="/blog/free-clinical-research-courses-with-certificate/" className="text-[#3B5BDB] hover:underline">Free Clinical Research Courses →</Link></li>
+                            <li><Link href="/contribute/" className="text-[#3B5BDB] hover:underline">Contribute Study Notes →</Link></li>
+                        </ul>
                     </div>
                 </div>
             </section>
