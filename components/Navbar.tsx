@@ -196,7 +196,6 @@ export function Navbar() {
                         className="ml-1 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] text-[#475569] transition-colors hover:bg-[#F4F6FF] hover:text-primary"
                     >
                         <Search size={17} strokeWidth={2.2} />
-                        <kbd className="ml-2 hidden text-xs xl:inline">Ctrl K</kbd>
                     </Link>
                     <Link
                         href="/notes/"
