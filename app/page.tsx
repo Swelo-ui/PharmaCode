@@ -316,7 +316,7 @@ export default function HomePage() {
                         </Link>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                         {[
                             { sem: 1, code: "BP101T", name: "Basics of Python Programming", slug: "bp101t-basics-of-python-programming-for-pharmaceutical-sciences" },
                             { sem: 1, code: "BP104T", name: "Human Anatomy & Physiology I", slug: "bp104t-human-anatomy-physiology-and-pathophysiology-i" },
@@ -346,17 +346,17 @@ export default function HomePage() {
                             <Link
                                 key={s.code}
                                 href={`/syllabus/semester-${s.sem}/${s.slug}/`}
-                                className="flex items-center gap-3 p-3.5 sm:p-3 rounded-[14px] sm:rounded-[12px] bg-white sm:bg-[#F8FAFF] hover:bg-[#EEF2FF] border border-[#E0E8FF] shadow-xs sm:shadow-none transition-all group"
+                                className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-h-[44px] p-2.5 sm:p-3 rounded-[12px] bg-white sm:bg-[#F8FAFF] hover:bg-[#EEF2FF] border border-[#E0E8FF] shadow-xs sm:shadow-none transition-all group"
                             >
-                                <span className="shrink-0 font-mono text-[10.5px] sm:text-[10px] font-bold px-2.5 py-1 rounded-[7px] bg-[#EEF2FF] text-[#3730A3] group-hover:bg-[#4C6EF5] group-hover:text-white transition-colors">
+                                <span className="self-start sm:self-auto shrink-0 font-mono text-[10px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-[6px] sm:rounded-[7px] bg-[#EEF2FF] text-[#3730A3] group-hover:bg-[#4C6EF5] group-hover:text-white transition-colors">
                                     {s.code}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <div className="font-sans text-[13.5px] sm:text-[13px] font-bold text-primary group-hover:text-[#4C6EF5] leading-snug">
+                                    <div className="font-sans text-[12px] sm:text-[13px] font-bold text-primary group-hover:text-[#4C6EF5] leading-snug line-clamp-2">
                                         {s.name}
                                     </div>
-                                    <div className="font-sans text-[11px] text-[#50658A]">
-                                        Semester {s.sem} · View Syllabus
+                                    <div className="font-sans text-[10.5px] sm:text-[11px] text-[#50658A] mt-0.5 sm:mt-0">
+                                        Sem {s.sem} · Syllabus
                                     </div>
                                 </div>
                             </Link>
