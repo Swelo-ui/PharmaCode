@@ -216,7 +216,7 @@ function Reader({ rawPath }: { rawPath: string }) {
               className="relative h-1.5 w-full bg-[#EEF2FF]"
             >
               <div
-                className="h-full bg-gradient-to-r from-[#4C6EF5] via-[#06B6D4] to-[#10B981] motion-safe:transition-[width] duration-150"
+                className="h-full bg-gradient-to-r from-[#3B5BDB] via-[#047857] to-[#BE123C] motion-safe:transition-[width] duration-150"
                 style={{ width: `${percent}%` }}
               />
               <div
