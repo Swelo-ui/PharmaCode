@@ -12,6 +12,7 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import { HomepageFaqs } from "@/components/HomepageFaqs";
+import { HeroMolecularField } from "@/components/HeroMolecularField";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { StudentReviewsMarquee } from "@/components/StudentReviewsMarquee";
 import { NotesPreviewMarquee } from "@/components/NotesPreviewMarquee";
@@ -127,12 +128,23 @@ export default function HomePage() {
                     padding: "clamp(26px, 4vw, 42px) clamp(20px, 5vw, 40px) clamp(32px, 5vw, 48px)",
                 }}
             >
-                {/* Ambient glow blobs */}
+                {/* Ambient glow blobs + subtle dot-grid + interactive molecular field */}
                 <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
                         backgroundImage:
-                            "radial-gradient(circle at 20% 50%, rgba(76,110,245,0.18) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(147,197,253,0.12) 0%, transparent 50%)",
+                            "radial-gradient(circle at 20% 50%, rgba(76,110,245,0.2) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(147,197,253,0.16) 0%, transparent 50%), radial-gradient(circle at 50% 100%, rgba(110,231,183,0.1) 0%, transparent 45%), radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px)",
+                        backgroundSize: "100% 100%, 100% 100%, 100% 100%, 28px 28px",
+                    }}
+                    aria-hidden
+                />
+                <HeroMolecularField />
+                {/* Soft center vignette to keep hero headline contrast razor-sharp */}
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                        background:
+                            "radial-gradient(ellipse 68% 62% at 50% 48%, rgba(15,29,92,0.34) 0%, rgba(15,29,92,0) 78%)",
                     }}
                     aria-hidden
                 />
