@@ -111,7 +111,7 @@ export function AppInstallPrompt() {
             <aside
                 aria-label="Download PharmaCode Android App"
                 aria-hidden={!mobileVisible}
-                className={`lg:hidden fixed left-2.5 right-2.5 z-40 mx-auto max-w-[460px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                className={`lg:hidden fixed left-2.5 right-2.5 z-30 mx-auto max-w-[460px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                     hasReadingDock ? "bottom-[96px]" : "bottom-2.5"
                 } ${
                     mobileVisible
@@ -167,7 +167,7 @@ export function AppInstallPrompt() {
             <aside
                 aria-label="Scan QR code to download PharmaCode Android App"
                 aria-hidden={!desktopVisible}
-                className={`hidden lg:flex fixed right-5 z-40 flex-col items-end gap-2.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                className={`hidden lg:flex fixed right-5 z-30 flex-col items-end gap-2.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                     hasReadingDock ? "bottom-[96px]" : "bottom-5"
                 } ${
                     desktopVisible

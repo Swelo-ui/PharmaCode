@@ -6,68 +6,11 @@ import { List, Share2, Clock, Bookmark } from 'lucide-react';
 import { anchor, minutes, progress, readingRoute } from './reading';
 import { readingPath, progress as historyProgress, type Reading } from '@/lib/reading-history';
 import { writeReadingHistory } from './ReadingHistory';
+import { InteractiveStudent } from './InteractiveStudent';
 
 export default function ReadingTools() {
   const path = usePathname();
   return path && readingRoute(path) ? <Reader key={path} rawPath={path} /> : null;
-}
-
-function RunningStudent({ running }: { running: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 36 36"
-      className={`h-7 w-7 shrink-0 overflow-visible drop-shadow-xs ${running ? 'student-running' : ''}`}
-    >
-      <g className="student-body">
-        <rect x="7" y="13" width="8" height="10" rx="2.5" fill="#4C6EF5" stroke="#1A2B6B" strokeWidth="1.6" />
-        <path d="M9 17h4" stroke="#93C5FD" strokeWidth="1.4" strokeLinecap="round" />
-        <path
-          className="student-leg-back"
-          d="M17 22l-4 7l-3 1"
-          fill="none"
-          stroke="#1A2B6B"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          className="student-arm-back"
-          d="M17 15l-4 3l-2-2"
-          fill="none"
-          stroke="#F59E0B"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <rect x="14" y="12.5" width="7.5" height="10" rx="3" fill="#10B981" stroke="#1A2B6B" strokeWidth="1.6" />
-        <path
-          className="student-leg-front"
-          d="M18 22l4 5l3 3"
-          fill="none"
-          stroke="#1A2B6B"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="10" cy="30" r="1.4" fill="#DC2626" className="student-leg-back" />
-        <circle cx="25" cy="30" r="1.4" fill="#DC2626" className="student-leg-front" />
-        <circle cx="19" cy="7.5" r="4.8" fill="#FDE68A" stroke="#1A2B6B" strokeWidth="1.6" />
-        <path d="M14.5 7.2c.6-3.2 4.5-4.4 7.7-2.6c.7.4 1.3 1 1.6 1.8" fill="#1A2B6B" />
-        <circle cx="21.4" cy="7.8" r="0.85" fill="#1A2B6B" />
-        <path d="M20.3 9.7c.9.5 1.7.4 2.3-.1" fill="none" stroke="#1A2B6B" strokeWidth="1.1" strokeLinecap="round" />
-        <path
-          className="student-arm-front"
-          d="M19 15.5l4.5 1.5l2-2.5"
-          fill="none"
-          stroke="#F59E0B"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </g>
-    </svg>
-  );
 }
 
 function Reader({ rawPath }: { rawPath: string }) {
@@ -208,7 +151,7 @@ function Reader({ rawPath }: { rawPath: string }) {
           <div className="h-[68px]" aria-hidden="true" />
           <div
             data-reading-dock="true"
-            className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DDE6FF] bg-white/95 backdrop-blur-md text-[#1A2B6B] shadow-[0_-6px_24px_rgba(26,43,107,0.10)]"
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-[#DDE6FF] bg-white/95 backdrop-blur-md text-[#1A2B6B] shadow-[0_-6px_24px_rgba(26,43,107,0.10)]"
           >
             <div
               role="progressbar"
@@ -228,10 +171,10 @@ function Reader({ rawPath }: { rawPath: string }) {
                 />
               </div>
               <div
-                className="pointer-events-none absolute -top-[24px] motion-safe:transition-[left] duration-150"
-                style={{ left: `clamp(6px, calc(${percent}% - 14px), calc(100% - 34px))` }}
+                className="pointer-events-auto absolute -top-[34px] motion-safe:transition-[left] duration-150"
+                style={{ left: `clamp(4px, calc(${percent}% - 22px), calc(100% - 48px))` }}
               >
-                <RunningStudent running={scrolling} />
+                <InteractiveStudent running={scrolling} percent={percent} />
               </div>
             </div>
 
