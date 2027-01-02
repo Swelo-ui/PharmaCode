@@ -422,7 +422,7 @@ export default function FreeRegulatoryAffairsCoursesPage() {
                     </ul>
                 </section>
 
-                <PlayStoreBanner />
+                <PlayStoreBanner campaign="free-regulatory-affairs-courses-with-certificate_banner" />
             </article>
         </div>
     );

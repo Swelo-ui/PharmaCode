@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { breadcrumbSchema, faqSchema, articleSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { Smartphone } from "lucide-react";
 import { MiniQuizCheck, LinkedInMentorshipWidget } from "./InteractiveWidgets";
 import {
@@ -265,7 +265,7 @@ export default function FreeQACoursePage() {
                             Step-by-Step Enrollment Guide ↓
                         </a>
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl("free-pharmaceutical-quality-assurance-certification")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-press inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-3 text-[12px] sm:text-[13px] md:text-[14px] font-bold text-[#0F1D5C] shadow-lg hover:bg-[#EEF2FF] transition-all duration-200 text-center"
@@ -785,7 +785,7 @@ export default function FreeQACoursePage() {
             </section>
 
             <div className="mt-10">
-                <PlayStoreBanner />
+                <PlayStoreBanner campaign="free-pharmaceutical-quality-assurance-certification_banner" />
             </div>
         </div>
     );

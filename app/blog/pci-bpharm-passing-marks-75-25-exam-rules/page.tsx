@@ -1132,7 +1132,7 @@ export default function PciPassingMarksPage() {
                 </p>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="pci-bpharm-passing-marks-75-25-exam-rules_banner" />
         </article>
     );
 }

@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { breadcrumbSchema, faqSchema, articleSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { Smartphone } from "lucide-react";
 import { ProtectedDemoGrid } from "@/components/ProtectedDemoGrid";
 import {
@@ -292,7 +292,7 @@ export default function FreePVCoursesPage() {
                             Explore All 10 Free Courses ↓
                         </a>
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl("free-pharmacovigilance-courses-who-umc")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-press inline-flex min-h-[46px] items-center gap-2 rounded-[12px] bg-white px-5 py-3 text-[13px] sm:text-[14px] font-bold text-[#0F1D5C] shadow-lg hover:bg-[#EEF2FF] transition-all duration-200"
@@ -598,7 +598,7 @@ export default function FreePVCoursesPage() {
             </section>
 
             <div className="mt-10">
-                <PlayStoreBanner />
+                <PlayStoreBanner campaign="free-pharmacovigilance-courses-who-umc_banner" />
             </div>
         </div>
     );

@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { ProtectedDemoGrid, type DemoPageItem } from "@/components/ProtectedDemoGrid";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { ArrowRight, BookOpen, Database, ShieldCheck } from "lucide-react";
 
 const PAGE_PATH = "/blog/clinical-data-management-guide/";
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
     title: "Clinical Data Management (CDM) Training Manual (36 Pages)",
@@ -142,7 +141,7 @@ export default function CdmManualPage() {
                     </p>
                 </div>
                 <a
-                    href={PLAY_STORE_URL}
+                    href={playStoreUrl("clinical-data-management-guide")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D9488] text-white font-display font-extrabold text-[14px] shadow-md hover:bg-[#0F766E] transition-colors"
@@ -248,7 +247,7 @@ export default function CdmManualPage() {
                 </ul>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="clinical-data-management-guide_banner" />
         </div>
     );
 }

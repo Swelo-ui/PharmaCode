@@ -617,7 +617,7 @@ export default function Bp101tPythonGuidePage() {
                     </ul>
                 </section>
 
-                <PlayStoreBanner />
+                <PlayStoreBanner campaign="bp101t-basics-of-python-programming-notes-lab-programs-pdf_banner" />
             </article>
         </div>
     );

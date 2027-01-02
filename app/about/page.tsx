@@ -609,7 +609,7 @@ export default function AboutPage() {
 
             {/* ── PLAY STORE & RESOURCE HUB CTA ── */}
             <div className="mb-10 sm:mb-14">
-                <PlayStoreBanner variant="sem1" showPoster={false} />
+                <PlayStoreBanner campaign="about_banner" variant="sem1" showPoster={false} />
             </div>
         </div>
     );

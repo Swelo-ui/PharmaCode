@@ -309,7 +309,7 @@ export default async function NotesPage() {
                 <p className="font-sans text-[13px] text-[#475569] mb-4 max-w-[600px] mx-auto">
                     Check the PharmaCode app for notes you can save offline. Availability and pricing vary by resource.
                 </p>
-                <PlayStoreBanner variant="sem1" showPoster={false} />
+                <PlayStoreBanner campaign="notes_banner" variant="sem1" showPoster={false} />
             </div>
         </div>
     );

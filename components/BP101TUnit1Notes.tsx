@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { playStoreUrl } from "@/lib/site";
 import { BookOpen, Code2, AlertTriangle, HelpCircle, Smartphone, Layers } from "lucide-react";
 
 const UNIT_CHAPTERS = [
@@ -216,7 +216,7 @@ export function BP101TUnit1Notes() {
                     <strong>BP101T study materials in the Android app</strong>. The revision notes below cover Unit I and are free to read here.
                 </p>
                 <a
-                    href={SITE.playStoreUrl}
+                    href={playStoreUrl("bp101t_unit1_1")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[10px] bg-[#1A2B6B] px-4 py-2 font-sans text-[12px] font-bold text-white hover:bg-[#2840A0] transition-colors"
@@ -350,7 +350,7 @@ print(f"{drug_name} dose: {total_dose} mg")`}</code>
                     </p>
                 </div>
                 <a
-                    href={SITE.playStoreUrl}
+                    href={playStoreUrl("bp101t_unit1_2")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[#4C6EF5] px-5 py-2.5 font-sans text-[13px] font-bold text-white hover:bg-[#3B5BDB] transition-colors"

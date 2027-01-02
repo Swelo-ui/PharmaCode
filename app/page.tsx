@@ -5,7 +5,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { SEMESTERS, TOTAL_CREDITS, TOTAL_SUBJECTS } from "@/lib/syllabus";
 import { SemCard } from "@/components/SemCard";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import {
     Monitor, BookOpen, Download, Search, Building2, Target,
     BookMarked, FileDown, Smartphone,
@@ -218,7 +218,7 @@ export default function HomePage() {
                             Browse Notes
                         </Link>
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl("home")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex min-h-[46px] items-center justify-center gap-2 px-6 sm:px-6 py-3 rounded-[14px] bg-[#047857] text-white text-[14px] sm:text-[15px] font-bold font-sans shadow-lg transition-all duration-200 hover:bg-[#065F46] active:scale-95"
@@ -244,7 +244,7 @@ export default function HomePage() {
 
             {/* ── PLAY STORE SEM 1 FREE NOTES BANNER ──────────── */}
             <div className="mx-auto w-full max-w-[1080px] px-5 sm:px-8 pt-10 sm:pt-12 space-y-6">
-                <PlayStoreBanner variant="sem1" />
+                <PlayStoreBanner campaign="home_banner" variant="sem1" />
 
                 {/* ── GPAT TCS iON CBT & 200 PYQs SHOWCASE ─────────── */}
                 <div className="rounded-[24px] bg-gradient-to-br from-[#1A2B6B] via-[#22388A] to-[#4C6EF5] p-6 sm:p-8 text-white shadow-xl border border-[#4C6EF5]/40">

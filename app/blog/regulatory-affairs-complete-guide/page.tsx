@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema, faqSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
     FAQAccordion,
@@ -400,7 +400,7 @@ export default function RAGuidePage() {
                             <div className="fade-up fade-up-4">
                                 <div className="flex flex-wrap gap-3 items-center mb-3">
                                     <a
-                                        href={SITE.playStoreUrl}
+                                        href={playStoreUrl("regulatory-affairs-complete-guide_1")}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="btn-press inline-flex items-center justify-center gap-2 rounded-[14px] bg-white px-5 sm:px-6 py-3.5 text-[13.5px] sm:text-[15px] font-black text-primary shadow-xl hover:bg-[#EEF2FF] transition-all duration-200 hover:scale-[1.02] min-h-[48px] whitespace-nowrap"
@@ -980,7 +980,7 @@ export default function RAGuidePage() {
                 12 & 13. DOWNLOAD ON GOOGLE PLAY SECTION
             ══════════════════════════════════════════ */}
             <section id="get-guide" className="scroll-mt-[62px] mx-auto max-w-[1040px] px-4 sm:px-8 py-10 sm:py-14">
-                <PlayStoreBanner variant="ra" />
+                <PlayStoreBanner campaign="regulatory-affairs-complete-guide_banner" variant="ra" />
             </section>
 
             {/* ══════════════════════════════════════════
@@ -999,7 +999,7 @@ export default function RAGuidePage() {
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-4">
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl("regulatory-affairs-complete-guide_2")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-press inline-flex items-center gap-2.5 rounded-[14px] bg-white px-7 py-4 text-[15px] sm:text-[16px] font-black text-primary shadow-xl hover:scale-[1.03] transition-all duration-200 min-h-[52px]"
@@ -1154,7 +1154,7 @@ export default function RAGuidePage() {
 
                     <div>
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl("regulatory-affairs-complete-guide_3")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-press inline-flex items-center gap-2.5 rounded-[14px] bg-white px-8 py-4 text-[15px] sm:text-[16px] font-black text-primary shadow-2xl hover:scale-[1.03] transition-all duration-200 min-h-[54px] mb-3"

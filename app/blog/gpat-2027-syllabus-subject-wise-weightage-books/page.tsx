@@ -407,7 +407,7 @@ export default function Gpat2027WeightagePage() {
                 </ul>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="gpat-2027-syllabus-subject-wise-weightage-books_banner" />
         </article>
     );
 }

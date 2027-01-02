@@ -3,6 +3,7 @@ import { Nunito, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { AppInstallPrompt } from "@/components/AppInstallPrompt";
 import { SITE, absUrl } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { Analytics } from "@vercel/analytics/react";
@@ -184,6 +185,7 @@ export default function RootLayout({
                 <Navbar />
                 <main className="w-full mx-auto overflow-x-hidden">{children}</main>
                 <Footer />
+                <AppInstallPrompt />
                 <Analytics />
                 <GoogleAnalytics />
                 <Script

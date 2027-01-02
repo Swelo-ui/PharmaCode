@@ -402,7 +402,7 @@ export default function PharmacistRegistrationPage() {
                 </ul>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="pharmacist-license-registration-india-state-pharmacy-council_banner" />
         </article>
     );
 }

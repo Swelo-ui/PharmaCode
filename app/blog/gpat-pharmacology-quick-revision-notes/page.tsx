@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { ProtectedDemoGrid, type DemoPageItem } from "@/components/ProtectedDemoGrid";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 
 const PAGE_PATH = "/blog/gpat-pharmacology-quick-revision-notes/";
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
     title: "GPAT Pharmacology Quick Revision Notes (30 Pages, 10 Units, 25 MCQs)",
@@ -153,7 +152,7 @@ export default function GpatPharmacologyKitPage() {
                     </p>
                 </div>
                 <a
-                    href={PLAY_STORE_URL}
+                    href={playStoreUrl("gpat-pharmacology-quick-revision-notes")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F766E] text-white font-display font-extrabold text-[14px] shadow-md hover:bg-[#115E59] transition-colors"
@@ -279,7 +278,7 @@ export default function GpatPharmacologyKitPage() {
                 </ul>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="gpat-pharmacology-quick-revision-notes_banner" />
         </div>
     );
 }

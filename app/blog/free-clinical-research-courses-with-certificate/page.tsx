@@ -243,7 +243,7 @@ export default function FreeClinicalResearchCoursesPage() {
                 </ul>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="free-clinical-research-courses-with-certificate_banner" />
         </div>
     );
 }

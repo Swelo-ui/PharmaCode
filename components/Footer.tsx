@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Smartphone, Send, Linkedin } from "lucide-react";
 import { SEMESTERS } from "@/lib/syllabus";
-import { SITE } from "@/lib/site";
+import { SITE, playStoreUrl } from "@/lib/site";
 import { entries as TOOL_ENTRIES } from "@/lib/tools/catalog";
 
 const RESOURCES = [
@@ -117,7 +117,7 @@ export function Footer() {
                             Join Telegram Channel
                         </a>
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl("footer")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#0F1D5C] shadow-md transition-all hover:bg-[#EEF2FF] active:scale-95"

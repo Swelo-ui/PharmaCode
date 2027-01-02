@@ -198,7 +198,7 @@ export default function BpharmSalary2026Page() {
                 </p>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="bpharm-jobs-fresher-salary-india-2026_banner" />
         </div>
     );
 }

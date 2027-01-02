@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ExternalLink, Star, ChevronDown, Smartphone, FileText } from "lucide-react";
 import type { Subject } from "@/lib/syllabus";
-import { SITE } from "@/lib/site";
+import { playStoreUrl } from "@/lib/site";
 
 interface Props {
     subject: Subject;
@@ -175,7 +175,7 @@ export default function SubjectRow({ subject, semColor, semNum }: Props) {
                             </>
                         ) : (
                             <a
-                                href={SITE.playStoreUrl}
+                                href={playStoreUrl(`subject_row_${subject.code}`)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="w-full sm:flex-1 min-h-[44px] py-2.5 px-4 rounded-[10px] border-none text-white text-[12px] sm:text-[13px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2"

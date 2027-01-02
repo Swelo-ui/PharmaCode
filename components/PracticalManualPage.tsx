@@ -418,7 +418,7 @@ export function PracticalManualPage(p: PracticalManualProps) {
                 </Link>
             </div>
 
-            <PlayStoreBanner variant="sem1" subjectCode={p.code} semesterNum={1} />
+            <PlayStoreBanner campaign={`practical_${p.code}_banner`} variant="sem1" subjectCode={p.code} semesterNum={1} />
         </article>
     );
 }

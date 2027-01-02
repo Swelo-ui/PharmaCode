@@ -429,7 +429,7 @@ export default function BpharmInternshipProjectGuidePage() {
                 </p>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="bpharm-mandatory-internship-240-hours-research-project-guide_banner" />
         </article>
     );
 }

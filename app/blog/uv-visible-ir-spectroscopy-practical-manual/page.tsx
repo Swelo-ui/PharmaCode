@@ -4,7 +4,7 @@ import { ArticleFormula } from "@/components/ArticleFormula";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { ProtectedDemoGrid, type DemoPageItem } from "@/components/ProtectedDemoGrid";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { RecommendedBooks } from "@/components/RecommendedBooks";
@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 
 const PAGE_PATH = "/blog/uv-visible-ir-spectroscopy-practical-manual/";
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
     title: "UV-Visible-IR Spectroscopy: A Practical Training Manual (51 Pages)",
@@ -181,7 +180,7 @@ export default function UvSpectroscopyManualPage() {
                     </p>
                 </div>
                 <a
-                    href={PLAY_STORE_URL}
+                    href={playStoreUrl("uv-visible-ir-spectroscopy-practical-manual")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#4338CA] text-white font-display font-extrabold text-[14px] shadow-md hover:bg-[#3730A3] transition-colors"
@@ -353,7 +352,7 @@ export default function UvSpectroscopyManualPage() {
                 </ul>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="uv-visible-ir-spectroscopy-practical-manual_banner" />
         </div>
     );
 }

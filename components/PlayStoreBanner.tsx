@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, Smartphone } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { playStoreUrl } from "@/lib/site";
+import { GooglePlayIcon } from "@/components/GooglePlayIcon";
 
 type BannerVariant = "sem1" | "pv" | "ra" | "compact";
 
 interface PlayStoreBannerProps {
+    campaign: string;
     variant?: BannerVariant;
     subjectCode?: string;
     semesterNum?: number;
@@ -92,30 +94,8 @@ const BANNER_CONTENT: Record<Exclude<BannerVariant, "compact">, BannerContent> =
     },
 };
 
-function GooglePlayIcon({ className = "w-5 h-5" }: { className?: string }) {
-    return (
-        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-            <path
-                fill="#4285F4"
-                d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.46-1.2V3.014c0-.465.174-.888.46-1.2z"
-            />
-            <path
-                fill="#34A853"
-                d="M17.246 8.547L13.793 12l3.453 3.453 3.896-2.226c.76-.435.76-1.519 0-1.954l-3.896-2.726z"
-            />
-            <path
-                fill="#FBBC05"
-                d="M3.61 22.186L13.793 12l3.453 3.453-12.165 6.95c-.552.315-1.153.26-1.471-.217z"
-            />
-            <path
-                fill="#EA4335"
-                d="M17.246 8.547L5.081 1.597c-.552-.315-1.153-.26-1.471.217L13.793 12l3.453-3.453z"
-            />
-        </svg>
-    );
-}
-
 export function PlayStoreBanner({
+    campaign,
     variant = "sem1",
     subjectCode,
     semesterNum,
@@ -141,7 +121,7 @@ export function PlayStoreBanner({
                         </p>
                     </div>
                     <a
-                        href={SITE.playStoreUrl}
+                        href={playStoreUrl(campaign)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="shrink-0 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 font-sans text-[13px] font-bold text-[#0F1D5C] shadow-md transition-all hover:bg-[#EEF2FF] active:scale-95"
@@ -220,7 +200,7 @@ export function PlayStoreBanner({
                     {/* CTA Buttons */}
                     <div className="pt-1 flex flex-col xs:flex-row flex-wrap gap-2.5 sm:gap-3">
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl(campaign)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-full xs:w-auto min-h-[48px] px-4 sm:px-6 py-3 rounded-[12px] bg-white text-[#0F1D5C] font-sans font-bold text-[13px] sm:text-[14px] hover:bg-[#EEF2FF] shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-95 text-center"

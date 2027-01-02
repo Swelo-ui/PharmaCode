@@ -475,7 +475,7 @@ export default function NbemsGpat2027PatternPage() {
                     </ul>
                 </section>
 
-                <PlayStoreBanner />
+                <PlayStoreBanner campaign="nbems-gpat-2027-exam-pattern-marking-scheme-mock-test_banner" />
             </article>
         </div>
     );

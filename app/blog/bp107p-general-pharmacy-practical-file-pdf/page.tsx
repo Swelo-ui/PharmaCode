@@ -572,7 +572,7 @@ export default function Bp107pPracticalFilePage() {
                 </Link>
             </div>
 
-            <PlayStoreBanner variant="sem1" subjectCode="BP107P" semesterNum={1} />
+            <PlayStoreBanner campaign="bp107p-general-pharmacy-practical-file-pdf_banner" variant="sem1" subjectCode="BP107P" semesterNum={1} />
         </article>
     );
 }

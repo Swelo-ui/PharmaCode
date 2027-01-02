@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { ProtectedDemoGrid, type DemoPageItem } from "@/components/ProtectedDemoGrid";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { ArrowRight, BookOpen, ShieldCheck } from "lucide-react";
 
 const PAGE_PATH = "/blog/pharma-interview-preparation-kit/";
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
     title: "Pharma Interview Complete Preparation Kit (QA | QC | Production · 58 Pages)",
@@ -139,7 +138,7 @@ export default function PharmaInterviewPrepKitPage() {
                     </p>
                 </div>
                 <a
-                    href={PLAY_STORE_URL}
+                    href={playStoreUrl("pharma-interview-preparation-kit")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#7C3AED] text-white font-display font-extrabold text-[14px] shadow-md hover:bg-[#6D28D9] transition-colors"
@@ -206,7 +205,7 @@ export default function PharmaInterviewPrepKitPage() {
                 </ul>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="pharma-interview-preparation-kit_banner" />
         </div>
     );
 }

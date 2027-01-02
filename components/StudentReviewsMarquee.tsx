@@ -1,11 +1,10 @@
+import { playStoreUrl } from "@/lib/site";
 import React from "react";
 import { Quote, ExternalLink, MessageSquarePlus } from "lucide-react";
 import { getAllStudentReviews, type StudentReview } from "@/lib/reviews";
 
 export type { StudentReview };
 
-const PLAY_STORE_REVIEW_URL =
-  "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm&pcampaignid=web_share";
 
 function ReviewCard({ review }: { review: StudentReview }) {
   return (
@@ -73,7 +72,7 @@ export async function StudentReviewsMarquee() {
           Selected feedback submitted through the PharmaCode app and approved for publication. These are not Google Play ratings.
         </p>
         <a
-          href={PLAY_STORE_REVIEW_URL}
+          href={playStoreUrl("student_reviews")}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-white border border-[#C7D2FE] px-4 py-2 text-xs sm:text-sm font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] hover:border-[#4C6EF5] transition-colors shadow-2xs font-sans"

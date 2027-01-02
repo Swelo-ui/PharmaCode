@@ -555,7 +555,7 @@ export default function Bp201tBiostatisticsGuidePage() {
                     </ul>
                 </section>
 
-                <PlayStoreBanner />
+                <PlayStoreBanner campaign="bp201t-applied-biostatistics-data-analytics-guide_banner" />
             </article>
         </div>
     );

@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { restore, toggleBookmark, previews } from "./sem1ReaderState";
 import { Sem1PagePreview } from "./Sem1PagePreview";
-import { SITE } from "@/lib/site";
+import { playStoreUrl } from "@/lib/site";
 
 interface Sem1PdfReaderClientProps {
     code: string;
@@ -447,7 +447,7 @@ function Reader({
                         </p>
                     </div>
                     <a
-                        href={SITE.playStoreUrl}
+                        href={playStoreUrl("sem1_pdf")}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#4C6EF5] bg-white px-4 py-2.5 font-sans text-[13px] font-bold text-[#1A2B6B] hover:bg-[#EEF2FF] motion-safe:transition-colors"

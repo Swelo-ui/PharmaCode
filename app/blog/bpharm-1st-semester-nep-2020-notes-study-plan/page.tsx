@@ -197,7 +197,7 @@ export default function BpharmSem1GuidePage() {
                 </p>
             </section>
 
-            <PlayStoreBanner variant="sem1" />
+            <PlayStoreBanner campaign="bpharm-1st-semester-nep-2020-notes-study-plan_banner" variant="sem1" />
         </div>
     );
 }

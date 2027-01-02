@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import {
     Briefcase, CheckCircle2, ArrowRight, ShieldCheck,
     Building, Microscope, HeartPulse, Sparkles
@@ -237,7 +237,7 @@ export default function CareerPage() {
                                 Read Guide &amp; Samples <ArrowRight size={14} />
                             </Link>
                             <a
-                                href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm"
+                                href={playStoreUrl("career_1")}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#4338CA] hover:underline"
@@ -270,7 +270,7 @@ export default function CareerPage() {
                                 Read Guide &amp; Samples <ArrowRight size={14} />
                             </Link>
                             <a
-                                href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm"
+                                href={playStoreUrl("career_2")}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#0F766E] hover:underline"

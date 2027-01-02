@@ -16,6 +16,18 @@ export const SITE = {
     linkedInUrl: "https://www.linkedin.com/company/pharmacode-edu/",
 } as const;
 
+// Play Console exposes campaign as a breakdown, so use a stable placement label.
+export function playStoreUrl(campaign: string): string {
+    const url = new URL(SITE.playStoreUrl);
+    const referrer = new URLSearchParams({
+        utm_source: "pharmacode.in",
+        utm_medium: "referral",
+        utm_campaign: campaign,
+    });
+    url.searchParams.set("referrer", referrer.toString());
+    return url.href;
+}
+
 export function absUrl(path: string): string {
     if (path.startsWith("http://") || path.startsWith("https://")) {
         return path;

@@ -472,7 +472,7 @@ export default function BpharmLateralEntryPage() {
                 </p>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="bpharm-lateral-entry-after-dpharm-2026-bridge-courses_banner" />
         </article>
     );
 }

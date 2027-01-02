@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { ProtectedDemoGrid } from "@/components/ProtectedDemoGrid";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import {
@@ -213,7 +213,7 @@ export default function PVKitBlogPage() {
                     {/* CTA buttons */}
                     <div className="fade-up fade-up-4 flex flex-wrap gap-3 items-center">
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl("pharmacovigilance-interview-preparation-kit")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-press inline-flex min-h-[48px] items-center gap-2.5 rounded-[12px] bg-white px-6 py-3 text-[14px] font-bold text-[#0F1D5C] shadow-xl hover:bg-[#EEF2FF] transition-all duration-200"
@@ -393,7 +393,7 @@ export default function PVKitBlogPage() {
 
             {/* ══════════════ GET THE GUIDE — PLAY STORE APP ══════════════ */}
             <section id="get-guide" className="scroll-mt-[62px] mx-auto max-w-[1040px] px-4 sm:px-8 pt-10">
-                <PlayStoreBanner variant="pv" />
+                <PlayStoreBanner campaign="pharmacovigilance-interview-preparation-kit_banner" variant="pv" />
             </section>
 
             {/* ══════════════ FAQ ══════════════ */}

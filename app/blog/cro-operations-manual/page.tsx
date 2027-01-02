@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, articleSchema } from "@/lib/schema";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { ProtectedDemoGrid, type DemoPageItem } from "@/components/ProtectedDemoGrid";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { ArrowRight, BookOpen, ShieldCheck } from "lucide-react";
 
 const PAGE_PATH = "/blog/cro-operations-manual/";
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.pharmacode.bpharm";
 
 export const metadata: Metadata = {
     title: "CRO Operations Manual (2026 Edition) — 100% Free Clinical Research Guide",
@@ -143,7 +142,7 @@ export default function CroOperationsManualPage() {
                     </p>
                 </div>
                 <a
-                    href={PLAY_STORE_URL}
+                    href={playStoreUrl("cro-operations-manual")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#059669] text-white font-display font-extrabold text-[14px] shadow-md hover:bg-[#047857] transition-colors"
@@ -210,7 +209,7 @@ export default function CroOperationsManualPage() {
                 </ul>
             </section>
 
-            <PlayStoreBanner />
+            <PlayStoreBanner campaign="cro-operations-manual_banner" />
         </div>
     );
 }

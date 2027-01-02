@@ -7,7 +7,7 @@ import { createGesture } from "@/lib/lotusGesture";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { clsx } from "@/lib/format";
-import { SITE } from "@/lib/site";
+import { SITE, playStoreUrl } from "@/lib/site";
 import { Home, BookOpen, FileText, PenLine, Download, Smartphone, Search, X, Menu, Send, Award, Calculator } from "lucide-react";
 
 const Palette = dynamic(() => import("@/app/search/Palette"), { ssr: false });
@@ -205,7 +205,7 @@ export function Navbar() {
                         Notes
                     </Link>
                     <a
-                        href={SITE.playStoreUrl}
+                        href={playStoreUrl("nav_desktop")}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-press ml-1.5 flex min-h-[44px] items-center gap-1.5 rounded-[10px] bg-primary px-4 py-2 text-[13px] font-bold text-white motion-safe:transition-all duration-200 hover:bg-[#16245A] hover:shadow-md active:scale-95"
@@ -305,7 +305,7 @@ export function Navbar() {
                     {/* Mobile CTAs */}
                     <div className="mt-2 flex flex-col gap-2">
                         <a
-                            href={SITE.playStoreUrl}
+                            href={playStoreUrl("nav_mobile")}
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => setMenuOpen(false)}

@@ -1,5 +1,6 @@
 "use client";
 
+import { playStoreUrl } from "@/lib/site";
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import {
@@ -473,7 +474,7 @@ export function StickyMobileCTA() {
                         <p className="text-[11px] text-[#6B7FA3] font-sans">RA Guide &amp; Sem 1 Free Notes</p>
                     </div>
                     <a
-                        href="https://play.google.com/store/apps/details?id=com.pharmacode.bpharm"
+                        href={playStoreUrl("ra_guide_client")}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-press shrink-0 inline-flex items-center gap-2 rounded-[12px] bg-secondary px-4 py-3 text-[13px] font-bold text-white shadow-lg min-h-[44px] active:scale-95 transition-transform"

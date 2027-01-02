@@ -19,7 +19,7 @@ import { getSem1UnitsBySubject, getSem1UnitPath } from "@/lib/sem1-notes";
 import { getSem1McqPath } from "@/lib/sem1-mcqs";
 import { getSem2UnitsBySubject, getSem2UnitPath } from "@/lib/sem2-notes";
 import { getSem2McqPath } from "@/lib/sem2-mcqs";
-import { absUrl, buildSocialMetadata, SITE } from "@/lib/site";
+import { absUrl, buildSocialMetadata, playStoreUrl } from "@/lib/site";
 import { faqSchema, webPageSpeakableSchema } from "@/lib/schema";
 import {
     ArrowLeft,
@@ -461,7 +461,7 @@ export default function SubjectPage({
                                 Practice 15 MCQs
                             </Link>
                             <a
-                                href={SITE.playStoreUrl}
+                                href={playStoreUrl(`syllabus_${subject.code}_1`)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-[13px] font-semibold font-sans bg-white border border-[#CBD5E1] text-[#334155] hover:border-[#4C6EF5] hover:text-[#1A2B6B] transition-colors"
@@ -473,7 +473,7 @@ export default function SubjectPage({
                     ) : (
                         <>
                             <a
-                                href={SITE.playStoreUrl}
+                                href={playStoreUrl(`syllabus_${subject.code}_2`)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex-1 min-h-[46px] flex items-center justify-center gap-2 py-3 px-4 rounded-[14px] text-white text-[14px] font-bold font-sans transition-all duration-150 hover:opacity-90 hover:shadow-lg active:scale-[0.98]"
