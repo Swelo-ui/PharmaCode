@@ -36,6 +36,12 @@ const STUDENT_QUOTES: readonly CloudMessage[] = [
   { text: 'Pharmacognosy ke biological sources yaad hue kya? 🌿' },
   { text: 'No distraction, only absorption & distribution! 💊' },
   { text: 'Uth ja champion, PharmaCode tera saath dega! 💙' },
+  { text: 'Radhe Radhe! Man shant rakh, sab achha hoga! 🙏' },
+  { text: 'Shree Radharani ki kripa se mehnat kabhi bekar nahi jati! 🌸' },
+  { text: 'Radhe Radhe bol ke shuru kar — focus apne aap banega! ✨' },
+  { text: 'Barsane wali ki dua + teri mehnat = success pakki! 🌺' },
+  { text: 'Tension mat le bhai, Radharani sab sambhal lengi! 🙏💙' },
+  { text: 'Radhe Radhe! Ek unit aur complete kar le aaj! 🌸' },
   { text: 'Offline Sem 1–2 PDFs chahiye? App pe mil jayenge! 📲', showAppCta: true },
   { text: 'Doubt aaya? PharmaHelper AI Hinglish me samjha dega! 🤖', showAppCta: true },
   { text: 'Bina internet hostel me padhna hai? App try kar! 📶', showAppCta: true },
@@ -99,6 +105,14 @@ const PERCH_STORIES: readonly {
   {
     land: 'Bhai ye lift free me chala di tune! 🛗',
     walk: 'GPAT 2027 tak yahi sprint chalega! 🔥',
+  },
+  {
+    land: 'Radhe Radhe! Upar aake bada shant lag raha hai! 🌸',
+    walk: 'Radharani ki kripa se mehnat rang layegi, tension mat le! 🙏',
+  },
+  {
+    land: 'Shri Radhe! Thoda break le lo, paani pi lo! 💧',
+    walk: 'Barsane wali ki dua ke saath wapas padhai pe! 🌺',
   },
 ];
 
@@ -260,26 +274,26 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
     setDescentMode(mode);
 
     if (mode === 'ladder') {
-      const height = Math.max(36, Math.abs(startY) + 4);
+      const height = Math.max(40, Math.abs(startY) + 4);
       setLadderMeta({ x: startX, height, closing: false });
       setState('ladder-climb');
       setCloud({ text: 'Ruko bhai, seedhi laga ke utarta hoon! 😄', showAppCta });
 
-      // Step 1: halfway down
-      schedule(() => setOffset({ x: startX, y: Math.round(startY * 0.55) }), 240);
-      // Step 2: reach bottom of ladder
-      schedule(() => setOffset({ x: startX, y: 0 }), 860);
-      // Step 3: fold ladder away & walk back to rest X
+      // Real rung-by-rung stepping down (3 crisp pauses like actual climbing)
+      schedule(() => setOffset({ x: startX, y: Math.round(startY * 0.7) }), 240);
+      schedule(() => setOffset({ x: startX, y: Math.round(startY * 0.35) }), 640);
+      schedule(() => setOffset({ x: startX, y: 0 }), 1040);
+      // Fold ladder cleanly once feet touch the bar
       schedule(() => {
         setLadderMeta({ x: startX, height, closing: true });
         setState('falling');
         setOffset({ x: 0, y: 0 });
-      }, 1320);
+      }, 1480);
       schedule(() => {
         setLadderMeta(null);
         setState('idle');
-      }, 1680);
-      schedule(() => setShowCloud(false), showAppCta ? 3200 : 2500);
+      }, 1820);
+      schedule(() => setShowCloud(false), showAppCta ? 3400 : 2700);
       return;
     }
 
@@ -288,27 +302,27 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
       setState('balloon-float');
       setCloud({ text: 'Balloon se VIP landing ho rahi hai bhai! 🎈', showAppCta });
 
-      // Slow, gentle floating descent directly to the progress bar
+      // Gentle buoyant float down (longer so the full balloon is unmistakably visible!)
       schedule(() => {
-        setOffset({ x: startX * 0.25, y: 0 });
-      }, 120);
+        setOffset({ x: startX * 0.35, y: 0 });
+      }, 160);
 
-      // Soft touch-down, balloon floats up & pops away
+      // Soft touch-down, balloon untethers & floats away upward
       schedule(() => {
         setBalloonMode('released');
         setState('falling');
         setOffset({ x: 0, y: 0 });
-      }, 1520);
+      }, 1820);
 
       schedule(() => {
         setState('idle');
-      }, 1900);
+      }, 2200);
 
       schedule(() => {
         setBalloonMode('none');
-      }, 2400);
+      }, 2750);
 
-      schedule(() => setShowCloud(false), showAppCta ? 3400 : 2600);
+      schedule(() => setShowCloud(false), showAppCta ? 3800 : 3000);
       return;
     }
 
@@ -495,13 +509,14 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
         ? 'right-5'
         : 'left-1/2 -translate-x-1/2';
 
+  // Smooth real-time physics timings
   const transitionClass =
     state === 'dragging'
       ? 'transition-none'
       : state === 'balloon-float'
-        ? 'transition-transform duration-[1400ms] ease-in-out motion-reduce:transition-none'
+        ? 'transition-transform duration-[1660ms] ease-[cubic-bezier(0.37,0,0.63,1)] motion-reduce:transition-none'
         : state === 'ladder-climb'
-          ? 'transition-transform duration-[580ms] ease-linear motion-reduce:transition-none'
+          ? 'transition-transform duration-[320ms] ease-out motion-reduce:transition-none'
           : state === 'arc-up' || state === 'hopping'
             ? 'transition-transform duration-[270ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
             : state === 'arc-down'
@@ -514,8 +529,8 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
                     ? 'transition-transform duration-[380ms] ease-[cubic-bezier(0.55,0.06,0.68,0.19)] motion-reduce:transition-none'
                     : 'transition-transform duration-200 ease-out motion-reduce:transition-none';
 
-  // Keep speech cloud cleanly above the balloon or climbing mascot
-  const cloudExtraLift = balloonMode === 'attached' ? 82 : ladderMeta ? 46 : 16;
+  // Keep speech cloud completely above the balloon + string so zero text is ever covered
+  const cloudExtraLift = balloonMode === 'attached' ? 128 : ladderMeta ? 62 : 16;
 
   return (
     <div className="relative flex flex-col items-center">
@@ -563,13 +578,13 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
       <div
         aria-live="polite"
         data-student-cloud="true"
-        className={`absolute bottom-full mb-2 z-50 ${alignClass} transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`absolute z-40 ${alignClass} transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           showCloud && cloud
             ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 scale-90 translate-y-2 pointer-events-none'
         }`}
         style={{
-          marginBottom: `${Math.max(cloudExtraLift, Math.abs(offset.y) + cloudExtraLift)}px`,
+          bottom: `calc(100% + ${Math.max(cloudExtraLift, Math.abs(offset.y) + cloudExtraLift)}px)`,
         }}
       >
         <div className="relative w-max max-w-[min(248px,80vw)] rounded-[20px] border border-[#C7D7FE] bg-white px-3.5 py-2 text-center font-sans text-[11.5px] sm:text-[12px] font-bold leading-snug text-[#0F1D5C] shadow-[0_10px_28px_rgba(15,29,92,0.18)]">
@@ -622,8 +637,8 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
           touchAction: 'none',
           transform: `translate3d(${offset.x}px, ${offset.y}px, 0) rotate(${tilt}deg)`,
         }}
-        className={`relative z-40 -mt-2 flex h-11 w-11 items-end justify-center bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4C6EF5] rounded-full select-none ${
-          state === 'dragging' ? 'cursor-grabbing z-50' : 'cursor-grab'
+        className={`relative -mt-2 flex h-11 w-11 items-end justify-center bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4C6EF5] rounded-full select-none ${
+          state === 'dragging' || balloonMode !== 'none' ? 'cursor-grabbing z-50' : 'cursor-grab z-40'
         } ${transitionClass}`}
       >
         {/* Balloon Prop (attached to mascot hand while floating down, then releases upward!) */}
@@ -631,18 +646,18 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
           <svg
             aria-hidden="true"
             data-student-prop="balloon"
-            viewBox="0 0 36 56"
-            className={`pointer-events-none absolute -top-[48px] left-1/2 -ml-[18px] h-[56px] w-[36px] overflow-visible ${
+            viewBox="0 0 40 66"
+            className={`pointer-events-none absolute -top-[58px] left-1/2 -ml-[20px] z-50 h-[66px] w-[40px] overflow-visible drop-shadow-sm ${
               balloonMode === 'released' ? 'balloon-fly-away' : 'student-balloon-sway'
             }`}
           >
-            {/* String */}
-            <path d="M18 32 Q14 42 18 54" fill="none" stroke="#64748B" strokeWidth="1.2" strokeLinecap="round" />
+            {/* Curved string connected right into mascot's raised hand */}
+            <path d="M20 35 Q16 46 20 62" fill="none" stroke="#475569" strokeWidth="1.5" strokeLinecap="round" />
             {/* Balloon knot */}
-            <path d="M16 30 L20 30 L18 33 Z" fill="#DC2626" />
+            <path d="M17.5 33 L22.5 33 L20 36.5 Z" fill="#BE123C" />
             {/* Glossy balloon body */}
-            <ellipse cx="18" cy="16" rx="12" ry="14" fill="#F43F5E" stroke="#9F1239" strokeWidth="1.2" />
-            <ellipse cx="13.5" cy="11" rx="3" ry="5" fill="#FECDD3" opacity="0.7" transform="rotate(-18 13.5 11)" />
+            <ellipse cx="20" cy="18" rx="14" ry="16" fill="#F43F5E" stroke="#9F1239" strokeWidth="1.4" />
+            <ellipse cx="14.5" cy="12" rx="3.4" ry="5.5" fill="#FECDD3" opacity="0.82" transform="rotate(-18 14.5 12)" />
           </svg>
         )}
 
