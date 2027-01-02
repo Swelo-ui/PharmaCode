@@ -72,6 +72,16 @@ interface BlogPost {
 
 const POSTS: BlogPost[] = [
     {
+        tag: "GPAT 2027 · 49-Day Plan",
+        icon: Target,
+        title: "GPAT 2027 High-Weightage Topics, Priority Map & 49-Day Plan",
+        date: "Jan 2027",
+        color: "#BE185D",
+        tint: "#FDF2F8",
+        href: "/blog/gpat-2027-high-weightage-topics-priority-map-49-day-plan/",
+        isNew: true,
+    },
+    {
         tag: "NBEMS GPAT 2027",
         icon: Target,
         title: "GPAT 2027 Preparation: Mock Test, Pacing & Scoring Examples",
@@ -372,14 +382,6 @@ const POSTS: BlogPost[] = [
         date: "Apr 2026",
         color: "#F97316",
         tint: "#FFF7ED",
-    },
-    {
-        tag: "GPAT Prep",
-        icon: Target,
-        title: "GPAT 2027 High-Weightage Topics from NEP 2020 Syllabus",
-        date: "Mar 2026",
-        color: "#8B5CF6",
-        tint: "#F5F3FF",
     },
     {
         tag: "Internship",

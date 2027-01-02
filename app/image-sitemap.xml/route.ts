@@ -107,6 +107,41 @@ const BLOG_IMAGE_ENTRIES: StaticImageEntry[] = [
         ],
     },
     {
+        pagePath: "/blog/gpat-2027-high-weightage-topics-priority-map-49-day-plan/",
+        images: [
+            {
+                src: "/images/gpat-priority-preview/gpat-2027-priority-map-49-day-plan-cover.webp",
+                title: "GPAT 2027 Priority Map and 49-Day Plan — Cover Page",
+                caption: "Free 23-page PharmaCode GPAT 2027 exam strategy guide cover showing 125 MCQs, 500 marks, 3 hours, and +4/-1 marking scheme",
+            },
+            {
+                src: "/images/gpat-priority-preview/gpat-2027-weightage-snapshot-nbems-blueprint.webp",
+                title: "GPAT 2027 Overall Weightage Snapshot — NBEMS Blueprint",
+                caption: "NBEMS GPAT Groups A to E question and marks distribution chart with priority tag legend",
+            },
+            {
+                src: "/images/gpat-priority-preview/gpat-2027-group-a-pharmaceutics-priority-topics.webp",
+                title: "GPAT 2027 Group A Pharmaceutics Priority Topics & PYQ Insights",
+                caption: "Color-coded Group A Pharmaceutics and Allied Subjects priority map (38 Qs, 152 marks) with study-order chips 1 to 15",
+            },
+            {
+                src: "/images/gpat-priority-preview/gpat-2027-group-b-pharmaceutical-chemistry-priority-topics.webp",
+                title: "GPAT 2027 Group B Pharmaceutical Chemistry Priority Topics",
+                caption: "Color-coded Group B Pharmaceutical Chemistry priority map (38 Qs, 152 marks) covering Organic, Med Chem, Analysis and Enzymes",
+            },
+            {
+                src: "/images/gpat-priority-preview/gpat-2027-49-day-study-calendar-phase-1.webp",
+                title: "GPAT 2027 49-Day Study Calendar (3 Jan – 20 Feb 2027)",
+                caption: "Day-by-day GPAT 2027 study calendar showing daily Block 1, Block 2, PYQ targets, and mock test dates",
+            },
+            {
+                src: "/images/gpat-priority-preview/gpat-2027-printable-syllabus-revision-tracker.webp",
+                title: "GPAT 2027 Printable Syllabus Revision Tracker",
+                caption: "Printable GPAT 2027 syllabus tracker with priority labels, planned dates, revisions, PYQs, and confidence circles",
+            },
+        ],
+    },
+    {
         pagePath: "/blog/gpat-pharmacology-quick-revision-notes/",
         images: [
             {

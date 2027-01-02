@@ -178,6 +178,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.95,
   },
   {
+    url: `${BASE_URL}/blog/gpat-2027-high-weightage-topics-priority-map-49-day-plan/`,
+    lastModified: new Date("2027-01-02"),
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
     url: `${BASE_URL}/blog/gpat-2027-syllabus-subject-wise-weightage-books/`,
     lastModified: new Date("2026-12-31"),
     changeFrequency: "weekly",
