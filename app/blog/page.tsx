@@ -24,7 +24,6 @@ import {
     Pill,
     ShieldCheck,
     BookOpen,
-    Cpu,
     Calendar,
     Flame,
     Database,
@@ -66,7 +65,7 @@ interface BlogPost {
     date: string;
     color: string;
     tint: string;
-    href?: string;
+    href: string;
     isNew?: boolean;
 }
 
@@ -351,46 +350,6 @@ const POSTS: BlogPost[] = [
         href: "/blog/pharmacovigilance-interview-preparation-kit/",
         isNew: true,
     },
-    {
-        tag: "Syllabus Guide",
-        icon: BookOpen,
-        title: "B.Pharm NEP 2020 vs Old Curriculum — Complete Comparison",
-        date: "May 2026",
-        color: "#4C6EF5",
-        tint: "#EEF2FF",
-    },
-    {
-        tag: "Python in Pharma",
-        icon: Code2,
-        title: "BP101T Python Programming — Beginner's Guide for Pharmacy Students",
-        date: "May 2026",
-        color: "#10B981",
-        tint: "#ECFDF5",
-    },
-    {
-        tag: "AI & Pharma",
-        icon: Cpu,
-        title: "BP604T AI in Pharmaceutical Sciences — All Units Explained",
-        date: "Apr 2026",
-        color: "#06B6D4",
-        tint: "#ECFEFF",
-    },
-    {
-        tag: "Career",
-        icon: Briefcase,
-        title: "Pharmacovigilance vs Regulatory Affairs — Which Career to Choose?",
-        date: "Apr 2026",
-        color: "#F97316",
-        tint: "#FFF7ED",
-    },
-    {
-        tag: "Internship",
-        icon: GraduationCap,
-        title: "How to Make the Most of Your Semester 4 Mandatory Internship",
-        date: "Mar 2026",
-        color: "#EC4899",
-        tint: "#FDF2F8",
-    },
 ];
 
 export default function BlogPage() {
@@ -475,20 +434,8 @@ export default function BlogPage() {
                                         <Calendar size={12} className="text-[#94A3B8]" aria-hidden="true" />
                                         {p.date}
                                     </span>
-                                    <span
-                                        className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 font-sans text-[12px] font-bold transition-colors ${
-                                            p.href
-                                                ? "bg-[#F0F4FF] text-[#1A2B6B] group-hover:bg-[#4C6EF5] group-hover:text-white"
-                                                : "bg-[#F8FAFC] text-[#94A3B8]"
-                                        }`}
-                                    >
-                                        {p.href ? (
-                                            <>
-                                                Read <ArrowRight size={12} strokeWidth={2.5} aria-hidden="true" />
-                                            </>
-                                        ) : (
-                                            "Soon"
-                                        )}
+                                    <span className="inline-flex items-center gap-1 rounded-lg bg-[#F0F4FF] px-3 py-1.5 font-sans text-[12px] font-bold text-[#1A2B6B] transition-colors group-hover:bg-[#4C6EF5] group-hover:text-white">
+                                        Read <ArrowRight size={12} strokeWidth={2.5} aria-hidden="true" />
                                     </span>
                                 </div>
                             </div>
@@ -497,16 +444,12 @@ export default function BlogPage() {
 
                     return (
                         <article
-                            key={p.href ?? `${p.tag}-${i}`}
+                            key={p.href}
                             className={`fade-up fade-up-${Math.min(i + 1, 8)} h-full`}
                         >
-                            {p.href ? (
-                                <Link href={p.href} className={cardClass}>
-                                    {inner}
-                                </Link>
-                            ) : (
-                                <div className={cardClass}>{inner}</div>
-                            )}
+                            <Link href={p.href} className={cardClass}>
+                                {inner}
+                            </Link>
                         </article>
                     );
                 })}
