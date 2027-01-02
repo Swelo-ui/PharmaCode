@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AppInstallPrompt } from "@/components/AppInstallPrompt";
+import { CopyToast } from "@/components/CopyToast";
 import { SITE, absUrl } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { Analytics } from "@vercel/analytics/react";
@@ -186,6 +187,7 @@ export default function RootLayout({
                 <main className="w-full mx-auto overflow-x-hidden">{children}</main>
                 <Footer />
                 <AppInstallPrompt />
+                <CopyToast />
                 <Analytics />
                 <GoogleAnalytics />
                 <Script

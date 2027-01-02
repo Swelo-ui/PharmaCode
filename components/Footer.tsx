@@ -4,6 +4,7 @@ import { Smartphone, Send, Linkedin } from "lucide-react";
 import { SEMESTERS } from "@/lib/syllabus";
 import { SITE, playStoreUrl } from "@/lib/site";
 import { entries as TOOL_ENTRIES } from "@/lib/tools/catalog";
+import { FooterBeaker } from "@/components/FooterBeaker";
 
 const RESOURCES = [
     { href: "/notes/", label: "Free Notes" },
@@ -218,7 +219,7 @@ export function Footer() {
                 <div className="h-px bg-[#1E3280] mb-4" />
 
                 {/* ── Bottom bar ───────────────────────────────── */}
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-2.5 text-center md:text-left">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 text-center md:text-left">
                     <div className="space-y-1">
                         <p className="font-sans text-[12px] leading-5 text-[#A5B4DC]">
                             © 2027 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
@@ -227,9 +228,12 @@ export function Footer() {
                             As an Amazon Associate, I earn from qualifying purchases.
                         </p>
                     </div>
-                    <p className="font-sans text-[12px] leading-5 text-[#A5B4DC] md:text-right shrink-0">
-                        Verified by PharmaCode Academic Desk · For Pharmacy Students in India
-                    </p>
+                    <div className="flex flex-col sm:flex-row items-center justify-center md:justify-end gap-3 shrink-0">
+                        <FooterBeaker />
+                        <p className="font-sans text-[12px] leading-5 text-[#A5B4DC] md:text-right">
+                            Verified by PharmaCode Academic Desk · For Pharmacy Students in India
+                        </p>
+                    </div>
                 </div>
 
                 {/* Sarvam Shri Radharani Arpanam */}

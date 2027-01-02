@@ -5,8 +5,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Search, ArrowRight } from "lucide-react";
 import { SEMESTERS } from "@/lib/syllabus";
-import { absUrl } from "@/lib/site";
+import { absUrl, playStoreUrl } from "@/lib/site";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { GooglePlayIcon } from "@/components/GooglePlayIcon";
 
 export const metadata: Metadata = {
     title: "Search B.Pharm Syllabus, Subjects & Notes",
@@ -69,7 +70,47 @@ export default function SearchPage({
             {rawQuery ? (
                 <section>
                     <h2 className="font-display text-lg font-bold text-primary mb-3">{results.length} results for “{rawQuery}”</h2>
-                    {!results.length && <p>Try a shorter subject name or browse the <Link href="/syllabus/" className="underline">syllabus</Link>.</p>}
+                    {!results.length && (
+                        <div
+                            data-search-empty-state="true"
+                            className="my-4 rounded-[20px] border border-[#C7D7FE] bg-gradient-to-br from-[#F0F4FF] via-white to-[#EEF2FF] p-6 text-center shadow-xs"
+                        >
+                            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C7D7FE] bg-white shadow-sm">
+                                <span aria-hidden="true" className="text-2xl">🧪</span>
+                            </div>
+                            <h3 className="font-display text-[19px] font-black text-[#0F1D5C]">
+                                Ye topic abhi lab me test ho raha hai!
+                            </h3>
+                            <p className="mx-auto mt-1.5 max-w-[460px] font-sans text-[13.5px] text-[#50658A]">
+                                Try a shorter keyword (like <code className="font-mono font-bold text-[#1A2B6B]">BP101T</code> or{" "}
+                                <code className="font-mono font-bold text-[#1A2B6B]">Pharmacology</code>), browse Sem 1–8 below,
+                                ya PharmaHelper AI se Hinglish me pooch lo.
+                            </p>
+                            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                                <Link
+                                    href="/syllabus/"
+                                    className="inline-flex min-h-[44px] items-center rounded-xl border border-[#C7D7FE] bg-white px-4 py-2 font-display text-[13px] font-bold text-[#1A2B6B] transition-colors hover:border-[#4C6EF5] hover:bg-[#F0F4FF]"
+                                >
+                                    Browse Sem 1–8 Syllabus
+                                </Link>
+                                <Link
+                                    href="/notes/"
+                                    className="inline-flex min-h-[44px] items-center rounded-xl border border-[#C7D7FE] bg-white px-4 py-2 font-display text-[13px] font-bold text-[#1A2B6B] transition-colors hover:border-[#4C6EF5] hover:bg-[#F0F4FF]"
+                                >
+                                    Free Notes
+                                </Link>
+                                <a
+                                    href={playStoreUrl("search_empty")}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F1D5C] px-4 py-2 font-display text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-[#1A2B6B]"
+                                >
+                                    <GooglePlayIcon className="w-4 h-4 shrink-0" />
+                                    Ask AI on PharmaCode App
+                                </a>
+                            </div>
+                        </div>
+                    )}
                     <div className="grid gap-3 sm:grid-cols-2">
                         {results.map(row => (
                             <Link prefetch={false} key={row.href} href={row.href} className="rounded-xl border border-[#DDE8FF] bg-white p-4 text-primary hover:border-secondary">
