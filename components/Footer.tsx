@@ -58,7 +58,7 @@ export function Footer() {
     return (
         <footer className="bg-[#0F1D5C] text-white">
             {/* ── Main content ─────────────────────────────── */}
-            <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-12">
+            <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-10 pb-24 sm:pt-12 lg:pb-6">
                 {/* ── Brand & CTA top row ──────────────────────── */}
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#1E3280] pb-8 mb-8">
                     <div className="space-y-3 max-w-[460px]">
@@ -219,7 +219,7 @@ export function Footer() {
                 <div className="h-px bg-[#1E3280] mb-4" />
 
                 {/* ── Bottom bar ───────────────────────────────── */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 text-center md:text-left">
+                <div className="flex flex-col items-center justify-between gap-5 text-center lg:flex-row lg:text-left">
                     <div className="space-y-1">
                         <p className="font-sans text-[12px] leading-5 text-[#A5B4DC]">
                             © 2027 PharmaCode · Curriculum reviewed against official PCI NEP 2020 syllabus
@@ -228,9 +228,9 @@ export function Footer() {
                             As an Amazon Associate, I earn from qualifying purchases.
                         </p>
                     </div>
-                    <div className="flex flex-col sm:flex-row items-center justify-center md:justify-end gap-3 shrink-0">
+                    <div className="flex w-full flex-col items-center justify-center gap-5 sm:flex-row lg:w-auto">
                         <FooterBeaker />
-                        <p className="font-sans text-[12px] leading-5 text-[#A5B4DC] md:text-right">
+                        <p className="font-sans text-[12px] leading-5 text-[#A5B4DC] sm:max-w-[230px] sm:text-right">
                             Verified by PharmaCode Academic Desk · For Pharmacy Students in India
                         </p>
                     </div>

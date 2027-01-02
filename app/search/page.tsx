@@ -1,3 +1,4 @@
+import { SearchLab } from './SearchLab';
 import { GUIDES } from './guides';
 import { index } from './catalog-data';
 import { rank } from './match';
@@ -54,7 +55,7 @@ export default function SearchPage({
                             key={rawQuery}
                             maxLength={100}
                             defaultValue={rawQuery}
-                            placeholder="Try: Python, Pharmacology, BP101T, Pharmacovigilance..."
+                            placeholder="Subject, code (BP101T) or topic"
                             className="w-full min-h-[44px] rounded-[12px] border border-[#DDE8FF] bg-white pl-10 pr-4 py-2.5 font-sans text-[14px] text-primary placeholder:text-[#6B7FA3]/70 focus:border-[#4C6EF5] focus:outline-none focus:ring-2 focus:ring-[#4C6EF5]/20"
                         />
                     </div>
@@ -69,24 +70,30 @@ export default function SearchPage({
 
             {rawQuery ? (
                 <section>
-                    <h2 className="font-display text-lg font-bold text-primary mb-3">{results.length} results for “{rawQuery}”</h2>
+                    <h2 className="font-display text-lg font-bold text-primary mb-3 [overflow-wrap:anywhere]">{results.length} results for “<bdi>{rawQuery}</bdi>”</h2>
                     {!results.length && (
                         <div
                             data-search-empty-state="true"
-                            className="my-4 rounded-[20px] border border-[#C7D7FE] bg-gradient-to-br from-[#F0F4FF] via-white to-[#EEF2FF] p-6 text-center shadow-xs"
+                            className="my-4 grid items-center gap-3 rounded-[24px] border border-[#C7D7FE] bg-gradient-to-br from-[#F0F4FF] via-white to-[#EEF2FF] px-4 py-6 text-center sm:grid-cols-[auto_1fr] sm:gap-6 sm:p-8 sm:text-left"
                         >
-                            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C7D7FE] bg-white shadow-sm">
-                                <span aria-hidden="true" className="text-2xl">🧪</span>
+                            <SearchLab />
+                            <div className="min-w-0">
+                                <h3 className="font-display text-[22px] font-black leading-tight text-primary sm:text-[26px]">
+                                    We couldn’t find a match
+                                </h3>
+                                <p className="mt-2 text-center text-sm leading-relaxed text-[#50658A] sm:text-left">
+                                    Check the spelling or try a course code or subject name.
+                                </p>
+                                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                                    <Link href="/search/?q=BP101T" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E8EFFF] px-4 font-mono text-sm font-bold text-[#2948B9] hover:underline">
+                                        <Search aria-hidden="true" size={15} /> BP101T
+                                    </Link>
+                                    <Link href="/search/?q=Pharmacology" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E8EFFF] px-4 text-sm font-bold text-[#2948B9] hover:underline">
+                                        <Search aria-hidden="true" size={15} /> Pharmacology
+                                    </Link>
+                                </div>
                             </div>
-                            <h3 className="font-display text-[19px] font-black text-[#0F1D5C]">
-                                Ye topic abhi lab me test ho raha hai!
-                            </h3>
-                            <p className="mx-auto mt-1.5 max-w-[460px] font-sans text-[13.5px] text-[#50658A]">
-                                Try a shorter keyword (like <code className="font-mono font-bold text-[#1A2B6B]">BP101T</code> or{" "}
-                                <code className="font-mono font-bold text-[#1A2B6B]">Pharmacology</code>), browse Sem 1–8 below,
-                                ya PharmaHelper AI se Hinglish me pooch lo.
-                            </p>
-                            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                            <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-[#DDE8FF] pt-5 sm:col-span-2 sm:justify-start">
                                 <Link
                                     href="/syllabus/"
                                     className="inline-flex min-h-[44px] items-center rounded-xl border border-[#C7D7FE] bg-white px-4 py-2 font-display text-[13px] font-bold text-[#1A2B6B] transition-colors hover:border-[#4C6EF5] hover:bg-[#F0F4FF]"

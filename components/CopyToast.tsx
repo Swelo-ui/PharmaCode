@@ -1,69 +1,73 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { Check } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { shouldShowCopyToast } from '@/lib/copy-feedback';
+import styles from './CopyToast.module.css';
 
-const COPY_MESSAGES = [
-  'Copied! Exam me yaad rakhna 😎',
-  'Radhe Radhe! Achhe se revision karna 🌸',
-  'Formula copy hua — ab practice bhi kar lena! 📚',
-  'Nice! Unit-1 ki taiyari solid chal rahi hai 🔥',
-  'Copied! Endpoint tak focus rakhna 🧪',
-  'Shree Radharani ki kripa se sab yaad rahega 🙏',
-  'Copy done! Practical file me kaam aayega 🥼',
-  'Great pick! GPAT notes me jod lo 🎯',
-] as const;
+const tips = [
+  'Ab bina dekhe yaad karo!',
+  'Apne words mein ek line likho.',
+  'Kal quick revision kar lena.',
+  'Radhe Radhe! Padhai jaari rakho.',
+  'Isse ek viva question bana lo.',
+];
 
 export function CopyToast() {
-  const [message, setMessage] = useState<string | null>(null);
+  const [tip, setTip] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
-  const lastIndexRef = useRef(-1);
-  const hideTimerRef = useRef<number | undefined>(undefined);
+  const [hasDock, setHasDock] = useState(false);
 
   useEffect(() => {
-    const onCopy = () => {
-      const selection = window.getSelection?.()?.toString().trim() ?? '';
-      if (selection.length < 2) return;
-
-      let next = Math.floor(Math.random() * COPY_MESSAGES.length);
-      if (next === lastIndexRef.current && COPY_MESSAGES.length > 1) {
-        next = (next + 1) % COPY_MESSAGES.length;
-      }
-      lastIndexRef.current = next;
-
-      setMessage(COPY_MESSAGES[next]);
+    let timer: number | undefined;
+    let index = Math.floor(Math.random() * tips.length);
+    function onCopy(event: ClipboardEvent) {
+      if (event.defaultPrevented) return;
+      const target = event.target;
+      const editable = target instanceof HTMLElement &&
+        (target.isContentEditable || target.matches('input, textarea'));
+      if (!shouldShowCopyToast(editable ? '' : window.getSelection()?.toString() ?? '', editable)) return;
+      index = (index + 1 + Math.floor(Math.random() * (tips.length - 1))) % tips.length;
+      setHasDock(Boolean(document.querySelector('[data-reading-dock="true"]')));
+      setTip(tips[index]);
       setVisible(true);
-      window.clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = window.setTimeout(() => {
-        setVisible(false);
-      }, 2400);
-    };
-
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setVisible(false), 2400);
+    }
     document.addEventListener('copy', onCopy, { passive: true });
     return () => {
       document.removeEventListener('copy', onCopy);
-      window.clearTimeout(hideTimerRef.current);
+      window.clearTimeout(timer);
     };
   }, []);
-
-  if (!message) return null;
 
   return (
     <div
       role="status"
       aria-live="polite"
-      data-copy-toast="true"
-      aria-hidden={!visible}
-      className={`pointer-events-none fixed left-1/2 top-[76px] z-30 -translate-x-1/2 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-        visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95'
-      }`}
+      aria-atomic="true"
+      className={`${styles.anchor} ${hasDock ? styles.withDock : ''}`}
     >
-      <div className="inline-flex max-w-[90vw] items-center gap-2 rounded-full border border-[#C7D7FE] bg-[#0F1D5C] px-4 py-2 font-sans text-[12px] font-bold text-white shadow-[0_10px_28px_rgba(15,29,92,0.28)]">
-        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-white">
-          <Check size={11} strokeWidth={3} aria-hidden="true" />
-        </span>
-        <span className="truncate">{message}</span>
-      </div>
+      {tip && (
+        <div key={tip} className={styles.toast} data-copy-toast="true" aria-hidden={!visible}>
+          <span className={styles.badge} aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M3.2 8.4 6.5 11.7 13 4.6"
+                stroke="#062C22"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                pathLength="1"
+              />
+            </svg>
+          </span>
+          <span className={styles.text}>
+            <strong className="font-display">Copied</strong>
+            <span className={styles.dot} aria-hidden="true">·</span>
+            <span className={styles.tip}>{tip}</span>
+          </span>
+        </div>
+      )}
     </div>
   );
 }

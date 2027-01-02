@@ -1,0 +1,100 @@
+.anchor {
+  position: fixed;
+  inset: auto 12px max(22px, calc(env(safe-area-inset-bottom) + 16px));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 45;
+}
+.withDock {
+  inset: auto 12px max(96px, calc(env(safe-area-inset-bottom) + 88px));
+}
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(100%, 420px);
+  padding: 8px 14px 8px 10px;
+  color: #e6eeff;
+  background: rgba(15, 29, 92, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(10, 22, 68, 0.26), 0 2px 6px rgba(10, 22, 68, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 999px;
+  background: #6ee7b7;
+}
+.text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.text strong {
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  flex: none;
+}
+.dot {
+  color: rgba(255, 255, 255, 0.45);
+  flex: none;
+}
+.tip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toast[aria-hidden='true'] {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (max-width: 1023px) {
+  .anchor {
+    inset: auto 12px max(78px, calc(env(safe-area-inset-bottom) + 72px));
+  }
+  .withDock {
+    inset: auto 12px max(164px, calc(env(safe-area-inset-bottom) + 156px));
+  }
+}
+@media (max-width: 420px) {
+  .toast {
+    padding: 7px 12px 7px 8px;
+    font-size: 12px;
+  }
+  .text strong {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: arrive 280ms cubic-bezier(.2, .85, .32, 1.2);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+  }
+  .toast[aria-hidden='true'] {
+    transform: translateY(8px) scale(.97);
+  }
+  .toast path {
+    stroke-dasharray: 1;
+    animation: tick 260ms 100ms ease-out backwards;
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(10px) scale(.95); }
+  }
+  @keyframes tick {
+    from { stroke-dashoffset: 1; }
+  }
+}
