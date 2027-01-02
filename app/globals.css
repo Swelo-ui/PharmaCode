@@ -49,9 +49,14 @@ main p {
 }
 
 .text-center p,
+.text-left p,
+.text-left .answer-block,
+.text-left .article-summary,
+.text-left .faq-answer,
 main p.text-center,
 main p.text-left {
   text-align: inherit;
+  text-justify: auto;
 }
 
 /* ─── FOCUS RINGS ────────────────────────────────────── */

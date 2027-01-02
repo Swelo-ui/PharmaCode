@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
+import { RecommendedBooks } from "@/components/RecommendedBooks";
+import { getBooksByCategories } from "@/lib/affiliate-books";
 import {
     Gpat49DayCalendarClient,
     GpatSyllabusTrackerClient,
@@ -506,42 +508,42 @@ export default function Gpat2027PriorityMapPage() {
                         >
                             {/* Group Header Banner */}
                             <div
-                                className="rounded-2xl border p-4 sm:p-5"
+                                className="rounded-2xl border p-4 sm:p-5 text-left"
                                 style={{ backgroundColor: group.tint, borderColor: group.border }}
                             >
-                                <div className="flex flex-wrap items-center justify-between gap-3">
-                                    <div className="flex items-center gap-3 min-w-0">
+                                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                    <div className="flex items-start gap-3 min-w-0 flex-1 sm:items-center">
                                         <span
-                                            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white font-display text-[22px] font-black shadow-2xs"
+                                            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white font-display text-[20px] font-black shadow-2xs sm:h-11 sm:w-11 sm:text-[22px]"
                                             style={{ color: group.accent }}
                                         >
                                             {group.code}
                                         </span>
-                                        <div>
+                                        <div className="min-w-0 flex-1">
                                             <h3
-                                                className="font-display text-[19px] font-black leading-tight sm:text-[22px]"
+                                                className="font-display text-[18px] font-black leading-tight break-words sm:text-[22px]"
                                                 style={{ color: group.accent }}
                                             >
                                                 {group.title}
                                             </h3>
-                                            <p className="font-sans text-[12px] font-semibold text-[#475569]">
+                                            <p className="mt-0.5 font-sans text-[12px] font-semibold text-[#475569]">
                                                 NBEMS Exam Blueprint Group {group.code}
                                             </p>
                                         </div>
                                     </div>
-                                    <div className="text-left sm:text-right">
-                                        <div className="font-display text-[20px] font-black text-[#1A2B6B]">
+                                    <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/80 bg-white/85 px-3 py-1.5 sm:block sm:border-0 sm:bg-transparent sm:p-0 sm:text-right">
+                                        <span className="font-display text-[15px] font-black text-[#1A2B6B] sm:block sm:text-[20px]">
                                             {group.questions} Qs
-                                        </div>
-                                        <div className="font-sans text-[12px] font-semibold text-[#475569]">
-                                            {group.marks} Marks · {group.share}
-                                        </div>
+                                        </span>
+                                        <span className="font-sans text-[12px] font-semibold text-[#475569] sm:block">
+                                            · {group.marks} Marks · {group.share}
+                                        </span>
                                     </div>
                                 </div>
 
                                 {/* Numbered Highest-Priority Study Order Chips (wraps cleanly) */}
-                                <div className="mt-4 rounded-xl border border-dashed border-[#FBCFE8] bg-white/90 p-3.5">
-                                    <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#9D174D]">
+                                <div className="mt-4 rounded-xl border border-dashed border-[#FBCFE8] bg-white/90 p-3.5 text-left">
+                                    <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#9D174D] text-left">
                                         Highest-Priority Study Order (Start from 1)
                                     </p>
                                     <div className="mt-2.5 flex flex-wrap gap-2">
@@ -859,25 +861,38 @@ export default function Gpat2027PriorityMapPage() {
                     ))}
                 </div>
 
-                <h3 className="mt-8 flex items-center gap-2 font-display text-[19px] font-extrabold text-[#1A2B6B]">
-                    <BookOpen size={18} className="text-[#4C6EF5]" aria-hidden="true" />
-                    Recommended GPAT Reference Books
-                </h3>
-                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {RECOMMENDED_BOOKS.map((b) => (
-                        <div key={`${b.subject}-${b.book}`} className="rounded-xl border border-[#E0E8FF] bg-white p-3.5">
-                            <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#4C6EF5]">
-                                {b.subject}
-                            </p>
-                            <p className="mt-0.5 font-display text-[14.5px] font-extrabold text-[#1A2B6B]">
-                                {b.book}
-                            </p>
-                            <p className="font-sans text-[12.5px] text-[#6B7FA3]">
-                                {b.author}
-                            </p>
-                        </div>
-                    ))}
-                </div>
+                {/* Amazon Affiliate Recommended Books with Covers */}
+                <RecommendedBooks
+                    books={getBooksByCategories(["gpat"])}
+                    title="Recommended GPAT 2027 Reference Books"
+                    subtitle="Standard textbooks aligned with NBEMS GPAT blueprint & PCI NEP 2020 syllabus — click any cover to check the latest edition on Amazon."
+                    answerSummary="For GPAT 2027, start with Lachman & Lieberman and Martin's Physical Pharmacy for Pharmaceutics, Foye's Medicinal Chemistry and Pavia for Chemistry & Spectroscopy, K.D. Tripathi for Pharmacology, and C.K. Kokate for Pharmacognosy. Pair these reference texts with previous-year papers (1988–2026) instead of reading every chapter cover to cover."
+                />
+
+                {/* Additional PDF-listed Book Quick Reference */}
+                <details className="mt-4 rounded-2xl border border-[#E0E8FF] bg-[#F8FAFF] p-4">
+                    <summary className="cursor-pointer font-display text-[14.5px] font-extrabold text-[#1A2B6B]">
+                        <span className="inline-flex items-center gap-2">
+                            <BookOpen size={15} className="text-[#4C6EF5]" aria-hidden="true" />
+                            Full Subject-Wise Book List from the 23-Page PDF
+                        </span>
+                    </summary>
+                    <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        {RECOMMENDED_BOOKS.map((b) => (
+                            <div key={`${b.subject}-${b.book}`} className="rounded-xl border border-[#E0E8FF] bg-white p-3">
+                                <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#4C6EF5]">
+                                    {b.subject}
+                                </p>
+                                <p className="mt-0.5 font-display text-[13.5px] font-extrabold text-[#1A2B6B]">
+                                    {b.book}
+                                </p>
+                                <p className="font-sans text-[12px] text-[#6B7FA3]">
+                                    {b.author}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </details>
             </section>
 
             {/* MOCK TEST STRATEGY & NEGATIVE MARKING */}
