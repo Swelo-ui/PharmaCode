@@ -40,6 +40,7 @@ export function AppInstallPrompt() {
     const [scrolledMobile, setScrolledMobile] = useState(false);
     const [scrolledDesktop, setScrolledDesktop] = useState(false);
     const [qrOpen, setQrOpen] = useState(false);
+    const [hasReadingDock, setHasReadingDock] = useState(false);
 
     const hiddenRoute = HIDDEN_ROUTE_PREFIXES.some((prefix) =>
         pathname?.startsWith(prefix)
@@ -72,6 +73,17 @@ export function AppInstallPrompt() {
     }, [hiddenRoute]);
 
     useEffect(() => {
+        if (hiddenRoute) return;
+        const checkDock = () => {
+            setHasReadingDock(Boolean(document.querySelector('[data-reading-dock="true"]')));
+        };
+        checkDock();
+        const observer = new MutationObserver(checkDock);
+        observer.observe(document.body, { childList: true, subtree: true });
+        return () => observer.disconnect();
+    }, [hiddenRoute, pathname]);
+
+    useEffect(() => {
         if (!qrOpen) return;
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
@@ -99,7 +111,9 @@ export function AppInstallPrompt() {
             <aside
                 aria-label="Download PharmaCode Android App"
                 aria-hidden={!mobileVisible}
-                className={`lg:hidden fixed bottom-2.5 left-2.5 right-2.5 z-40 mx-auto max-w-[460px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                className={`lg:hidden fixed left-2.5 right-2.5 z-40 mx-auto max-w-[460px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    hasReadingDock ? "bottom-[96px]" : "bottom-2.5"
+                } ${
                     mobileVisible
                         ? "translate-y-0 opacity-100 pointer-events-auto"
                         : "translate-y-[120%] opacity-0 pointer-events-none"
@@ -153,7 +167,9 @@ export function AppInstallPrompt() {
             <aside
                 aria-label="Scan QR code to download PharmaCode Android App"
                 aria-hidden={!desktopVisible}
-                className={`hidden lg:flex fixed bottom-5 right-5 z-40 flex-col items-end gap-2.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                className={`hidden lg:flex fixed right-5 z-40 flex-col items-end gap-2.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    hasReadingDock ? "bottom-[96px]" : "bottom-5"
+                } ${
                     desktopVisible
                         ? "translate-y-0 opacity-100 pointer-events-auto"
                         : "translate-y-6 opacity-0 pointer-events-none"

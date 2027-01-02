@@ -206,7 +206,10 @@ function Reader({ rawPath }: { rawPath: string }) {
       {sections.length > 0 && (
         <>
           <div className="h-[68px]" aria-hidden="true" />
-          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DDE6FF] bg-white/95 backdrop-blur-md text-[#1A2B6B] shadow-[0_-6px_24px_rgba(26,43,107,0.10)]">
+          <div
+            data-reading-dock="true"
+            className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DDE6FF] bg-white/95 backdrop-blur-md text-[#1A2B6B] shadow-[0_-6px_24px_rgba(26,43,107,0.10)]"
+          >
             <div
               role="progressbar"
               aria-label="Reading progress"
