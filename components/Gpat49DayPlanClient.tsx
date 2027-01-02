@@ -335,22 +335,22 @@ export function GpatSyllabusTrackerClient() {
                         key={row.subject}
                         className="rounded-xl border border-[#E0E8FF] bg-white p-3.5 sm:p-4"
                     >
-                        <div className="flex flex-wrap items-start justify-between gap-2 text-left">
-                            <div className="min-w-0 flex-1">
-                                <p className="font-sans text-[11px] font-bold text-[#6B7FA3] text-left">
-                                    {row.group}
-                                </p>
-                                <p className="mt-0.5 font-display text-[15px] font-extrabold text-[#1A2B6B] text-left">
-                                    {row.subject}
-                                </p>
-                            </div>
-                            <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex flex-col gap-2 text-left sm:flex-row sm:items-start sm:justify-between">
+                            <div className="flex flex-wrap items-center gap-2 sm:order-2 sm:shrink-0">
                                 <span className={`rounded-full border px-2.5 py-0.5 font-sans text-[11px] font-bold ${priorityBadgeClass(row.priority)}`}>
                                     {priorityLabel(row.priority)}
                                 </span>
                                 <span className="rounded-full bg-[#F0F4FF] px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#1A2B6B]">
                                     {row.planned}
                                 </span>
+                            </div>
+                            <div className="min-w-0 flex-1 sm:order-1">
+                                <p className="font-sans text-[11.5px] font-semibold text-[#6B7FA3] text-left">
+                                    {row.group}
+                                </p>
+                                <p className="mt-0.5 font-display text-[15.5px] font-extrabold leading-snug text-[#1A2B6B] text-left">
+                                    {row.subject}
+                                </p>
                             </div>
                         </div>
 

@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { JsonLd } from "@/components/JsonLd";
 import { PlayStoreBanner } from "@/components/PlayStoreBanner";
 import { RecommendedBooks } from "@/components/RecommendedBooks";
-import { getBooksByCategories } from "@/lib/affiliate-books";
+import { AFFILIATE_BOOKS, AMAZON_AFFILIATE_TAG, getBooksByCategories } from "@/lib/affiliate-books";
 import {
     Gpat49DayCalendarClient,
     GpatSyllabusTrackerClient,
@@ -32,6 +32,7 @@ import {
     ArrowRight,
     BookOpen,
     CheckCircle2,
+    ChevronDown,
     Clock,
     Download,
     ExternalLink,
@@ -283,7 +284,7 @@ export default function Gpat2027PriorityMapPage() {
                 </p>
             </section>
 
-            {/* Jump Links (wrap cleanly, zero slider) */}
+            {/* Jump Links (symmetrical 2-col grid on Android, clean wrap on desktop) */}
             <nav
                 aria-label="Article sections"
                 className="mt-6 rounded-2xl border border-[#E0E8FF] bg-white p-4 sm:p-5"
@@ -291,24 +292,28 @@ export default function Gpat2027PriorityMapPage() {
                 <p className="font-sans text-[11.5px] font-bold uppercase tracking-wider text-[#6B7FA3]">
                     Jump to a section
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-2">
+                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                     {[
                         { href: "#weightage-snapshot", label: "Weightage Table" },
-                        { href: "#pdf-preview", label: "PDF Preview (6 Pages)" },
-                        { href: "#priority-map", label: "Full Priority Map (A–E)" },
+                        { href: "#pdf-preview", label: "PDF Preview (6)" },
+                        { href: "#priority-map", label: "Priority Map (A–E)" },
                         { href: "#prep-strategy", label: "4-Step Strategy" },
                         { href: "#study-order", label: "Study Order" },
                         { href: "#daily-routine", label: "Daily Routine" },
                         { href: "#calendar-49-day", label: "49-Day Calendar" },
                         { href: "#books-methods", label: "Methods & Books" },
                         { href: "#mock-strategy", label: "Mock Strategy" },
-                        { href: "#syllabus-tracker", label: "Interactive Tracker" },
+                        { href: "#syllabus-tracker", label: "Syllabus Tracker" },
                         { href: "#faqs", label: "FAQs" },
-                    ].map((link) => (
+                    ].map((link, idx, arr) => (
                         <a
                             key={link.href}
                             href={link.href}
-                            className="inline-flex min-h-[38px] items-center rounded-lg border border-[#E0E8FF] bg-[#F8FAFF] px-3 py-1.5 font-sans text-[12.5px] font-bold text-[#1A2B6B] transition-colors hover:border-[#4C6EF5] hover:bg-[#EEF2FF]"
+                            className={`inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#E0E8FF] bg-[#F8FAFF] px-2.5 py-2 text-center font-sans text-[12px] font-bold leading-tight text-[#1A2B6B] transition-colors hover:border-[#4C6EF5] hover:bg-[#EEF2FF] sm:min-h-[38px] sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-[12.5px] ${
+                                idx === arr.length - 1 && arr.length % 2 === 1
+                                    ? "col-span-2 sm:col-span-1"
+                                    : ""
+                            }`}
                         >
                             {link.label}
                         </a>
@@ -869,28 +874,77 @@ export default function Gpat2027PriorityMapPage() {
                     answerSummary="For GPAT 2027, start with Lachman & Lieberman and Martin's Physical Pharmacy for Pharmaceutics, Foye's Medicinal Chemistry and Pavia for Chemistry & Spectroscopy, K.D. Tripathi for Pharmacology, and C.K. Kokate for Pharmacognosy. Pair these reference texts with previous-year papers (1988–2026) instead of reading every chapter cover to cover."
                 />
 
-                {/* Additional PDF-listed Book Quick Reference */}
-                <details className="mt-4 rounded-2xl border border-[#E0E8FF] bg-[#F8FAFF] p-4">
-                    <summary className="cursor-pointer font-display text-[14.5px] font-extrabold text-[#1A2B6B]">
-                        <span className="inline-flex items-center gap-2">
-                            <BookOpen size={15} className="text-[#4C6EF5]" aria-hidden="true" />
-                            Full Subject-Wise Book List from the 23-Page PDF
+                {/* Additional PDF-listed Book Quick Reference (with Amazon links & covers where matched) */}
+                <details className="group mt-4 rounded-2xl border border-[#E0E8FF] bg-[#F8FAFF] p-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-display text-[14.5px] font-extrabold text-[#1A2B6B] [&::-webkit-details-marker]:hidden">
+                        <span className="inline-flex items-center gap-2 min-w-0">
+                            <BookOpen size={16} className="shrink-0 text-[#4C6EF5]" aria-hidden="true" />
+                            <span>Full Subject-Wise Book List from the 23-Page PDF</span>
                         </span>
+                        <ChevronDown
+                            size={18}
+                            className="shrink-0 text-[#6B7FA3] transition-transform duration-200 group-open:rotate-180"
+                            aria-hidden="true"
+                        />
                     </summary>
                     <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                        {RECOMMENDED_BOOKS.map((b) => (
-                            <div key={`${b.subject}-${b.book}`} className="rounded-xl border border-[#E0E8FF] bg-white p-3">
-                                <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#4C6EF5]">
-                                    {b.subject}
-                                </p>
-                                <p className="mt-0.5 font-display text-[13.5px] font-extrabold text-[#1A2B6B]">
-                                    {b.book}
-                                </p>
-                                <p className="font-sans text-[12px] text-[#6B7FA3]">
-                                    {b.author}
-                                </p>
-                            </div>
-                        ))}
+                        {RECOMMENDED_BOOKS.map((b) => {
+                            const authorKey = b.author.toLowerCase();
+                            const bookKey = b.book.toLowerCase();
+                            const matched = AFFILIATE_BOOKS.find((ab) => {
+                                if (authorKey.includes("lachman") && ab.id === "lachman-lieberman-industrial") return true;
+                                if (authorKey.includes("brahmankar") && ab.id === "brahmankar-biopharmaceutics") return true;
+                                if (authorKey.includes("vogel") && ab.id === "vogels-quantitative-analysis") return true;
+                                if (authorKey.includes("tripathi") && ab.id === "kd-tripathi-pharmacology") return true;
+                                if (bookKey.includes("gpat 1988") && ab.id === "gpat-companion") return true;
+                                return false;
+                            });
+                            const amazonUrl = matched
+                                ? matched.url
+                                : `https://www.amazon.in/s?k=${encodeURIComponent(`${b.book} ${b.author}`)}&tag=${AMAZON_AFFILIATE_TAG}`;
+                            return (
+                                <a
+                                    key={`${b.subject}-${b.book}`}
+                                    href={amazonUrl}
+                                    target="_blank"
+                                    rel="sponsored noopener noreferrer"
+                                    className="flex items-start gap-3 rounded-xl border border-[#E0E8FF] bg-white p-3 transition-colors hover:border-[#4C6EF5]"
+                                >
+                                    {matched ? (
+                                        /* eslint-disable-next-line @next/next/no-img-element */
+                                        <img
+                                            src={matched.imageUrl}
+                                            alt={`${b.book} cover`}
+                                            width={48}
+                                            height={68}
+                                            loading="lazy"
+                                            decoding="async"
+                                            referrerPolicy="no-referrer"
+                                            className="h-[68px] w-[48px] shrink-0 rounded-[4px] bg-white object-contain shadow-2xs"
+                                        />
+                                    ) : (
+                                        <span className="grid h-[68px] w-[48px] shrink-0 place-items-center rounded-[4px] border border-[#E0E8FF] bg-[#F0F4FF] text-[#4C6EF5]">
+                                            <BookOpen size={18} aria-hidden="true" />
+                                        </span>
+                                    )}
+                                    <div className="min-w-0 flex-1">
+                                        <p className="font-sans text-[10.5px] font-bold uppercase tracking-wider text-[#4C6EF5]">
+                                            {b.subject}
+                                        </p>
+                                        <p className="mt-0.5 font-display text-[13.5px] font-extrabold leading-snug text-[#1A2B6B]">
+                                            {b.book}
+                                        </p>
+                                        <p className="font-sans text-[12px] text-[#6B7FA3]">
+                                            {b.author}
+                                        </p>
+                                        <span className="mt-1 inline-flex items-center gap-1 font-sans text-[11.5px] font-bold text-[#1D4ED8]">
+                                            {matched ? "View on Amazon" : "Find on Amazon"}
+                                            <ExternalLink size={11} aria-hidden="true" />
+                                        </span>
+                                    </div>
+                                </a>
+                            );
+                        })}
                     </div>
                 </details>
             </section>
