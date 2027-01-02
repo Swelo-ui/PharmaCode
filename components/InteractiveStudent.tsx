@@ -529,49 +529,59 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
                     ? 'transition-transform duration-[380ms] ease-[cubic-bezier(0.55,0.06,0.68,0.19)] motion-reduce:transition-none'
                     : 'transition-transform duration-200 ease-out motion-reduce:transition-none';
 
+  // Freeze horizontal progress position while mascot is perched/climbing/floating
+  // so slight scrolling never slides the ladder or mascot off the fixed app bar/pill.
+  const ladderWrapperStyle = ladderMeta
+    ? {
+        left: `calc(50% + ${ladderMeta.x}px - 11px)`,
+        width: '22px',
+        height: `${ladderMeta.height}px`,
+      }
+    : undefined;
+
   // Keep speech cloud completely above the balloon + string so zero text is ever covered
   const cloudExtraLift = balloonMode === 'attached' ? 128 : ladderMeta ? 62 : 16;
 
   return (
     <div className="relative flex flex-col items-center">
-      {/* Wooden Ladder Prop (appears only during ladder descent) */}
+      {/* Wooden Ladder Prop: X positioning lives on outer div so scaleY animation on inner SVG NEVER overwrites it */}
       {ladderMeta && (
-        <svg
+        <div
           aria-hidden="true"
           data-student-prop="ladder"
-          viewBox={`0 0 22 ${ladderMeta.height}`}
-          style={{
-            width: '22px',
-            height: `${ladderMeta.height}px`,
-            transform: `translate3d(${ladderMeta.x}px, 0, 0)`,
-          }}
-          className={`pointer-events-none absolute bottom-0 left-1/2 -ml-[11px] z-30 overflow-visible ${
-            ladderMeta.closing ? 'ladder-hide' : 'ladder-appear'
-          }`}
+          style={ladderWrapperStyle}
+          className="pointer-events-none absolute bottom-0 z-30 overflow-visible"
         >
-          {/* Side rails */}
-          <line x1="4" y1="0" x2="4" y2={ladderMeta.height} stroke="#92400E" strokeWidth="3.2" strokeLinecap="round" />
-          <line x1="18" y1="0" x2="18" y2={ladderMeta.height} stroke="#92400E" strokeWidth="3.2" strokeLinecap="round" />
-          <line x1="4" y1="0" x2="4" y2={ladderMeta.height} stroke="#D97706" strokeWidth="1.2" strokeLinecap="round" />
-          <line x1="18" y1="0" x2="18" y2={ladderMeta.height} stroke="#D97706" strokeWidth="1.2" strokeLinecap="round" />
-          {/* Rungs */}
-          {Array.from({ length: Math.max(3, Math.floor(ladderMeta.height / 14)) }).map((_, i) => {
-            const y = 8 + i * 13;
-            if (y >= ladderMeta.height - 2) return null;
-            return (
-              <line
-                key={y}
-                x1="4"
-                y1={y}
-                x2="18"
-                y2={y}
-                stroke="#B45309"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-            );
-          })}
-        </svg>
+          <svg
+            viewBox={`0 0 22 ${ladderMeta.height}`}
+            className={`block h-full w-full overflow-visible ${
+              ladderMeta.closing ? 'ladder-hide' : 'ladder-appear'
+            }`}
+          >
+            {/* Side rails */}
+            <line x1="4" y1="0" x2="4" y2={ladderMeta.height} stroke="#92400E" strokeWidth="3.2" strokeLinecap="round" />
+            <line x1="18" y1="0" x2="18" y2={ladderMeta.height} stroke="#92400E" strokeWidth="3.2" strokeLinecap="round" />
+            <line x1="4" y1="0" x2="4" y2={ladderMeta.height} stroke="#D97706" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="18" y1="0" x2="18" y2={ladderMeta.height} stroke="#D97706" strokeWidth="1.2" strokeLinecap="round" />
+            {/* Rungs */}
+            {Array.from({ length: Math.max(3, Math.floor(ladderMeta.height / 14)) }).map((_, i) => {
+              const y = 8 + i * 13;
+              if (y >= ladderMeta.height - 2) return null;
+              return (
+                <line
+                  key={y}
+                  x1="4"
+                  y1={y}
+                  x2="18"
+                  y2={y}
+                  stroke="#B45309"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+              );
+            })}
+          </svg>
+        </div>
       )}
 
       {/* Cloud Speech Bubble */}
