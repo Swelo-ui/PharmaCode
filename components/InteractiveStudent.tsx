@@ -7,31 +7,65 @@ import {
   type PointerEvent as ReactPointerEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
+import { GooglePlayIcon } from '@/components/GooglePlayIcon';
+import { playStoreUrl } from '@/lib/site';
 
-const STUDENT_QUOTES = [
-  'Arre bhai, GPAT to de lene de! 😅',
-  'Ek drop zyada… aur poori zindagi dark pink! 🧪',
-  'Viva se pehle sirf Bhagwan aur Unit-1 bacha hai! 🙏',
-  'Chhod de bhai, PharmaCode pe notes padhne de! 📚',
-  'Kal se pakka padhunga — Day 47! 🔥',
-  'Side effects of B.Pharm: chai + HPLC dreams ☕',
-  'Molarity galat nikli, confidence phir bhi 100%! 💯',
-  'Ruk mat future pharmacist — ek unit aur! 🚀',
-  'Practical file complete hona hi asli superpower hai! 🦸',
-  'Paracetamol 500mg bhi is syllabus ka dard nahi mita sakti! 😂',
-  'Aaj ka backlog kal ka topper moment banega! 💪',
-  'Sar ne bola "very easy chapter"… 92 pages ka tha! 😭',
-  'GPAT crack karna hai, hawa me latakna nahi! 🎯',
-  'Benzene ring ki tarah focus stable rakh bhai! ⬡',
-  'Shelf-life kam ho rahi hai, padhai start kar de! ⏳',
-  'Lab coat pehen ke scientist wali feel alag hi hai! 🥼',
-  'Ek revision aur — exam hall me smile pakki! ✨',
-  'Pharmacognosy ke biological sources yaad hue kya? 🌿',
-  'No distraction, only absorption & distribution! 💊',
-  'Uth ja champion, PharmaCode tera saath dega! 💙',
-] as const;
+interface CloudMessage {
+  text: string;
+  showAppCta?: boolean;
+}
 
-const PERCH_STORIES = [
+const STUDENT_QUOTES: readonly CloudMessage[] = [
+  { text: 'Arre bhai, GPAT to de lene de! 😅' },
+  { text: 'Ek drop zyada… aur poori zindagi dark pink! 🧪' },
+  { text: 'Viva se pehle sirf Bhagwan aur Unit-1 bacha hai! 🙏' },
+  { text: 'Chhod de bhai, PharmaCode pe notes padhne de! 📚' },
+  { text: 'Kal se pakka padhunga — Day 47! 🔥' },
+  { text: 'Side effects of B.Pharm: chai + HPLC dreams ☕' },
+  { text: 'Molarity galat nikli, confidence phir bhi 100%! 💯' },
+  { text: 'Ruk mat future pharmacist — ek unit aur! 🚀' },
+  { text: 'Practical file complete hona hi asli superpower hai! 🦸' },
+  { text: 'Paracetamol 500mg bhi is syllabus ka dard nahi mita sakti! 😂' },
+  { text: 'Aaj ka backlog kal ka topper moment banega! 💪' },
+  { text: 'Sar ne bola "very easy chapter"… 92 pages ka tha! 😭' },
+  { text: 'GPAT crack karna hai, hawa me latakna nahi! 🎯' },
+  { text: 'Benzene ring ki tarah focus stable rakh bhai! ⬡' },
+  { text: 'Shelf-life kam ho rahi hai, padhai start kar de! ⏳' },
+  { text: 'Lab coat pehen ke scientist wali feel alag hi hai! 🥼' },
+  { text: 'Ek revision aur — exam hall me smile pakki! ✨' },
+  { text: 'Pharmacognosy ke biological sources yaad hue kya? 🌿' },
+  { text: 'No distraction, only absorption & distribution! 💊' },
+  { text: 'Uth ja champion, PharmaCode tera saath dega! 💙' },
+  { text: 'Offline Sem 1–2 PDFs chahiye? App pe mil jayenge! 📲', showAppCta: true },
+  { text: 'Doubt aaya? PharmaHelper AI Hinglish me samjha dega! 🤖', showAppCta: true },
+  { text: 'Bina internet hostel me padhna hai? App try kar! 📶', showAppCta: true },
+  { text: 'PV & Regulatory Affairs interview kits app pe ready hain! 💼', showAppCta: true },
+  { text: 'GPAT Mock CBT test diya kya aaj? Score check kar! 📝' },
+  { text: 'Bioavailability 100% tabhi hogi jab focus solid ho! 🧠' },
+  { text: 'Zero-order kinetics ki tarah steady padh bhai! 📈' },
+  { text: 'Backlog ka half-life kam kar — aaj hi start! ⏱️' },
+];
+
+const TEASE_MEDIUM: readonly CloudMessage[] = [
+  { text: 'Bhai dubara utha diya? Notes kholo na! 👀' },
+  { text: 'Exam hall me itni practice hoti to AIR-1 pakka tha! 😅' },
+  { text: 'Arey bas bhi kar, mera titration pending hai! 🧪' },
+  { text: 'Phir se?! Pakka procrastinate kar raha hai tu! 😂' },
+];
+
+const TEASE_HIGH: readonly CloudMessage[] = [
+  { text: 'Arre bhai kitne maze lega mere, padhai karle! 😭📚' },
+  { text: 'Hath jod ke bol raha hoon… ab padh le bhai! 🙏' },
+  { text: 'Itna time PharmaCode App pe diya hota to topper ban jata! 🚀', showAppCta: true },
+  { text: 'Bas kar dost! Mere ghutne dukh gaye kood-kood ke! 🦵😂', showAppCta: true },
+];
+
+const PERCH_STORIES: readonly {
+  land: string;
+  walk: string;
+  jump: string;
+  showAppCta?: boolean;
+}[] = [
   {
     land: 'Oye! Main iske upar kaise chadh gaya?! 😅',
     walk: 'Ab yaha se aage kya karu? 🤔',
@@ -41,6 +75,7 @@ const PERCH_STORIES = [
     land: 'Are wah! VIP balcony mil gayi! 😎',
     walk: 'Wait… neeche to App button hai! 📲',
     jump: 'Wapas track pe — GPAT bula raha hai! 🏃',
+    showAppCta: true,
   },
   {
     land: 'Whoa! Soft landing on PharmaCode! 🪂',
@@ -52,9 +87,38 @@ const PERCH_STORIES = [
     walk: 'Ab neeche kaise utru? Koyi ladder de do! 😂',
     jump: 'Jaa raha hoon… pakadna mat is baar! ⚡',
   },
-] as const;
+  {
+    land: 'Top floor se hostel ka view mast hai! 🏙️',
+    walk: 'Wi-Fi gaya to Offline PDF App kaam aayega! 📶',
+    jump: 'Chalo neeche — notes wait kar rahe hain! 📚',
+    showAppCta: true,
+  },
+  {
+    land: 'Parkour master B.Pharm edition! 🤸',
+    walk: 'Prof ne dekh liya to attendance cut jayegi! 😬',
+    jump: 'Bhaago bhai lab ki taraf! 🥼',
+  },
+  {
+    land: 'Itni height pe toh stability test pass ho gaya! 🔬',
+    walk: 'Neeche PharmaHelper AI hai, doubt pooch le! 🤖',
+    jump: 'Landing gear down… padhai mode ON! 🎯',
+    showAppCta: true,
+  },
+  {
+    land: 'Bhai ye lift free me chala di tune! 🛗',
+    walk: 'GPAT 2027 tak yahi sprint chalega! 🔥',
+    jump: 'Wapas running track pe — chal saath padhte hain! 💙',
+  },
+];
 
-type StudentState = 'idle' | 'dragging' | 'hopping' | 'perched' | 'perch-walk' | 'perch-leap' | 'falling';
+type StudentState =
+  | 'idle'
+  | 'dragging'
+  | 'hopping'
+  | 'perched'
+  | 'perch-walk'
+  | 'perch-leap'
+  | 'falling';
 
 interface InteractiveStudentProps {
   running: boolean;
@@ -66,11 +130,6 @@ const MAX_PULL_DOWN = 0;
 const MAX_DRAG_X = 96;
 const TAP_THRESHOLD_PX = 8;
 
-/**
- * Checks whether the visible app-install surface (Android sticky bar or PC pill)
- * sits right below or near the mascot button, returning the relative (dx, dy)
- * offset needed so the mascot's shoes land cleanly ON TOP of that surface.
- */
 function findPerchTarget(btnEl: HTMLButtonElement): { dx: number; dy: number; walkX: number } | null {
   const candidates = Array.from(
     document.querySelectorAll<HTMLElement>('[data-app-prompt-surface]')
@@ -78,7 +137,6 @@ function findPerchTarget(btnEl: HTMLButtonElement): { dx: number; dy: number; wa
   const btnRect = btnEl.getBoundingClientRect();
   const btnCenterX = btnRect.left + btnRect.width / 2;
 
-  // Measure relative to the mascot's rest (origin) position
   const restParent = btnEl.parentElement;
   if (!restParent) return null;
   const restRect = restParent.getBoundingClientRect();
@@ -91,23 +149,18 @@ function findPerchTarget(btnEl: HTMLButtonElement): { dx: number; dy: number; wa
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) continue;
 
-    // Surface must be above the reading dock progress bar
     if (rect.top >= restBottom - 20) continue;
 
-    // Horizontal overlap check with a small forgiving margin
     const marginX = 28;
     const overlapsHorizontally =
       btnCenterX >= rect.left - marginX && btnCenterX <= rect.right + marginX;
     if (!overlapsHorizontally) continue;
 
-    // Clamp target X so shoes stand comfortably inside the surface bounds
     const pad = 20;
     const clampedX = Math.max(rect.left + pad, Math.min(rect.right - pad, btnCenterX));
     const dx = clampedX - restCenterX;
-    // Align feet onto surface top (with ~3px overlap so feet look planted, not floating)
     const dy = rect.top - restBottom + 4;
 
-    // Gentle walk direction toward the center of the surface
     const surfaceMidX = (rect.left + rect.right) / 2;
     const walkDir = clampedX < surfaceMidX ? 1 : -1;
     const walkStep = Math.min(22, Math.max(10, Math.abs(surfaceMidX - clampedX) * 0.45));
@@ -124,13 +177,15 @@ function findPerchTarget(btnEl: HTMLButtonElement): { dx: number; dy: number; wa
 export function InteractiveStudent({ running, percent }: InteractiveStudentProps) {
   const [state, setState] = useState<StudentState>('idle');
   const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [quote, setQuote] = useState<string | null>(null);
+  const [cloud, setCloud] = useState<CloudMessage | null>(null);
   const [showCloud, setShowCloud] = useState(false);
 
   const btnRef = useRef<HTMLButtonElement>(null);
   const dragStartRef = useRef<{ x: number; y: number; moved: boolean } | null>(null);
-  const lastQuoteIndexRef = useRef<number>(-1);
-  const lastStoryIndexRef = useRef<number>(-1);
+  const grabCountRef = useRef(0);
+  const lastQuoteIndexRef = useRef(-1);
+  const lastStoryIndexRef = useRef(-1);
+  const lastTeaseIndexRef = useRef(-1);
   const timersRef = useRef<number[]>([]);
 
   function clearAllTimers() {
@@ -145,29 +200,34 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
 
   useEffect(() => () => clearAllTimers(), []);
 
-  function pickQuote(): string {
-    let next = Math.floor(Math.random() * STUDENT_QUOTES.length);
-    if (next === lastQuoteIndexRef.current && STUDENT_QUOTES.length > 1) {
-      next = (next + 1) % STUDENT_QUOTES.length;
+  function pickFrom<T>(list: readonly T[], lastRef: { current: number }): T {
+    let next = Math.floor(Math.random() * list.length);
+    if (next === lastRef.current && list.length > 1) {
+      next = (next + 1) % list.length;
     }
-    lastQuoteIndexRef.current = next;
-    return STUDENT_QUOTES[next];
+    lastRef.current = next;
+    return list[next];
   }
 
-  function pickStory() {
-    let next = Math.floor(Math.random() * PERCH_STORIES.length);
-    if (next === lastStoryIndexRef.current && PERCH_STORIES.length > 1) {
-      next = (next + 1) % PERCH_STORIES.length;
+  function pickMessageForCount(count: number): CloudMessage {
+    if (count >= 5) {
+      // First time hitting 5+ grabs -> guarantee the iconic line the user asked for!
+      if (count === 5) {
+        return { text: 'Arre bhai kitne maze lega mere, padhai karle! 😭📚', showAppCta: true };
+      }
+      return pickFrom(TEASE_HIGH, lastTeaseIndexRef);
     }
-    lastStoryIndexRef.current = next;
-    return PERCH_STORIES[next];
+    if (count >= 3 && count % 2 === 1) {
+      return pickFrom(TEASE_MEDIUM, lastTeaseIndexRef);
+    }
+    return pickFrom(STUDENT_QUOTES, lastQuoteIndexRef);
   }
 
-  function showCloudText(text: string, autoHideMs = 3800) {
-    setQuote(text);
+  function showCloudMessage(msg: CloudMessage, autoHideMs = 4000) {
+    setCloud(msg);
     setShowCloud(true);
     if (autoHideMs > 0) {
-      schedule(() => setShowCloud(false), autoHideMs);
+      schedule(() => setShowCloud(false), msg.showAppCta ? Math.max(autoHideMs, 5200) : autoHideMs);
     }
   }
 
@@ -177,56 +237,68 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
     schedule(() => setState('idle'), 520);
   }
 
-  function runPerchStory(target: { dx: number; dy: number; walkX: number }) {
+  function runPerchStory(target: { dx: number; dy: number; walkX: number }, count: number) {
     clearAllTimers();
-    const story = pickStory();
 
-    // 1. Land firmly on top of the app bar / pill
+    // If user keeps teasing him 5+ times, lead with the hilarious scolding!
+    if (count === 5) {
+      setState('perched');
+      setOffset({ x: target.dx, y: target.dy });
+      showCloudMessage({ text: 'Arre bhai kitne maze lega mere, padhai karle! 😭📚' }, 0);
+
+      schedule(() => {
+        setState('perch-walk');
+        setOffset({ x: target.walkX, y: target.dy });
+        setCloud({ text: 'Ab wapas neeche jaake app khol le! 📲', showAppCta: true });
+      }, 1450);
+
+      schedule(() => {
+        setState('perch-leap');
+        setOffset({ x: target.walkX * 0.65, y: target.dy - 24 });
+        setCloud({ text: 'Chalo padhai mode ON! 🚀', showAppCta: true });
+      }, 3200);
+
+      schedule(() => dropBackToBar(), 3520);
+      schedule(() => setShowCloud(false), 5400);
+      return;
+    }
+
+    const story = pickFrom(PERCH_STORIES, lastStoryIndexRef);
+
     setState('perched');
     setOffset({ x: target.dx, y: target.dy });
-    showCloudText(story.land, 0);
+    showCloudMessage({ text: story.land }, 0);
 
-    // 2. Shuffle / walk playfully across the top asking "ab yaha se aage kya karu?"
     schedule(() => {
       setState('perch-walk');
       setOffset({ x: target.walkX, y: target.dy });
-      setQuote(story.walk);
+      setCloud({ text: story.walk, showAppCta: story.showAppCta });
     }, 1350);
 
-    // 3. Little hop off the ledge before jumping down
     schedule(() => {
       setState('perch-leap');
       setOffset({ x: target.walkX * 0.65, y: target.dy - 24 });
-      setQuote(story.jump);
-    }, 3050);
+      setCloud({ text: story.jump, showAppCta: story.showAppCta });
+    }, 3100);
 
-    // 4. Drop back onto the progress bar & resume running position
-    schedule(() => {
-      dropBackToBar();
-    }, 3380);
-
-    // 5. Fade cloud smoothly shortly after landing
-    schedule(() => {
-      setShowCloud(false);
-    }, 4600);
+    schedule(() => dropBackToBar(), 3420);
+    schedule(() => setShowCloud(false), story.showAppCta ? 5400 : 4500);
   }
 
-  function triggerTapOrHop() {
+  function triggerTapOrHop(nextCount: number) {
     clearAllTimers();
     const btn = btnRef.current;
     const target = btn ? findPerchTarget(btn) : null;
 
     if (target) {
-      // Hop smoothly straight up and land on top of the visible app bar / pill!
       setState('hopping');
       setOffset({ x: target.dx * 0.6, y: target.dy - 22 });
-      showCloudText('Up we go! 🚀', 0);
-      schedule(() => runPerchStory(target), 260);
+      showCloudMessage({ text: 'Up we go! 🚀' }, 0);
+      schedule(() => runPerchStory(target, nextCount), 260);
       return;
     }
 
-    // No visible bar/pill -> playful hop up and bounce back down
-    showCloudText(pickQuote(), 3800);
+    showCloudMessage(pickMessageForCount(nextCount), 4000);
     setState('hopping');
     setOffset({ x: 0, y: -68 });
     schedule(() => dropBackToBar(), 320);
@@ -236,10 +308,13 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     clearAllTimers();
 
+    const nextCount = grabCountRef.current + 1;
+    grabCountRef.current = nextCount;
+
     e.currentTarget.setPointerCapture(e.pointerId);
     dragStartRef.current = { x: e.clientX, y: e.clientY, moved: false };
     setState('dragging');
-    showCloudText(pickQuote(), 0);
+    showCloudMessage(pickMessageForCount(nextCount), 0);
   }
 
   function handlePointerMove(e: ReactPointerEvent<HTMLButtonElement>) {
@@ -265,29 +340,30 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
       // Ignore if capture already released
     }
 
+    const currentCount = grabCountRef.current;
     const btn = btnRef.current;
     const target = btn ? findPerchTarget(btn) : null;
 
     if (!start.moved) {
-      triggerTapOrHop();
+      triggerTapOrHop(currentCount);
       return;
     }
 
-    // If user dropped him above the visible app bar / pill -> perch & play story!
     if (target && offset.y <= target.dy + 22) {
-      runPerchStory(target);
+      runPerchStory(target, currentCount);
       return;
     }
 
-    // Normal drop back to the progress bar
-    schedule(() => setShowCloud(false), 3200);
+    schedule(() => setShowCloud(false), cloud?.showAppCta ? 5000 : 3400);
     dropBackToBar();
   }
 
   function handleKeyDown(e: ReactKeyboardEvent<HTMLButtonElement>) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      triggerTapOrHop();
+      const nextCount = grabCountRef.current + 1;
+      grabCountRef.current = nextCount;
+      triggerTapOrHop(nextCount);
     }
   }
 
@@ -301,7 +377,6 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
         ? -8
         : 0;
 
-  // Responsive edge-safe cloud alignment (never clips off left or right edges on Android/PC)
   const alignClass =
     percent < 28
       ? 'left-0'
@@ -335,17 +410,16 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
       <div
         aria-live="polite"
         data-student-cloud="true"
-        className={`pointer-events-none absolute bottom-full mb-2 z-50 ${alignClass} transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          showCloud && quote
-            ? 'opacity-100 scale-100 translate-y-0'
-            : 'opacity-0 scale-90 translate-y-2'
+        className={`absolute bottom-full mb-2 z-50 ${alignClass} transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          showCloud && cloud
+            ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 scale-90 translate-y-2 pointer-events-none'
         }`}
         style={{
           marginBottom: `${Math.max(8, Math.abs(offset.y) + 8)}px`,
         }}
       >
-        <div className="relative w-max max-w-[min(240px,78vw)] rounded-[20px] border border-[#C7D7FE] bg-white px-3.5 py-2 text-center font-sans text-[11.5px] sm:text-[12px] font-bold leading-snug text-[#0F1D5C] shadow-[0_10px_28px_rgba(15,29,92,0.18)]">
-          {/* Cloud puffs for playful thought-cloud feel */}
+        <div className="relative w-max max-w-[min(248px,80vw)] rounded-[20px] border border-[#C7D7FE] bg-white px-3.5 py-2 text-center font-sans text-[11.5px] sm:text-[12px] font-bold leading-snug text-[#0F1D5C] shadow-[0_10px_28px_rgba(15,29,92,0.18)]">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -top-1.5 left-4 h-3 w-3 rounded-full border-t border-l border-[#C7D7FE] bg-white"
@@ -354,7 +428,19 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
             aria-hidden="true"
             className="pointer-events-none absolute -top-2 left-8 h-3.5 w-3.5 rounded-full border-t border-[#C7D7FE] bg-white"
           />
-          <span className="relative z-10">{quote}</span>
+          <span className="relative z-10 block">{cloud?.text}</span>
+
+          {cloud?.showAppCta && (
+            <a
+              href={playStoreUrl('mascot_cloud')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 mt-1.5 inline-flex min-h-[30px] items-center gap-1.5 rounded-full bg-[#0F1D5C] px-3 py-1 font-sans text-[11px] font-bold text-white shadow-xs transition-transform hover:bg-[#1A2B6B] active:scale-95"
+            >
+              <GooglePlayIcon className="w-3.5 h-3.5 shrink-0" />
+              <span>Get PharmaCode App</span>
+            </a>
+          )}
         </div>
         {/* Thought cloud trailing dots */}
         <div
@@ -371,6 +457,7 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
         ref={btnRef}
         type="button"
         data-student-state={state}
+        data-grab-count={grabCountRef.current}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
