@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 
 const STUDENT_QUOTES = [
   'Arre bhai, GPAT to de lene de! 😅',
@@ -25,17 +31,95 @@ const STUDENT_QUOTES = [
   'Uth ja champion, PharmaCode tera saath dega! 💙',
 ] as const;
 
-type StudentState = 'idle' | 'dragging' | 'hopping' | 'falling';
+const PERCH_STORIES = [
+  {
+    land: 'Oye! Main iske upar kaise chadh gaya?! 😅',
+    walk: 'Ab yaha se aage kya karu? 🤔',
+    jump: 'Chalo neeche kood ke padhai shuru! 🚀',
+  },
+  {
+    land: 'Are wah! VIP balcony mil gayi! 😎',
+    walk: 'Wait… neeche to App button hai! 📲',
+    jump: 'Wapas track pe — GPAT bula raha hai! 🏃',
+  },
+  {
+    land: 'Whoa! Soft landing on PharmaCode! 🪂',
+    walk: 'Upar se syllabus aur bhi bada lag raha hai! 😭',
+    jump: 'Chalo bhaag ke Unit-1 khatam karte hain! 💪',
+  },
+  {
+    land: 'Main chhat pe aa gaya bhai! 🥳',
+    walk: 'Ab neeche kaise utru? Koyi ladder de do! 😂',
+    jump: 'Jaa raha hoon… pakadna mat is baar! ⚡',
+  },
+] as const;
+
+type StudentState = 'idle' | 'dragging' | 'hopping' | 'perched' | 'perch-walk' | 'perch-leap' | 'falling';
 
 interface InteractiveStudentProps {
   running: boolean;
   percent: number;
 }
 
-const MAX_LIFT_UP = -135;
+const MAX_LIFT_UP = -160;
 const MAX_PULL_DOWN = 0;
-const MAX_DRAG_X = 88;
+const MAX_DRAG_X = 96;
 const TAP_THRESHOLD_PX = 8;
+
+/**
+ * Checks whether the visible app-install surface (Android sticky bar or PC pill)
+ * sits right below or near the mascot button, returning the relative (dx, dy)
+ * offset needed so the mascot's shoes land cleanly ON TOP of that surface.
+ */
+function findPerchTarget(btnEl: HTMLButtonElement): { dx: number; dy: number; walkX: number } | null {
+  const candidates = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-app-prompt-surface]')
+  );
+  const btnRect = btnEl.getBoundingClientRect();
+  const btnCenterX = btnRect.left + btnRect.width / 2;
+
+  // Measure relative to the mascot's rest (origin) position
+  const restParent = btnEl.parentElement;
+  if (!restParent) return null;
+  const restRect = restParent.getBoundingClientRect();
+  const restBottom = restRect.bottom;
+  const restCenterX = restRect.left + restRect.width / 2;
+
+  for (const el of candidates) {
+    const aside = el.closest('aside');
+    if (!aside || aside.getAttribute('aria-hidden') === 'true') continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) continue;
+
+    // Surface must be above the reading dock progress bar
+    if (rect.top >= restBottom - 20) continue;
+
+    // Horizontal overlap check with a small forgiving margin
+    const marginX = 28;
+    const overlapsHorizontally =
+      btnCenterX >= rect.left - marginX && btnCenterX <= rect.right + marginX;
+    if (!overlapsHorizontally) continue;
+
+    // Clamp target X so shoes stand comfortably inside the surface bounds
+    const pad = 20;
+    const clampedX = Math.max(rect.left + pad, Math.min(rect.right - pad, btnCenterX));
+    const dx = clampedX - restCenterX;
+    // Align feet onto surface top (with ~3px overlap so feet look planted, not floating)
+    const dy = rect.top - restBottom + 4;
+
+    // Gentle walk direction toward the center of the surface
+    const surfaceMidX = (rect.left + rect.right) / 2;
+    const walkDir = clampedX < surfaceMidX ? 1 : -1;
+    const walkStep = Math.min(22, Math.max(10, Math.abs(surfaceMidX - clampedX) * 0.45));
+    const walkTargetX = Math.max(
+      rect.left + pad - restCenterX,
+      Math.min(rect.right - pad - restCenterX, dx + walkDir * walkStep)
+    );
+
+    return { dx, dy, walkX: walkTargetX };
+  }
+  return null;
+}
 
 export function InteractiveStudent({ running, percent }: InteractiveStudentProps) {
   const [state, setState] = useState<StudentState>('idle');
@@ -43,19 +127,23 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
   const [quote, setQuote] = useState<string | null>(null);
   const [showCloud, setShowCloud] = useState(false);
 
+  const btnRef = useRef<HTMLButtonElement>(null);
   const dragStartRef = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const lastQuoteIndexRef = useRef<number>(-1);
-  const fallTimerRef = useRef<number | undefined>(undefined);
-  const hopTimerRef = useRef<number | undefined>(undefined);
-  const cloudTimerRef = useRef<number | undefined>(undefined);
+  const lastStoryIndexRef = useRef<number>(-1);
+  const timersRef = useRef<number[]>([]);
 
-  useEffect(() => {
-    return () => {
-      window.clearTimeout(fallTimerRef.current);
-      window.clearTimeout(hopTimerRef.current);
-      window.clearTimeout(cloudTimerRef.current);
-    };
-  }, []);
+  function clearAllTimers() {
+    for (const id of timersRef.current) window.clearTimeout(id);
+    timersRef.current = [];
+  }
+
+  function schedule(fn: () => void, ms: number) {
+    const id = window.setTimeout(fn, ms);
+    timersRef.current.push(id);
+  }
+
+  useEffect(() => () => clearAllTimers(), []);
 
   function pickQuote(): string {
     let next = Math.floor(Math.random() * STUDENT_QUOTES.length);
@@ -66,44 +154,92 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
     return STUDENT_QUOTES[next];
   }
 
-  function triggerCloud(text?: string) {
-    window.clearTimeout(cloudTimerRef.current);
-    setQuote(text ?? pickQuote());
+  function pickStory() {
+    let next = Math.floor(Math.random() * PERCH_STORIES.length);
+    if (next === lastStoryIndexRef.current && PERCH_STORIES.length > 1) {
+      next = (next + 1) % PERCH_STORIES.length;
+    }
+    lastStoryIndexRef.current = next;
+    return PERCH_STORIES[next];
+  }
+
+  function showCloudText(text: string, autoHideMs = 3800) {
+    setQuote(text);
     setShowCloud(true);
-    cloudTimerRef.current = window.setTimeout(() => {
-      setShowCloud(false);
-    }, 3800);
+    if (autoHideMs > 0) {
+      schedule(() => setShowCloud(false), autoHideMs);
+    }
   }
 
   function dropBackToBar() {
-    window.clearTimeout(fallTimerRef.current);
     setState('falling');
     setOffset({ x: 0, y: 0 });
-    fallTimerRef.current = window.setTimeout(() => {
-      setState('idle');
-    }, 520);
+    schedule(() => setState('idle'), 520);
   }
 
-  function triggerHop() {
-    window.clearTimeout(hopTimerRef.current);
-    window.clearTimeout(fallTimerRef.current);
-    triggerCloud();
+  function runPerchStory(target: { dx: number; dy: number; walkX: number }) {
+    clearAllTimers();
+    const story = pickStory();
+
+    // 1. Land firmly on top of the app bar / pill
+    setState('perched');
+    setOffset({ x: target.dx, y: target.dy });
+    showCloudText(story.land, 0);
+
+    // 2. Shuffle / walk playfully across the top asking "ab yaha se aage kya karu?"
+    schedule(() => {
+      setState('perch-walk');
+      setOffset({ x: target.walkX, y: target.dy });
+      setQuote(story.walk);
+    }, 1350);
+
+    // 3. Little hop off the ledge before jumping down
+    schedule(() => {
+      setState('perch-leap');
+      setOffset({ x: target.walkX * 0.65, y: target.dy - 24 });
+      setQuote(story.jump);
+    }, 3050);
+
+    // 4. Drop back onto the progress bar & resume running position
+    schedule(() => {
+      dropBackToBar();
+    }, 3380);
+
+    // 5. Fade cloud smoothly shortly after landing
+    schedule(() => {
+      setShowCloud(false);
+    }, 4600);
+  }
+
+  function triggerTapOrHop() {
+    clearAllTimers();
+    const btn = btnRef.current;
+    const target = btn ? findPerchTarget(btn) : null;
+
+    if (target) {
+      // Hop smoothly straight up and land on top of the visible app bar / pill!
+      setState('hopping');
+      setOffset({ x: target.dx * 0.6, y: target.dy - 22 });
+      showCloudText('Up we go! 🚀', 0);
+      schedule(() => runPerchStory(target), 260);
+      return;
+    }
+
+    // No visible bar/pill -> playful hop up and bounce back down
+    showCloudText(pickQuote(), 3800);
     setState('hopping');
     setOffset({ x: 0, y: -68 });
-    hopTimerRef.current = window.setTimeout(() => {
-      dropBackToBar();
-    }, 320);
+    schedule(() => dropBackToBar(), 320);
   }
 
   function handlePointerDown(e: ReactPointerEvent<HTMLButtonElement>) {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
-    window.clearTimeout(hopTimerRef.current);
-    window.clearTimeout(fallTimerRef.current);
+    clearAllTimers();
 
     e.currentTarget.setPointerCapture(e.pointerId);
     dragStartRef.current = { x: e.clientX, y: e.clientY, moved: false };
     setState('dragging');
-    triggerCloud();
+    showCloudText(pickQuote(), 0);
   }
 
   function handlePointerMove(e: ReactPointerEvent<HTMLButtonElement>) {
@@ -129,28 +265,41 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
       // Ignore if capture already released
     }
 
+    const btn = btnRef.current;
+    const target = btn ? findPerchTarget(btn) : null;
+
     if (!start.moved) {
-      // Simple tap / click -> playful hop up & drop back down
-      setState('hopping');
-      setOffset({ x: 0, y: -68 });
-      hopTimerRef.current = window.setTimeout(() => {
-        dropBackToBar();
-      }, 300);
+      triggerTapOrHop();
       return;
     }
 
+    // If user dropped him above the visible app bar / pill -> perch & play story!
+    if (target && offset.y <= target.dy + 22) {
+      runPerchStory(target);
+      return;
+    }
+
+    // Normal drop back to the progress bar
+    schedule(() => setShowCloud(false), 3200);
     dropBackToBar();
   }
 
   function handleKeyDown(e: ReactKeyboardEvent<HTMLButtonElement>) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      triggerHop();
+      triggerTapOrHop();
     }
   }
 
-  const isAirborne = state === 'dragging' || state === 'hopping';
-  const tilt = state === 'dragging' ? Math.max(-18, Math.min(18, offset.x * 0.28)) : state === 'hopping' ? -8 : 0;
+  const isAirborne = state === 'dragging' || state === 'hopping' || state === 'perch-leap';
+  const isWalkingOnPerch = state === 'perch-walk';
+  const isLandedSquash = state === 'falling' || state === 'perched';
+  const tilt =
+    state === 'dragging'
+      ? Math.max(-18, Math.min(18, offset.x * 0.28))
+      : state === 'hopping' || state === 'perch-leap'
+        ? -8
+        : 0;
 
   // Responsive edge-safe cloud alignment (never clips off left or right edges on Android/PC)
   const alignClass =
@@ -170,17 +319,22 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
   const transitionClass =
     state === 'dragging'
       ? 'transition-none'
-      : state === 'hopping'
-        ? 'transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
-        : state === 'falling'
-          ? 'transition-transform duration-500 ease-[cubic-bezier(0.34,1.5,0.64,1)] motion-reduce:transition-none'
-          : 'transition-transform duration-200 ease-out motion-reduce:transition-none';
+      : state === 'perch-walk'
+        ? 'transition-transform duration-700 ease-in-out motion-reduce:transition-none'
+        : state === 'perched'
+          ? 'transition-transform duration-250 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none'
+          : state === 'hopping' || state === 'perch-leap'
+            ? 'transition-transform duration-280 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
+            : state === 'falling'
+              ? 'transition-transform duration-500 ease-[cubic-bezier(0.34,1.5,0.64,1)] motion-reduce:transition-none'
+              : 'transition-transform duration-200 ease-out motion-reduce:transition-none';
 
   return (
     <div className="relative flex flex-col items-center">
       {/* Cloud Speech Bubble */}
       <div
         aria-live="polite"
+        data-student-cloud="true"
         className={`pointer-events-none absolute bottom-full mb-2 z-50 ${alignClass} transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           showCloud && quote
             ? 'opacity-100 scale-100 translate-y-0'
@@ -214,7 +368,9 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
 
       {/* Draggable / Tappable Student Mascot (44x44px hit target) */}
       <button
+        ref={btnRef}
         type="button"
+        data-student-state={state}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
@@ -234,7 +390,13 @@ export function InteractiveStudent({ running, percent }: InteractiveStudentProps
           aria-hidden="true"
           viewBox="0 0 36 36"
           className={`h-7 w-7 shrink-0 overflow-visible drop-shadow-xs ${
-            isAirborne ? 'student-airborne' : state === 'falling' ? 'student-landed' : running ? 'student-running' : ''
+            isAirborne
+              ? 'student-airborne'
+              : isLandedSquash
+                ? 'student-landed'
+                : isWalkingOnPerch || running
+                  ? 'student-running'
+                  : ''
           }`}
         >
           <g className="student-body">

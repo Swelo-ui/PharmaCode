@@ -119,7 +119,10 @@ export function AppInstallPrompt() {
                         : "translate-y-[120%] opacity-0 pointer-events-none"
                 }`}
             >
-                <div className="flex items-center gap-2.5 rounded-[16px] border border-[#93C5FD]/30 bg-gradient-to-r from-[#0F1D5C]/95 via-[#1A2B6B]/95 to-[#243B8A]/95 px-2.5 py-2 text-white shadow-[0_12px_32px_rgba(15,29,92,0.42)] backdrop-blur-md">
+                <div
+                    data-app-prompt-surface="mobile"
+                    className="flex items-center gap-2.5 rounded-[16px] border border-[#93C5FD]/30 bg-gradient-to-r from-[#0F1D5C]/95 via-[#1A2B6B]/95 to-[#243B8A]/95 px-2.5 py-2 text-white shadow-[0_12px_32px_rgba(15,29,92,0.42)] backdrop-blur-md"
+                >
                     <div className="shrink-0 w-9 h-9 rounded-[10px] shadow-sm overflow-hidden ring-1 ring-white/25">
                         <Image
                             src="/images/pharmacode-app-icon.webp"
@@ -231,7 +234,10 @@ export function AppInstallPrompt() {
                 )}
 
                 {/* Compact Collapsed Pill */}
-                <div className="flex items-center rounded-full border border-[#93C5FD]/30 bg-gradient-to-r from-[#0F1D5C] to-[#1A2B6B] p-1 text-white shadow-[0_10px_28px_rgba(15,29,92,0.28)]">
+                <div
+                    data-app-prompt-surface="desktop"
+                    className="flex items-center rounded-full border border-[#93C5FD]/30 bg-gradient-to-r from-[#0F1D5C] to-[#1A2B6B] p-1 text-white shadow-[0_10px_28px_rgba(15,29,92,0.28)]"
+                >
                     <button
                         type="button"
                         onClick={() => setQrOpen((v) => !v)}
